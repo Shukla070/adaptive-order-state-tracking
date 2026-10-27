@@ -35,3 +35,10 @@ checkpoints/
 
 # Boxes dataset, downloaded by work/exp_boxes_order.py (28 MB zip)
 boxes_data/
+
+# Synthea sample data (synthetic; regenerate or re-download, never committed)
+synthea_sample_data_csv_latest/
+# Clinical data under a data use agreement (MIMIC-IV etc.) must live OUTSIDE
+# this repository; these patterns are only a second line of defence.
+mimic*/
+physionet*/

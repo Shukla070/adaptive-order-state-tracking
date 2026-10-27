@@ -1,6 +1,6 @@
 # Adaptive-Order DeltaProduct — Master Plan and Record
 
-**Version 8** · 8 October 2026 · supersedes v1–v7 entirely (8: stopping rule applied, main deliverable redefined — Part 7)
+**Version 9** · 27 October 2026 · supersedes v1–v8 entirely (9: architecture finish lines and the medical application — Part 7, "Plan, 26–27 October"; 8: stopping rule applied, main deliverable redefined)
 Utkarsh Shukla · B.Tech AI, NITK Surathkal · Guide: Anand Kumar M
 
 This is the single living document for the project. It carries the full record
@@ -39,6 +39,17 @@ order is learned by the gate and then built at that size, which turns the saving
 into measured wall-clock time with standard kernels. Per-token savings stay as
 the extension (they need a ragged kernel). Part 7 has the plan.
 
+**Update, 27 October.** The main deliverable now has measured instances. On
+Boxes, a layer built at the order the gate chose ([2, 1]) keeps fixed 2's
+accuracy and is 21% faster at batch-64 prediction and 27% faster per training
+step (Part 7, 24 October). On S₅, per-token skipping through the faster path is
+23–30% faster than the best fixed-4 layer given the same kernels, at 16k–64k
+tokens per batch, with sequence accuracy equal to exact arithmetic (25 October).
+The plan from here — architecture finish lines first, the medical application's
+data pipeline in parallel, the learned gate on a new task only after the finish
+lines — is Part 7, "Plan, 26–27 October". In the status board below, the last
+four rows are new; earlier rows are kept as they were written.
+
 ---
 
 ## Part 1 — Status board
@@ -72,7 +83,11 @@ the extension (they need a ragged kernel). Part 7 has the plan.
 | Gate must be evaluated in float32 | **measured** — bf16 sigmoid saturates above logit 6.2364 with exactly zero gradient; fp32 threshold 17.33 | `results/gate_fp32gate.json`; Part 3e |
 | State tracking in natural language (Boxes) | **measured**, fixed order only — DeltaProduct n_h=2 reaches 0.968 exact match after one operation vs 0.312 for equal-size attention; hybrid does not help | `results/boxes_hybrid.json`; Part 3f |
 | Training time by fixed order | **measured** (found 11 Oct in existing files) — 0.45 / 0.58 / 0.79 / 1.00 of the 4-factor time for orders 1–4 | §5.1 result files; Part 7, review of 11 Oct |
-| Real wall-clock saving (ragged expansion) | **not done** | adaptive costs are notional; ragged expansion not built |
+| Real wall-clock saving (ragged expansion) | ~~not done~~ **done 11–25 Oct** — see the next rows | Part 7 |
+| Restart procedure for gate training (S₅) | **measured** — 18/20 exact [0.70, 0.97], 3% extra steps; a procedure, not the gate's per-run reliability (13/20) | `results/gate_restart.json`; Part 7 (14 Oct) |
+| Per-token faster path, S₅ inference | **measured** — 0.70–0.77 of the best fixed-4 time with the same kernels at ≥ 16k tokens per batch (3 models); 18–56% slower at 0.5k–4k; sequence accuracy = exact path (0.9956 pooled) | `results/s5_kernel_timing.json`, `results/ragged_fix.json`; Part 7 (25 Oct) |
+| Learned gate on a real task (Boxes) | **measured** — γ 0.003: late E 0.851 at 1.395 factors/token (notional; the gated model is 5–11% slower); γ 0.1 loses accuracy | `results/boxes_gate.json`; Part 7 (22–24 Oct) |
+| Layer built at the gate's order (Boxes [2, 1]) | **measured** — accuracy holds (late E 0.877 vs 0.855, 8 runs each); 0.79 / 0.90 / 0.73 of fixed-2 time (batch-64 inference / batch 1 / training step), pure PyTorch | `results/boxes_timing.json`; Part 7 (24 Oct) |
 
 ---
 
@@ -2387,6 +2402,99 @@ by default** (`ragged_kernel = "recurrent"`). Every pre-registered check passed.
 - Unchanged by this: training, Path A, and every earlier result (they were produced with
   the kernel they state). Scripts that time or score "the faster path" without pinning a
   kernel now get the recurrent one.
+
+### Plan, 26–27 October — architecture first, medical data in parallel
+
+*Where things stand* (measured unless marked; details in the dated entries above).
+- **S₅:** gate exact allocation in 13/20 runs; 18/20 with the restart procedure
+  [0.70, 0.97]. Faster path (fused + ragged, float32-state recurrent kernel, the
+  default since 25 Oct): sequence accuracy equal to the exact path (0.9956 pooled
+  over 20 models); 0.70–0.77 of the best fixed-4 time at ≥ 16k tokens per batch
+  (3 models); 18–56% slower at 0.5k–4k tokens. Inference only.
+- **Boxes:** gate at γ 0.003 — GATE WORKS (late E 0.851 at 1.395 factors per
+  token; notional, the gated model itself is 5–11% slower). Layer built at the
+  gate's order, [2, 1] — HOLDS (0.877 vs 0.855, 8 runs each) and 0.793 / 0.895 /
+  0.725 of fixed 2's time (batch-64 inference / batch 1 / training step), pure
+  PyTorch float32, RTX 4050.
+- **A₅:** the gate stops at 3; the predicted 2 is not confirmed.
+- **Documents:** progress deck `presentation/Progress_Review_Oct2026.pptx` (+ .pdf,
+  committed 26 Oct) and the Claude Docs progress review, both up to 25 Oct.
+
+*Decision, 26 October.* The learned gate is not run on any new task until the
+architecture items below have met their finish lines or had their fallbacks
+recorded. A gate result on a new task must be attributable to the task, not to a
+known defect of our training setup. The medical task's data pipeline and its
+fixed-order sweep do not use the gate and go ahead in parallel; GPU nights go to
+the architecture items first.
+
+*Architecture finish lines.* Each gets its own full pre-registration (thresholds,
+runs, cost) before its first run; what is written here is the target.
+1. **Penalty strength without a search.** A rule, fixed before the medical gate
+   run, that sets γ from quantities available during training. It passes if
+   (a) applied to existing logs it would have chosen a working γ on both S₅
+   (γ 0.1, the recipe) and Boxes (0.003 worked, 0.1 did not), and would not have
+   chosen a setting that collapsed A₅ — retrospective, so only a screen; and
+   (b) run once, with no search, on the medical task it gives GATE WORKS under
+   that task's pre-registered rule. The penalty-scale explanation of 23 October
+   failed its own test on 24 October; no rule may rest on it. Fallback if no rule
+   passes: γ chosen on a development split from a fixed grid (the Boxes
+   procedure), stated as a limitation.
+2. **Cut-and-fine-tune on Boxes.** Build [2, 1] from the trained γ-0.003 gated
+   models (remove the second layer's second factor, open on 0.04–6.6% of its
+   tokens, and the gate) and fine-tune briefly. Target: median late E at or above
+   the [2, 1] bar (fixed-2 median − 0.03) at clearly lower total training cost than
+   a gate run plus [2, 1] from scratch. Fine-tune length and the cost threshold are
+   written before the run.
+3. **Closed factors reopening.** A closed factor's logit sits at −6 to −70 with
+   effectively zero gradient (Boxes γ 0.1); on A₅ the gate trims greedily and keeps
+   one spare factor. The logit floor is the prepared fix, held back. Worked on only
+   if item 1's analysis implicates it; one change at a time.
+- *Watch items, not fixes:* the first layer's gate reads only the token, so it can
+  allocate by word type and nothing finer; Boxes timings use the pure-PyTorch
+  recurrence, not the fla kernels; at batch 1 only the built-layer route saves
+  time.
+
+*Medical application* (chosen 23 Oct; data work started 26 Oct). Task: per patient,
+a time-ordered stream of visits written as short sentences; query: "which
+medications is the patient on after visit k?" — the Boxes structure, with
+medications as the contents and starts and stops as the operations. Train on short
+histories, test on longer ones.
+- **Synthea** (synthetic, Apache 2.0, no permission needed): main training data,
+  generated by us with a fixed seed (needs Java 17+; CSV export is off by default).
+  The 100-patient sample CSV ("latest") is in `synthea_sample_data_csv_latest/`
+  (git-ignored), for design only. First look, computed 27 Oct from
+  `medications.csv` and `encounters.csv` (111 patients): 152 distinct drugs; per
+  patient, median 6 distinct drugs over the history and median 2 active at a random
+  prescription time (p90 5, max 15); median 33 encounters, 28% of them with a
+  prescription; **65% of prescription rows renew a drug already being taken**
+  (START equals the previous STOP), i.e. medication events that do not change the
+  list; one patient has 1 302 prescription rows, so histories need windows.
+- **MIMIC-IV 3.1** (PhysioNet, credentialed): the real-data test, hosp module
+  (prescriptions with starttime/stoptime, pharmacy, emar, admissions, patients).
+  Status 27 Oct: Utkarsh's CITI training ("Data or Specimens Only Research" +
+  "Conflicts of Interest", via MIT Affiliates) done, credentialing submitted with
+  Anand Kumar M as reference (informed); Shashwat applying separately; approval
+  expected in 1–2 weeks, then sign the DUA.
+- **n2c2 2022 Track 1 (CMED):** registration closed in 2022 and no post-challenge
+  access route was found; treated as unavailable unless the organisers' discussion
+  group says otherwise. Not needed for the plan.
+- **Data rules (PhysioNet DUA and its guidance on online services):** credentialed
+  data never inside the repo folder, never in a cloud-synced folder, never shared
+  (each person has their own access), and never sent to an online service —
+  Claude included. Code is written in the session, run locally, and only aggregate
+  numbers come back. Synthea has no such restriction. If results are published,
+  the code goes to an open repository (DUA item 9). Results that use MIMIC-IV cite
+  the dataset (v3.1), the 2023 Scientific Data paper and PhysioNet.
+- **First medical experiment:** a fixed-order sweep (1, 2, 3 factors at equal
+  parameter count), designed like the Boxes sweep and pre-registered before it
+  runs. If one factor matches two, the gate has nothing to save on this task.
+
+*Order of work (27 Oct):* (i) penalty-strength analysis on existing logs (no GPU);
+(ii) cut-and-fine-tune: pre-register, smoke, run (one night); (iii) medical data
+pipeline and Synthea generation, in parallel; (iv) medical fixed-order sweep;
+(v) the gate on the medical task only after (i) and (ii) pass or their fallbacks
+are recorded. Postponed: revising the mid-semester report; the faster path's
+small-batch overhead; A₅.
 
 ### Revised plan, 8 October (supersedes the October list below)
 

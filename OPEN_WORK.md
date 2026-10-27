@@ -1,41 +1,32 @@
 # Open work — adaptive-order state tracking
 
-Standing queue. Updated 1 October 2026, after the mid-semester report and
-presentation were finished; queue entries dated through 23 October (the
-"Where the project stands" summary below is the 1 October one — see PLAN for later).
+Standing queue. Updated 27 October 2026. PLAN.md is the master record; its
+Part 7 entry "Plan, 26–27 October" is the current plan.
 
 ---
 
-## Where the project stands
+## Where the project stands (27 October)
 
-**Proved, and not contingent on anything.** The rank bound `K ≥ ℓ`, the parity
-bound under pinned β, and the order requirement
-`D(g) = min over faithful ρ of rank(ρ(g) − I)` — all by explicit construction in
-float64, worst error ≈1.3e-15. A 5-cycle costs 4 factors under an S₅ alphabet
-and 2 under an A₅ one, so a token's cost is a property of the whole alphabet.
+**Proved.** The rank bound `K ≥ ℓ`, the parity bound under pinned β, and the order
+requirement `D(g) = min over faithful ρ of rank(ρ(g) − I)`: a 5-cycle costs 4
+factors under an S₅ alphabet and 2 under an A₅ one.
 
-**Measured with a reference allocation (the oracle, which reads a lookup table
-derived from that analysis).** At p = 0.05 / 0.10 / 0.25 it matches the accuracy
-of fixed `n_h = 4` at 1.150 / 1.300 / 1.752 factors per token. Single runs; the
-mid-range entries of that sweep are not capability measurements.
+**Measured on S₅.** Learned gate: exact allocation (1 factor per transposition, 4
+per 5-cycle, 1.2985 per token) in 13/20 runs; 18/20 with the restart procedure
+[0.70, 0.97] at 3% extra steps. Faster path (inference only; float32-state kernel,
+the default): sequence accuracy equal to the exact path; 0.70–0.77 of the best
+fixed-4 time at ≥ 16k tokens per batch on 3 models; 18–56% slower on small batches.
 
-**Measured with the learned gate.** 7 of 49 runs recover the demand structure,
-from 4 distinct seeds; 3 of 10 in the penalty-weight sweep (2 of 5 seeds), at
-2.199 factors per token and token accuracy 0.9998. Under-allocation is rare:
-one seed (16, 2 October), in runs where the task itself was not learned.
-Accuracy is ≥0.998 in every run of the penalty-weight sweep, but not across all
-49: five runs fall below, the lowest at 0.7944. The exact allocation (1.2985)
-was reached only in the earliest configuration, on one seed, from a gate that
-started almost shut (the pre-repair initialisation) — see PLAN Part 3e,
-corrections of 1 October.
+**Measured on Boxes (real text).** Order matters, modestly (late E 0.799 for 1
+factor vs 0.855 for 2). Learned gate at γ 0.003 keeps accuracy at 1.395 factors per
+token (notional). The layer built at the gate's order, [2, 1], holds accuracy
+(0.877 vs 0.855, 8 runs each) and is measured faster: 0.79 / 0.90 / 0.73 of fixed
+2's time (batch-64 prediction / batch 1 / training step), pure PyTorch.
 
-**Measured outside groups.** On Boxes, fixed `n_h = 2` DeltaProduct reaches
-0.968 exact match after one operation against 0.312 for equal-size attention,
-and extrapolates to 0.818 at five or more operations. No gate, no order sweep.
+**Not confirmed.** A₅: the gate stops at 3, the predicted 2 is not reached.
 
-**Not established.** Any wall-clock saving (all costs are required work per
-token; the oracle ran 756 s against fixed4's 761 s); reliable gate training;
-anything about adaptive order in natural language.
+**Open, architecture.** γ had to be searched (5 values on Boxes); closed factors
+cannot reopen; cut-and-fine-tune untested. See the queue.
 
 ---
 
@@ -56,6 +47,28 @@ anything about adaptive order in natural language.
 ---
 
 ## Next, in order
+
+**Current queue (27 Oct; PLAN Part 7, "Plan, 26–27 October").** Architecture
+first; the gate goes on no new task until items 1–2 meet their finish lines or
+their fallbacks are recorded.
+1. **Penalty strength without a search** — analysis of existing logs first (no
+   GPU): candidate rules must pick γ 0.1 on S₅ and 0.003 (not 0.1) on Boxes, and
+   avoid the A₅ collapse; then pre-register; the prospective test is the medical
+   task, run once, no search. Fallback: γ on a dev split from a fixed grid.
+2. **Cut-and-fine-tune on Boxes** — build [2, 1] from the saved γ-0.003 gated
+   models, fine-tune briefly; must reach the [2, 1] bar at clearly lower training
+   cost. Pre-register, smoke, one night.
+3. **Closed factors reopening** — only if 1 implicates it (logit floor prepared).
+4. **Medical, in parallel (no gate):** Synthea task design and generator (Java 17+,
+   fixed seed; sample in `synthea_sample_data_csv_latest/`); then a fixed-order
+   sweep 1/2/3, pre-registered like the Boxes sweep.
+5. **Medical, after 1–2:** the gate on the Synthea task; MIMIC-IV 3.1 as the real
+   test once credentialing is approved (submitted 27 Oct; Shashwat separately).
+   MIMIC data never enters the repo, a synced folder or any online service,
+   Claude included: code here, runs local, aggregates back. n2c2 CMED unavailable.
+6. **Later:** revise the mid-semester report; small-batch overhead; A₅.
+
+*The record below is how the queue got here.*
 
 **Decided 8 Oct — stopping rule applied, not amended** (PLAN Part 3e, Part 7).
 13/20 exact stands as the per-token result. Main deliverable is now a layer whose
