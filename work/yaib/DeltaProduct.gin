@@ -1,0 +1,12 @@
+# DeltaProduct (work/yaib/deltaproduct.py). Values are bound on the command line; nothing here is tuned.
+include "configs/prediction_models/common/DLCommon.gin"
+import icu_benchmarks.models.dl_models.deltaproduct
+
+train_common.model = @DeltaProductNet
+optimizer/hyperparameter.class_to_tune = @Adam
+optimizer/hyperparameter.weight_decay = 1e-6
+optimizer/hyperparameter.lr = 3e-4
+model/hyperparameter.class_to_tune = @DeltaProductNet
+model/hyperparameter.num_classes = %NUM_CLASSES
+model/hyperparameter.hidden = 64
+model/hyperparameter.orders = "2-1"

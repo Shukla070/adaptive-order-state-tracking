@@ -1,0 +1,13 @@
+https://physionet.org/files/mimiciv/2.2/SHA256SUMS.txt
+https://physionet.org/files/mimiciv/2.2/hosp/admissions.csv.gz
+https://physionet.org/files/mimiciv/2.2/hosp/patients.csv.gz
+https://physionet.org/files/mimiciv/2.2/hosp/transfers.csv.gz
+https://physionet.org/files/mimiciv/2.2/hosp/services.csv.gz
+https://physionet.org/files/mimiciv/2.2/hosp/microbiologyevents.csv.gz
+https://physionet.org/files/mimiciv/2.2/hosp/prescriptions.csv.gz
+https://physionet.org/files/mimiciv/2.2/hosp/labevents.csv.gz
+https://physionet.org/files/mimiciv/2.2/icu/icustays.csv.gz
+https://physionet.org/files/mimiciv/2.2/icu/inputevents.csv.gz
+https://physionet.org/files/mimiciv/2.2/icu/outputevents.csv.gz
+https://physionet.org/files/mimiciv/2.2/icu/procedureevents.csv.gz
+https://physionet.org/files/mimiciv/2.2/icu/chartevents.csv.gz

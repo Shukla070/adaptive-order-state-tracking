@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedState</title>
+<style>
+@font-face{font-family:"Jakarta";src:url(/static/plus-jakarta-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Jakarta";src:url(/static/plus-jakarta-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Jakarta";src:url(/static/plus-jakarta-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Jakarta";src:url(/static/plus-jakarta-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Jakarta";src:url(/static/plus-jakarta-sans-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{
+  --bg:#f5f5fa; --card:#fff; --line:#e9e9f1; --line2:#f1f1f6;
+  --ink:#1d1b3f; --ink2:#5d5f76; --ink3:#9a9cb0;
+  --violet:#5b3fd6; --violet2:#7b5ff5; --violet-soft:#f0ecff; --violet-ink:#4630b8;
+  --orange:#ff7a2f; --orange2:#ff9b4d; --orange-soft:#fff1e6; --orange-ink:#c2560f;
+  --green:#14805e; --green-soft:#e6f5ee; --red:#d23a2f; --red-soft:#fdeeec; --amber:#a86400; --amber-soft:#fff4e0;
+  --blue:#3368d6; --blue-soft:#eaf0ff; --track:#eeeef5;
+  --r:18px; --r-sm:12px; --shadow:0 1px 2px rgba(29,27,63,.04);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.5 "Jakarta",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{display:grid;grid-template-rows:68px 1fr;height:100vh}
+/* top bar */
+.top{background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:28px;padding:0 24px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .mk{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--violet),var(--violet2));display:grid;place-items:center}
+.brand .nm{font-weight:800;font-size:19px;letter-spacing:-.2px}
+.brand .sb{color:var(--ink3);font-size:12.5px;font-weight:500;margin-top:-3px}
+.seg{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{border:0;background:transparent;padding:7px 16px;border-radius:9px;font-weight:600;color:var(--ink2)}
+.seg button.on{background:#fff;color:var(--violet-ink);box-shadow:0 1px 3px rgba(29,27,63,.08)}
+.top .rt{margin-left:auto;display:flex;align-items:center;gap:10px}
+.chip-btn{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;background:#fff;font-weight:600;font-size:13px;color:var(--ink2);cursor:pointer;user-select:none}
+.chip-btn input{display:none}
+.sw{width:34px;height:20px;border-radius:10px;background:#d9d9e6;position:relative;transition:.15s;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.chip-btn input:checked + .sw{background:var(--violet)}
+.chip-btn input:checked + .sw:after{left:17px}
+/* layout */
+main{display:grid;grid-template-columns:300px 1fr;min-height:0}
+.side{background:#fff;border-right:1px solid var(--line);overflow:auto;padding:18px 16px}
+.side .hd{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 12px}
+.side h2{margin:0;font-size:16px;font-weight:700}
+.side .cnt{color:var(--ink3);font-size:12.5px;font-weight:600}
+.search{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 12px 9px 36px;outline:none;font-size:13.5px}
+.search:focus{border-color:#cfc6fb;background:#fff}
+.sbox{position:relative;margin-bottom:12px}
+.sbox svg{position:absolute;left:12px;top:50%;transform:translateY(-50%)}
+.pt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:14px;padding:11px 12px;margin-bottom:4px}
+.pt:hover{background:var(--bg)}
+.pt.sel{background:var(--violet-soft);border-color:#ddd4ff}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--bg);color:var(--ink2);flex:none;border:1px solid var(--line)}
+.pt.sel .av{background:#fff;color:var(--violet-ink);border-color:#ddd4ff}
+.pt .l1{font-weight:700;font-size:14.5px}
+.pt .l2{color:var(--ink2);font-size:12.5px}
+.tags{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
+.tg{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--ink2)}
+.tg.icu{background:var(--blue-soft);color:var(--blue)} .tg.wf{background:var(--orange-soft);color:var(--orange-ink)}
+.content{overflow:auto;padding:22px 26px 40px;min-width:0}
+.wrap{max-width:1380px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.ch{display:flex;align-items:center;gap:10px;padding:16px 20px 0}
+.ch h3{margin:0;font-size:15.5px;font-weight:700}
+.ch .ico{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--violet-soft);flex:none}
+.ch .aside{margin-left:auto;color:var(--ink3);font-size:12.5px;font-weight:600}
+/* hero */
+.hero{border-radius:22px;background:linear-gradient(120deg,#4f35cf 0%,#6648e8 55%,#7c61f5 100%);color:#fff;padding:18px 24px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.14)}
+.hero:before{width:260px;height:260px;right:-60px;top:-120px}
+.hero:after{width:170px;height:170px;right:110px;bottom:-110px}
+.hero .lb{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.75);letter-spacing:.2px}
+.hero .tt{font-size:26px;font-weight:800;letter-spacing:-.3px;margin:2px 0 6px}
+.hero .mt{display:flex;flex-wrap:wrap;gap:8px}
+.hero .mt span{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600}
+.pill-w{position:relative;z-index:1;display:flex;align-items:center;gap:10px;border:0;background:#fff;color:var(--ink);font-weight:700;border-radius:14px;padding:12px 16px 12px 20px;font-size:14px}
+.pill-w .ar{width:22px;height:22px;border-radius:50%;background:var(--violet);display:grid;place-items:center}
+/* playback */
+.play{padding:14px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+.ctl{display:flex;gap:8px;align-items:center}
+.rb{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center}
+.rb:hover{background:var(--bg)}
+.rb.main{width:44px;height:44px;border:0;background:var(--violet);box-shadow:0 4px 12px rgba(91,63,214,.25)}
+.rb.main:hover{background:var(--violet-ink)}
+.spd{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-weight:700;font-size:12.5px;color:var(--ink2)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--violet) var(--p,0%),var(--track) var(--p,0%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--violet);box-shadow:0 1px 4px rgba(29,27,63,.2)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--violet)}
+.when{text-align:right}
+.when .t{font-size:18px;font-weight:800;letter-spacing:-.2px}
+.when .s{color:var(--ink3);font-size:12.5px;font-weight:500}
+.jumps{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line2);padding-top:12px}
+.jumps .lbl{color:var(--ink3);font-size:12.5px;font-weight:600;margin-right:2px}
+.jb{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.jb:hover{border-color:#cfc6fb;color:var(--violet-ink);background:var(--violet-soft)}
+.jb:disabled{opacity:.45;cursor:default;background:#fff;color:var(--ink3);border-color:var(--line)}
+/* rings */
+.rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));padding:10px 12px 14px}
+.ring{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 8px}
+.rg{position:relative;flex:none}
+.rg svg.c{transform:rotate(-90deg);display:block}
+.rg .ic{position:absolute;inset:0;display:grid;place-items:center}
+.ring .v{font-size:20px;font-weight:800;margin-top:8px;letter-spacing:-.3px;line-height:1.2}
+.ring .d{color:var(--ink3);font-size:12.5px;font-weight:500}
+/* body grid */
+.cols{display:grid;grid-template-columns:minmax(300px,5fr) 8fr;gap:16px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.filters{display:flex;gap:6px;padding:12px 20px 4px;flex-wrap:wrap}
+.fc{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.fc.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.events{max-height:calc(100vh - 250px);overflow:auto;padding:6px 12px 12px}
+.ev{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:9px 8px;border-radius:12px;align-items:start}
+.ev.cur{background:var(--orange-soft)}
+.ev .ei{width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.ev.start .ei{background:var(--green-soft)} .ev.stop .ei{background:var(--bg)} .ev.change .ei{background:var(--blue-soft)}
+.ev .tx{font-size:13.5px;font-weight:500;line-height:1.4}
+.ev .tm{color:var(--ink3);font-size:12px;font-weight:500;margin-top:1px}
+.ev .tm b{color:var(--blue);font-weight:700}
+.empty{padding:18px 20px;color:var(--ink3)}
+/* alert */
+.alert{border-radius:var(--r);padding:16px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);background:#fff}
+.alert .ai{width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
+.alert.on{background:var(--red-soft);border-color:#f6cdc8}
+.alert.on .ai{background:var(--red)}
+.alert.ok{background:var(--green-soft);border-color:#c5e8d7}
+.alert.ok .ai{background:var(--green)}
+.alert.none .ai{background:var(--bg)}
+.alert .at{font-weight:700;font-size:15px}
+.alert .as{color:var(--ink2);font-size:13px;margin-top:1px}
+.alert .ack{font-size:12.5px;font-weight:600;color:var(--ink2);margin-top:6px}
+.cta{border:0;border-radius:12px;padding:10px 16px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--orange),var(--orange2));box-shadow:0 3px 10px rgba(255,122,47,.25);white-space:nowrap}
+.ver{font-size:12px;color:var(--ink2);font-weight:600}
+/* medicines */
+.mhead{display:flex;align-items:center;gap:10px;padding:16px 20px 10px}
+.msearch{margin-left:auto;width:200px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:7px 10px;font-size:13px;outline:none}
+.mlist{padding:0 12px 12px}
+.sec{color:var(--ink3);font-size:12px;font-weight:700;padding:10px 8px 6px;display:flex;gap:8px;align-items:center}
+.sec:after{content:"";flex:1;height:1px;background:var(--line2)}
+.row{display:grid;grid-template-columns:minmax(160px,2.2fr) 1fr 1.3fr 1.1fr;gap:10px;align-items:center;padding:10px 10px;border-radius:12px;cursor:pointer}
+body.verify .row{grid-template-columns:minmax(160px,2.2fr) 1fr 1.3fr 1.1fr 1.1fr}
+.row:hover{background:var(--bg)}
+.row .nm{font-weight:650;font-weight:600;font-size:14px}
+.row .rt{color:var(--ink3);font-size:12.5px}
+.row .wh{color:var(--ink2);font-size:12.5px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.st.on{background:var(--green-soft);color:var(--green)}
+.st.on:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+.st.off{background:var(--bg);color:var(--ink2)}
+.st.na{border:1px dashed var(--line);color:var(--ink3);font-weight:600}
+.bd{font-size:11px;font-weight:700;padding:2px 7px;border-radius:7px;margin-left:6px;vertical-align:1px}
+.bd.re{background:var(--blue-soft);color:var(--blue)} .bd.ck{background:var(--amber-soft);color:var(--amber)}
+.bd.nw{background:var(--orange-soft);color:var(--orange-ink)}
+.cr{display:inline-flex;align-items:center;gap:7px;color:var(--ink3);font-size:12px;font-weight:600}
+.vcell{display:none;font-size:12.5px;color:var(--ink2);font-weight:600}
+body.verify .vcell{display:block}
+.ok{color:var(--green);font-weight:800} .bad{color:var(--red);font-weight:800}
+.vonly{display:none} body.verify .vonly{display:block}
+body.verify span.vonly{display:inline}
+/* infusions */
+.infs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;padding:12px 20px 20px}
+.inf{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center}
+.inf > div{min-width:0}
+.inf .bds{display:flex;gap:4px;flex-wrap:wrap;margin:3px 0 2px}
+.inf .bds .bd{margin-left:0}
+.inf .gn{position:relative;width:56px;height:56px}
+.inf .gn .lv{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:15px}
+.inf .nm{font-weight:700;font-size:14px}
+.inf .lvl{font-weight:700;font-size:13px}
+.inf .rg{color:var(--ink2);font-size:12px}
+.inf .ch2{color:var(--ink3);font-size:12px}
+.inf .rec{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:8px;font-size:12px;color:var(--ink2);font-weight:600}
+/* drawer & modal */
+.scrim{position:fixed;inset:0;background:rgba(29,27,63,.35);display:none;z-index:20}
+.scrim.show{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,94vw);background:#fff;z-index:21;transform:translateX(100%);transition:transform .2s ease;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.show{transform:none}
+.dh{padding:22px 24px 14px;border-bottom:1px solid var(--line2)}
+.dh .t{font-size:20px;font-weight:800}
+.dh .s{color:var(--ink2);font-size:13px}
+.db{padding:16px 24px;overflow:auto}
+.hist{position:relative;margin:6px 0 0 6px;padding-left:20px;border-left:2px solid var(--line)}
+.hist .h{position:relative;padding:6px 0 12px}
+.hist .h:before{content:"";position:absolute;left:-27px;top:10px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--ink3)}
+.hist .h.start:before{border-color:var(--green)}
+.hist .h .a{font-weight:700;font-size:14px}
+.hist .h .b{color:var(--ink3);font-size:12.5px}
+.xbtn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-weight:600;font-size:13px}
+.modal{position:fixed;inset:0;display:none;place-items:center;z-index:30;background:rgba(29,27,63,.35)}
+.modal.show{display:grid}
+.mbox{background:#fff;border-radius:20px;width:min(680px,94vw);max-height:86vh;display:flex;flex-direction:column;overflow:hidden}
+.mbh{padding:18px 22px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:10px}
+.mbh .t{font-weight:800;font-size:17px}
+.mbb{padding:16px 22px;overflow:auto}
+.hsec{margin-bottom:14px}
+.hsec .k{font-size:12px;font-weight:700;color:var(--ink3);text-transform:none;margin-bottom:4px}
+.hsec ul{margin:0;padding-left:18px}
+.hsec li{margin:2px 0}
+.mbf{padding:14px 22px;border-top:1px solid var(--line2);display:flex;gap:10px;justify-content:flex-end}
+.btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 16px;font-weight:700;font-size:13.5px}
+.btn.pr{background:var(--violet);border-color:var(--violet);color:#fff}
+/* reliability */
+.rel h1{font-size:24px;font-weight:800;margin:4px 0 4px;letter-spacing:-.3px}
+.rel .lead{color:var(--ink2);margin:0 0 6px;font-size:14px}
+.rgroup{padding:16px 20px 18px}
+.rgroup .rgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.rc{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}
+.rc .p{font-size:20px;font-weight:800}
+.rc .w{color:var(--ink2);font-size:13px}
+.lim{background:var(--amber-soft);border:1px solid #f4dcae;border-radius:var(--r);padding:16px 20px}
+.lim .t{font-weight:700}
+.lim .w{color:var(--ink2);font-size:13.5px;margin-top:2px}
+.foot{color:var(--ink3);font-size:12px;text-align:center;padding:6px 0 0}
+.hidden{display:none!important}
+.tg.test{background:var(--violet-soft);color:var(--violet-ink)} .tg.ed{background:var(--orange-soft);color:var(--orange-ink)}
+.bd.ad{background:var(--violet-soft);color:var(--violet-ink)}
+.newbtn{border:0;background:var(--violet);color:#fff;border-radius:10px;padding:6px 11px;font-weight:700;font-size:12.5px;display:flex;align-items:center;gap:5px}
+.hero .acts{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.pill-o{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px 18px;font-weight:700;font-size:14px;color:#fff;
+  background:linear-gradient(90deg,var(--orange),var(--orange2));box-shadow:0 4px 14px rgba(255,122,47,.35)}
+.form{display:flex;flex-direction:column;gap:14px}
+.fld label{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:5px}
+.fld input,.fld select{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:14px;outline:none}
+.fld input:focus,.fld select:focus{border-color:#cfc6fb;box-shadow:0 0 0 3px var(--violet-soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{color:var(--ink3);font-size:12px;margin-top:5px}
+.radio{display:flex;flex-direction:column;gap:6px}
+.radio label{display:flex;gap:8px;align-items:center;font-weight:600;color:var(--ink);font-size:13.5px;margin:0}
+.err{background:var(--red-soft);color:var(--red);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600}
+.etabs{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px}
+.etabs button{flex:1;border:0;background:transparent;padding:8px 6px;border-radius:9px;font-weight:700;font-size:13px;color:var(--ink2)}
+.etabs button.on{background:#fff;color:var(--violet-ink);box-shadow:0 1px 3px rgba(29,27,63,.08)}
+.dfoot{margin-top:auto;padding:14px 24px;border-top:1px solid var(--line2);display:flex;gap:8px;flex-wrap:wrap}
+.lnk{border:0;background:none;color:var(--ink2);font-weight:700;font-size:13px;padding:6px 4px}
+.lnk:hover{color:var(--violet-ink)} .lnk.danger:hover{color:var(--red)} .lnk:disabled{opacity:.4;cursor:default}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;
+  display:flex;gap:14px;align-items:center;font-weight:600;font-size:13.5px;transition:.2s;z-index:40;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:9px;padding:6px 10px;font-weight:700}
+.blank{padding:26px 20px;text-align:center;color:var(--ink2)}
+.blank b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+@media (max-width:1180px){.cols{grid-template-columns:1fr}.events{max-height:420px}}
+@media print{
+  body *{visibility:hidden}
+  #modal, #modal *{visibility:visible}
+  #modal{position:absolute;inset:0;background:#fff;display:block}
+  .mbox{width:100%;max-height:none;border:0}
+  .mbf,.mbh .btn{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-pill" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="8.2" width="17.6" height="7.6" rx="3.8" transform="rotate(-40 12 12)"/><path d="M9.3 9.6l5.1 4.8"/></g></symbol>
+    <symbol id="i-drip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v9a4 4 0 01-8 0z"/><path d="M8 7h8"/><path d="M12 16v3"/><path d="M12 21h0"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M12 8v5"/><path d="M12 16h0"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></g></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></g></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></g></symbol>
+    <symbol id="i-bang" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 6.5v7"/><path d="M12 17.5h0"/></g></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 11v6"/><path d="M12 7.5h0"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></g></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5L9 12l5.5 5.5"/></g></symbol>
+    <symbol id="i-first" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 6.5L11 12l5.5 5.5"/><path d="M7.5 6.5v11"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></g></symbol>
+  </defs>
+</svg>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="mk"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 13h4l2.3-5.5 3.6 10 2.4-5.5H21" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><div class="nm">MedState</div><div class="sb">Medication &amp; infusion status</div></div>
+    </div>
+    <div class="seg"><button id="tab-ward" class="on">Ward</button><button id="tab-rel">Reliability</button></div>
+    <div class="rt">
+      <label class="chip-btn" title="Show the order and pump record beside every answer"><input type="checkbox" id="verify"><span class="sw"></span>Verification view</label>
+    </div>
+  </header>
+  <main>
+    <aside class="side">
+      <div class="hd"><div style="display:flex;align-items:baseline;gap:8px"><h2>Patients</h2><span class="cnt" id="pcount"></span></div>
+        <button class="newbtn" id="b-newpt" title="Create a new patient">+ New patient</button></div>
+      <div class="sbox"><svg width="16" height="16" style="color:var(--ink3)"><use href="#i-search"/></svg><input class="search" id="psearch" placeholder="Search bed, age, ICU, warfarin"></div>
+      <div id="plist"></div>
+    </aside>
+    <section class="content">
+      <div class="wrap" id="ward">
+        <div class="hero" id="hero"></div>
+        <div class="card play">
+          <div class="ctl">
+            <button class="rb" id="b-first" title="Back to admission"><svg width="18" height="18" style="color:var(--ink2)"><use href="#i-first"/></svg></button>
+            <button class="rb" id="b-prev" title="Previous event (←)"><svg width="18" height="18" style="color:var(--ink2)"><use href="#i-back"/></svg></button>
+            <button class="rb main" id="b-play" title="Play (space)"></button>
+            <button class="rb" id="b-next" title="Next event (→)"><svg width="18" height="18" style="color:var(--ink2)"><use href="#i-arrow"/></svg></button>
+            <button class="spd" id="b-speed" title="Playback speed">1×</button>
+          </div>
+          <input type="range" id="slider" min="0" max="0" value="0" aria-label="Time in the stay">
+          <div class="when"><div class="t" id="now-t">&nbsp;</div><div class="s" id="now-s">&nbsp;</div></div>
+          <div class="jumps">
+            <span class="lbl">Jump to</span>
+            <button class="jb" id="j-alert">Next warfarin-related order</button>
+            <button class="jb" id="j-icu">Next infusion change</button>
+            <button class="jb" id="j-08">Next 08:00 handover</button>
+            <button class="jb" id="j-20">Next 20:00 handover</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ch"><span class="ico"><svg width="15" height="15" style="color:var(--violet)"><use href="#i-clock"/></svg></span><h3 id="rings-title">Status now</h3><span class="aside" id="upd"></span></div>
+          <div class="rings" id="rings"></div>
+        </div>
+        <div class="cols">
+          <div class="card">
+            <div class="ch"><h3>Order &amp; infusion events</h3><span class="aside" id="ev-n"></span></div>
+            <div class="filters" id="filters">
+              <button class="fc on" data-f="all">All</button><button class="fc" data-f="med">Medicines</button><button class="fc" data-f="icu">Infusions</button><button class="fc" data-f="stop">Stops</button>
+            </div>
+            <div class="events" id="events"></div>
+          </div>
+          <div class="stack">
+            <div id="alert"></div>
+            <div class="card">
+              <div class="mhead"><h3 style="margin:0;font-size:15.5px;font-weight:700">Current medications</h3><span class="aside" style="color:var(--ink3);font-size:12.5px;font-weight:600" id="med-n"></span>
+                <input class="msearch" id="msearch" placeholder="Find a medicine"></div>
+              <div class="mlist" id="meds"></div>
+            </div>
+            <div class="card" id="icu-card">
+              <div class="ch"><h3>ICU infusions</h3><span class="aside" id="inf-n"></span></div>
+              <div class="infs" id="infs"></div>
+            </div>
+            <div class="foot">Decision support only. Confirm against the medication administration record before acting.</div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap rel hidden" id="rel">
+        <div><h1>How reliable is MedState?</h1><p class="lead" id="rel-lead">&nbsp;</p></div>
+        <div id="rel-groups" class="stack"></div>
+        <div id="rel-lim"></div>
+        <p class="lead" id="rel-speed"></p>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Medicine history">
+  <div class="dh"><div style="display:flex;align-items:flex-start;gap:10px"><div style="flex:1"><div class="t" id="d-t"></div><div class="s" id="d-s"></div></div><button class="xbtn" id="d-x">Close</button></div></div>
+  <div class="db" id="d-b"></div>
+</aside>
+<div class="modal" id="modal">
+  <div class="mbox">
+    <div class="mbh"><span class="t">Handover summary</span><button class="btn" id="m-x" style="margin-left:auto">Close</button></div>
+    <div class="mbb" id="m-b"></div>
+    <div class="mbf"><button class="btn" id="m-print">Print</button><button class="btn pr" id="m-copy">Copy text</button></div>
+  </div>
+</div>
+<aside class="drawer" id="edit" aria-label="Add to the record">
+  <div class="dh"><div style="display:flex;align-items:flex-start;gap:10px"><div style="flex:1"><div class="t" id="e-t">Add to the record</div><div class="s" id="e-s"></div></div><button class="xbtn" id="e-x">Close</button></div></div>
+  <div class="db" id="e-b"></div>
+  <div class="dfoot" id="e-f"></div>
+</aside>
+<div class="modal" id="np">
+  <div class="mbox" style="width:min(520px,94vw)">
+    <div class="mbh"><span class="t">New patient</span><button class="btn" id="np-x" style="margin-left:auto">Cancel</button></div>
+    <div class="mbb"><div class="form">
+      <div class="two"><div class="fld"><label>Age</label><input id="np-age" type="number" min="1" max="119" value="65"></div>
+        <div class="fld"><label>Sex</label><select id="np-sex"><option value="F">Female</option><option value="M">Male</option></select></div></div>
+      <div class="two"><div class="fld"><label>Admission</label><select id="np-adm"><option>Emergency</option><option>Urgent</option><option>Elective</option></select></div>
+        <div class="fld"><label>Admitted at</label><input id="np-time" type="time" value="08:00"></div></div>
+      <div class="fld"><label style="display:flex;align-items:center;gap:8px;color:var(--ink);font-size:13.5px"><input id="np-icu" type="checkbox" style="width:auto"> Admitted to the ICU</label></div>
+      <div class="fld" id="np-unitf"><label>ICU unit</label><select id="np-unit"></select></div>
+      <div class="hint">A test patient starts with an empty record. Add orders and infusions to it and MedState updates as you go.</div>
+    </div></div>
+    <div class="mbf"><button class="btn pr" id="np-ok">Create patient</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"><span id="toast-t"></span><button id="toast-u">Undo</button></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const icon = (id, size, color) => `<svg width="${size}" height="${size}" style="color:${color}"><use href="#${id}"/></svg>`;
+const SEX = {F:"Female", M:"Male"};
+const S = {patients:[], pid:null, pat:null, m:0, state:null, prev:null, playing:false, speed:1, timer:null, cache:{}, filter:"all", ack:{}};
+const PLAY = `<svg width="18" height="18" viewBox="0 0 18 18"><path d="M6 3.6v10.8c0 .7.8 1.1 1.4.7l8-5.4a.85.85 0 000-1.4l-8-5.4C6.8 2.5 6 2.9 6 3.6z" fill="#fff"/></svg>`, PAUSE = `<svg width="18" height="18"><rect x="4" y="3" width="3.6" height="12" rx="1.2" fill="#fff"/><rect x="10.4" y="3" width="3.6" height="12" rx="1.2" fill="#fff"/></svg>`;
+
+function clockOf(h){
+  const a = (S.pat ? S.pat.admit_clock_h : 0) + h;
+  const day = Math.floor(a / 24) + 1, mins = Math.round((a - Math.floor(a / 24) * 24) * 60);
+  return {day, hh: Math.floor(mins / 60) % 24, mm: mins % 60, abs: a};
+}
+const two = n => String(n).padStart(2, "0");
+function stamp(h){ const c = clockOf(h); return `Day ${c.day} · ${two(c.hh)}:${two(c.mm)}`; }
+function short(h){ const c = clockOf(h); return `D${c.day} ${two(c.hh)}:${two(c.mm)}`; }
+function dur(h){ if (h < 1) return `${Math.max(0, Math.round(h * 60))} min`; const d = Math.floor(h / 24), r = Math.round(h - d * 24); return d ? `${d} d ${r} h` : `${r} h`; }
+async function api(p){ const r = await fetch(p, {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
+
+function ring(frac, color, inner, size = 72, width = 7){
+  const r = (size - width) / 2, c = 2 * Math.PI * r, f = Math.max(0, Math.min(1, frac));
+  return `<div class="rg" style="width:${size}px;height:${size}px"><svg class="c" width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--track)" stroke-width="${width}"/>
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-dasharray="${f * c} ${c}"/></svg><div class="ic">${inner}</div></div>`;
+}
+
+/* ---------------- patients ---------------- */
+async function loadPatients(){
+  S.patients = await api("/api/patients");
+  renderPatients();
+  if (S.patients.length) selectPatient(S.patients[0].id);
+}
+function renderPatients(){
+  const q = $("psearch").value.trim().toLowerCase();
+  const list = S.patients.filter(p => !q || `bed ${p.bed} ${SEX[p.sex] || ""} ${p.age} ${p.admission} ${p.icu ? "icu" : "ward"} ${p.warfarin ? "warfarin" : ""}`.toLowerCase().includes(q));
+  $("pcount").textContent = `${list.length} of ${S.patients.length}`;
+  $("plist").innerHTML = list.map(p => `
+    <button class="pt ${p.id === S.pid ? "sel" : ""}" data-id="${p.id}">
+      <div class="av">${p.bed}</div>
+      <div style="min-width:0">
+        <div class="l1">Bed ${p.bed}</div>
+        <div class="l2">${esc(SEX[p.sex] || "Patient")}${p.age ? ", " + p.age : ""} · ${esc(p.admission)}</div>
+        <div class="tags">${p.created ? '<span class="tg test">Test patient</span>' : ""}${p.icu ? '<span class="tg icu">ICU</span>' : '<span class="tg">Ward</span>'}${p.warfarin ? '<span class="tg wf">Warfarin</span>' : ""}${p.created ? "" : `<span class="tg">${dur(p.los_h)}</span>`}${!p.created && p.edits ? `<span class="tg ed">Edited · ${p.edits}</span>` : ""}</div>
+      </div>
+    </button>`).join("") || '<div class="empty">No matching patients.</div>';
+  document.querySelectorAll(".pt").forEach(b => b.onclick = () => selectPatient(b.dataset.id));
+}
+$("psearch").oninput = renderPatients;
+
+async function selectPatient(id, m = 0){
+  stop();
+  S.pid = id; S.cache = {}; S.prev = null;
+  renderPatients();
+  S.pat = await api(`/api/patient?id=${encodeURIComponent(id)}`);
+  renderHero();
+  await go(m);
+}
+function renderHero(){
+  const p = S.pat;
+  const icu = p.icu ? `<span>${esc(p.icu.unit || "ICU")}${p.created ? "" : " · from " + short(p.icu.in_h)}</span>` : "<span>Ward</span>";
+  $("hero").innerHTML = `
+    <div style="position:relative;z-index:1">
+      <div class="lb">Bed ${p.bed}${p.created ? " · Test patient" : ""}</div>
+      <div class="tt">${esc(SEX[p.sex] || "Patient")}${p.age ? ", " + p.age + " years" : ""}</div>
+      <div class="mt"><span>${esc(p.admission)} admission · ${stamp(0).replace("Day 1 · ", "admitted ")}</span>${icu}${p.created ? "" : `<span>Stay ${dur(p.los_h)}</span>`}</div>
+    </div>
+    <div class="acts"><button class="pill-o" id="b-add">${icon("i-plus", 16, "#fff")} Add order or infusion</button>
+      <button class="pill-w" id="b-hand">Handover summary <span class="ar">${icon("i-arrow", 14, "#fff")}</span></button></div>`;
+  $("b-hand").onclick = showHandover;
+  $("b-add").onclick = () => openEdit();
+  $("icu-card").classList.toggle("hidden", !p.icu);
+  $("j-icu").classList.toggle("hidden", !p.icu);
+  $("slider").max = Math.max(0, p.moments.length - 1);
+  $("slider").disabled = p.moments.length < 2;
+}
+async function refreshPatient(m){
+  S.cache = {}; S.prev = null;
+  [S.pat, S.patients] = await Promise.all([api(`/api/patient?id=${encodeURIComponent(S.pid)}`), api("/api/patients")]);
+  renderPatients(); renderHero();
+  await go(m);
+}
+
+/* ---------------- time ---------------- */
+async function getState(m){
+  const k = S.pid + ":" + m;
+  if (!S.cache[k]) S.cache[k] = api(`/api/state?id=${encodeURIComponent(S.pid)}&m=${m}`);
+  return S.cache[k];
+}
+async function go(m){
+  if (!S.pat) return;
+  m = Math.max(0, Math.min(m, S.pat.moments.length - 1));
+  S.m = m;
+  const sl = $("slider"); sl.value = m; sl.style.setProperty("--p", (S.pat.moments.length > 1 ? 100 * m / (S.pat.moments.length - 1) : 0) + "%");
+  const h = S.pat.moments[m] ?? 0;
+  if (!S.pat.moments.length) { $("now-t").textContent = "No events yet"; $("now-s").textContent = "Add the first order to start the record"; }
+  else { $("now-t").textContent = stamp(h); $("now-s").textContent = `${dur(h)} after admission · event ${m + 1} of ${S.pat.moments.length}`; }
+  renderEvents(); updateJumps();
+  const [st, pv] = await Promise.all([getState(m), m > 0 ? getState(m - 1) : Promise.resolve(null)]);
+  if (S.m !== m) return;
+  S.state = st; S.prev = pv;
+  render();
+  if (m + 1 < S.pat.moments.length) getState(m + 1);
+}
+function nextMoment(pred){
+  for (const e of S.pat.timeline) if (e.m > S.m && pred(e)) return e.m;
+  return null;
+}
+function nextClock(hour){
+  if (!S.pat.moments.length) return null;
+  const now = clockOf(S.pat.moments[S.m]).abs;
+  let target = Math.floor(now / 24) * 24 + hour; if (target <= now + 1e-6) target += 24;
+  const h = target - S.pat.admit_clock_h;
+  const m = S.pat.moments.findIndex(x => x >= h);
+  return m < 0 ? null : m;
+}
+function updateJumps(){
+  $("j-alert").disabled = nextMoment(e => e.area === "med" && e.interaction) == null;
+  $("j-icu").disabled = nextMoment(e => e.area === "icu") == null;
+  $("j-08").disabled = nextClock(8) == null; $("j-20").disabled = nextClock(20) == null;
+}
+$("j-alert").onclick = () => { stop(); const m = nextMoment(e => e.area === "med" && e.interaction); if (m != null) go(m); };
+$("j-icu").onclick = () => { stop(); const m = nextMoment(e => e.area === "icu"); if (m != null) go(m); };
+$("j-08").onclick = () => { stop(); const m = nextClock(8); if (m != null) go(m); };
+$("j-20").onclick = () => { stop(); const m = nextClock(20); if (m != null) go(m); };
+
+/* ---------------- events ---------------- */
+function renderEvents(){
+  const f = S.filter;
+  const all = S.pat.timeline.filter(e => e.m <= S.m);
+  const evs = all.filter(e => f === "all" || (f === "med" && e.area === "med") || (f === "icu" && e.area === "icu") || (f === "stop" && e.kind === "stop")).reverse();
+  $("ev-n").textContent = `${all.length} so far`;
+  const ic = e => e.kind === "start" ? icon("i-plus", 15, "var(--green)") : e.kind === "stop" ? icon("i-minus", 15, "var(--ink2)") : icon("i-swap", 15, "var(--blue)");
+  $("events").innerHTML = evs.length ? evs.map(e => `
+    <div class="ev ${e.kind} ${e.m === S.m ? "cur" : ""}"><div class="ei">${ic(e)}</div>
+      <div><div class="tx">${esc(e.text)}${e.added ? '<span class="bd ad">Added</span>' : ""}</div><div class="tm">${short(e.h)}${e.area === "icu" ? " · <b>ICU</b>" : ""}</div></div></div>`).join("")
+    : `<div class="blank"><b>No orders yet</b>Use “Add order or infusion” to start this patient's record.</div>`;
+}
+$("filters").onclick = e => { const b = e.target.closest(".fc"); if (!b) return; S.filter = b.dataset.f; document.querySelectorAll(".fc").forEach(x => x.classList.toggle("on", x === b)); renderEvents(); };
+
+/* ---------------- status ---------------- */
+function lastEvent(tok, kind){ let h = null; for (const e of S.pat.timeline) { if (e.m > S.m) break; if (e.area === "med" && e.tok === tok && e.kind === kind) h = e.h; } return h; }
+function effectText(partners){
+  const lower = partners.filter(n => /rifamp/i.test(n)), higher = partners.filter(n => !/rifamp/i.test(n)), out = [];
+  if (higher.length) out.push(`${higher.join(", ")} can increase warfarin's effect (risk of bleeding).`);
+  if (lower.length) out.push(`${lower.join(", ")} can reduce warfarin's effect (risk of clots).`);
+  return out.length ? out.join(" ") : "This combination can change warfarin's effect.";
+}
+function changes(){
+  const st = S.state, pv = S.prev, out = {started:new Set(), stopped:new Set(), adjusted:new Set()};
+  if (!pv) { st.meds.forEach(x => x.assessed && x.on && out.started.add(x.token)); return out; }
+  const was = Object.fromEntries(pv.meds.map(x => [x.token, x]));
+  for (const x of st.meds) { if (!x.assessed) continue; const w = was[x.token]; if (x.on && !(w && w.on)) out.started.add(x.token); if (!x.on && w && w.on) out.stopped.add(x.token); }
+  const wi = Object.fromEntries((pv.infusions || []).map(x => [x.token, x]));
+  for (const x of st.infusions || []) { const w = wi[x.token]; if (x.assessed && (!w || w.level !== x.level)) out.adjusted.add(x.token); }
+  return out;
+}
+function render(){
+  const st = S.state, verify = $("verify").checked, ch = changes();
+  const meds = st.meds.filter(x => x.assessed), act = meds.filter(x => x.on), infs = st.infusions || [], run = infs.filter(x => x.assessed && x.level !== "Off");
+  // agreement
+  let agree = 0, total = 0;
+  meds.forEach(x => { total++; agree += x.on === x.record_on ? 1 : 0; });
+  infs.filter(x => x.assessed).forEach(x => { total++; agree += x.level === x.record_level ? 1 : 0; });
+  if (st.alert) { total++; agree += st.alert.on === st.alert.record_on ? 1 : 0; }
+  // rings
+  const a = st.alert;
+  const alertRing = !a ? ring(0, "var(--track)", icon("i-shield", 24, "var(--ink3)"))
+    : a.on ? ring(1, "var(--red)", icon("i-shield", 24, "var(--red)")) : ring(1, "var(--green)", icon("i-shield", 24, "var(--green)"));
+  const nchg = ch.started.size + ch.stopped.size + ch.adjusted.size;
+  let rings = `
+    <div class="ring">${ring(meds.length ? act.length / meds.length : 0, "var(--violet)", icon("i-pill", 24, "var(--violet)"))}<div class="v">${act.length}</div><div class="d">active of ${meds.length} ordered</div></div>
+    ${S.pat.icu ? `<div class="ring">${ring(infs.length ? run.length / infs.length : 0, "var(--blue)", icon("i-drip", 24, "var(--blue)"))}<div class="v">${run.length}</div><div class="d">infusions running</div></div>` : ""}
+    <div class="ring">${alertRing}<div class="v">${!a ? "—" : a.on ? "Active" : "Clear"}</div><div class="d">warfarin interaction</div></div>
+    <div class="ring">${ring(nchg ? 1 : 0, "var(--orange)", icon("i-swap", 24, nchg ? "var(--orange)" : "var(--ink3)"))}<div class="v">${nchg}</div><div class="d">changes at this moment</div></div>`;
+  if (verify) rings += `<div class="ring">${ring(total ? agree / total : 0, "var(--green)", icon("i-check", 24, "var(--green)"))}<div class="v">${agree}/${total}</div><div class="d">match the record</div></div>`;
+  $("rings").innerHTML = rings;
+  $("rings-title").textContent = `Status at ${stamp(st.h)}`;
+  $("upd").textContent = `updated in ${st.ms < 1000 ? Math.round(st.ms) + " ms" : (st.ms / 1000).toFixed(1) + " s"}`;
+  // alert
+  let ah = "";
+  if (a) {
+    const ver = `<div class="ver vonly" style="margin-top:6px">Order record: ${a.record_on ? "interaction present" : "no interaction"} ${a.on === a.record_on ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'}</div>`;
+    if (a.on) {
+      const pair = [...(a.warfarin.length ? a.warfarin : ["Warfarin"]), ...(a.partners.length ? a.partners : ["an interacting medicine"])].join(" + ");
+      const key = S.pid + "|" + pair, ack = S.ack[key];
+      ah = `<div class="alert on"><div class="ai">${icon("i-bang", 22, "#fff")}</div>
+        <div><div class="at">Warfarin interaction: ${esc(pair)}</div><div class="as">${esc(effectText(a.partners))} Monitor INR closely and review the warfarin dose.</div>
+        ${ack != null && ack <= st.h ? `<div class="ack">Acknowledged at ${short(ack)}</div>` : ""}${ver}</div>
+        ${ack != null && ack <= st.h ? "" : `<button class="cta" id="ackb" data-k="${esc(key)}">Acknowledge</button>`}</div>`;
+    } else if (meds.some(x => !x.on && x.interacting)) {
+      const gone = meds.filter(x => !x.on && x.interacting).map(x => x.name).join(", ");
+      ah = `<div class="alert ok"><div class="ai">${icon("i-check", 22, "#fff")}</div><div><div class="at">No warfarin interaction active</div>
+        <div class="as">${esc(gone)} stopped, so the interaction is no longer present.</div>${ver}</div><span></span></div>`;
+    } else {
+      ah = `<div class="alert none"><div class="ai">${icon("i-info", 22, "var(--ink2)")}</div><div><div class="at">Warfarin: no interacting medicine active</div>
+        <div class="as">Interacting medicines are checked every time an order changes.</div>${ver}</div><span></span></div>`;
+    }
+  }
+  $("alert").innerHTML = ah;
+  const ackb = $("ackb"); if (ackb) ackb.onclick = () => { S.ack[ackb.dataset.k] = st.h; render(); };
+  // medicines
+  const q = $("msearch").value.trim().toLowerCase();
+  const show = st.meds.filter(x => !q || x.name.toLowerCase().includes(q));
+  const on = show.filter(x => x.assessed && x.on).sort((x, y) => x.name.localeCompare(y.name));
+  const off = show.filter(x => x.assessed && !x.on).sort((x, y) => (lastEvent(y.token, "stop") ?? -1) - (lastEvent(x.token, "stop") ?? -1));
+  const na = show.filter(x => !x.assessed);
+  const row = x => {
+    const ls = lastEvent(x.token, "start"), le = lastEvent(x.token, "stop");
+    const when = !x.assessed ? "" : x.on ? (ls != null ? `since ${short(ls)}` : "") : (le != null ? `stopped ${short(le)}` : "—");
+    const good = x.assessed ? x.on === x.record_on : null;
+    const tags = (ch.started.has(x.token) ? '<span class="bd nw">New</span>' : "") + (ch.stopped.has(x.token) ? '<span class="bd nw">Just stopped</span>' : "")
+      + (x.on && x.restarted ? '<span class="bd re">Restarted</span>' : "") + (x.assessed && x.certainty < 0.8 ? '<span class="bd ck">Check</span>' : "");
+    const status = !x.assessed ? '<span class="st na">Not assessed</span>' : x.on ? '<span class="st on">Active</span>' : '<span class="st off">Stopped</span>';
+    const cert = x.assessed ? `<span class="cr">${ring(x.certainty, x.certainty < 0.8 ? "var(--amber)" : "var(--violet)", "", 20, 3.2)}${Math.round(x.certainty * 100)}% sure</span>` : "";
+    return `<div class="row" data-tok="${esc(x.token)}"><div><div class="nm">${esc(x.name)}${tags}</div><div class="rt">${esc(x.route || "")}</div></div>
+      <div>${status}</div><div class="wh">${when}</div><div>${cert}</div>
+      <div class="vcell">${good === null ? "" : `Record: ${x.record_on ? "active" : "stopped"} ${good ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'}`}</div></div>`;
+  };
+  let html = "";
+  if (on.length) html += `<div class="sec">Active · ${on.length}</div>` + on.map(row).join("");
+  if (off.length) html += `<div class="sec">Stopped during this stay · ${off.length}</div>` + off.map(row).join("");
+  if (na.length) html += `<div class="sec">Other orders · ${na.length}</div>` + na.map(row).join("");
+  $("meds").innerHTML = html || '<div class="empty">No medicines ordered yet.</div>';
+  $("med-n").textContent = `${act.length} active`;
+  document.querySelectorAll(".row").forEach(r => r.onclick = () => openHistory(r.dataset.tok));
+  // infusions
+  if (S.pat.icu) {
+    const list = infs.slice().sort((x, y) => (x.level === "Off") - (y.level === "Off") || x.name.localeCompare(y.name));
+    const col = {B1:"#7fa6ea", B2:"#3368d6", B3:"#ef8a3c", B4:"#d23a2f", OFF:"var(--track)"};
+    $("infs").innerHTML = list.length ? list.map(x => {
+      const code = x.level_code || "OFF", n = {B1:1, B2:2, B3:3, B4:4, OFF:0}[code];
+      const good = x.assessed ? x.level === x.record_level : null;
+      const rate = x.record_rate != null ? `${+x.record_rate.toPrecision(3)} ${esc(x.unit)}` : "not running";
+      const bds = (ch.adjusted.has(x.token) ? '<span class="bd nw">Changed</span>' : "") + (x.assessed && x.certainty < 0.8 ? '<span class="bd ck">Check</span>' : "");
+      return `<div class="inf"><div class="gn">${ring(n / 4, col[code], "", 56, 6)}<div class="lv">${n || "–"}</div></div>
+        <div><div class="nm">${esc(x.name)}</div>${bds ? `<div class="bds">${bds}</div>` : ""}
+        <div class="lvl" style="color:${code === "OFF" ? "var(--ink3)" : "var(--ink)"}">${x.assessed ? esc(x.level) : "Not assessed"}${code !== "OFF" && x.range_now ? ` <span class="rg">· ${esc(x.range_now)}</span>` : ""}</div>
+        <div class="ch2">${code !== "OFF" ? "last changed " + short(x.changed_h) : "infusion off"}</div></div>
+        <div class="rec vonly">Pump record: ${rate} (${esc(x.record_level)}) ${good === null ? "" : good ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'}</div></div>`;
+    }).join("") : '<div class="empty">No infusions yet.</div>';
+    $("inf-n").textContent = `${run.length} running`;
+  }
+}
+$("msearch").oninput = () => S.state && render();
+
+/* ---------------- medicine history ---------------- */
+function openHistory(tok){
+  const x = S.state.meds.find(m => m.token === tok); if (!x) return;
+  const evs = S.pat.timeline.filter(e => e.area === "med" && e.tok === tok && e.m <= S.m);
+  $("d-t").textContent = x.name;
+  $("d-s").innerHTML = `${esc(x.route || "")}${x.route ? " · " : ""}${x.assessed ? (x.on ? "Active now" : "Stopped now") + ` · ${Math.round(x.certainty * 100)}% sure` : "Not assessed"}`;
+  const nStart = evs.filter(e => e.kind === "start").length, nStop = evs.filter(e => e.kind === "stop").length;
+  $("d-b").innerHTML = `<div style="color:var(--ink2);font-size:13px;margin-bottom:12px">${nStart} order${nStart === 1 ? "" : "s"} placed, ${nStop} stopped so far in this stay.</div>
+    <div class="hist">${evs.map(e => `<div class="h ${e.kind}"><div class="a">${e.kind === "start" ? "Ordered" : "Stopped"}</div><div class="b">${stamp(e.h)}</div></div>`).join("")}</div>
+    <div class="ver vonly" style="margin-top:10px">Order record now: ${x.record_on ? "active" : "stopped"}</div>`;
+  $("drawer").classList.add("show"); $("scrim").classList.add("show");
+}
+const closeDrawer = () => { $("drawer").classList.remove("show"); $("scrim").classList.remove("show"); };
+$("d-x").onclick = closeDrawer; $("scrim").onclick = closeDrawer;
+
+/* ---------------- handover ---------------- */
+function handoverData(){
+  const st = S.state, p = S.pat;
+  const act = st.meds.filter(x => x.assessed && x.on).map(x => `${x.name}${x.route ? " (" + x.route + ")" : ""}${x.restarted ? " — restarted" : ""}`);
+  const recent = st.meds.filter(x => x.assessed && !x.on).map(x => [x, lastEvent(x.token, "stop")]).filter(([x, h]) => h != null && st.h - h <= 24).map(([x, h]) => `${x.name} — stopped ${short(h)}`);
+  const inf = (st.infusions || []).filter(x => x.level && x.level !== "Off").map(x => `${x.name}: ${x.level}${x.range_now ? " (" + x.range_now + ")" : ""}`);
+  const al = st.alert ? (st.alert.on ? [`Warfarin interaction active: ${[...st.alert.warfarin, ...st.alert.partners].join(" + ")}. ${effectText(st.alert.partners)}`] : ["No active warfarin interaction"]) : [];
+  return {head: `Bed ${p.bed} · ${SEX[p.sex] || "Patient"}${p.age ? ", " + p.age : ""} · ${p.admission} admission`, when: `As of ${stamp(st.h)} (${dur(st.h)} after admission)`,
+          secs: [["Medicines active now", act], ["Stopped in the last 24 hours", recent], ...(p.icu ? [["ICU infusions running", inf]] : []), ...(al.length ? [["Safety alerts", al]] : [])]};
+}
+function showHandover(){
+  if (!S.state) return;
+  const d = handoverData();
+  $("m-b").innerHTML = `<div style="font-weight:800;font-size:16px">${esc(d.head)}</div><div style="color:var(--ink2);margin-bottom:14px">${esc(d.when)}</div>`
+    + d.secs.map(([k, v]) => `<div class="hsec"><div class="k">${esc(k)}</div>${v.length ? `<ul>${v.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : '<div style="color:var(--ink3)">None</div>'}</div>`).join("");
+  $("modal").classList.add("show");
+}
+$("m-x").onclick = () => $("modal").classList.remove("show");
+$("modal").onclick = e => { if (e.target.id === "modal") $("modal").classList.remove("show"); };
+$("m-print").onclick = () => window.print();
+$("m-copy").onclick = () => { const d = handoverData(); const t = [d.head, d.when, "", ...d.secs.flatMap(([k, v]) => [k + ":", ...(v.length ? v.map(x => "  • " + x) : ["  • none"]), ""])].join("\n"); navigator.clipboard && navigator.clipboard.writeText(t); $("m-copy").textContent = "Copied"; setTimeout(() => $("m-copy").textContent = "Copy text", 1200); };
+
+/* ---------------- playback ---------------- */
+function stop(){ S.playing = false; clearTimeout(S.timer); $("b-play").innerHTML = PLAY; }
+async function tick(){ if (!S.playing) return; if (S.m + 1 >= S.pat.moments.length) return stop(); await go(S.m + 1); S.timer = setTimeout(tick, 1100 / S.speed); }
+$("b-play").innerHTML = PLAY;
+$("b-play").onclick = () => { if (S.playing) return stop(); S.playing = true; $("b-play").innerHTML = PAUSE; tick(); };
+$("b-prev").onclick = () => { stop(); go(S.m - 1); };
+$("b-next").onclick = () => { stop(); go(S.m + 1); };
+$("b-first").onclick = () => { stop(); go(0); };
+$("b-speed").onclick = () => { S.speed = S.speed >= 4 ? 1 : S.speed * 2; $("b-speed").textContent = S.speed + "×"; };
+let slT = null;
+$("slider").oninput = e => { stop(); clearTimeout(slT); const v = +e.target.value; e.target.style.setProperty("--p", (100 * v / Math.max(1, S.pat.moments.length - 1)) + "%"); slT = setTimeout(() => go(v), 60); };
+$("verify").onchange = e => { document.body.classList.toggle("verify", e.target.checked); if (S.state) render(); };
+document.addEventListener("keydown", e => {
+  const tg = e.target.tagName;
+  if (e.key !== "Escape" && ((tg === "INPUT" && e.target.type !== "range" && e.target.type !== "checkbox") || tg === "SELECT" || tg === "TEXTAREA")) return;
+  if (e.key === " " && tg === "BUTTON") return;
+  if (e.key === "ArrowRight") { stop(); go(S.m + 1); }
+  else if (e.key === "ArrowLeft") { stop(); go(S.m - 1); }
+  else if (e.key === " ") { e.preventDefault(); $("b-play").click(); }
+  else if (e.key === "Escape") { closeDrawer(); closeEdit(); $("modal").classList.remove("show"); $("np").classList.remove("show"); }
+});
+
+/* ---------------- adding to the record ---------------- */
+let CAT = null, ETAB = "order";
+async function catalog(){
+  if (!CAT) { CAT = await api("/api/catalog"); CAT.byName = {}; CAT.medicines.forEach(m => { CAT.byName[m.name.toLowerCase()] = m.tok; }); }
+  return CAT;
+}
+async function post(path, body){
+  const r = await fetch(path, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || `error ${r.status}`);
+  return j;
+}
+function defaultWhen(){
+  const h = S.pat.moments.length ? S.pat.moments[S.m] + 1 : 0.5;
+  const c = clockOf(h);
+  return {day: c.day, time: `${two(c.hh)}:${two(c.mm)}`};
+}
+function whenH(){
+  const day = +$("w-day").value, [hh, mm] = ($("w-time").value || "00:00").split(":").map(Number);
+  return (day - 1) * 24 + hh + mm / 60 - S.pat.admit_clock_h;
+}
+function whenFields(){
+  const w = defaultWhen();
+  return `<div class="two"><div class="fld"><label>Day of stay</label><input id="w-day" type="number" min="1" value="${w.day}"></div>
+    <div class="fld"><label>Time</label><input id="w-time" type="time" value="${w.time}"></div></div>
+    <div class="hint">Default: one hour after the moment you are viewing.</div>`;
+}
+function levelGuide(d){
+  if (!d) return "";
+  const e = d.edges, u = d.unit || "";
+  return `Low below ${+e[0].toPrecision(3)} · Moderate ${+e[0].toPrecision(3)}–${+e[1].toPrecision(3)} · High ${+e[1].toPrecision(3)}–${+e[2].toPrecision(3)} · Very high above ${+e[2].toPrecision(3)} ${esc(u)}`;
+}
+async function openEdit(tab){
+  await catalog();
+  ETAB = tab || ETAB;
+  if (ETAB === "infusion" && !S.pat.icu) ETAB = "order";
+  renderEdit();
+  $("edit").classList.add("show"); $("scrim").classList.add("show");
+}
+function closeEdit(){ $("edit").classList.remove("show"); $("scrim").classList.remove("show"); }
+function renderEdit(){
+  const p = S.pat;
+  $("e-t").textContent = `Add to Bed ${p.bed}'s record`;
+  $("e-s").textContent = "MedState updates as soon as you add an event.";
+  const tabs = [["order", "Order"], ["stop", "Stop"], ...(p.icu ? [["infusion", "Infusion"]] : [])];
+  let body = `<div class="etabs">${tabs.map(([k, l]) => `<button data-t="${k}" class="${k === ETAB ? "on" : ""}">${l}</button>`).join("")}</div><div class="form">`;
+  if (ETAB === "order") {
+    body += `<div class="fld"><label>Medicine</label><input id="o-med" list="medlist" placeholder="Start typing, e.g. Fluconazole" autocomplete="off">
+      <datalist id="medlist">${CAT.medicines.map(m => `<option value="${esc(m.name)}">`).join("")}</datalist></div>
+      <div class="fld"><label>Route</label><select id="o-route">${CAT.routes.map(r => `<option value="${r.code}">${esc(r.label)}</option>`).join("")}</select></div>
+      ${whenFields()}<div id="e-err"></div><button class="btn pr" id="e-go">Add order</button>`;
+  } else if (ETAB === "stop") {
+    const on = (S.state ? S.state.meds : []).filter(x => x.record_on);
+    body += on.length ? `<div class="fld"><label>Medicine being given</label><select id="s-med">${on.map(x => `<option value="${esc(x.token)}" data-n="${x.record_orders || 1}">${esc(x.name)}${x.route ? " (" + esc(x.route) + ")" : ""}${(x.record_orders || 1) > 1 ? ` · ${x.record_orders} orders` : ""}</option>`).join("")}</select></div>
+      <div class="fld" id="s-scope-f"><label>Which orders</label><div class="radio"><label><input type="radio" name="scope" value="all" checked> Stop all orders of this medicine</label>
+        <label><input type="radio" name="scope" value="one"> Stop only the most recent order</label></div></div>
+      ${whenFields()}<div id="e-err"></div><button class="btn pr" id="e-go">Stop medicine</button>`
+      : `<div class="blank"><b>Nothing to stop</b>No medicine is being given at the moment you are viewing.</div>`;
+  } else {
+    body += `<div class="fld"><label>Infusion</label><select id="inf-sel">${CAT.infusions.map(d => `<option value="${esc(d.tok)}">${esc(d.name)}${d.unit ? " (" + esc(d.unit) + ")" : ""}</option>`).join("")}</select>
+      <div class="hint" id="inf-guide"></div></div>
+      <div class="fld"><label>Rate</label><input id="inf-rate" type="number" step="any" min="0" placeholder="e.g. 0.1"></div>
+      ${whenFields()}<div id="e-err"></div>
+      <div class="two"><button class="btn pr" id="e-go">Start or change rate</button><button class="btn" id="e-stopinf">Stop infusion</button></div>`;
+  }
+  $("e-b").innerHTML = body + "</div>";
+  document.querySelectorAll(".etabs button").forEach(b => b.onclick = () => { ETAB = b.dataset.t; renderEdit(); });
+  const edits = p.edits || 0;
+  $("e-f").innerHTML = `<button class="lnk" id="e-undo" ${edits ? "" : "disabled"}>Undo last added event</button>
+    ${p.created ? `<button class="lnk danger" id="e-del" style="margin-left:auto">Remove test patient</button>`
+                : `<button class="lnk danger" id="e-reset" style="margin-left:auto" ${edits ? "" : "disabled"}>Remove all added events</button>`}`;
+  $("e-undo").onclick = () => undo();
+  if ($("e-del")) $("e-del").onclick = async () => { if (!confirmInline("e-del", "Click again to remove this test patient")) return; await post("/api/patient/delete", {id: S.pid}); closeEdit(); S.patients = await api("/api/patients"); renderPatients(); if (S.patients.length) selectPatient(S.patients[0].id); };
+  if ($("e-reset")) $("e-reset").onclick = async () => { if (!confirmInline("e-reset", "Click again to remove every added event")) return; await post("/api/reset", {id: S.pid}); closeEdit(); await refreshPatient(0); toast("Added events removed"); };
+  if (ETAB === "infusion") {
+    const g = () => { const d = CAT.infusions.find(x => x.tok === $("inf-sel").value); $("inf-guide").textContent = d ? "Dose levels: " + levelGuide(d) : ""; };
+    $("inf-sel").onchange = g; g();
+    $("e-stopinf").onclick = () => submit({type:"infusion", tok:$("inf-sel").value, rate:null});
+  }
+  if (ETAB === "stop" && $("s-med")) {
+    const sc = () => { const n = +$("s-med").selectedOptions[0].dataset.n; $("s-scope-f").classList.toggle("hidden", n < 2); };
+    $("s-med").onchange = sc; sc();
+  }
+  const go_ = $("e-go");
+  if (go_) go_.onclick = () => {
+    if (ETAB === "order") {
+      const name = $("o-med").value.trim(), tok = CAT.byName[name.toLowerCase()];
+      if (!tok) return showErr("Choose a medicine from the list.");
+      submit({type:"order", tok, route:$("o-route").value, name});
+    } else if (ETAB === "stop") {
+      submit({type:"stop", tok:$("s-med").value, scope:(document.querySelector("input[name=scope]:checked") || {}).value || "all"});
+    } else {
+      const rate = parseFloat($("inf-rate").value);
+      if (!(rate > 0)) return showErr("Enter a rate above zero.");
+      const d = CAT.infusions.find(x => x.tok === $("inf-sel").value);
+      submit({type:"infusion", tok:d.tok, rate, unit:d.unit});
+    }
+  };
+}
+function confirmInline(id, text){
+  const b = $(id);
+  if (b.dataset.armed) return true;
+  b.dataset.armed = "1"; const old = b.textContent; b.textContent = text;
+  setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = old; } }, 3000);
+  return false;
+}
+function showErr(msg){ const e = $("e-err"); if (e) e.innerHTML = `<div class="err">${esc(msg)}</div>`; }
+async function submit(ev){
+  let h;
+  try { h = whenH(); } catch (_) { return showErr("Check the day and time."); }
+  if (!(h >= 0)) return showErr("That time is before admission.");
+  try {
+    const r = await post("/api/event", {id:S.pid, h, ...ev});
+    closeEdit();
+    await refreshPatient(r.m);
+    const what = ev.type === "order" ? `${ev.name} ordered` : ev.type === "stop" ? "Medicine stopped" : ev.rate == null ? "Infusion stopped" : "Infusion rate set";
+    toast(`${what} · ${stamp(h)}`, true);
+  } catch (e) { showErr(e.message); }
+}
+async function undo(){
+  const r = await post("/api/undo", {id:S.pid});
+  closeEdit();
+  await refreshPatient(Math.min(S.m, 1e9));
+  toast("Last added event undone");
+}
+let toastT = null;
+function toast(text, canUndo){
+  $("toast-t").textContent = text;
+  $("toast-u").classList.toggle("hidden", !canUndo);
+  $("toast").classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(() => $("toast").classList.remove("show"), 5000);
+}
+$("toast-u").onclick = () => { $("toast").classList.remove("show"); undo(); };
+$("e-x").onclick = closeEdit;
+$("scrim").addEventListener("click", closeEdit);
+
+/* ---------------- new patient ---------------- */
+$("b-newpt").onclick = async () => {
+  await catalog();
+  $("np-unit").innerHTML = CAT.units.map(u => `<option>${esc(u)}</option>`).join("");
+  const sync = () => $("np-unitf").classList.toggle("hidden", !$("np-icu").checked);
+  $("np-icu").onchange = sync; sync();
+  $("np").classList.add("show");
+};
+$("np-x").onclick = () => $("np").classList.remove("show");
+$("np-ok").onclick = async () => {
+  const [hh, mm] = ($("np-time").value || "08:00").split(":").map(Number);
+  const r = await post("/api/patient/new", {age:$("np-age").value, sex:$("np-sex").value, admission:$("np-adm").value,
+    icu:$("np-icu").checked, unit:$("np-unit").value, admit_clock_h: hh + mm / 60});
+  $("np").classList.remove("show");
+  S.patients = await api("/api/patients");
+  await selectPatient(r.id);
+  openEdit("order");
+};
+
+/* ---------------- reliability ---------------- */
+$("tab-ward").onclick = () => { $("tab-ward").classList.add("on"); $("tab-rel").classList.remove("on"); $("ward").classList.remove("hidden"); $("rel").classList.add("hidden"); };
+$("tab-rel").onclick = async () => {
+  $("tab-rel").classList.add("on"); $("tab-ward").classList.remove("on"); $("rel").classList.remove("hidden"); $("ward").classList.add("hidden");
+  const r = await api("/api/reliability"), ch = r.checked || {}, fmt = n => typeof n === "number" ? n.toLocaleString("en-IN") : n;
+  $("rel-lead").textContent = ch.admissions ? `Checked against the order and infusion records of ${fmt(ch.admissions)} hospital admissions and ${fmt(ch.icu_stays)} ICU stays that were not used to train MedState.` : "Validation results.";
+  const groups = {}; (r.items || []).forEach(x => (groups[x.area] = groups[x.area] || []).push(x));
+  const col = {"Medicines":"var(--violet)", "Warfarin interaction alert":"var(--red)", "ICU infusions":"var(--blue)"};
+  const ico = {"Medicines":"i-pill", "Warfarin interaction alert":"i-shield", "ICU infusions":"i-drip"};
+  $("rel-groups").innerHTML = Object.entries(groups).map(([g, xs]) => `<div class="card rgroup">
+      <div style="display:flex;align-items:center;gap:10px"><span class="ico" style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg)">${icon(ico[g] || "i-check", 17, col[g] || "var(--violet)")}</span><h3 style="margin:0;font-size:15.5px">${esc(g)}</h3></div>
+      <div class="rgs">${xs.map(x => `<div class="rc">${ring((x.pct || 0) / 100, col[g] || "var(--violet)", icon(ico[g] || "i-check", 22, col[g] || "var(--violet)"), 64, 6)}
+        <div><div class="p">${x.pct == null ? "—" : x.pct.toFixed(1) + "%"}</div><div class="w">${esc(x.what)}</div></div></div>`).join("")}</div></div>`).join("");
+  $("rel-lim").innerHTML = (r.limitations || []).map(x => `<div class="lim"><div class="t">Known limitation · correct ${x.pct.toFixed(0)}% of the time</div><div class="w">${esc(x.what)}. Check the order record in this situation.</div></div>`).join("");
+  $("rel-speed").textContent = r.speed_ms != null ? `Typical time to update a patient's status on this computer: ${r.speed_ms < 1000 ? Math.round(r.speed_ms) + " ms" : (r.speed_ms / 1000).toFixed(1) + " s"}.` : "";
+};
+
+loadPatients().catch(e => { $("hero").innerHTML = `<div>Could not load patients (${esc(e.message)}).</div>`; });
+</script>
+</body>
+</html>

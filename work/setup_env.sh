@@ -23,7 +23,7 @@ die() { printf '\nERROR: %s\n' "$*" >&2; exit 1; }
 
 [ -f requirements.lock.txt ] || die "requirements.lock.txt not found.
        Capture it from the working environment first:
-           cd ../DeltaProduct && mp && bash work/capture_env.sh"
+           mp && bash work/capture_env.sh"
 [ -d flash-linear-attention ] || die "flash-linear-attention/ not found in $REPO"
 
 if [ -n "${VIRTUAL_ENV:-}" ]; then
@@ -98,7 +98,7 @@ Environment ready. Next:
     python work/check_gate_precision.py     # CPU, seconds
     python work/check_gate_init.py          # needs the GPU
 
-state_tracking/data/ is not tracked. Copy it rather than regenerating:
-
-    cp -r ../DeltaProduct/state_tracking/data state_tracking/
+state_tracking/data/ is not tracked. Copy it from another clone of this
+repository, or regenerate it: work/exp_gate_train.py prints the exact
+work/gen_heterogeneous.py command for any data file it cannot find.
 EOF
