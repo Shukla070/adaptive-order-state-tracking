@@ -27,6 +27,9 @@ not. Adding one transposition to an alphabet of 5-cycles — the cheapest symbol
 exists — doubles the cost of every 5-cycle. Proved by construction in
 `work/exp_minimal_order.py`; see `PLAN.md` Part 3.
 
+This is the minimum among representations of the group itself. A layer can sometimes do better by
+tracking a larger group that maps onto it (`work/exp_cover_demand.py`); for S₅ no such case is known.
+
 So `n_h` is a hyperparameter **nobody can choose correctly** without knowing the
 closure of their alphabet. A fixed-`n_h` model over-provisions and wastes compute,
 or under-provisions and fails silently.

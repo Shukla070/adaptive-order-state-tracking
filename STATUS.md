@@ -41,7 +41,7 @@ per token is a product of `n_h` generalized Householder factors `I − β k kᵀ
 **Our mechanism.** A small monotone halting gate chooses how many factors each token uses, under a budget penalty
 of strength γ, with no supervision on the allocation. A closed factor has β = 0 and is the identity.
 
-**Why.** The order a token needs is a property of the whole alphabet, not of the token (proved, section 2.1), so
+**Why.** The order a token needs is a property of the whole alphabet, not of the token (section 2.1, with its limits), so
 `n_h` cannot be set correctly by inspection; and a layer that uses fewer factors where it can is cheaper.
 
 **What the project now claims, in one paragraph.** At the scale we can train, the gate's useful output is **per
@@ -56,14 +56,18 @@ prospective test.
 
 ## 2. What is established
 
+**Reading the numbers (26 Dec):** Mann–Whitney p values in this section are one-sided; two-sided values are twice as large.
+
 ### 2.1 Theory (proved)
 - **Rank bound.** A product of K generalized Householder factors changes at most K directions: K ≥ ℓ(g), with
   ℓ the transposition length of a permutation.
 - **Parity wall.** With β pinned, the gate cannot produce reflections it needs; it must scale a learnable β.
-- **Demand model.** The minimum number of factors for g is `D(g) = min over faithful ρ of ⟨alphabet⟩ of
-  rank(ρ(g) − I)`. A 5-cycle costs 4 under an S₅ alphabet and 2 under A₅ (A₅'s 3-dimensional icosahedral
-  representation). Adding one transposition to an alphabet of 5-cycles doubles every 5-cycle's cost.
-- Scripts: `work/exp_beta_reachability.py`, `work/exp_minimal_order.py` (float64, CPU). PLAN Parts 2–3.
+- **Demand model, corrected twice (25 and 26 Dec).** `D(g) = min over faithful ρ of rank(ρ(g) − I)` is the least count among
+  representations of the group itself. It is **not a lower bound for a layer**, which may track a larger group that maps onto it: on S₄
+  a swap costs 1 and a 4-cycle 2 at the same time, and in A₅ a double swap costs 1, not 2. Among representations of S₅ a 5-cycle costs 4
+  (2 in A₅); that no larger group does better is not proved, but the runs agree. Our short convolution also lets a token's work finish
+  up to 3 tokens late. The worst-case form (S₅ = 4, A₅ = 2) is also in Pay at the Event (Dec 2026).
+- Scripts: `work/exp_beta_reachability.py`, `work/exp_minimal_order.py`, `work/exp_cover_demand.py` (float64, CPU). PLAN Parts 2–3.
 
 ### 2.2 Group tasks
 | Claim | Label | Evidence (PLAN entry) |
@@ -77,7 +81,8 @@ prospective test.
 
 ### 2.3 Boxes (entity tracking in English text; Shashwat's model, `work/boxes_lib.py`)
 Metric E: exact match averaged over the 3-, 4- and 5+-operation extrapolation buckets; decided on **late
-averages** (mean of the last 4 quick evaluations).
+averages** (mean of the last 4 quick evaluations). **These are scores on the official test file**, read during every run (found 26 Dec);
+the dev scores stored beside them give the same verdicts (PLAN, 26 Dec).
 
 *Two layers.*
 - Order sweep (5 runs each, late averages): `n_h` 1 / 2 / 3 → 0.799 / 0.872 / 0.897. Order matters; a third
@@ -124,7 +129,7 @@ averages** (mean of the last 4 quick evaluations).
 
 *MIMIC-IV 3.1 medication task* (list after 4, 8 or 12 order updates; 627 423 training windows; split by patient;
 scored on 59 235 fresh validation examples, re-scored 11 Nov; test split never read).
-- Fixed orders, median E: **0.824 / 0.879 / 0.885** for 1 / 2 / 3 factors. The second factor helps (p 0.048); a third
+- Fixed orders, median E: **0.824 / 0.879 / 0.885** for 1 / 2 / 3 factors. The second factor probably helps (p 0.048 one-sided, 0.095 two-sided; one of the five one-factor runs failed); a third
   is not shown to (p 0.50). Per medicine the models are right about 99% of the time.
 - Gate at γ 0.003 (chosen on two probe seeds): 0.859 at **1.65 factors (notional)**, within 0.03 of fixed 3 (by 0.004);
   on the straight line between fixed 1 and fixed 2, so no efficiency gain over choosing a fixed order. Layer 1
@@ -184,7 +189,8 @@ T2: all). Train 127 340 medication streams and 44 806 ICU streams; dev 16 827 an
 - **Run-to-run variation is the limit** (one weak run in most configurations of five); bf16 kernels are
   non-deterministic, so runs are not seeds.
 - **A₅** is unresolved in our setup.
-- **No test split has been read** on Boxes depth, MIMIC or the benchmark: every number above is validation.
+- **Splits:** MIMIC and the clinical benchmark numbers are validation; their test splits were never read. **Boxes numbers are from its test
+  file** (corrected 26 Dec; this line said validation before). The verdicts hold on dev.
 
 ---
 
@@ -201,8 +207,10 @@ fixed validation grid); our reruns labelled apart from numbers "as published"; o
 registered comparison; no untimed speed claim. Priority if time runs short: literature review > Chomsky > MultiWOZ
 > catbAbI > YAIB (clinical timing is done).
 
-**Calendar (redrawn 12 Dec after two idle weeks):** Chomsky hierarchy 12–19 Dec · MultiWOZ TRADE reproduction
-19–23 Dec · encoder swap 23–31 Dec · catbAbI, YAIB and the SQuAD-based update chains in January (overnight GPU).
+**Calendar (decided 17 Dec; PLAN "Decisions for December and January"):** dp4 to 18 Dec · per-layer order on
+modular arithmetic (S1, done 20 Dec: UNCLEAR) · H2 test 1 (done 23 Dec: UNCLEAR) · YAIB (authors' code first) from about 23 Dec · MultiWOZ after YAIB ·
+January overnight: ~~H2 test 2 (A₅)~~ (dropped 26 Dec), YAIB, H1 on group tasks, the gate on modular arithmetic if S1 finds FIRST LAYER ·
+MultiWOZ encoder swap in February · deferred: brackets dp4, catbAbI, SQuAD chains, a full learning-rate sweep.
 
 ### 3.1 Chomsky hierarchy — smoke done, parity next (registered 12 December)
 - **Protocol** (DeltaProduct Appendix C.2): 3 layers, one head of 128 (brackets: 12 × 32), convolution 4,
@@ -238,6 +246,146 @@ registered comparison; no untimed speed claim. Priority if time runs short: lite
   fit (for example batch 1024 as two accumulated halves). Modular arithmetic dp3 is not run in December.
 - **Prediction failed**: parity held (under 1.5 h), but modular arithmetic was below the predicted 3–10 h without
   brackets and far above it with them (20.7 h, 70.1 h).
+- **Parity done (13 Dec), not reproduced** (PLAN "Chomsky parity — result, 13 December"): best of 3 (published) dp1
+  0.824 (0.982), dp2 0.938 (0.896), dp3 0.886 (0.932), dp4 0.848 (0.982); solved 0/3, 2/3, 0/3, 0/3. Training lengths
+  are fit exactly; the gap is length generalisation, which swings by up to 0.3 between checkpoints. First modular
+  arithmetic run: dp1 0.117 against a published 0.915. **Attribution open**: precision is ruled out as the likely
+  cause (Grazzi et al. also use bf16 autocast); their DeltaNet runs use 2 layers × 4 heads, batch 256, lr 1e-3 and
+  their own model code. No row goes beside the published table until the gap is explained.
+- **Review of our setup, 13 Dec (no GPU):** data, optimisation and scoring match; precision unlikely; the published
+  DeltaNet row is the authors' own run (like-for-like); no checkpoint of any run came near 0.982 for dp1 or dp4, so not
+  luck. Differences from the authors' code: our model has an output gate (`use_gate=True`; theirs False) and an extra
+  trainable β bias. No parity model was saved (my omission), so nothing can be re-evaluated without retraining.
+- **Authors' model check, 13 Dec: NOT EXPLAINED** (PLAN "Chomsky parity with the authors' model — result"): dp1
+  0.166 / 0.763 / 0.831, best 0.831; the output gate and β bias were not the cause (prediction held). One run fit the
+  training lengths and failed long inputs completely (0.17). Next: float32/recurrent re-evaluation of the saved models
+  (minutes), then Grazzi et al.'s own code beside ours. Modular arithmetic paused (dp1 as run: 0.117, 0.219).
+- **Float32 re-evaluation, 13 Dec:** precision ruled out (median 0.763 bf16 → 0.770 float32; registered bar 0.05).
+  Ruled out so far: data, scoring, optimisation settings, evaluation precision, output gate, β bias.
+- **Step A, 13 Dec: PIPELINE SUSPECT** (prediction failed): our trainer on Grazzi et al.'s repository setting gives dp1
+  0.899 / 0.906 / 0.966 (median 0.906 < 0.95; their reported median 0.999). The setting matters a lot (median +0.143
+  over C.2, no collapses, stable curves).
+- **Step B, 13 Dec: PIPELINES DIFFER** (prediction failed): Grazzi et al.'s own code on this laptop, same setting,
+  gives 0.788 / 0.984 / 0.985 (median 0.984, near their reported 0.999) against our 0.906. The published setting
+  reproduces here; the remaining gap is in our pipeline. Next: a swap test (their model in our trainer) to locate it,
+  registered first; attribution stops on 16 Dec whatever the state; MultiWOZ from 19 Dec.
+- **Registered 14 Dec, swap test C** (`work/run_swap_c.sh`, overnight): C1 their DeltaNet in our trainer, C2 our model
+  padded to 256 tokens; both on their setting. MODEL OR LIBRARY / PADDING / TRAINER OR DATA by the medians.
+- **Swap test C, 14 Dec: TRAINER OR DATA** (prediction failed): in our trainer their DeltaNet scores 0.839 / 0.870 /
+  0.905 (median 0.870) and ours 0.896 / 0.924 / 0.971 (0.924). **Our model and library are cleared**; the gap is in our
+  trainer or data and affects both models alike, so comparisons among our own runs are not biased by it. Padding and
+  backward placement are not the cause.
+- **Test D, 14 Dec: NOT FOUND** (prediction held): their model with their answer conventions 0.815 / 0.895 / 0.983;
+  **our model with them 0.927 / 0.989 / 0.997** (median 0.989, 3/3 solved — at the published numbers). At 3 runs per
+  arm neither the conventions effect (p 0.10) nor the trainer gap (p 0.13) is established. Attribution stops (time
+  limit). Next: choose and register the protocol for our Chomsky table.
+- **Protocol v2 registered 14 Dec (Utkarsh's choice):** Grazzi et al.'s setting + their answer conventions, padded to
+  256, backward in autocast; 5 fresh runs per row (seeds 11–15; test D's runs excluded); rows labelled as our reruns.
+  Parity dp1–dp4 first; modular arithmetic needs the protocol extended, registered separately.
+- **Parity under protocol v2, 15 Dec (5 fresh runs each):** best of 3 dp1 0.941 / dp2 0.875 / dp3 0.983 / dp4 0.981
+  (published 0.982 / 0.896 / 0.932 / 0.982); medians 0.928 / 0.680 / 0.791 / 0.796; solved 4/5, 1/5, 2/5, 1/5.
+  Prediction failed. Best runs reach the published level for dp2–dp4; medians show parity length generalisation is
+  fragile, more so with more factors (hypothesis only: dp1 4/5 vs dp2–4 4/15, p 0.058).
+- **Registered 15 Dec, modular arithmetic under protocol v2** (`--setting grazzi_repo_mod`, no clipping, weight decay
+  0.1, 100k steps): dp1, dp2, dp4 × 5 fresh runs, about 47 h, ending before MultiWOZ (19 Dec). Brackets in January.
+- **Modular arithmetic smoke, 15 Dec:** self-test 16 checks, 14/14; 70 / 104 / 164 ms per step, peak ≤ 2.65 GB;
+  5 runs projected 47.0 h (≤ 55 h), so all five seeds run now. Started 15 Dec afternoon.
+- **Modular arithmetic, partial, 16 Dec:** dp1 0.347 / 0.382 / 0.413 / 0.426 / 0.485 (all fit training lengths); dp2 so
+  far 0.591 / 0.813 / 0.906. **Prediction failed** (dp1 best of 3 0.485 < 0.815). Grazzi et al. report median 0.826 for
+  the same model, so our pipeline is suspected first. The job stops after dp2 (about 14:00); dp4 waits for test E.
+- **Our error found 16 Dec:** Grazzi et al.'s targets are shifted by one, so they read the answer at '=' (or the last
+  bit); our `--answer grazzi` read one token later, at a PAD slot. Test D and protocol v2 used that. New
+  `--answer at_last` reads where they do.
+- **Test E registered 16 Dec:** E1 their code on modular arithmetic (3 runs); E2 our dp1 reading at '=' (3 runs).
+  Rules in PLAN "Modular-arithmetic attribution (test E)".
+- **16 Dec:** dp2 complete — 0.402 / 0.591 / 0.592 / 0.813 / 0.906 (median 0.592, 1/5 solved, best of 3 0.906 against
+  published 0.887); job stopped before dp4 as decided. Test E smokes clean; E1 projected 5.08 h per run, so 2 runs by the
+  rule. **Test E running** (E1 then E2, about 16 h, ends about 08:00 on 17 Dec).
+- **Test E result, 17 Dec: SAME.** Grazzi et al.'s own code on the laptop: 0.400, 0.448 (median 0.424); our dp1
+  reading at '=': 0.426, 0.463, 0.464 (NOT THE OFFSET). Our pipeline is cleared for modular arithmetic; the published
+  0.826 is not reached by their repository configuration here. Prediction (DIFFER) failed. **dp4 resumed 17 Dec**
+  (about 21 h).
+- **17 Dec:** dp4 resumed (ends about 07:00 on 18 Dec). Grazzi et al.'s published 0.826 used 3 layers, batch 1024,
+  clipping and a learning-rate grid; their repository config differs in all four, which explains their own code's
+  ~0.42 here (not tested). H2 code ready (self-test 19 checks, 17/17).
+- **21 Dec decision:** YAIB (published MIMIC-IV tasks and baselines, released code) comes **before MultiWOZ**, after
+  H2; it answers the guide's items 3 and 4. MIMIC-IV v2.2 to be downloaded (YAIB's supported version). Parity part of
+  H2 done: solved dp1 4/10, dp2 4/10, dp4 2/10 (the earlier parity lead shrank on new seeds).
+- **YAIB cohorts, 24 Dec:** built from MIMIC-IV v2.2 on the laptop: mortality 49,523 stays (7.2% died), kidney injury 62,818
+  (41.7%). About 5% smaller than the paper's because the paper used v2.0.
+- **YAIB step 1, 25 Dec: NOT REPRODUCED.** Their GRU, unchanged, one repetition: AUROC 86.8 (published 87.6, inside the
+  band), AUPRC 39.3 (published 42.8, outside). Settings agree with the paper; data version and code version differ. All 5
+  folds share one test group, so step 1b repeats GRU with the paper's full 5 x 5. No run of ours yet.
+- **YAIB plan amended, 25 Dec:** kidney injury becomes the main task (on mortality LightGBM equals GRU in the paper, so
+  sequence models gain nothing there); [2,1] is claimed only if [2,2] first beats [1,1]; tuning budget and rules for our
+  layers registered; the cohorts' 48 measurements still to be checked (`check_cohort.py`).
+- **December reviewed, 25 Dec:** all numbers recompute; no verdict changes. Withdrawn: "demand about 2" for modular
+  arithmetic. Parity's gap to Grazzi et al.'s code stays unexplained (ours 2/22 runs at 0.98 or above, theirs 2/3); the pipeline is
+  cleared on modular arithmetic only. S1 and H2 lacked a pilot.
+- **Novelty, 25 Dec (Pay at the Event read in full):** no longer ours: a learned gate that spends Householder factors only where
+  needed, and the worst-case group count. Still ours as far as we know: first-layer placement, building the layer at the learned
+  shape with measured time, and a variable count per token. The token-frequency effect on S₄ is withdrawn (26 Dec: it was our error).
+- **Review of September to November, 26 Dec:** every main number recomputes. Corrected: Boxes scores are from the test file, p values are
+  one-sided, the demand model. The S₄ test and H2 test 2 are dropped. The first-layer claim's real evidence is four layers on Boxes.
+- **YAIB step 1b, 26 Dec: REPRODUCED.** Their GRU on mortality, 5 × 5: AUROC 87.34 (published 87.6), AUPRC 41.93 (42.8), both inside
+  the bands. Step 1's miss came mostly from its one test group (the lowest of the five). Kidney injury: 1 of 5 repetitions done,
+  then a WSL CUDA fault; it resumes. Tuning will use 4 settings per model there (20 h rule).
+- **Why Grazzi et al. did not reproduce, 26 Dec** (PLAN, same date): with their own code parity is close to reproduced here (0.984 against 0.999); what is
+  missing is our code. Ours read the parity answer one token too late and this was never retested (3 of 28 runs at 0.98 or above, theirs
+  2 of 3, p 0.06): test registered, about 4 h. Modular arithmetic used the repository's setting, not the paper's. **S1's [2,1] and [1,2] started with
+  wrong weights in the second layer**: its comparisons with dp1 and dp2 are withdrawn, the code is fixed.
+- **YAIB step 1c, 26 Dec:** their GRU on kidney injury, 5 × 5: AUROC 91.15 (published 90.7, inside the band), AUPRC 72.75 (69.6, **above** the band): NOT
+  REPRODUCED by the rule, prediction failed. About half of the gap fits a YAIB bug fixed in October 2026 (it scored the last epoch, not the
+  best). Our layers are compared with our rerun (72.75), not with the paper. Leakage and scoring checks found no
+  fault (26 Dec). Smoke of our largest settings passed
+  (26 Dec).
+- **WikiText-103 + supervised SQuAD study, registered 28 Dec, goes first** (Utkarsh's decision; YAIB tuning paused): Pay at the Event's
+  procedure and code; deltanet, [2×8], [1×8], [2,1×7], 3 seeds; rules R, A, B, C in PLAN. Runs in the project's environment (`mp`) with our fla 0.2.2 (amended 28 Dec).
+  Code `work/squad/` passes all self-tests on the laptop (29 Dec, after a fix for fla 0.2.2's refusal of DeltaNet without the short
+  convolution); data prepared. Smoke and speed check 29 Dec: kernels slow on every new length and pretraining spilling out of 6 GB;
+  fixed by padding to multiples of 64 and micro-batch 2 (no result changes). Expected about 3 days per seed of the four models.
+  Next: a second smoke, then seed 1234 of all four.
+- **SCONE chosen, 28 Dec** (after YAIB, before MultiWOZ): `work/exp_scone.py`. First exploratory runs (one each, Tangrams dev, five instructions): [1,1] 4.0,
+  [2,2] 11.1, LSTM 19.1, against 60 to 72 published for systems that are given the current world. Not yet shown to be a usable task; pilot to be registered.
+- **YAIB step 2, 29 Dec: tuning finished (16 trials, 37.3 h).** Best validation loss: GRU 0.3718 (the paper's setting); ours [1,1] 0.3873
+  (width 32), [2,2] 0.3939 (width 32), [2,1] 0.3934 (width 64); the three shapes within 0.007, order changing by trial. Final runs, by the
+  registered rule, [1,1] and [2,2], 4–5.5 days for 5 repetitions (3 or 5: decide before starting); after the SQuAD study.
+- **YAIB step 2, 27 Dec: paused after 6 of 16 tuning trials; our layer is well behind GRU** (validation loss 0.431–0.455 against 0.372). Part of it was our
+  choice of no dropout: the pilot with dropout 0.3 gave 0.397 on fold 0 (0.431 without, GRU 0.370). Tuning of our layer restarted with dropout, 4 settings per
+  model; expected verdict against GRU: WORSE, but closer.
+- **YAIB tuning runner ready, 26 Dec** (`work/yaib/tune.py`): our three shapes now try the same settings (amended before any run).
+- **YAIB checks, 25 Dec:** both cohorts pass; our layer passes on the laptop; per training step ours takes 7.5–8.5 times GRU's time
+  on mortality and 1.3–2.5 times on kidney injury. Next: their GRU on both tasks, 5 × 5, with the
+  resumable `work/yaib/run_cv.sh`.
+- **YAIB, 23 Dec:** installed on the laptop, demo passes; the GRU command with the paper's chosen settings checked on demo
+  data. Our layer is written as a YAIB model (`work/yaib/`, 5 checks, 4/4). Next: disk space, Docker, MIMIC-IV v2.2,
+  their cohorts, their baselines.
+- **H2 test 1 result, 23 Dec: UNCLEAR, prediction failed.** Pooled 14/30 solved at the demand against 12/30 with three
+  extra factors (p 0.40): parity 4/10, 4/10, 2/10; even pairs 10/10 everywhere (ceiling); cycle navigation 0/10
+  everywhere (floor). No harm from extra order is shown. Closed 23 Dec
+  (Utkarsh agreed) without the 10 extra parity runs, which had about a 1–10% chance of deciding it.
+- **S1 result, 20 Dec: UNCLEAR** (weakened 26 Dec: wrong starting weights in the second layer of both shapes; only [2,1] against [1,2] may be read). [2,1] median 0.559 against [1,2] 0.505 (10 runs each, p 0.40); [2,1] not shown
+  lower than dp2 is not established (it does not beat dp1 at p < 0.05: 0.082). Prediction failed. Run-to-run spread
+  (sd about 0.2) is too wide for this task to test placement (needs 100+ runs a shape); H1 moves to group tasks. [2,1]
+  trained at 81 ms/step against dp2's 97. The task includes ×, so
+  it has no demand in our sense (corrected 25 Dec); dp2 and dp4 lose about 0.16 of their length generalisation late in training. The gate on
+  modular arithmetic is not registered.
+- **18 Dec amendments:** every new benchmark runs the authors' code first; **S1 now 10 runs per shape** ([2,1], [1,2];
+  about 44 h), because modular arithmetic's run-to-run spread made 5 runs too few to decide.
+- **Modular arithmetic v2 complete, 18 Dec:** medians dp1 0.413, dp2 0.592, dp4 0.466 (solved 0/5, 1/5, 0/5); best of 3
+  0.485 / 0.906 / 0.529 against published 0.915 / 0.887 / 0.893; their repository code 0.400, 0.448. Prediction of
+  15 Dec failed. Observation for H2 (not a test): dp4's validation peaked early and fell as training continued.
+- **17 Dec decisions:** our layer goes onto the published benchmark next — **test S1 registered** (per-layer order on
+  modular arithmetic: [2,1] and [1,2] against the existing dp1 and dp2 runs; prediction FIRST LAYER). dp4's first run
+  0.529.
+- **Research direction, 16 Dec** (PLAN "Research direction and prior work"; doc
+  https://claude.ai/artifact/JeHtxCCuKQwNYpt5PGDiTG): the question becomes how many factors a linear RNN needs, in
+  which layer, and what unneeded order costs. Prior work read: the per-representation count and the depth-for-factors
+  story are already published (DeltaProduct, Howe 2026, Shakerinava 2026, Shikder 2026); the demand model's new part is
+  the minimum over the alphabet's group. Central open question: **H2, order beyond the demand hurts length
+  generalisation** — **registered 16 Dec** (PLAN "Cost of order beyond the demand (H2)"): Chomsky tasks at d, d + 1,
+  d + 3 (10 runs each) and A₅ with 12 generators at n_h 2 against 4, after reproducing Terzić et al. Placement (H1,
+  first layer) registered later.
 
 ### 3.2 Next on the list (details and commands in OPEN_WORK.md)
 - **MultiWOZ** (downloaded, 2.1 and 2.4): reproduce TRADE (45.6% joint goal accuracy on 2.1; 55.05% on 2.4, whose

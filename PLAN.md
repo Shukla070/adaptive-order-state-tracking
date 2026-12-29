@@ -205,6 +205,9 @@ double transposition         15              2             2
 
 ### 3.3 The corrected cost model
 
+> **Corrected 25 and 26 December:** this is the least count among representations of the group itself, not a lower bound for a layer.
+> See "Second correction to the demand model". The S₅ rows and the measurements are unaffected.
+
 > **D(g) = min over faithful representations ρ of ⟨alphabet⟩ of rank(ρ(g) − I)**
 
 | group | \|G\| | min faithful dim | D over non-identity | ℓ range | adaptivity can help? |
@@ -1217,6 +1220,9 @@ The small ones are not.
 ## Part 6 — Open problems and what could kill us
 
 ### 6.1 `fixed3` at p ≤ 0.25 is unexplained
+
+> **26 December:** likely explained. The short convolution lets a token's work finish later, which this argument missed. See
+> "Review of the September to November claims", point 5. Not tested.
 
 At p=0.1 the alphabet generates S₅, so D(5-cycle)=4 and `fixed3` provably
 cannot represent one. Yet it reaches q=0.9947 per hard token.
@@ -5459,6 +5465,1069 @@ training). Defect ours; it changes no rule, but the evaluation cost is not yet k
   (1.7–4.2 h) and with brackets far above it (dp3 20.7 h, dp4 70.1 h). I did not foresee the memory limit at 12 × 32
   heads with three and four factors.
 
+### Chomsky parity — result, 13 December (and the first modular-arithmetic run)
+`results/chomsky_parity.json`, `chomsky_parity_summary.txt`, `chomsky_parity.log` and `chomsky_parity_resume.log`
+(the job was stopped by hand during dp4 seed 3 on 12 Dec and relaunched; the resumable output skipped the 11 finished
+runs and reran only that one). 4 models × 3 runs, 20 000 steps, protocol as registered. Test: scaled accuracy at
+lengths 40–256, 8 192 examples, final checkpoint.
+
+| model | runs, sorted | best (as published) | median | solved (≥ 0.9) | published best |
+|---|---|---|---|---|---|
+| dp1 | 0.627, 0.775, 0.824 | 0.824 | 0.775 | 0/3 | 0.982 |
+| dp2 | 0.719, 0.919, 0.938 | 0.938 | 0.919 | 2/3 | 0.896 |
+| dp3 | 0.824, 0.841, 0.886 | 0.886 | 0.841 | 0/3 | 0.932 |
+| dp4 | 0.742, 0.799, 0.848 | 0.848 | 0.799 | 0/3 | 0.982 |
+
+- Every run fits the training lengths exactly (in-distribution 1.000); all the gap is length generalisation, and it is
+  unstable within a run: validation scaled accuracy swings by up to 0.3 between evaluations 2 000 steps apart with the
+  training loss at 0.0000, so the final checkpoint is partly a draw.
+- **Not reproduced for dp1, dp3, dp4** (0.158, 0.046 and 0.134 below the published best of three); dp2 is above its
+  published number. No reproduction tolerance was registered for this table, so no verdict is applied; the rows are
+  not reported beside the published table until the gap is attributed.
+- **First modular-arithmetic run** (report only; the task is still running): dp1 seed 1, test scaled **0.117**,
+  in-distribution 1.000, 104.6 min. Published best for this row 0.915. dp1 seed 2 sits near 0.2 at step 70 000.
+- **Attribution, first look (no GPU).** Grazzi et al.'s published configuration files (their repository, read only)
+  use the same bf16 autocast over float32 weights as ours, so precision — my first suspect on 12 Dec — is now an
+  unlikely cause. Their data format matches ours (right padding; the answer read at one masked position after the
+  expression; per-example lengths uniform in 3–40; test 40–256). What differs is the model and optimisation of their
+  DeltaNet runs: 2 layers, d_model 128 with 4 heads, batch 256, learning rate 1e-3 with a 2 000-step (parity) or
+  10 000-step (modular arithmetic) warm-up and decay to 1e-3 of the peak, and their own block structure; ours follow
+  DeltaProduct's Appendix C.2 on fla's model class. Whether the published dp1 row came from that configuration or from
+  C.2 is not settled. Open until checked: whether our pipeline (fla's model class, its MLP and norms, our trainer)
+  generalises worse than theirs on the same configuration.
+
+### Chomsky parity — review of our setup, 13 December (reading and logs only, no GPU)
+Prompted by the parity gap. Every part of the pipeline was compared with Grazzi et al.'s code (read only) and with
+the DeltaProduct authors' own training script in their repository.
+- **Data: matches.** Length ranges, including modular arithmetic's odd lengths (3–39 training, 39–255 test, by their
+  size formula), per-example uniform lengths, answer read at one position after the expression, right padding; labels
+  already agreed on 30 000 of their samples. Scaled accuracy is their formula, (accuracy − chance)/(1 − chance), as in
+  their evaluation code.
+- **Optimisation: as the paper states** (AdamW 5e-4, batch 1024, weight decay 0.1, 10% warm-up, cosine to 1e-6,
+  clipping for modular arithmetic only, 20k / 100k steps).
+- **Precision: not the likely cause.** Grazzi et al. train under bf16 autocast and evaluate with the whole model cast to
+  bf16; ours is no less precise.
+- **The published DeltaNet row is the DeltaProduct authors' own run**, not copied: Grazzi et al.'s own DeltaNet [−1,1]
+  numbers are 1.000 / 0.971 / 0.260 (best of 3; medians 0.999 / 0.826 / 0.227), the DeltaProduct table's 0.982 / 0.915 /
+  0.281. So dp1 against 0.982 is a like-for-like comparison under Appendix C.2. (Corrects "not settled" in the entry above.)
+- **Not final-checkpoint luck.** The highest validation score at any checkpoint (every 2 000 steps) of any run: dp1 0.838, dp2
+  0.961, dp3 0.889, dp4 0.863; modular arithmetic dp1 0.157. dp1 and dp4 never came near their published 0.982.
+- **Running correctly.** 12/12 parity runs completed; loss finite; training lengths fit exactly; time per step equals
+  the smoke's (the logged "data" share of about a third is the host-to-GPU copy waiting for the GPU, not idle time).
+- **Differences found between our model and the authors' code** (ours, until shown harmless):
+  1. *Output gate.* Their training script builds DeltaProduct with `use_gate=False`; ours took fla's default
+     `use_gate=True` (a swish-gated output normalisation). The paper does not mention it for the Chomsky runs.
+  2. *Extra β bias.* Our fork adds a trainable per-factor β bias (zero at start, under weight decay) from the S₅ work;
+     upstream has none. Same forward at initialisation, different training.
+  3. *Library version.* Our fla fork is newer than theirs; kernels have changed since.
+- **My error:** the run commands I gave did not pass `--save_dir`, so no parity model was saved and nothing can be
+  re-evaluated (for example in float32) without retraining.
+- Not checked yet: whether Grazzi et al.'s own code reproduces their numbers on this laptop.
+
+### Chomsky parity with the authors' model — registered 13 December
+**Where things stand.** Modular arithmetic dp1 (variant as run): seed 1 0.117, seed 2 0.219 (in-distribution 0.999);
+seed 3 was lost at step 34 000 when the laptop restarted (13 Dec, about 07:20). The modular-arithmetic chain is not
+resumed: it would run on the model whose parity gap is unexplained.
+
+**Code change** (`work/exp_chomsky.py`): a model variant switch. `as_run` is what ran on 12–13 Dec (fla's default
+output gate, our fork's trainable β bias); `authors` builds the model as the DeltaProduct authors' own training script
+does (`use_gate=False`) and holds the β bias at 0, outside the optimiser, so the layer has upstream's parameters.
+`authors` is the default from now on, for every further Chomsky run whatever this check finds, because it is the
+closer match. Models are now saved by default (`checkpoints/chomsky/<variant>/`); `--reeval` scores saved models on the
+same test set under bf16 autocast and in float32. Evaluation no longer records gradients (memory only; scores
+unchanged). A results file refuses runs of another variant. Self-test: 10 checks, 8/8 broken versions caught, two new
+(`gate_kept`, `bias_trainable`); checked here against a stand-in for fla, to be confirmed on the laptop.
+
+**Runs.** Parity, dp1, seeds 1–3, variant `authors`, 20 000 steps, protocol otherwise unchanged (about 1 h), then
+`--reeval` of the three saved models (minutes).
+
+**Decision rule** (best of 3, test scaled accuracy, against the published 0.982 and our as-run dp1: best 0.824,
+median 0.775):
+- best ≥ 0.95 → **EXPLAINED**: the model differences account for the gap. Rerun parity dp1–dp4 and modular arithmetic
+  with `authors` under the registered budget rule; the as-run rows stay in the record, not beside the published table.
+- best < 0.95 and median ≥ 0.875 (0.1 above as run) → **PARTLY EXPLAINED**: keep `authors`; next, Grazzi et al.'s own
+  code on this laptop, then decide.
+- otherwise → **NOT EXPLAINED**: next, Grazzi et al.'s own code on this laptop (their DeltaNet parity setting) and our
+  trainer on the same setting, side by side, registered separately.
+- Report only: float32 against bf16 test scores of the saved models. If float32 is higher by 0.05 or more on the
+  median, evaluation precision matters and gets its own registration.
+
+**Prediction** (weakly held): NOT EXPLAINED. An output gate and a small trainable bias do not obviously change how a
+model extends to longer inputs. Fails if the best run reaches 0.95.
+
+### Chomsky parity with the authors' model — result, 13 December
+`results/chomsky_parity_authors.json`, `.log`, `_summary.txt`; models in `checkpoints/chomsky/authors/`.
+Parity dp1, variant `authors` (no output gate, β bias held at 0), 3 runs, 20 000 steps: test scaled **0.166, 0.763,
+0.831** — best 0.831, median 0.763, solved 0/3 (as run on 12 Dec: 0.627, 0.775, 0.824). All three fit the training
+lengths (0.999, 1.000, 1.000).
+- **Verdict: NOT EXPLAINED** (best < 0.95, median < 0.875). The output gate and the β bias were not the cause.
+  **Prediction held.** `authors` stays the default as the closer match.
+- Run 1 reached 0.62 on long inputs at step 2 000, fell to 0.01 by step 6 000 and ended at 0.17 while fitting the
+  training lengths exactly: the model can settle on a solution that does not extend to longer inputs at all.
+- **Re-evaluation** (`results/chomsky_reeval_authors.json`): bf16 reproduces every logged score exactly (0.166, 0.831,
+  0.763), so saving and reloading are sound. The float32 evaluation failed: fla's chunk kernel refuses float32 inputs
+  ("does not support float32"). My error — I had not checked the kernel. Fixed (`work/exp_chomsky.py`): evaluation can
+  swap the layer's recurrence for fla's fused recurrent kernel (float32 state, float32 inputs allowed), and `--reeval`
+  now scores three ways: bf16 chunk (as trained), bf16 recurrent, float32 recurrent, each also on the training lengths
+  as a check that the paths compute the same model. Self-test 11 checks, 9/9 broken versions caught (new:
+  `kernel_not_swapped`), checked against a stand-in for fla, to be confirmed on the laptop. The registered report-only
+  reading stands: a float32 median higher by 0.05 or more means evaluation precision matters.
+- Consequence for the record: training with fla's chunk kernel is bf16 by construction; the DeltaProduct authors had
+  the same constraint if they used it.
+- **Next, by the rule:** Grazzi et al.'s own code on this laptop beside our trainer on their DeltaNet parity setting,
+  in a separate virtual environment, registered before it runs.
+
+### Chomsky parity — re-evaluation in float32, result, 13 December
+`results/chomsky_reeval_authors.json` (self-test 11 checks, 9/9 on the laptop). The three saved `authors` dp1 models,
+same 8 192 test examples, three ways:
+
+| run | bf16 chunk (as trained) | bf16 recurrent | float32 recurrent | training lengths, all three |
+|---|---|---|---|---|
+| 1 | 0.166 | 0.166 | 0.165 | 0.999 |
+| 2 | 0.831 | 0.849 | 0.851 | 1.000 |
+| 3 | 0.763 | 0.769 | 0.770 | 1.000 |
+
+- Every path computes the same model (identical training-length scores).
+- **Evaluation precision is not the cause**: float32 raises the median by 0.007 (0.763 → 0.770), far below the
+  registered 0.05. The recurrent kernel adds at most 0.02 on one run.
+- Ruled out so far: data, scoring, optimisation settings, evaluation precision, the output gate, the β bias. What is left
+  is what training produces in our pipeline (fla's model class with our trainer), or the published setting itself.
+
+### Chomsky parity on Grazzi et al.'s repository setting (step A) — registered 13 December
+**Question.** Does our pipeline (fla's DeltaProduct model class with one factor, `authors` variant, and our trainer)
+learn parity that extends to long inputs when trained on the DeltaNet [−1,1] parity configuration that Grazzi et al.
+ship in their repository (`xlstm/experiments/parity_delta_net_2.yaml`), for which their paper reports a median of
+0.999 over 3 runs (Table 5)?
+
+**Setting `grazzi_repo`** (new in `work/exp_chomsky.py`, `--setting grazzi_repo`, parity only): 2 layers, d_model 128
+with 4 heads of 32, batch 256, learning rate 1e-3, linear warm-up over 2 000 steps then cosine to 1e-6, weight decay 0,
+no clipping, 20 000 steps, bf16 autocast over float32 weights. Same data, lengths and scoring as before. Differences
+that remain, stated: their training set is a fixed 5.12 million examples (each seen once in 20 000 × 256), ours is drawn
+online from the same distribution; their model is their copy of fla's DeltaNet, ours is fla's DeltaProduct with one
+factor — which is the point of the test. Note: their repository's configuration is not what their paper's appendix
+describes (batch 1024, weight decay 0.1, 100 000 steps, learning rate from a sweep); which one produced their table is
+not known. Self-test 12 checks, 10/10 broken versions caught (new: `setting_ignored`), checked against a stand-in
+for fla, to be confirmed on the laptop. Models saved to `checkpoints/chomsky/authors_grazzi_repo/`.
+
+**Runs.** dp1, seeds 1–3: `--task parity --models dp1 --variant authors --setting grazzi_repo` (about 10–15 min each).
+
+**Decision rule** (test scaled accuracy, median of 3):
+- median ≥ 0.95 → **PIPELINE SOUND**: our pipeline learns long-input parity on their setting; the gap is in the C.2
+  setting (DeltaProduct's appendix), and we decide which protocol our Chomsky table follows, registered separately.
+- median < 0.95 → **PIPELINE SUSPECT** → step B: Grazzi et al.'s own code on this laptop, in a separate environment.
+- Report only: best, sorted list, highest validation score at any checkpoint.
+
+**Prediction** (weakly held): PIPELINE SOUND. Fails if the median is below 0.95.
+
+**Time limit (amendment to the December plan, recorded before running):** attribution of the Chomsky gap stops on
+16 December whatever its state. MultiWOZ starts on 19 December as planned. If the gap is open then, Chomsky rows are
+reported as our own reruns under a stated protocol, never beside the published table.
+
+### Chomsky parity on Grazzi et al.'s repository setting (step A) — result, 13 December
+`results/chomsky_parity_grazzi_repo.json`, `.log`, `_summary.txt`; models in `checkpoints/chomsky/authors_grazzi_repo/`.
+dp1, `authors` variant, setting `grazzi_repo` (2 layers × 4 heads of 32, batch 256, lr 1e-3, weight decay 0, 20 000
+steps; 530 112 parameters), 3 runs: test scaled **0.899, 0.906, 0.966** — median 0.906, best 0.966, solved 2/3;
+training lengths 1.000 in all three; highest validation at any checkpoint 0.902 / 0.960 / 0.916. 7.6–17.2 min per run.
+- **Verdict: PIPELINE SUSPECT** (median 0.906 < 0.95). **Prediction failed.** By the rule, step B follows.
+- Report only: the setting matters a great deal. Against the C.2 setting with the same model (0.166, 0.763, 0.831),
+  the median rises by 0.143, no run collapses, and the validation curves climb and settle (0.82 → 0.90, 0.66 → 0.96,
+  0.60 → 0.90) instead of swinging by 0.3. Still about 0.09 below the median of 0.999 Grazzi et al. report.
+- What this cannot tell apart: (a) our pipeline learns worse than theirs on the same setting, or (b) their 0.999 came from
+  the configuration in their paper's appendix (batch 1024, weight decay 0.1, 100 000 steps, learning rate from a
+  sweep), not from this repository file. Step B separates them.
+
+### Chomsky parity: Grazzi et al.'s own code (step B) — registered 13 December
+**What runs.** `work/run_grazzi_reference.sh` (new): clones their repository at commit 68f8e5f to
+`~/ext/unlocking_state_tracking`, makes its own virtual environment `~/venvs/grazzi` (torch 2.6.0+cu126, their fla
+copy installed without compiling, transformers 4.46.3, mambapy, torchmetrics, dacite, omegaconf, wandb disabled), and
+runs their `experiments/main.py` on `parity_delta_net_2.yaml`, seeds 1–3, unchanged. Our `.venv` is not touched; none of
+their code enters this repository. A 400-step smoke first. Their run prints validation accuracy (8 192 examples at
+lengths 40–256, the same distribution as their test set) every 200 steps; the score is the last one, scaled
+(accuracy − 0.5)/0.5. The summary parser was checked on made-up logs, including one with no accuracy (not counted).
+Differences from our step A, stated: their validation set rather than a separate test set; their final model, as ours.
+
+**Decision rule** (median of their 3 runs against our step-A median, 0.906):
+- theirs higher by 0.05 or more → **PIPELINES DIFFER**: something in our pipeline costs accuracy; compare their DeltaNet
+  layer and model with fla's DeltaProduct at one factor, part by part, registered separately.
+- within 0.05 either way, or ours higher → **PIPELINES AGREE**: our pipeline is cleared on this setting; their table's
+  0.999 came from another configuration or more steps. Then decide which protocol our Chomsky table uses, registered
+  separately, before any further Chomsky run.
+- Report only: their best, sorted list, highest validation at any point.
+
+**Prediction** (weakly held): PIPELINES AGREE. Fails if their median exceeds 0.956.
+
+**If their code does not install or run** under torch 2.6 (their fla copy is from 2024): one retry with their own era's
+packages (torch 2.2, as in their environment file); if that also fails, step B is recorded as not run and the time limit
+(16 December) decides.
+
+### Step B — amendment, 13 December (before any training run)
+Setup succeeded (separate environment; torch 2.6.0+cu126, Triton 3.2.0, their fla copy loads from their clone; our
+`.venv` unchanged — its newest change is 28 Nov). The smoke stopped at import: their xLSTM package, imported by their
+`main.py` even for a DeltaNet run, calls `torch.utils.cpp_extension.include_paths(cuda=True)`, an argument PyTorch 2.6
+renamed to `device_type`. **Amendment:** instead of the registered fallback (their era's torch 2.2), their `main.py` is
+started through `work/grazzi_launch.py`, which maps the old argument to the new one (and, without a CUDA toolkit, to
+the CPU include paths, since the value only prepares compiling sLSTM kernels a DeltaNet run never uses). Their files
+are not edited. Reason: it keeps their run on the same torch and Triton as ours, so kernel versions are not a second
+difference between the pipelines. Self-test 3 checks, and a broken version (shim not installed) fails. The torch 2.2
+fallback remains if a later incompatibility cannot be shimmed this narrowly; any further shim is recorded the same
+way before training.
+*Second stop, same day:* their fla copy refuses to build the short convolution without the `causal-conv1d` CUDA
+package. Remedy: install `causal-conv1d==1.7.0` into their environment — the version already in our `.venv`, built for
+the same torch, CUDA and Python — so both pipelines use the same convolution kernel. A dependency, not a code change;
+added to the setup step of `work/run_grazzi_reference.sh`.
+
+### Chomsky parity: Grazzi et al.'s own code (step B) — result, 13 December
+`results/grazzi_ref_parity_seed{1,2,3}.log`, `results/grazzi_ref_run.log`; `bash work/run_grazzi_reference.sh summary`.
+Their code (commit 68f8e5f, their fla copy, `causal-conv1d` 1.7.0, torch 2.6.0, Triton 3.2.0, launched through
+`work/grazzi_launch.py`), their `parity_delta_net_2.yaml`, seeds 1–3, about 51 min each. Final validation (8 192
+examples at lengths 40–256), scaled: **0.788, 0.984, 0.985** — median 0.984, best 0.985; highest at any of the 100
+validations 0.792 / 0.997 / 0.990. Seeds 2 and 3 settle near 0.99 by a quarter of training; seed 1 plateaus at about 0.89
+raw accuracy.
+- **Verdict: PIPELINES DIFFER** (their median 0.984 against our 0.906 on the same setting: +0.078, above the 0.05
+  margin). **Prediction failed.**
+- Their code reproduces their reported median (0.999) to within 0.015 on this laptop, with the same torch and Triton as
+  ours. So the published setting is reproducible here; the remaining gap is in our pipeline (fla's DeltaProduct model
+  class with one factor and our trainer), not in the hardware or library versions.
+- Caution: 3 runs against 3, and the lists overlap (ours 0.899 / 0.906 / 0.966; theirs 0.788 / 0.984 / 0.985); the
+  verdict is the registered rule's, not a significance test. Their score is on their validation split, ours on a test set
+  drawn from the same distribution.
+- Differences between the pipelines found by reading (not yet tested): their model is fla's 2024 DeltaNet (L2
+  normalisation outside the kernel, the 2024 chunk kernel, `fused_recurrent` below 64 tokens); ours is fla's current
+  DeltaProduct with one factor. Their training sequences are padded to 256 tokens (four kernel chunks), ours to the
+  longest in the batch (≤ 40, one chunk). Their loss is over the full vocabulary, ours over the answer classes. Their
+  training set is a fixed 5.12 million examples. Weight initialisation is the same (normal 0.02 for linear and
+  convolution weights in both libraries).
+- Next, to be registered before it runs: a swap test inside the time limit (16 Dec) — their DeltaNet model inside our
+  trainer, which says whether the difference is in the model and library or in the trainer and data.
+
+### Swap test C — registered 14 December
+**Question.** Where does our pipeline lose long-input parity accuracy against Grazzi et al.'s (step B: 0.906 against
+0.984 on the same setting)? Both runs below use **our trainer and data**, their repository setting (`grazzi_repo`),
+and every batch right-padded to 256 tokens as their runs are (`--pad_to 256`; their model switches to its recurrent
+kernel below 64 tokens, so without the padding C1 would also change their kernel).
+- **C1:** their DeltaNet (their fla copy, configured exactly as their `main.py` does), in their environment —
+  `--backend grazzi_deltanet`. Built here against their source: 2 layers, 4 heads, sigmoid scale 2.0, no output gate,
+  short convolutions, **530 112 parameters — the same count as our model**.
+- **C2:** our DeltaProduct with one factor (`authors`), our environment, padded to 256.
+`work/run_swap_c.sh` runs the full self-test in the project environment first (13 checks, 11/11 broken versions
+caught; new `pad_ignored`), then C1 only for the file that passed it (checksum passed in an environment variable),
+then C2. 3 runs each, about 4 h in all.
+
+**Decision rule** (median of 3, test scaled accuracy; bar 0.95):
+- C1 ≥ 0.95 and C2 < 0.95 → **MODEL OR LIBRARY**: their DeltaNet learns it in our trainer, ours does not; next, compare
+  the two layers part by part (kernel version, where keys are normalised, projections), registered separately.
+- C1 ≥ 0.95 and C2 ≥ 0.95 → **PADDING**: training on 256-token batches is what matters (it can only act through
+  numerics, since tokens after the answer cannot affect it); adopt `--pad_to 256` and rerun.
+- C1 < 0.95 → **TRAINER OR DATA**: the loss over all outputs, their fixed training set, or something else in our
+  trainer; next swap registered separately. C2 then report only.
+**Prediction** (weakly held): MODEL OR LIBRARY. Fails under either other verdict.
+Within the time limit (16 Dec).
+
+### Swap test C — partial result, 14 December (C1 to rerun)
+`results/chomsky_swap_c.log`, `chomsky_swap_c1.log`, `chomsky_swap_c2.{json,log}`.
+- **C1 did not run — my error.** `main` passed every option to the training call except `--backend`, so the run tried
+  to build our model inside their environment and stopped at import. The self-test did not check that wiring. Fixed:
+  all options now reach the training call through one function, checked by the self-test (14 checks, 12/12 broken
+  versions caught; new `backend_dropped`). `work/run_swap_c.sh c1` reruns C1 alone. The registered rule is unchanged.
+- **C2 (our model, our trainer, batches padded to 256 tokens):** **0.810, 0.887, 0.888** — median 0.887, best 0.888,
+  solved 0/3; training lengths 1.000; highest validation 0.889 / 0.891 / 0.860; run 3 dipped to 0.40 mid-training and
+  recovered to 0.82. Against step A without padding (median 0.906), padding does not help our model, so the
+  **PADDING** verdict is excluded. The decision now rests on C1: ≥ 0.95 → MODEL OR LIBRARY, otherwise TRAINER OR DATA.
+
+### Swap test C — amendment, 14 December (before the C1 rerun trains)
+The C1 rerun (`results/chomsky_swap_c1.log`) built their model correctly in their environment and stopped at the first
+backward pass: their fused MLP has a hand-written backward that multiplies in the forward pass's dtype, which works only
+when the backward pass also runs inside bf16 autocast — as their `main.py` does (backward inside the autocast block);
+our trainer leaves autocast first. **Amendment:** new option `--backward_in_autocast` (as their trainer). Because C1
+now differs from our runs in two things (their model, and the backward placement), a matching control runs with it:
+- **C1:** their DeltaNet, our trainer, padded to 256, backward in autocast (`results/chomsky_swap_c1b.*`).
+- **C2b:** our DeltaProduct-1, our trainer, padded to 256, backward in autocast (`results/chomsky_swap_c2b.*`).
+`bash work/run_swap_c.sh c1b` runs both after the full self-test (14 checks, 12/12; the wiring check now includes the
+new option). About 2.5 h.
+
+**Decision rule, amended** (medians of 3, bar 0.95):
+- C1 ≥ 0.95 and C2b < 0.95 → **MODEL OR LIBRARY**.
+- C1 ≥ 0.95 and C2b ≥ 0.95 → **BACKWARD PLACEMENT**: running the backward pass inside autocast is what matters
+  (through fla's hand-written backward functions); adopt it and rerun.
+- C1 < 0.95 → **TRAINER OR DATA** (other than padding and backward placement); C2b report only.
+C2 (no autocast in backward, 0.887) stays as recorded. **Prediction** unchanged in spirit: MODEL OR LIBRARY (weakly).
+
+### Swap test C — result, 14 December
+`results/chomsky_swap_c1b.{json,log}`, `chomsky_swap_c2b.{json,log}`, `chomsky_swap_c1b_run.log`. Our trainer and data,
+their repository setting, batches padded to 256, backward pass inside autocast (self-test 14 checks, 12/12):
+
+| run | model | test scaled, 3 runs | median | best | solved |
+|---|---|---|---|---|---|
+| C1 | their DeltaNet (their fla, their environment) | 0.839, 0.870, 0.905 | 0.870 | 0.905 | 1/3 |
+| C2b | our DeltaProduct-1 (our fla) | 0.896, 0.924, 0.971 | 0.924 | 0.971 | 2/3 |
+| step B | their DeltaNet in **their** trainer | 0.788, 0.984, 0.985 | 0.984 | 0.985 | 2/3 |
+
+Both models have 530 112 parameters; training lengths 1.000 in every run.
+- **Verdict: TRAINER OR DATA** (C1 median 0.870 < 0.95). **Prediction failed** (it said MODEL OR LIBRARY).
+- Their model does no better than ours inside our trainer (0.870 against 0.924). **Our model and library are cleared**:
+  the gap lies in how our trainer and data differ from theirs, and it acts on both models alike. Consequence for the
+  project: comparisons between models trained in our trainer (dp1–dp4, the gate) are not biased by it; only the match
+  to published numbers is.
+- Report only: backward placement — C2b (inside autocast, 0.924) against C2 (outside, 0.887): within run-to-run noise.
+- Differences between the trainers still untested: (1) their answer slot is a PAD token, ours a dedicated QUERY token;
+  (2) their loss and argmax run over every output, ours over the answer classes; (3) their training set is a fixed
+  5.12 million examples in loader order, ours drawn online; (4) their generator code itself (labels already agree).
+
+### Answer conventions (test D) — registered 14 December
+**Change** (`work/exp_chomsky.py`, `--answer grazzi`, parity only): Grazzi et al.'s conventions — the answer slot is a
+PAD token, the target is a symbol token (class + 2), and the loss and argmax run over every output. Self-test 15
+checks, 13/13 broken versions caught (new `convention_ignored`). Otherwise as C1 / C2b.
+- **D1:** their DeltaNet, their environment. **D2:** our DeltaProduct-1, our environment. `bash work/run_swap_c.sh d`,
+  about 2.5 h.
+**Decision rule** (medians of 3, bar 0.95):
+- D1 ≥ 0.95 → **CONVENTIONS**: these conventions account for the gap. If D2 ≥ 0.95 as well, adopt them for every
+  Chomsky parity run, registered before the rerun.
+- D1 < 0.95 → **NOT FOUND**: what remains is their fixed training set and its order, or their generator. The time
+  limit (16 Dec) is then reached: the gap is recorded as located in the trainer or data and not explained, and the
+  protocol for our Chomsky table is decided on 16 Dec.
+**Prediction** (weakly held): NOT FOUND. Fails if D1's median reaches 0.95.
+
+### Answer conventions (test D) — result, 14 December
+`results/chomsky_swap_d1.{json,log}`, `chomsky_swap_d2.{json,log}`, `chomsky_swap_d_run.log` (self-test 15 checks,
+13/13). Their repository setting, padded to 256, backward in autocast, `--answer grazzi`:
+
+| run | model | test scaled, 3 runs | median | best | solved |
+|---|---|---|---|---|---|
+| D1 | their DeltaNet | 0.815, 0.895, 0.983 | 0.895 | 0.983 | 1/3 |
+| D2 | our DeltaProduct-1 | 0.927, 0.989, 0.997 | **0.989** | **0.997** | **3/3** |
+
+- **Verdict: NOT FOUND** (D1 median 0.895 < 0.95). **Prediction held.** By the rule, the time limit applies.
+- Report only, and the most useful number of the week: **our model under these conventions reaches 0.927 / 0.989 /
+  0.997** — at the published DeltaNet best (0.982) and Grazzi et al.'s median (0.999), with all three runs solved.
+- **How much 3 runs can carry** (stated before anything is built on it): D2 against C2b (same everything but the
+  conventions, 0.896 / 0.924 / 0.971): exact rank test, one-sided p 0.10. Their trainer against ours on this setting,
+  runs at 0.98 or above: 2/3 against 3/18 (D2's two, D1's one), Fisher one-sided p 0.13. So neither "the conventions
+  fix our model" nor "their trainer beats ours" is established at n = 3; their model did not gain from the conventions
+  (0.870 → 0.895). What is established: on Grazzi et al.'s setting our pipeline, with any of the variants tried, gives
+  medians between 0.87 and 0.99 and can reach the published numbers; on the C2 setting it does not (dp1 best 0.831).
+- **Time limit reached (16 Dec):** the attribution stops here. The remaining untested difference is their fixed training
+  set and its order. Next: the protocol for our Chomsky table, registered before any further Chomsky run.
+
+### Chomsky protocol v2 — registered 14 December (chosen by Utkarsh)
+**Decision.** After the attribution tests, our Chomsky table uses the setup with which our pipeline reaches the published
+level on this laptop: Grazzi et al.'s repository setting (`--setting grazzi_repo`: 2 layers, 4 heads of 32, batch 256,
+lr 1e-3, 2 000 warm-up steps, cosine to 1e-6, weight decay 0, 20 000 steps), their answer conventions (`--answer
+grazzi`), batches padded to 256 tokens (`--pad_to 256`), backward pass inside autocast (`--backward_in_autocast`), our
+DeltaProduct (`--variant authors`). **5 runs per row**, because 3 proved too noisy this week.
+- **Fresh runs only: seeds 11–15.** Test D's three runs are excluded from the table: their result chose this protocol,
+  so counting them would flatter it.
+- **Reported per row:** best of 5, best of the first 3 (for comparison with published best-of-3), median, k/5 solved
+  (≥ 0.9) and the sorted list. Published numbers are shown for reference with the setting difference stated (the
+  DeltaProduct table used its Appendix C.2; Grazzi et al.'s DeltaNet median 0.999). Our rows are labelled "our reruns,
+  protocol v2", never as a reproduction of the DeltaProduct table.
+- **Parity, dp1–dp4**, 20 runs. Smoke first under the protocol (`--smoke` now applies the setting, padding, conventions
+  and backward placement, and times evaluation after a warm-up, fixing the 12 Dec estimate defect). If the smoke projects
+  more than 14 h, the run is split over two nights in model order (resumable output).
+- **Modular arithmetic and the bracket task** need the protocol extended (their repository configuration for modular
+  arithmetic; answer conventions for 5 classes; the bracket-task memory amendment). Registered separately before any run.
+- **Prediction** (weakly held): dp1 median ≥ 0.95; dp2–dp4 medians ≥ 0.90. Fails if dp1's median is below 0.95.
+- Code: `work/exp_chomsky.py` (self-test 15 checks, 13/13 broken versions caught).
+
+### Chomsky protocol v2 — smoke, 14 December
+`results/chomsky_smoke_v2.{json,log}` (self-test 15 checks, 13/13 on the laptop). Parity, protocol v2, batch 256 × 256
+tokens: dp1 530 112 parameters, 68.6 ms/step, peak 1.30 GB; dp2 599 744, 102.8 ms, 1.60 GB; dp3 669 376, 133.3 ms,
+2.09 GB; dp4 739 008, 161.6 ms, 2.65 GB — all well inside 6 GB. Projected hours per run (evaluation now timed after a
+warm-up): 0.38 / 0.57 / 0.74 / 0.90, matching test D's measured dp1 runs (21–23 min). 5 runs of four models ≈ 13.0 h,
+under the registered 14 h, so the parity table runs as one job.
+
+### Chomsky protocol v2 — parity result, 15 December
+`results/chomsky_parity_v2.{json,log}`; models in `checkpoints/chomsky/authors_grazzi_repo_pad256_bwdamp_answergrazzi/`.
+20 runs, seeds 11–15, about 13 h, all fit the training lengths (≥ 0.999). Test scaled accuracy, lengths 40–256:
+
+| model | 5 runs, sorted | best of 5 | best of first 3 | median | solved | published best of 3 (C.2) |
+|---|---|---|---|---|---|---|
+| dp1 | 0.866, 0.921, 0.928, 0.936, 0.941 | 0.941 | 0.941 | 0.928 | 4/5 | 0.982 |
+| dp2 | 0.551, 0.610, 0.680, 0.875, 0.906 | 0.906 | 0.875 | 0.680 | 1/5 | 0.896 |
+| dp3 | 0.503, 0.547, 0.791, 0.983, 0.997 | 0.997 | 0.983 | 0.791 | 2/5 | 0.932 |
+| dp4 | 0.127, 0.696, 0.796, 0.865, 0.981 | 0.981 | 0.981 | 0.796 | 1/5 | 0.982 |
+
+- **Prediction failed** on both counts: dp1 median 0.928 (< 0.95); dp2–dp4 medians 0.680 / 0.791 / 0.796 (< 0.90).
+- **Best of 3, the published statistic:** dp2 0.875 (published 0.896), dp3 0.983 (0.932), dp4 0.981 (0.982) — at the
+  published level; dp1 0.941 below its 0.982. Different setting from the published table (stated in protocol v2).
+- **The medians tell a different story from the best runs.** Length generalisation on parity is fragile: 8 of 20 runs
+  solve it; with two or more factors most runs do not, and one dp4 run collapses to 0.127 while fitting training lengths
+  (0.999). A best-of-3 table hides this.
+- **Test D was lucky, as feared:** with fresh seeds, dp1 under the same protocol gives median 0.928, not 0.989. Excluding
+  test D's runs from the table was right.
+- **Hypothesis, not a finding:** the factor count parity needs is 1 (one reflection), and dp1 is the most reliable (4/5
+  solved) while dp2–dp4 together solve 4/15 (Fisher one-sided p 0.058). If unneeded factors hurt length generalisation,
+  a gate that picks one factor here would help accuracy as well as cost. Worth a registered test with more runs, after
+  MultiWOZ; not claimed.
+- Cosmetic: the log prints the last two summary lines twice.
+
+### Chomsky protocol v2 — modular arithmetic, registered 15 December
+**Setting `grazzi_repo_mod`** (new; Grazzi et al.'s `mod_arithmetic_delta_net_2.yaml`): 2 layers, 4 heads of 32, batch
+256, learning rate 1e-3 with 10 000 warm-up steps of 100 000 and cosine to 1e-6, weight decay 0.1, **no gradient
+clipping** (our C.2 setting clips at 1.0). With `--answer grazzi` the answer slot after "=" is a PAD token and the target
+is the number token itself; padded to 256; backward in autocast; `authors` variant. Self-test 16 checks, 14/14 broken
+versions caught (new `clip_kept`; the setting check now covers both settings).
+- **Runs:** dp1, dp2, dp4 × 5 fresh seeds (11–15). dp3 is dropped, as the 12 Dec budget rule already decided for
+  modular arithmetic. Projected about 47 h (1.9 / 2.9 / 4.5 h per run at the parity smoke's speed), to end before
+  MultiWOZ starts on 19 Dec. Smoke first; if it projects more than 55 h, seeds 14–15 move to January.
+- **Reported** as for parity: best of 5, best of the first 3, median, k/5 solved (≥ 0.9), sorted list; published
+  references shown with the setting difference: DeltaProduct table (C.2) DeltaNet 0.915, DP₂ 0.887, DP₄ 0.893; Grazzi
+  et al.'s DeltaNet [−1,1] best 0.971, median 0.826. Our C.2 runs for the record: dp1 0.117, 0.219.
+- **Prediction** (weakly held): dp1's best of the first 3 within 0.10 of 0.915 (≥ 0.815); every model's median at least
+  0.10 below its best of 5 (fragile, as parity was). Fails if dp1's best of 3 is below 0.815, or if any median is within
+  0.10 of its best.
+- **The bracket task** stays for January (memory amendment for dp4 still needed).
+
+### Chomsky protocol v2 — modular arithmetic, smoke, 15 December
+`results/chomsky_smoke_v2_mod.{json,log}`; self-test on the laptop 16 checks, 14/14 broken versions caught. Modular
+arithmetic, protocol v2, batch 256 × 256 tokens: dp1 531 904 parameters, 70.1 ms/step, peak 1.30 GB; dp2 601 536,
+103.5 ms, 1.60 GB; dp4 740 800, 164.4 ms, 2.65 GB — the same speed and memory as parity. Projected hours per run of
+100 000 steps: 1.95 / 2.88 / 4.58; 3 runs 28.2 h, so 5 runs ≈ 47.0 h, under the registered 55 h. **Rule applied:**
+all five seeds run now as one job (nothing moves to January). Launched 15 Dec afternoon; expected end about 17 Dec
+afternoon.
+
+### Modular arithmetic under protocol v2 — partial result and stop, 16 December
+`results/chomsky_mod_arith_v2.{json,log}`. dp1 5/5 and dp2 3/5 done by 08:55 (each fits the training lengths, 0.999–1.000).
+dp1: 0.347, 0.382, 0.413, 0.426, 0.485 (median 0.413); dp2 so far 0.591, 0.813, 0.906.
+- **Prediction failed** (final for dp1): best of the first 3 is 0.485 (< 0.815), and the median is within 0.10 of the
+  best. The highest validation point of any dp1 run is 0.77 and most peak at 0.40–0.52, so checkpoint choice does not
+  explain it.
+- Grazzi et al. report a median of 0.826 for DeltaNet [−1,1] on this setting, and our two C.2 dp1 runs were also low
+  (0.117, 0.219). Attribution before mechanism: suspect our pipeline first.
+- **Decision (Utkarsh, 16 Dec 09:51):** let dp2 finish (seeds 14, 15; about 14:00), then stop the job before dp4 and
+  run test E below. The job resumes later from its results file (finished runs are skipped).
+
+### Modular-arithmetic attribution (test E) — registered 16 December
+**Found while preparing it (reading their code at commit 68f8e5f; no GPU):**
+- Their data are generated online, one seeded example per index; 102.4M training examples, more than the 25.6M a run
+  uses, so nothing repeats, as in our stream. Their lengths equal ours exactly (total length odd, 3–39 in training and
+  39–255 at test, uniform over the number of operands). Our labels already agree with their generator (`grazzi_check`).
+- **Our error:** their dataset shifts targets by one (`shift = 1`), so the answer is predicted **at the token before
+  their PAD slot** — at '=' for modular arithmetic, at the last bit for parity. Our `--answer grazzi` reads at the PAD
+  slot, one token later. Test D and protocol v2 therefore used "their conventions" with one extra input token. New
+  `--answer at_last` reads where they do; `grazzi` is left unchanged so that the recorded runs keep their meaning.
+  Self-test 17 checks, 15/15 broken versions caught (new `slot_kept`).
+- Also fixed: `--reeval` ignored a saved model's answer convention and padding. No protocol v2 model had been
+  re-evaluated, so no recorded number changes.
+
+**Runs** (one GPU job, after dp2; dp4 waits):
+- **E1, their code**, `mod_arithmetic_delta_net_2.yaml` unchanged, seeds 1–3, via `work/run_grazzi_reference.sh run mod`.
+  Score: the final validation (lengths 40–256), scaled with chance 1/5.
+- **E2, our pipeline**, dp1, protocol v2 with `--answer at_last`, seeds 11–13 (the same seeds as v2, so the same examples
+  apart from the dropped slot); about 5.4 h.
+- Smokes first. **Budget:** if E1's smoke projects more than 4 h per run, E1 runs seeds 1–2 only, and DIFFER below needs
+  both runs above 0.485 (chance 1/21 = 0.048 if exchangeable with ours).
+
+**Decision rule** (reference: our 5 protocol v2 dp1 runs, best 0.485, median 0.413):
+- E1: **DIFFER** if all 3 of their runs exceed 0.485 (chance 1/56 = 0.018 if their runs and ours were exchangeable);
+  **SAME** if their median is at most 0.55; otherwise **UNCLEAR**.
+- E2: **OFFSET MATTERS** if all 3 runs exceed 0.485 (1/56); **NOT THE OFFSET** if the median is at most 0.55; otherwise
+  **UNCLEAR**.
+- E1 SAME → our pipeline matches their code on this laptop; dp4 resumes as registered.
+- E1 DIFFER and E2 OFFSET MATTERS → amend protocol v2 to read at the last symbol (dated amendment); the modular
+  arithmetic and parity tables are rerun under it in January; dp4 under the old reading is not run.
+- E1 DIFFER and E2 not OFFSET MATTERS → dp4 waits; a swap test on modular arithmetic (their model in our trainer, as
+  C1b) is registered next.
+- E1 UNCLEAR → dp4 resumes; two more E1 runs in January.
+
+**Prediction:** E1 DIFFER (their median ≥ 0.70), because they report 0.826 on this configuration. E2 NOT THE OFFSET
+(weakly held): one extra token at the end should not decide generalisation over 40–256 tokens. Fails if E1 is SAME or
+UNCLEAR, or if E2 is OFFSET MATTERS.
+
+### Test E — dp2 complete, smokes, budget rule applied, 16 December
+- **Modular arithmetic v2, dp2 complete** (the job stopped by the watcher at 14:05 after dp2 seed 15, as decided; dp4
+  not started): dp2 0.402, 0.591, 0.592, 0.813, 0.906 — median 0.592, solved 1/5, best of first 3 0.906 (published
+  DP2 0.887). dp1 as recorded: median 0.413, 0/5. Every run fit the training lengths (0.999–1.000).
+- Self-test on the laptop: 17 checks, 15/15 broken versions caught.
+- E2 smoke (dp1, `--answer at_last`): 69.7 ms/step, peak 1.30 GB, 1.94 h per run; 3 runs 5.8 h.
+- E1 smoke (their code, 1000 steps, validation every 200): 183 s, so at most 5.08 h per run (start-up counted in).
+  **Budget rule applied:** above 4 h per run, so E1 runs seeds 1–2 only, and DIFFER needs both runs above 0.485
+  (chance 1/21 = 0.048 if exchangeable with our five).
+- Launched 16 Dec afternoon as one job: E1 (seeds 1, 2), then E2 (seeds 11–13). About 16 h.
+
+### Test E — result, 17 December
+`results/grazzi_ref_mod_seed{1,2}.log`, `results/chomsky_mod_arith_atlast.{json,log}`, `results/test_e_run.log`.
+| arm | runs (scaled, lengths 40–256) | median |
+|---|---|---|
+| E1 their code, `mod_arithmetic_delta_net_2.yaml`, seeds 1–2 (final validation) | 0.400, 0.448 (highest during training 0.479, 0.539) | 0.424 |
+| E2 our dp1, `--answer at_last`, seeds 11–13 | 0.426, 0.463, 0.464 (in-distribution 0.997–0.999) | 0.463 |
+| reference: our dp1, protocol v2 (`--answer grazzi`), seeds 11–15 | 0.347, 0.382, 0.413, 0.426, 0.485 | 0.413 |
+- **E1: SAME** (median 0.424 ≤ 0.55; neither run above 0.485). Their own code on this laptop scores where ours does.
+  **E2: NOT THE OFFSET** (median 0.463 ≤ 0.55; no run above 0.485). Reading at '=' changes nothing measurable.
+- **Predictions:** E1 DIFFER — **failed**. E2 NOT THE OFFSET — held.
+- **Action, by the rule:** our pipeline is cleared for modular arithmetic; protocol v2 is not amended (so H2's parity
+  arm may reuse seeds 11–15); **dp4 resumes as registered** (17 Dec morning, about 21 h).
+- **What the gap to the published 0.826 is not:** our pipeline, our model, or the answer reading. Grazzi et al.'s
+  repository configuration (batch 256, lr 1e-3) does not reach their published median on this laptop. The paper's
+  appendix setting (batch 1024, weight decay 0.1, a learning-rate sweep) differs from the repository's, and
+  hardware or library versions may also differ; not investigated further (the attribution budget is spent). The table
+  is reported as "our reruns, protocol v2", beside their repository code's two runs, with this stated.
+
+### dp4 resumed; Grazzi et al.'s paper setting found; H2 code ready — 17 December
+- **dp4 resumed** 17 Dec about 09:55 (finished dp1 and dp2 runs skipped), after Utkarsh questioned it; kept by the
+  registered rule (SAME → dp4 resumes) and because dp4 is the above-demand arm of a natural H2 comparison on this task
+  (addition mod 5 is a rotation, demand about 2): dp1 below, dp2 at, dp4 two above.
+- **Why their repository config scores ~0.42.** Grazzi et al.'s published modular-arithmetic numbers (Appendix E.1.1)
+  come from 3 layers, batch 1024, gradient clipping 1.0, weight decay 0.1, 10% warm-up with cosine to 1e-6, 100k
+  steps, and a learning-rate grid {1e-2, 1e-3, 5e-4, 1e-4} with the best rate chosen by the median of 3 runs (Table 5:
+  DeltaNet [−1,1] 0.826 ± 0.146, median ± MAD). Their repository's `mod_arithmetic_delta_net_2.yaml`, which test E ran,
+  differs in four ways: 2 layers, batch 256, no clipping, one rate (1e-3). Not tested; a faithful test is 12 runs at
+  batch 1024 (an estimated 70–100 GPU hours, not measured); a first cut is their code at the paper setting with rates
+  1e-3 and 5e-4, one run each. Utkarsh to choose after dp4; nothing registered yet.
+- **H2 code** (`work/exp_chomsky.py`): setting `grazzi_parity_cfg` (the parity configuration, for even pairs and cycle
+  navigation only, labelled); the answer convention extended to even pairs (its symbol tokens, as in Grazzi et al.'s
+  even_pairs.py) and cycle navigation (five position tokens after the vocabulary, as in their cycle_navigation.py,
+  where the answer tokens are separate from the moves); option checks moved into `arg_error`; dp5 allowed. Self-test
+  here: **19 checks, 17/17 broken versions caught** (new: `cycle_on_symbols`, `guard_open`). Behaviour for parity and
+  modular arithmetic is unchanged.
+
+### S1, per-layer order on modular arithmetic — result, 20 December
+`results/chomsky_mod_arith_shapes.{json,log}`; analysis `work/analyse_s1.py` (reads this file and
+`results/chomsky_mod_arith_v2.json`). Every run fit the training lengths (in-distribution 0.998–1.000): valid.
+| shape | runs | test scaled, sorted | median | sd | solved | ms/step (runs) |
+|---|---|---|---|---|---|---|
+| [1,1] dp1 | 5 | 0.347 0.382 0.413 0.426 0.485 | 0.413 | 0.05 | 0/5 | 65 |
+| **[2,1]** | 10 | 0.325 0.333 0.421 0.449 0.508 0.609 0.629 0.769 0.853 0.892 | **0.559** | 0.21 | 0/10 | 81 |
+| **[1,2]** | 10 | 0.333 0.343 0.363 0.389 0.493 0.516 0.635 0.638 0.770 0.795 | **0.505** | 0.17 | 0/10 | 80–86 |
+| [2,2] dp2 | 5 | 0.402 0.591 0.592 0.813 0.906 | 0.592 | 0.20 | 1/5 | 97 |
+| [4,4] dp4 | 5 | 0.346 0.456 0.466 0.505 0.529 | 0.466 | 0.07 | 0/5 | 157 |
+**Registered verdicts.**
+- Placement: [2,1] against [1,2], one-sided Mann–Whitney p = 0.40; [1,2]'s median (0.505) is below [2,1]'s (0.559), so
+  not NOT FIRST LAYER either → **UNCLEAR**.
+- [2,1] NOT SHOWN LOWER: its median is 0.034 below dp2's (within 0.05), but it does not exceed dp1 at p < 0.05
+  (one-sided Mann–Whitney p = 0.082) → **not established** (the rule needs both).
+- **Prediction failed** (FIRST LAYER and NOT SHOWN LOWER were predicted; neither is shown).
+- Consequence, as decided 17 Dec: the gate on modular arithmetic is **not registered** (its condition was FIRST LAYER).
+**Why it could not decide (exploratory, after the fact).** Shapes with a two-factor layer vary by about 0.2 from run
+to run (sd 0.17–0.21); the 95% bootstrap interval for the [2,1] − [1,2] median difference is −0.20 to +0.32. Outcome
+does not follow the seed's data stream (Spearman across seeds, [2,1] against [1,2]: −0.26), so the spread is training
+randomness and pairing by seed does not help (paired Wilcoxon p = 0.43). Detecting a Boxes-sized difference (about
+0.07) at this spread needs on the order of 100–250 runs a shape. **Modular arithmetic in this setting cannot test
+placement**; H1 stays open, for tasks with smaller run-to-run spread (group tasks, January).
+**Observations for H2 (exploratory, not tests).**
+- Median against factors per step (summed over layers): 2 → 0.413, 3 → 0.505 / 0.559, 4 → 0.592, 8 → 0.466. Rising to
+  the demand of about two in a layer, falling well above it: the shape H2 predicts.
+- Late-training loss of length generalisation (peak validation − mean of the last four evaluations, median per
+  shape): dp1 0.03, [1,2] 0.03, [2,1] 0.07, dp2 0.16, dp4 0.16. dp2's runs peaked at a median 0.81 (46 000 steps)
+  and ended at 0.59; dp4 peaked earlier (24 000) and lower (0.65). The final checkpoint is often far from the best one.
+- Training cost, measured in these runs on one GPU: [2,1] 81 ms/step against dp2's 97 (17% less). Not an inference
+  speed claim.
+
+### YAIB installed; demo passes — 23 December
+- Laptop: YAIB (GitHub, `~/ext/YAIB`, its own Python 3.12 environment, torch 2.6.0 cu118) installed; the README's demo
+  command (XGBoost, mortality, MIMIC-III demo, 5 × 5 cross-validation) finished in 56 s with the GPU visible. The demo
+  has about 100 stays, 19–20 per test fold: its scores (AUC 0.59) test the install, not a model.
+- Checked in Claude's workspace (CPU, demo data, commit af9a5b3): their GRU with the paper's chosen mortality settings.
+  Two traps: (1) without `--tune` and without explicit values, YAIB draws hyperparameters **at random** from its ranges;
+  the values must be bound directly (`GRUNet.hidden_dim=77 GRUNet.layer_dim=2 Adam.lr=1.43e-4`), and the saved
+  `train_config.gin` confirms they were used. (2) Fewer repetitions must be set with
+  `execute_repeated_cv.cv_repetitions_to_train`, which keeps the 5 × 5 splits; `cv_repetitions=1` crashes.
+- The current repository is not the paper's: epochs 50 (paper 1000; bound explicitly), learning-rate range 1e-6–1e-4
+  (paper 1e-5–3e-4), and the authors warn that cohorts now "might differ marginally" after ricu fixes.
+- **Disk:** the laptop drive has about 21 GB free (96% full); space must be found before MIMIC-IV v2.2 is downloaded,
+  imported and turned into cohorts.
+
+### Our layer added to YAIB — 23 December (code only, no result)
+`work/yaib/` (`deltaproduct.py`, `DeltaProduct.gin`, `install.sh`, `check_model.py`): a YAIB model with any number of
+factors per layer, reusing the pure-PyTorch layer of `work/boxes_lib.py` unchanged; it adds files to YAIB and changes none
+of theirs. Checks: 5 pass, 4/4 broken versions caught (per-layer orders, causality, memory, equality with the
+factor-by-factor reference, one prediction per hour). In Claude's workspace [1,1], [2,1] and [2,2] each trained through
+5 folds of the public demo; those scores mean nothing (19–20 stays a fold). Width, learning rate and how they are chosen
+fairly against YAIB's tuned baselines are to be registered before any MIMIC-IV run. The laptop has neither Docker inside
+Ubuntu nor R; cohorts will be built with the authors' Docker image. Ubuntu sees 7 GB of memory, possibly too little.
+
+### H2 test 1 — result, 23 December
+`results/chomsky_parity_v2.json`, `chomsky_even_pairs_h2.json`, `chomsky_cycle_nav_h2.json`, `h2_test1.log`; verdict
+script `work/analyse_h2.py`. 90 runs in the design (10 per cell), all fit the training lengths (≥ 0.999): every task valid
+by the rule.
+| task | d | d + 1 | d + 3 | medians |
+|---|---|---|---|---|
+| parity (dp1, dp2, dp4) | 4/10 [0.17, 0.69] | 4/10 | 2/10 [0.06, 0.51] | 0.871 / 0.831 / 0.800 |
+| even pairs (dp1, dp2, dp4) | 10/10 | 10/10 | 10/10 | 1.000 / 1.000 / 1.000 |
+| cycle navigation (dp2, dp3, dp5) | 0/10 | 0/10 | 0/10 | 0.263 / 0.283 / 0.295 |
+| **pooled** | **14/30** | | **12/30** | one-sided Fisher p 0.40 |
+- **Registered verdict: UNCLEAR** (d solves more often, not significantly; d ≥ d + 3 on every task). **Prediction
+  (HOLDS) failed.** On the new parity seeds alone dp1 solved 0/5 and dp4 1/5: the lead behind H2 (4/5 against 4/15)
+  did not replicate.
+- **Design fault, ours:** two of the three tasks could not discriminate. Even pairs is solved by every model (ceiling);
+  cycle navigation by none (floor), although it is fitted at training lengths. The validity rule checked only the fit to
+  training lengths, so it did not screen for either. All the information comes from parity.
+- **Demand:** cycle navigation at its supposed demand (dp2) does not generalise in this setting, so there d is what a
+  layer can represent, not what training finds. No published figure for this setting exists to compare with.
+- **Secondary measures** (registered 20 Dec): the drop from peak validation to the last four evaluations is at most
+  0.02 in every cell. The late loss seen on modular arithmetic (about 0.16) does not appear on these tasks at 20 000 steps.
+- **The registered next step (10 more runs per cell on parity, the widest interval) can hardly decide.** Under the
+  pooled rule the chance of HOLDS is about 1% if the true parity rates are 40% and 20%, and 10% at 60% and 20%, because
+  the other tasks add only ties. Parity alone would need about 64 runs an arm for 80% power at 40% against 20%.
+  **Proposed amendment, awaiting Utkarsh:** do not run it; test 1 closes as UNCLEAR, "no effect shown".
+  **Agreed by Utkarsh, 23 December:** the 10 extra runs are not made. H2 test 1 is closed: UNCLEAR, no effect shown.
+
+### YAIB cohort tool works on the demo; MIMIC-IV import prepared — 23 December
+
+**On the laptop:** Docker Desktop does not open (its logs show the backend stopping after it kills three leftover
+processes; cause likely, not proved), so Docker Engine was installed inside Ubuntu instead. The YAIB-cohorts image
+builds, and its demo mortality cohort has 99 stays and 2,475 rows, the same as the demo cohort YAIB ships. The laptop
+has 15.6 GB of memory and 53 GB free.
+**Prepared, tested on synthetic files only:** `work/yaib/import_miiv.R`, `run_cohorts.sh`, `summarise_cohorts.R`,
+`mimic_files.txt`. ricu's importer unpacks the 314-million-row chartevents table to disk first; ours reads it in pieces
+through ricu's own split and merge functions and gives identical files (0 of 40 differ; a version that drops one piece
+is caught). Row counts must equal ricu's expected v2.2 counts. Only 12 of the 31 tables are read by these concepts;
+the others are written empty so that ricu accepts the source.
+**Error caught in testing:** the first table list missed `transfers`, which the ICU-mortality label reads inside a
+function; it would have been empty without any warning. The script now searches the concept functions as well.
+**Data rule:** YAIB-cohorts prints patient rows and ricu's warnings quote cell values, so all such output goes to log
+files beside the data; the screen shows counts only.
+**Check before any training:** cohort sizes against the paper (52,045 stays for mortality, 66,032 for kidney injury).
+YAIB-cohorts says small differences are expected after later ricu fixes.
+
+### YAIB cohorts built from MIMIC-IV v2.2; why they are smaller than the paper's — 24 December
+
+**Built on the laptop.** All 12 files pass PhysioNet's checksums; all 12 imported tables have exactly ricu's expected
+v2.2 row counts, 0 warnings. Import 1 h 44 min; base cohort, mortality and kidney injury 1 h 12 min.
+
+| cohort | ours, v2.2 | paper | ratio | event rate, ours / paper |
+|---|---|---|---|---|
+| mortality at 24 h | 49,523 | 52,045 | 0.952 | 7.2% / 7.3% |
+| kidney injury | 62,818 | 66,032 | 0.951 | 41.7% / 41.7% |
+
+**Cause: the paper used v2.0, not our pipeline.** Its base cohort has 75,652 stays, more than the 73,181 that exist in
+v2.2, so it cannot come from v2.2. v2.0 has 76,943 (MIMIC change log), and 73,181 / 76,943 = 0.951, the ratio we see.
+The paper names both versions (v2.2 in Table 13, 2.0 in Table 14); ricu's own configuration moved to v2.2 only in
+December 2023, after the paper. The per-step exclusion counts were not compared.
+**Consequence:** numbers "as published" are on a cohort about 5% larger. Our main comparison is therefore against YAIB's
+baselines rerun by us on our cohort; published numbers are shown beside them, labelled as v2.0.
+
+### YAIB step 1: reproduce their GRU on mortality — registered 24 December, before any training on MIMIC-IV
+
+**Run:** YAIB's code unchanged (commit af9a5b3), GRU with the paper's chosen settings (lr 1.43e-4, 2 layers, hidden 77),
+seed 1111, at most 1000 epochs with their early stopping, first repetition of their 5 × 5 cross-validation (5 folds;
+the paper used 25).
+**Rule:** published 87.6 AUROC / 42.8 AUPRC (× 100). REPRODUCED if the 5-fold means are within 1.0 of the AUROC and 2.5
+of the AUPRC. Otherwise the gap is recorded, the settings are checked once against the paper, and we move on with our
+rerun as the baseline (rule of 18 December).
+**Prediction:** REPRODUCED. It fails if either mean is outside its band.
+**First, a timing smoke:** one fold, 2 epochs; its scores are ignored.
+**Fixed now for step 2 (LSTM, Transformer, then our [1,1], [2,2], [2,1]):** the same folds for every model; AUROC, AUPRC
+and time per epoch all reported; every fold's score listed; no choice made on test scores. How our width and learning
+rate are chosen fairly against their tuned baselines is registered after the timing smoke and before any run of ours.
+
+### YAIB step 1, result — 25 December: NOT REPRODUCED (prediction failed); full protocol registered
+
+**Result** (their GRU, code unchanged, repetition 0, 5 folds, 33 min): AUROC **86.8**, AUPRC **39.3**, against 87.6 / 42.8
+published. AUROC is inside its band (0.8 below); AUPRC is **3.5 below, outside the 2.5 band**. By the registered rule:
+NOT REPRODUCED.
+**Settings checked once against the paper (Tables 22 and 24):** learning rate, layers, width, batch 64, balanced loss,
+Adam with weight decay 1e-6, patience 10, minimum change 1e-4 and the average-precision metric all agree. What differs:
+(1) MIMIC-IV v2.2 instead of v2.0; (2) YAIB's code of November 2026 instead of 2023. In the 2023 code we read
+(274ad49, September 2023) the test used the weights at the end of training, up to 10 epochs past the best; today's code
+tests the best validation epoch. (3) One repetition instead of five.
+**Our design fault:** in YAIB all 5 folds of a repetition are tested on the **same** patients (9,905, about 717 deaths);
+only repetitions change the test patients. So this was one test group, not five, and the 0.1-point spread between folds
+says nothing about it. In a simulation with these counts, AUPRC moves by about 1.8 points (sd) and AUROC by 0.7 from the
+choice of test group alone. The 3.5 gap is about 2 sd: chance may explain part of it, and is not shown to explain all.
+
+**Step 1b, registered before running (does not change the verdict above):** the paper's full protocol, 5 repetitions x 5
+folds, same settings and seed, for GRU, then LSTM and Transformer (`work/yaib/run_baselines.sh`). Reason: every
+patient is then tested once, as in the paper, and step 2 needs these runs in any case.
+**Rule:** same bands (1.0 AUROC, 2.5 AUPRC) on the 25-fold mean, per model: REPRODUCED or NOT REPRODUCED. Either way our
+reruns are the baselines for step 2, published numbers beside them, and nothing further is tried to close the gap.
+**Prediction:** GRU REPRODUCED, with AUPRC near 41 and below the published value. It fails outside the bands.
+**Assumption:** the paper does not state the Transformer's attention dropout; 0, the code's default, is used.
+**For step 2:** every model gets all 25 folds; differences between models are judged over the 5 repetitions, not over 25
+folds as if they were independent.
+**Checks:** the runner confirms the settings used in every fold, because YAIB ignores a misspelt setting silently and then
+picks that value at random; caught on demo data: misspelt name, overridden value, missing folds, crash.
+
+### YAIB plan reviewed before step 1b; amended — 25 December (asked for by Utkarsh; nothing of step 1b had run)
+
+**Checked and in order:** laptop copies equal the project's (checksums); GRU, LSTM and Transformer settings against the
+paper's Tables 24, 25, 27; loss weighting, masking and scoring code; our layer's 5 checks (4/4 broken versions caught).
+**Faults found, all ours:**
+1. **Mortality is the wrong main task.** Published on MIMIC-IV (AUROC / AUPRC): mortality LightGBM 87.7 / 44.2, GRU 87.6 /
+   42.8, i.e. a model without a recurrent state is as good as the best sequence model. Kidney injury: LightGBM 83.8 / 53.3, GRU
+   90.7 / 69.6. Only there does a sequence model clearly help. We picked mortality because it is short and first in the docs.
+2. **The hoped-for result was empty.** "[2,1] is cheaper than [2,2] at the same accuracy" means nothing if [1,1] is as good
+   too; then one factor is enough and [1,1] is the cheap model. [2,2] must first beat [1,1].
+3. **The cohort's content was never checked,** only its size and event rate. A measurement that came out empty would lower
+   every model's score and could explain part of the AUPRC gap. `work/yaib/check_cohort.py` now compares all 48 measurements
+   with the public demo cohort (6 broken cohorts tried: 4 fail the check, a wrong unit and a half-missing column are flagged).
+4. "Every patient is then tested once" (step 1b) is not exact: YAIB drops the last incomplete test batch, 177 of 9,905 stays.
+**Limits of YAIB itself, the same for every model and for the paper, left unchanged:** splits are by ICU stay, not by
+patient, so one patient's stays can fall in both training and test; the incomplete batches above.
+**Speed:** our layer is a Python loop in plain PyTorch. On a CPU with random input it took 1.3 to 3.6 times GRU's time per
+step, so no speed claim against GRU is possible; speed is compared only among our own shapes.
+
+**Amended order.** (a) Cohort check on both cohorts. (b) Step 1b on mortality for **GRU only**; LSTM and Transformer there are
+postponed. (c) Time and memory smoke for GRU on kidney injury, one fold, 2 epochs. (d) **Step 1c:** their GRU on kidney
+injury with the paper's settings, 5 x 5, or fewer repetitions if the smoke projects more than 30 h (number fixed before it starts).
+Rule as before: REPRODUCED if AUROC is within 1.0 of 90.7 and AUPRC within 2.5 of 69.6. Prediction: REPRODUCED.
+**Kidney injury is the main task of step 2; mortality is secondary.**
+
+### YAIB step 2: our layers against their GRU — registered 25 December, before any run of ours on MIMIC-IV
+
+**Models:** ours [1,1], [2,1], [2,2] (2 layers, 4 heads); their GRU. Same cohort, folds, seed, stopping rule, class weights.
+**Choosing width and learning rate, same budget for every model:** 8 settings each, trained on folds 0 and 1 of repetition 0,
+the lowest mean **validation** loss wins; test scores are not looked at. GRU: the paper's setting plus 7 random draws from
+the paper's ranges (width 32–128 log-uniform, 1–3 layers, learning rate 1e-5–3e-4 uniform). Ours: 8 random draws, width from
+{32, 64, 96, 128}, same learning-rate range, dropout 0; each shape draws its own. This favours GRU slightly, since its
+paper setting already came from 30 trials. If the timing shows more than 20 h of tuning on a task, every model gets 4 settings.
+**Final runs:** the chosen setting, all repetitions used in step 1c. Differences are taken within a repetition (mean of its
+folds), so there are at most 5 independent values.
+**Questions, read in this order, on AUPRC (AUROC reported beside it):**
+- **A. Does a second factor help?** YES if [2,2] beats [1,1] by at least 0.5 points on average and in every repetition. Otherwise
+  NOT SHOWN: one factor is enough here as far as we can tell, and B is not read.
+- **B. Does [2,1] keep it?** Only if A is YES: KEEPS if [2,1] is at most 0.5 below [2,2] on average, with its measured
+  training and prediction time beside it.
+- **C. Against GRU:** our shape with the lowest validation loss. BETTER if at least 0.5 above on average and in every
+  repetition; COMPARABLE if at most 1.0 below; WORSE otherwise.
+**Predictions:** A NOT SHOWN; C COMPARABLE. They fail if A is YES, or if C is BETTER or WORSE.
+**The learned gate** is trained here only if A is YES; otherwise it has nothing to choose.
+**What this can give:** a direct comparison with a published benchmark, which the guide asked for. It probably does not give
+evidence for adaptive order; that rests on S₅, Boxes and the medication task.
+
+### Review of December's Chomsky, S1 and H2 work — 25 December (asked for by Utkarsh; no new runs)
+
+**Recomputed from the result files:** 168 runs, 177 GPU hours, plus about 12 h of Grazzi et al.'s own code. Every median, solved
+count and p-value recorded for protocol v2, S1 (0.40, 0.082) and H2 (0.40) reproduces. Published table and setting (DeltaProduct,
+Appendix) re-read: match our record. No verdict changes.
+**Errors and weaknesses, all ours:**
+1. **Modular arithmetic was described wrongly.** The task uses +, − and × (as published); 97% of length-21 strings contain ×.
+   Multiplying by 0 erases information, so the transitions are not a group and the demand model does not apply. The 17 Dec
+   statement "addition mod 5 is a rotation, demand about 2: dp1 below, dp2 at, dp4 two above", and the 18 and 20 Dec
+   remarks that medians rise to the demand and fall above it, are **withdrawn**. S1's verdict compared shapes and stands.
+   Even pairs is not a group task either: its "demand 1" was only that one factor solves it. It added ties to H2, nothing else.
+2. **We reproduced the wrong configuration.** The repository file (2 layers, batch 256, no clipping, one learning rate) is not
+   the paper's setting for modular arithmetic (3 layers, batch 1024, clipping, a rate sweep); read only on 17 Dec. Their code ran after ours.
+3. **Two tests could not decide.** S1 (46 h) and H2 test 1 (50 h) had no pilot to show that the task separates models.
+4. **Parity's gap was never explained.** Their code: 2 of 3 runs at 0.98 or above; ours on that setting: 2 of 22 (Fisher p
+   0.057). Test E cleared the pipeline, and the answer position, on modular arithmetic only. Parity is not a reproduction.
+5. **Seed 20** draws the same stream as the training-length check set, so that check is not independent for its 11 runs. They
+   scored 0.999–1.000, as the other seeds did; no test string of lengths 40–256 is affected.
+6. Models with more factors also have more parameters (dp4 39% more than dp1); not controlled.
+**A likely cause of the fragile length generalisation, not tested by us:** Howe (2609.18966) shows in a one-layer Householder RNN
+that the additive input term gives a shortcut that fits training lengths and fails beyond; parity at one factor goes from 0.50
+to 1.00 without it. We had read this on 16 Dec and did not connect it to our runs. His model differs from ours.
+**Hours:** about 93 reproducing or attributing, about 96 on S1 and H2.
+**Rule added:** before any test longer than one night, a pilot must show that the task separates a model that should work from one
+that should not. YAIB: LightGBM against GRU in the paper is that evidence for kidney injury.
+
+### New related work: Pay at the Event (FLINT) — found 25 December
+arXiv 2612.38664, 23 Dec 2026; its repository says ICLR 2027. **Read only in search extracts** (the page was rate-limited):
+a cheap diagonal update at every token, and k gated Householder factors only at selected tokens; the gate can be learned,
+with a target firing rate and no event labels; it states the rank argument and 4 factors for S₅; speed claim 1.2× over Gated
+DeltaNet-2 with the gates known in advance. In the extracts the choice is all or nothing (0 or k factors).
+**Bearing:** "a learned gate that spends Householder factors only where needed, without supervision" is no longer new by itself.
+What may remain ours: a number of factors that varies between 1 and K, the minimum over the alphabet's group, and building
+the layer at the order the gate chose. To be settled by reading the PDF before any novelty claim is written.
+
+### Pay at the Event, read in full (Utkarsh supplied the PDF) — 25 December
+Lee, Lee and Yang, arXiv 2612.38664v1, 31 pages; the PDF is headed "Published as a conference paper at ICLR 2027".
+**What it has that we also have.**
+- *The theory.* Appendix B.3 defines b(G) = min over faithful real representations of max over g of rank(π(g) − I), and proves
+  b(S₃) = b(A₅) = 2 and b(S₅) = 4. That covers our demand model's worst case, including A₅ at 2.
+- *The gate.* Learned, per token, hard with a straight-through gradient, a penalty towards a target rate, no position labels.
+**What differs.**
+| | FLINT | ours |
+|---|---|---|
+| choice per token | 0 or k factors, k fixed by hand | 1 to K, chosen by the gate |
+| task regime | rare events (10% of tokens act); its learned gate fires on every token when all act | dense S₅: every token acts, costs 1 to 4 |
+| reliability on S₅ | best gate 8/8 on uniform events; 1/4 to 3/4 when context decides | 13/20, 18/20 with restarts (different task) |
+| knob | target rate, set to 1.2 × the true event rate on synthetic tasks | penalty γ, searched |
+| per layer | reports rates; busiest layer differs by seed (layers 6, 2, 4 of 8) | first layer needs the extra factor (Boxes) |
+| speed with the learned decision | full language model slower than DeltaNet (213 against 170 ms at 16 × 4096); gains shown with gates known in advance or on long sequences | layer built at the gate's shape is measured faster (16–44% less time) |
+| state | input never enters the composition state additively | additive term inside the state |
+**Useful to us.** (1) On WikiText a random or periodic schedule is as good as the learned one in perplexity (26.717, 26.653 against
+26.705): language modelling at that size does not reward adaptive transitions; S₅ does. A language-model experiment of
+ours would probably show nothing. (2) It keeps the input out of the composition state, as Howe recommends. (3) S₃ is solved
+with one factor plus a signed diagonal: the diagonal can stand in for a factor. (4) Final accuracy at 4 × the training length
+falls to 0.05–0.44 at a 10% event rate, so length is not solved there either.
+**Verdict on novelty.** Not ours any more: "a learned gate that spends Householder factors where needed" and the worst-case
+group count. Still ours as far as we know: per-layer placement and the first-layer result, building the layer at the learned
+shape with measured time, and a variable count per token. Our demand model (13 September) and gate results (from 15 September) are in this
+record, before that paper's arXiv date; it is to be cited as independent and close.
+
+### Correction to the demand model (Part 3.3), and what it opens — 25 December
+**Error, ours, since September.** D(g) = min over faithful ρ of rank(ρ(g) − I) was used as if every token could reach its own
+minimum at once. A layer has one representation for all tokens. D(g) is a valid lower bound for each token, but it is not always
+attained jointly. Checked by characters over all irreducible real representations (`work/exp_joint_demand.py`): S₃ and S₅ attain
+it with the standard representation, and A₅ with the icosahedral one, so **no S₅ or A₅ result changes**. S₄ does not: the
+Part 3.3 row "1, 2, 3" mixes two choices.
+| S₄ | transposition | 3-cycle | double transposition | 4-cycle |
+|---|---|---|---|---|
+| standard | 1 | 2 | 2 | 3 |
+| rotations of the cube | 2 | 2 | 2 | 2 |
+**What follows.** The cheapest choice depends on **how often each token occurs**. With transpositions at share q and 4-cycles
+otherwise, the average cost is 3 − 2q against 2: the standard representation is cheaper above q = 0.5, the cube below it.
+The worst-case count b(S₄) = 2 cannot show this, and a gate that spends 0 or k factors cannot use it.
+**Status:** algebra checked; not found in the papers read or in one search (not proof that it is new); no run.
+**Proposed test, not registered (awaiting Utkarsh):** S₄, one layer, K = 3. *Pilot first* (rule of 25 December): fixed orders 2 and
+3 at q = 0.1 and 0.9, to show that both learn. Then the gate at both q: it should use about 1.2 factors per token at q = 0.9
+and 2.0 at q = 0.1. **Main risk:** on A₅ our gate stopped at 3 and never found the 2-factor solution, and fixed 2 was not
+learned in our setup; the cube solution may fail the same way.
+
+### YAIB: cohort, layer and timing checks on the laptop — 25 December
+- **Cohorts: PASS, both.** All 48 measurements are present and close to the public demo's; same stays in all files. Creatine
+  kinase (both), its MB form (mortality) and alkaline phosphatase (kidney) differ in median by 1.3–1.8 times: different patients, not
+  a unit error. So an empty measurement does **not** explain step 1's AUPRC gap.
+- **Our layer:** 5 checks, 4/4 broken versions caught, on the laptop.
+- **Training step, random input, batch 64, RTX 4050** (`work/yaib/time_models.py`; ours is plain PyTorch, width 64):
+| | GRU | [1,1] | [2,1] | [2,2] |
+|---|---|---|---|---|
+| mortality, 25 hours | 2.2 ms | 16.5 | 17.4 | 18.6 |
+| kidney injury, 169 hours | 21.1 ms | 27.4 | 38.7 | 52.8 |
+  Ours is 7.5–8.5 times slower than GRU on mortality and 1.3–2.5 times on kidney injury. At 25 hours the order hardly changes the time
+  ([2,1] is 6% below [2,2], within the spread of the rounds); at 169 hours [2,1] takes 27% less. Speed can be studied on kidney injury only.
+- **Decision:** step 1b (GRU, mortality, 5 × 5) may start after the kidney-injury smoke.
+
+### YAIB: kidney-injury smoke, and a runner that can resume — 25 December
+
+**Smoke** (their GRU, one fold, 2 epochs; scores ignored): no memory problem; 40,203 training and 10,051 validation stays;
+7 min 16 s, most of it probably loading. Projection for 25 folds: roughly 6 to 20 h, depending on the epochs early stopping needs.
+Under the 30 h limit, so **step 1c uses all 5 repetitions** (fixed now, before it starts).
+**Two faults in `run_baselines.sh`, ours, found before the long runs:** both tasks shared one "finished" marker, so kidney
+injury would have been skipped after mortality in the same log folder; and an interruption lost the whole run.
+**Replaced by `work/yaib/run_cv.sh`** with `one_repetition.py`: each repetition is a separate, resumable step. On demo data the
+patients are the same as in YAIB's own full run in all 25 folds; repetition 0 gives identical scores. The one difference: YAIB
+seeds once per run, we seed at the start of each repetition, so starting weights differ from YAIB's in repetitions 1 to 4.
+Tested: interrupted and continued, two tasks in one folder, wrong value, misspelt name, wrong repetition.
+**Order:** step 1b (GRU, mortality), then step 1c (GRU, kidney injury).
+
+### Published baseline configurations, looked up — 21 December
+**Grazzi et al. (ICLR 2025), Chomsky tasks** (arXiv 2411.12537, Appendix E.1.1 and Table 5, read through a summarising
+fetch): embedding and heads' dimensions 128; parity 2 layers, modular arithmetic **3 layers** with **gradient
+clipping 1.0** (Transformer, Mamba, DeltaNet); **batch 1024**; 100k steps; AdamW, weight decay 0.1; cosine to 1e-6
+after 10% warm-up; learning rates **{1e-2, 1e-3, 5e-4, 1e-4}**, 3 runs each, the rate chosen by the **median of the
+3 runs**; samples generated fresh each step; which checkpoint is scored is **not stated**. Table 5 reports median ±
+MAD and best of 3; DeltaNet [−1,1] on modular arithmetic without brackets: median 0.826. Their repository holds no copy
+of this setting: `mod_arithmetic_delta_net.yaml` differs from `_2` only in `sigmoid_scale` 1.0 (DeltaNet [0,1]).
+Cost, re-estimated: batch 1024 and 3 layers is about 6× the compute of protocol v2's dp1 run, about 12 h a run on the
+laptop, and likely more than 6 GB (gradient accumulation would be needed); the full protocol (12 runs a model) is about
+140 h for dp1 alone. The "two-run first cut" of 17 Dec is about 24 h, not 15.
+**YAIB (ICLR 2024), MIMIC-IV** (arXiv 2306.05109, Section 4.1, Table 3, Appendix G–H): 5 iterations of 5-fold
+cross-validation; deep models tuned by 30 iterations of Bayesian optimisation on the first folds; at most 1000 epochs,
+early stopping after 10 epochs without validation gain; Adam, batch 64, weight decay 1e-6, learning rate searched in
+[1e-5, 3e-4]. Chosen for MIMIC-IV: GRU mortality lr 1.43e-4, 2 layers, hidden 77; AKI 2.82e-4, 3 layers, hidden 139;
+LSTM mortality 3e-4, 2, 185; AKI 3e-4, 3, 256; Transformer mortality 6.18e-5, depth 3, hidden 48, 1 head; AKI 1.22e-4,
+depth 3, hidden 72, 2 heads. Results (AUROC / AUPRC × 100, mean ± sd): mortality GRU 87.6 / 42.8, LSTM 86.7 / 41.0,
+Transformer 86.9 / 42.2, LightGBM 87.7 / 44.2; AKI GRU 90.7 / 69.6, LSTM 89.7 / 66.5, Transformer 89.6 / 65.6, LightGBM
+83.8 / 53.3. Cohorts: mortality 52,045 stays (7.3% died); AKI 66,032 (41.7%). MIMIC-IV version stated inconsistently
+(v2.2 in one table, 2.0 in another). Their GPUs: A100, A40, RTX 2080 Ti, RTX Titan; about 30–60 min a deep model run.
+Implication: reproduce with their chosen hyperparameters (no re-tuning), fewer repetitions than 5 × 5 if time requires,
+stated as such.
+**Others' notes on these settings** (searched 21 Dec for issues, reviews and reproductions; the repository's GitHub page
+could not be read: the fetch service's rate limit, twice). No third party states the learning rate Grazzi et al. finally
+chose. Two independent facts: (1) **DeltaProduct (same group) used one fixed setting, no sweep**, for its Chomsky table:
+3 layers, 1 head of 128, batch 1024, lr 5e-4, weight decay 0.1, clipping 1.0 for modular arithmetic, cosine to 1e-6
+after 10% warm-up, 100k steps — our C.2 setting. Under it DeltaProduct reports DeltaNet [−1,1] 0.915, DP2 0.887, DP4
+0.893 (best of 3). Our C.2 modular-arithmetic runs so far used only the `as_run` variant (dp1 0.117, 0.219); the
+`authors` variant has never run there (our C.2 parity under `authors`: 0.166 / 0.763 / 0.831 against a published
+0.982). The 12 Dec smoke put a C.2 modular-arithmetic run at 1.7 h (dp1) to 4.2 h (dp4) of training. (2) **Length
+Generalization with Log-Depth Recurrent Units** (arXiv 2605.26035): Gated DeltaNet with negative eigenvalues "often
+converged to strong generalization performance but then diverges after training for further steps"; they did not use
+early stopping and note it "would likely have improved the results". This matches our late-training drop (dp2, dp4 on
+modular arithmetic) and suggests that which checkpoint is scored matters; Grazzi et al. do not state theirs.
+**Decided 21 Dec (Utkarsh questioned it): DeltaProduct's setting is not rerun on modular arithmetic.** The two dp1 runs
+already made under it (`results/chomsky_mod_arith.json`: 1 head, as_run, 0.117 and 0.219) answer the question: on
+parity the `authors` and `as_run` variants under this setting gave the same picture (0.166 / 0.763 / 0.831 against
+0.627 / 0.775 / 0.824), so a rerun would most likely repeat a far-below-published result. Claude's proposal to rerun it
+was redundant. The Chomsky reproduction is closed: reported as it stands, with the setting differences stated.
+
+### YAIB before MultiWOZ — decision, 21 December (Utkarsh agreed)
+The guide's items 3 and 4 (28 Nov) ask for our method compared directly with published results, on a well-known
+labelled benchmark and on published MIMIC tasks; neither is done (Chomsky's published numbers are not reachable with the
+released configuration; our MIMIC results are on tasks we built). YAIB (Yet Another ICU Benchmark, van de Water et al.,
+ICLR 2024) answers both: published tasks on MIMIC-IV (mortality at 24 h, acute kidney injury, sepsis, kidney function,
+length of stay), published baselines (logistic regression, LightGBM, GRU, LSTM, TCN, Transformer), released code.
+So after H2 test 1, **YAIB comes before MultiWOZ**. Its support list names MIMIC-IV **v2.2**; we hold 3.1, so the plan
+is to download v2.2 (same credentials) rather than adapt their pipeline. Steps, each registered before it runs:
+(1) install YAIB and YAIB-cohorts in their own environment and run their demo data (no MIMIC); (2) build their cohorts
+on MIMIC-IV v2.2 with their code; (3) run their GRU, LSTM and Transformer baselines unchanged and compare with their
+published numbers (rule of 18 Dec: the authors' code first); (4) add DeltaNet [1,1], DeltaProduct [2,2] and [2,1] as
+YAIB models in the same pipeline and compare AUROC / AUPRC and time. Clinical data stays on the laptop; Claude writes
+code and reads only aggregate numbers. Also queued: Grazzi et al.'s paper setting for modular arithmetic, two runs
+(about 15 h), overnight after H2, once it is checked that batch 1024 fits in 6 GB.
+
+### H2 test 1 — smokes and launch, 20 December
+Laptop self-test 20 checks, 18/18. Smokes (`results/chomsky_smoke_h2_{even,cycle}.json`): even pairs dp1 / dp2 / dp4
+70.1 / 103.0 / 164.0 ms/step, peak 1.30 / 1.60 / 2.65 GB, 0.39 / 0.57 / 0.91 h a run; cycle navigation dp2 / dp3 / dp5
+104.3 / 134.0 / 188.1 ms/step, peak 1.80 / 2.09 / 3.21 GB, 0.58 / 0.75 / 1.05 h a run. Budget about 52 h (parity
+seeds 16–20 about 9 h, even pairs about 19 h, cycle navigation about 24 h), within the registered estimate. Launched
+20 Dec afternoon as one chained job (`results/h2_test1.log`); parity appends to `results/chomsky_parity_v2.json`.
+
+### H2 — reported secondary measures, added 20 December, before any H2 run
+Not part of the decision rule. Per run, from the logged validation curves: the peak validation score, the step of the
+peak, and the drop from the peak to the mean of the last four evaluations. Why: on modular arithmetic dp2 and dp4 lost
+about 0.16 of their length generalisation late in training while one-factor shapes did not; whether extra factors
+do this on H2's tasks bears on how H2 is read. Peak validation is an optimistic maximum over 10 evaluations a run and
+is labelled so.
+
+### S1 smokes — 18 December
+- Laptop self-test (real library): 20 checks, 18/18 broken versions caught; per-layer shapes built as asked
+  (dp2-1 → [2, 1], dp1-2 → [1, 2]).
+- First smoke (`results/chomsky_smoke_shapes.{json,log}`): dp2-1 128.0 ms/step, dp1-2 206.0 — implausible (both above
+  dp2, dp1-2 above dp4), so not used. The library reads the factor count only inside each layer, so correctness was
+  not in question. Re-timed side by side (`results/chomsky_smoke_shapes2.json`): **dp1 70.0, dp2 102.3, dp2-1 89.2,
+  dp1-2 90.5 ms/step**; peak 1.30 / 1.60 / 1.43 / 1.43 GB. The first numbers were timing noise (60 timed steps, likely
+  kernel compilation inside the window). Lesson: a smoke timing that contradicts the work done is re-timed beside a
+  known model before it is used.
+- Notional, from a 60-step smoke, not a claim: a [2,1] training step costs 13% less than [2,2].
+- **S1 budget:** 10 × 2.48 h + 10 × 2.52 h ≈ 50 h. Launched 18 Dec afternoon.
+
+### Two amendments before S1 runs — 18 December (Utkarsh agreed to Claude's recommendation)
+**1. Rule for every new benchmark: the authors' code first.** Where the authors' code exists (TRADE for MultiWOZ,
+YAIB, others), it runs first, unchanged, on the laptop. If it lands near the published number, our pipeline must match
+it; if not, the gap is recorded as the authors' configuration on this hardware, and work moves to our mechanism without
+further attribution. Where no code exists, one reproduction in our pipeline is accepted as it comes. Why: in December
+the authors' code ran last (step B, test E), after five rounds of tests on our own pipeline; run first, it would have
+settled the question in a day. The calibration's purpose is a baseline that works well enough for comparisons to mean
+something, not a match to a published number.
+**2. S1 amended to 10 runs per new shape.** On modular arithmetic dp2's runs spread from 0.40 to 0.91; with 5 runs a
+shape, the registered Mann–Whitney test could detect only a very large [2,1]–[1,2] difference (Boxes' 0.877 against
+0.805 was detectable only because Boxes runs vary far less). Now: [2,1] and [1,2], seeds 11–20 each (about 44 h).
+- Validity: each new shape fits the training lengths (in-distribution scaled ≥ 0.99) in at least 8 of 10 runs.
+- **FIRST LAYER** if [2,1] exceeds [1,2] (one-sided Mann–Whitney, 10 against 10, p < 0.05); **NOT FIRST LAYER** if
+  [1,2]'s median is at least [2,1]'s; otherwise **UNCLEAR**.
+- **[2,1] NOT SHOWN LOWER** than [2,2] if its median is no more than 0.05 below dp2's (5 runs, seeds 11–15) and it
+  exceeds dp1 (one-sided Mann–Whitney, 10 against 5, p < 0.05). Not an equivalence claim.
+- Prediction and cost rules unchanged. Registered before any S1 run; the laptop self-test (real library) passed 20
+  checks, 18/18 broken versions caught, including per-layer shapes built as asked.
+
+### Modular arithmetic under protocol v2 — result, 18 December
+`results/chomsky_mod_arith_v2.{json,log}`; dp4 resumed 17 Dec after test E, finished 18 Dec (5 × about 263 min,
+157 ms/step). Every run fit the training lengths (in-distribution 0.999–1.000).
+| model | runs (sorted, scaled at 40–256) | median | solved (≥ 0.9) | best of first 3 | published best of 3 (DeltaProduct) |
+|---|---|---|---|---|---|
+| dp1 | 0.347, 0.382, 0.413, 0.426, 0.485 | 0.413 | 0/5 | 0.485 | 0.915 (DeltaNet [−1,1]) |
+| dp2 | 0.402, 0.591, 0.592, 0.813, 0.906 | 0.592 | 1/5 | 0.906 | 0.887 |
+| dp4 | 0.346, 0.456, 0.466, 0.505, 0.529 | 0.466 | 0/5 | 0.529 | 0.893 |
+| Grazzi et al.'s repository code (test E) | 0.400, 0.448 | 0.424 | 0/2 | — | median 0.826 (their paper setting) |
+- **Prediction of 15 Dec failed on both parts:** dp1's best of 3 is 0.485 (< 0.815); and not every median is 0.10 or
+  more below its best (dp1 0.072, dp4 0.063; dp2 0.314).
+- Only dp2 reaches its published level, and only in its best run. The table is reported as "our reruns, protocol v2",
+  beside their repository code, with the four differences from their paper's setting stated (17 Dec entry).
+- **Observations, not tests** (nothing here was registered; for H2 and S1 to test properly):
+  - Medians order dp2 (at the demand of about 2) > dp4 (two above) > dp1 (below), the shape H2 predicts. dp2 against
+    dp4, post hoc: 21 of 25 pairs, one-sided Mann–Whitney p 0.048 — not a result, being chosen after seeing the data.
+  - dp4's validation score peaked early in every run (0.60–0.69 between steps 10 000 and 34 000) and fell to 0.34–0.53
+    by the end while training loss went to zero: longer training hurt length generalisation at four factors. Whether
+    this happens less at the demand order is a mechanism question for H2 (the logged curves allow it to be checked).
+
+### Decisions for December and January — 17 December (delegated to Claude by Utkarsh)
+**Why.** December's GPU time has gone to reproducing published baselines (the Chomsky table); our own layer has not yet
+run on any benchmark with published numbers, which is what the guide asked for on 28 Nov. The January summary needs
+our method on such a benchmark. dp4's first run (0.529) confirms the pipeline is producing ordinary numbers.
+1. **Scope:** the research direction of 16 Dec (how many factors, in which layer, what unneeded order costs); the
+   gate is the tool that chooses order.
+2. **GPU order, 18–31 Dec:** dp4 to its end (about 08:30, 18 Dec) → **per-layer order on modular arithmetic** (below,
+   about 22 h) → **H2 test 1** (about 50 h; the parity arm reuses seeds 11–15 because test E left the reading
+   unchanged) → MultiWOZ TRADE reproduction (from about 22 Dec; set-up work, no GPU, from 19 Dec).
+3. **January (overnight runs):** H2 test 2 (A₅ with 12 generators; format fixed by a dated amendment in late
+   December); YAIB on MIMIC-IV; H1 on group tasks after reproducing DeltaProduct's one-factor depth counts; the gate
+   on modular arithmetic, registered only if the per-layer test finds FIRST LAYER; MultiWOZ encoder swap in February.
+4. **Grazzi et al.'s learning-rate sweep:** no full sweep (est. 70–100 h). The table reports our reruns beside their
+   repository code's two runs, with the four setting differences stated. The two-run first cut runs in January only if
+   a night is free.
+5. **Deferred, not this year unless time remains:** brackets dp4 (needs a memory amendment), catbAbI, the SQuAD-based
+   update chains.
+
+### Per-layer order on modular arithmetic (test S1) — registered 17 December
+**Question.** Does the Boxes pattern (the extra factor belongs in the first layer) hold on a benchmark with published
+numbers, and does [2,1] keep [2,2]'s accuracy?
+**Runs.** Shapes [2,1] (`dp2-1`) and [1,2] (`dp1-2`), seeds 11–15, protocol v2 exactly as dp1/dp2 (setting
+`grazzi_repo_mod`, `--answer grazzi`, `--pad_to 256`, `--backward_in_autocast`, `authors`), to
+`results/chomsky_mod_arith_shapes.json`. Compared with the protocol v2 runs already made at the same seeds: [1,1] = dp1
+(median 0.413) and [2,2] = dp2 (median 0.592). Code: `work/exp_chomsky.py` builds per-layer shapes by rebuilding the
+blocks whose order differs (uniform models are built exactly as before); self-test here 20 checks, 18/18 broken
+versions caught (new `shape_ignored`).
+**Score.** Test scaled accuracy at lengths 40–256 (8,192 examples), final model; in-distribution reported.
+**Decision rule.**
+- Valid only if every shape fits the training lengths (in-distribution scaled ≥ 0.99) in at least 4 of 5 runs;
+  otherwise attribute first.
+- **FIRST LAYER** if [2,1] exceeds [1,2] (one-sided Mann–Whitney, 5 against 5, p < 0.05); **NOT FIRST LAYER** if
+  [1,2]'s median is at least [2,1]'s; otherwise **UNCLEAR**.
+- **[2,1] NOT SHOWN LOWER** than [2,2] if its median is no more than 0.05 below dp2's and it exceeds dp1 (one-sided
+  Mann–Whitney p < 0.05). With 5 runs this is not an equivalence claim, and it is not stated as one.
+- Cost: training ms/step is read from the run logs (same GPU, runs in sequence) and reported against dp2; no speed
+  claim until an inference timing of the saved models (batch 256 and 1) is registered and run.
+**Prediction** (moderately held, from Boxes; MIMIC agreed in direction): FIRST LAYER, and [2,1] NOT SHOWN LOWER.
+Fails as stated in the rule.
+**Budget.** About 22 h (between dp1's 1.8 h and dp2's 2.7 h a run), after a smoke.
+
+### Research direction and prior work — decision, 16 December
+Utkarsh asked whether the project is worth doing and how it can grow beyond per-layer order; the baselines the guide
+asked for stay. Claude read the closest prior work (through a summarising fetch tool, key sentences quoted; the decisive
+passages are to be checked in the PDFs before anything is written for submission). Direction document:
+https://claude.ai/artifact/JeHtxCCuKQwNYpt5PGDiTG. What the reading settles:
+- **Demand model, partly known.** rank(ρ(g) − I) reflections per representation is classical (Cartan–Dieudonné);
+  Howe (arXiv 2609.18966, Jul 2026) states n_h ≥ max rank(I − P_g) "in whatever faithful representation the model
+  realizes" and checks that S₅'s bound holds in every faithful representation; DeltaProduct (§5.2) explains S₄ and A₅
+  at n_h = 2 by "their isomorphism to subgroups of SO(3)". Ours: the minimum over faithful representations of the group
+  the *alphabet* generates, so one cheap token can raise every other token's cost. A supporting section, not a core.
+- **Depth for factors, known.** DeltaProduct: S_n in one layer with n−1 factors, three layers with n_h > 1, four with
+  n_h = 1 (a lookup table of size 2m·(n!)^2m over the last 2m tokens); dihedral groups in two one-factor layers. Measured
+  with n_h = 1: fitting took 3 layers for S₃, 6 for S₄, 3 for A₅; S₅ failed at 10; depth "degrades length-extrapolation".
+  Depth ↔ solvability is proved for diagonal layers (Shakerinava et al., ICLR 2026, arXiv 2603.01959; Shikder et al.,
+  arXiv 2611.17162). **The draft hypothesis "depth replaces factors only for solvable groups" is withdrawn**: S₄
+  (solvable) needed more one-factor layers than A₅.
+- **Open, and now central: the cost of order beyond the demand.** No paper read tests it; Howe reports medians above
+  the minimum. Terzić et al. (PD-SSM, NeurIPS 2025, arXiv 2509.22284, Table 3): one-layer Gated DeltaProduct [−1,1]
+  with n_h = 4 falls as A₅ is generated by more random generators (97.9 / 92.5 / 91.8 / 60.5 at 2 / 6 / 8 / 12) and S₅
+  (88.7 / 57.4 / 1.23 at 4 / 8 / 32); two layers do not recover it. A₅'s demand is 2, so n_h = 4 is two above it.
+- **Placement stays open** (no work found on which layer should carry the extra factors); our Boxes result is the
+  evidence. Revised H1: the extra factors belong in the first layer. Registered later, after DeltaProduct's one-factor
+  depth counts are reproduced (our four-layer A₅ 0/10 conflicts with their A₅ fitting at three layers).
+- Literature review updated with Terzić, Shakerinava, Howe and Shikder.
+
+### Cost of order beyond the demand (H2) — registered 16 December (chosen by Utkarsh)
+**Hypothesis H2.** Householder factors beyond a task's demand d lower the fraction of runs that generalise in length,
+although the models fit the training lengths. Corollary, tested only if H2 holds: the gate at d + 3 generalises more
+often than fixed d + 3.
+
+**Test 1 — Chomsky tasks.** Protocol v2 machinery (Grazzi et al.'s repository hyperparameters, 2 layers × 4 heads of
+32, batch 256, lr 1e-3, weight decay 0, padded to 256, backward in autocast, `authors` variant), with the reading
+convention that test E's rule leaves in force.
+| task | demand d | models | runs |
+|---|---|---|---|
+| parity | 1 (one reflection) | dp1, dp2, dp4 | 10 each |
+| even pairs | 1 (DeltaNet solves it) | dp1, dp2, dp4 | 10 each |
+| cycle navigation (Z₅) | 2 (a rotation of the plane) | dp2, dp3, dp5 | 10 each |
+- The demand is the one-layer value; a two-layer model may need less. The comparison is d against d + 3 within a task,
+  so the conventions cannot favour either arm.
+- Parity reuses protocol v2's seeds 11–15 for dp1, dp2, dp4 and adds seeds 16–20, **only if test E leaves the reading
+  unchanged**; if test E amends the reading, all three parity rows rerun with seeds 11–20.
+- Even pairs and cycle navigation have no published configuration in Grazzi et al.'s repository; they run at the parity
+  setting, labelled as such. Code needed first (Claude): the setting and the answer convention extended to these two
+  tasks and to dp5, with self-test checks and broken versions; then a smoke.
+- Score: solved = scaled test accuracy ≥ 0.9 at lengths 40–256 (8,192 examples), as for the Chomsky table.
+
+**Test 2 — A₅ with 12 generators** (against Terzić et al.'s unexplained fall). Step a: reproduce their one-layer
+n_h = 4 result in their format; **REPRODUCED** if the best of 5 runs is within 10 points of their 60.5 (their number
+is the best of a learning-rate grid). The format, generator draw, state size and learning-rate grid are fixed in a
+dated amendment after reading their Section 4.2, Appendix D.1 and code, before any run. If not reproduced: stop and
+attribute, as for the Chomsky table. Step b: n_h = 2 against n_h = 4 (n_h = 3 reported), 10 runs each.
+
+**Decision rule.**
+- A task whose demand-order model fails to fit the training lengths (in-distribution scaled < 0.99) in more than 2 of
+  10 runs is a failed baseline: excluded from the pooled test, reported, and attributed before any reading.
+- Test 1: **H2 HOLDS** if, pooled over the valid tasks, d solves in more runs than d + 3 with one-sided Fisher p < 0.05,
+  and d solves at least as often as d + 3 on every valid task. **H2 FAILS** if d + 3 solves at least as often as d,
+  pooled. Otherwise **UNCLEAR** (10 more runs per cell on the task with the widest interval, registered then).
+  d + 1 is reported, not tested.
+- Test 2 (only if REPRODUCED): **H2-A₅ HOLDS** if n_h = 2's final validation accuracy exceeds n_h = 4's (one-sided
+  Mann–Whitney p < 0.05, 10 against 10); **FAILS** if n_h = 4's median is at least n_h = 2's.
+- Reported throughout: k/n with Wilson 95% intervals and sorted lists; runs are not seeds (bf16 kernels are
+  non-deterministic).
+
+**Prediction** (weakly held, from the parity lead): H2 HOLDS on test 1, and n_h = 2 beats n_h = 4 on A₅ with 12
+generators. Fails as stated in the rule.
+
+**What follows.** H2 HOLDS → the gate at d + 3 against fixed d + 3 (registered then), and a probe of which part of the
+update the extra factors use. H2 FAILS → the direction rests on placement (H1) and Part 3; recorded as a result, not
+re-run under another rule.
+
+**Budget.** About 50 GPU hours for test 1 at the v2 smoke's speeds (parity rows about 9 h if reused, 19 h if rerun; even
+pairs about 19 h; cycle navigation about 24 h); test 2 is set by its smoke. January overnight runs, after test E and the
+modular-arithmetic table, before MultiWOZ's encoder swap if the two compete for the GPU.
+
 ### Documents reorganised — 12 December
 The record had outgrown its role as the place to read the current state. From today: `STATUS.md` holds the current
 state only (rewritten in place); `OPEN_WORK.md` was rewritten as the live queue only, and its history from 3 October
@@ -5470,6 +6539,397 @@ STATUS.md was checked against the result files: the headline numbers for Boxes (
 Synthea, MIMIC (re-score, gate, swap, timing), the clinical benchmark (sweep, LSTM rerun, timing), the γ checks and the S₅
 kernel timing were found in their summary or JSON files; the S₅ gate counts (13/20, 18/20) and the A₅ statements were
 taken from this file's own entries.
+
+### Review of the September to November claims — 26 December (asked for by Utkarsh; no new runs)
+
+**Method.** The main numbers were recomputed from the result files: S₅ gate and timing, Boxes grid, depth, placement and timing, the
+MIMIC medication sweep, swap and timing, the clinical benchmark sweep and timing. **All of them reproduce.** What was wrong is how some
+were described, and the theory.
+**1. Boxes numbers are from the official test file, not validation.** `boxes_lib.py` builds its evaluation sets from `test-t5.jsonl`
+(500 examples per group during training, up to 2,000 at the end). Every Boxes "late E" was read there, at every evaluation. STATUS said "no test split
+has been read on Boxes depth: every number above is validation". **That was false.** γ was chosen on the dev file, and the grid,
+depth and placement runs stored dev scores for the same evaluations. The verdicts re-read on dev:
+| | test file (as reported) | dev file |
+|---|---|---|
+| [2,1] / [1,2] | 0.877 / 0.805 | 0.869 / 0.797 |
+| [3,1] / [1,3] | 0.863 / 0.744 | 0.863 / 0.700 |
+| [3,2] / [2,3] | 0.892 / 0.889 | 0.890 / 0.886 |
+| pooled, one-sided p | 0.001 | 0.003 |
+| [2,2,2,2] / [1,1,1,1] | 0.890 / 0.753 | 0.881 / 0.733 |
+| [2,1,1,1] / [1,2,1,1] / [1,1,2,1] / [1,1,1,2] | 0.881 / 0.785 / 0.772 / 0.764 | 0.877 / 0.793 / 0.755 / 0.744 |
+| gate, four layers | 0.896 | 0.894 |
+FIRST LAYER, FIRST LAYER ONLY and order at depth hold on dev as well. The two-layer sweep of fixed 1 / 2 / 3 stored no dev scores.
+In a paper: dev for every choice, test once at the end; Boxes needs new runs or an open statement that the test file was watched.
+**2. The first-layer comparison reused the runs that suggested it.** The [2,1] runs in the grid came from the gate study. With runs made
+only for the grid: [3,1] against [1,3] two-sided p 0.008; [2,1] at the narrower width against [1,2] 0.854 to 0.805, p 0.22; both pairs
+pooled p 0.003. At four layers all runs were new: [2,1,1,1] against the three other placements pooled, p 0.0003. So the claim stands, and
+**four layers is its real evidence**, on one data set.
+**3. Mann–Whitney p values are one-sided and STATUS did not say so.** Two-sided: MIMIC two factors against one 0.095 (reported 0.048);
+[1,1,1,1] against [2,2,2,2] on Boxes 0.15 (0.075); [2,1,1,1] against [1,1,1,1] 0.056. "The second factor helps on MIMIC" becomes
+"**probably helps**": five runs each, and one of the five one-factor runs failed.
+**4. The demand model is wrong a second time** (next entry). No measured S₅ result changes.
+**5. Three factors on S₅, open since September (Part 6.1).** Part 6.1 says three factors "provably cannot" do a 5-cycle, yet they
+reached token 0.97 and sequence 0.66–0.71 at 10% 5-cycles. The argument missed our short convolution: the factors at a token can depend
+on the three tokens before it, so a 5-cycle can be finished one token late, while the readout supplies the missing factor. Built
+exactly (`work/exp_cover_demand.py`): with three factors 87% of 128-token sequences can be tracked without error, 0% without
+lateness. It also fits the errors seen (median length 1 token, then recovery). **Hypothesis, not tested:** three factors should
+collapse when the convolution is removed, while four should not. About 2.5 h of GPU; optional.
+**What stands, in one place.** S₅: 13/20, 18/20 with restarts, prediction 0.70–0.77 of the best fixed-4 time at ≥ 16k tokens. Boxes:
+only the first layer needs the second factor; the layer built that way takes 10–44% less time. MIMIC medication and the clinical
+benchmark: [2,1] is faster than [2,2]; no clear gain from order on the benchmark. Boxes is trained on 0–2 operations and scored on 3 or more,
+our protocol, so none of these tasks compares with a published number. YAIB is the first that will.
+
+### Second correction to the demand model; the S₄ test is dropped — 26 December
+**Decision.** Utkarsh agreed to the S₄ test if it was still recommended after the reasoning. **It is not:** the reasoning shows its prediction is
+wrong. The "token-frequency effect" of 25 December is **withdrawn** as a possible contribution. No GPU time was spent.
+**Error, ours.** The demand model asked for matrices that represent the group G. The layer only needs its state to *determine* the
+group element, because the readout is non-linear. The matrices may generate a larger group that maps onto G (a cover), and track something extra.
+**S₄.** Keep the standard matrix for a swap (1 factor), and use minus the standard matrix for a 4-cycle. Its eigenvalues become 1, i, −i, so it costs
+2, not 3. The state then visits 48 points instead of 24, and each still tells the group element. So swaps cost 1 and 4-cycles 2 **at the same
+time, at every token frequency**; nothing switches at q = 0.5. The gate should have used 1.1 factors at q = 0.9 and 1.9 at q = 0.1, not the 1.2 and 2.0 proposed.
+| | swap | double swap | 3-cycle | 4-cycle |
+|---|---|---|---|---|
+| S₄, standard representation | 1 | 2 | 2 | 3 |
+| S₄, cover of 48 elements | 1 | 1 | 2 | 2 |
+**What this means for D(g).** min over faithful ρ of rank(ρ(g) − I) is **not a lower bound** in general. In A₅ a double swap costs 2 in every
+faithful representation, but 1 in the cover of 120 elements (the reflections of the icosahedron). What holds for exact tracking by finite groups: a token
+whose repetition has a period above 2 needs at least 2 factors, any other at least 1.
+**S₅.** Among representations of S₅ the 5-cycle's 4 is proved. That no cover does better when swaps are present is **not proved**; we know of none, and the
+gate and the fixed-order runs agree with 4. "A swap in the alphabet doubles a 5-cycle's cost" keeps its measured support, not a full proof.
+**Checked** exactly on random words of 200 tokens (`work/exp_cover_demand.py`; 6 checks, 3 broken versions rejected). Not searched whether the
+cover argument is known; no claim of novelty.
+**H2 test 2 is dropped with nothing in its place.** January's nights go to YAIB, then MultiWOZ.
+
+### YAIB step 2: one amendment, and the tuning runner — 26 December, before any run of ours on MIMIC-IV
+**Amendment.** As registered, each of our three shapes drew its own 8 settings. Question A compares shapes, so a lucky draw for one of
+them would look like an effect of order. **Now [1,1], [2,1] and [2,2] try the same 8 settings**, with each width used twice (once within the first
+four). GRU keeps the paper's setting plus 7 draws. Everything else is as registered.
+**Runner:** `work/yaib/tune.py`. Folds 0 and 1 of repetition 0, lowest mean validation loss; YAIB's final evaluation is pointed at the
+validation split, so no test patient is scored. Settings are fixed in the code and checked in every fold; a finished trial is not repeated;
+4 trials are the first 4 of the 8. Tested on demo data: repeat, interruption, misspelt name, wrong value, setting added behind our back, test
+split, changed settings on resume, a loss that is not a number, wrong cohort.
+**Order of use:** kidney-injury smoke of the largest settings (memory on 6 GB), then the number of trials by the 20 h rule, then the runs.
+
+### YAIB step 1b, result — 26 December: REPRODUCED (prediction held); kidney injury interrupted
+
+**Their GRU on mortality, code unchanged, 5 × 5 folds** (25 December, 2 h 54 min; settings confirmed in all 25 folds):
+| | ours | published | gap | band |
+|---|---|---|---|---|
+| AUROC | **87.34** | 87.6 | −0.26 | 1.0 |
+| AUPRC | **41.93** | 42.8 | −0.87 | 2.5 |
+By repetition, sorted: AUROC 86.80, 87.27, 87.40, 87.55, 87.68; AUPRC 39.25, 41.89, 42.25, 42.86, 43.38. **REPRODUCED** on both. The
+prediction (AUPRC near 41, below the published value) held. This is the first published number we reproduce under its registered rule
+on a public benchmark; the cohort is still v2.2, about 5% smaller than theirs.
+**Step 1's miss was mostly the choice of test patients.** Repetition 0, the only one run then, is the lowest of the five. Between
+repetitions AUPRC varies by 1.60 (sd; the simulation gave about 1.8), within one by 0.3 to 0.8. Step 1's verdict stays as registered.
+**For step 2:** the difference between repetitions is larger than the 0.5 points we look for, so only differences within a repetition mean anything.
+
+**Step 1c (GRU, kidney injury):** repetition 0 finished in 1 h 52 min (scores not read yet); repetition 1 stopped with
+`CUDA error: unknown error`, the WSL fault seen several times since October. Finished repetitions are kept; the same command continues.
+
+**Number of settings for tuning, by the 20 h rule: 4 for every model on kidney injury.** One GRU fold takes 21 min. With the measured time per
+step of our shapes (width 64) and the same number of epochs, 8 settings need about 37 h and 4 need about 19 h. An estimate; lower learning
+rates may need more epochs.
+**Order of the final runs, fixed now (changes no question or rule):** about 11 h for [1,1], 16 h for [2,1] and 22 h for [2,2]. [1,1] and [2,2]
+run first and answer question A. [2,1] runs only if A is YES, or if it has the lowest validation loss and is therefore needed for question C.
+
+### Why Grazzi et al.'s results did not reproduce: review of both code bases — 26 December (asked for by Utkarsh; no GPU)
+
+**Their DeltaNet runs and ours were compared line by line** (their commit 68f8e5f, model, trainer, schedule, data, scoring), and 12 of our saved parity
+models were opened. Our layer was rebuilt in plain float32; on the 8 models scored so far it agrees with the logged GPU scores within 0.03.
+
+**The comparison with YAIB was not like for like.** YAIB was reproduced with *its authors' code* at *the paper's own settings*. On Grazzi et al.:
+| | their code here | published | our code, same setting |
+|---|---|---|---|
+| parity, one factor | 0.788 / 0.984 / 0.985 | median 0.999 | 28 runs in all variants, 3 at 0.98 or above |
+| modular arithmetic, one factor | 0.400 / 0.448 | median 0.826 | 0.347 to 0.485 |
+So on parity their result is close to reproduced **with their code**. What is missing is ours. On modular arithmetic their code misses it too.
+
+**Mistakes, all ours:**
+1. **Modular arithmetic: wrong setting.** The repository's file is not the paper's setting (2 layers for 3, batch 256 for 1024, no clipping, one learning
+   rate for a sweep of four). Known since 17 December; it is the most likely cause, not tested, and the full sweep costs about 140 h.
+2. **Parity: the answer was read one token too late, and never retested.** Their data read the answer at the last bit; ours adds one more token and reads
+   there. Found on 16 December, but the corrected reading (`--answer at_last`) ran only on modular arithmetic, where every version scores about 0.4 and could show
+   nothing. Every parity number (steps A, C, D, protocol v2, the parity part of H2) has the extra token. Of the differences found it is the only one that is neither
+   tested nor trivial. **Not shown to be the cause.** Their 2 of 3 runs at 0.98 or above against our 3 of 28: Fisher one-sided p 0.06.
+3. **New: our per-layer shapes started from the wrong weights (test S1).** For [2,1] and [1,2] the second layer was rebuilt and re-initialised: its
+   convolution weights started at 0.02 instead of 0.29, about 15 times too small. Uniform models are not affected, so parity, protocol v2 and H2
+   are not. S1's verdict between [2,1] and [1,2] stays UNCLEAR (both had the fault); **its comparisons with one and two factors
+   are withdrawn**, and S1 is not evidence about the standard layer. Fixed, with a self-test. Boxes, MIMIC and the clinical benchmark build their layers with other code.
+4. **The 13 December statement** "weight initialisation is the same (normal 0.02 for linear and convolution weights)" had the values wrong. Measured: both
+   libraries start projections at 0.016 and convolutions at 0.29. The same in both, so not a cause.
+**Checked and not a cause:** their model wrapper (returns the logits only), schedule, weight decay, loss, lengths, labels, starting weights, precision.
+**Still unexplained:** modular arithmetic at DeltaProduct's own setting (ours 0.117, 0.219; published best 0.915), run with an output gate and the extra token.
+
+**Why parity varies so much from run to run.** On this setting every model opened is right on at least 98.8% of 80-token strings and gets worse with length
+(one model: 1.00 at 80, 0.92 at 160, 0.68 at 255). The training loss is 0 on 39 bits, so nothing in training punishes a slow drift. Runs differ in how much they drift. This explains the spread, not the gap to their code.
+
+### Parity with the answer read where Grazzi et al. read it — registered 26 December, optional, after the YAIB kidney-injury run
+**Run:** our one-factor model, protocol v2, only the reading changed (`--answer at_last`), seeds 11–20, the same training strings as protocol v2. 10 runs, about 4 h.
+**Reference:** the same ten seeds with the extra token: 0 of 10 at 0.98 or above (median 0.871).
+**Rule**, by runs at 0.98 or above: **ANSWER POSITION** if 5 or more of 10 (Fisher one-sided p 0.016 at 5); **NOT THE ANSWER POSITION** if 2 or fewer; UNCLEAR at 3 or 4.
+If the true rate is their 2 in 3, 5 or more happens 92% of the time.
+**Then:** ANSWER POSITION: parity for one to four factors is rerun with the right reading and shown beside the published numbers. Otherwise the search stops for good.
+**Prediction**, weakly held: NOT THE ANSWER POSITION; one extra token should not matter much. It fails at 3 or more.
+
+### YAIB step 1c, result — 26 December: AUROC reproduced, AUPRC above the band (NOT REPRODUCED by the rule); cause found in part
+
+**Their GRU on kidney injury, code unchanged, 5 × 5 folds**, settings confirmed in all 25 (two CUDA faults of WSL on the way; repetitions resumed):
+| | ours | published | gap | band |
+|---|---|---|---|---|
+| AUROC | **91.15** | 90.7 | +0.45 | 1.0, inside |
+| AUPRC | **72.75** | 69.6 | **+3.15** | 2.5, **outside, above** |
+By repetition, sorted: AUROC 91.07, 91.11, 91.14, 91.20, 91.23; AUPRC 72.55, 72.67, 72.71, 72.86, 72.94. **Verdict by the registered rule: NOT REPRODUCED**
+(AUPRC). **The prediction (REPRODUCED) failed.** The rule had not foreseen a score that is too high.
+**Cause, read in YAIB's history, not tested by a run:** until commit 0241c28 (28 October 2026) YAIB scored the model of the *last* epoch, which early stopping leaves
+about 10 epochs past the best one. The code from the paper's time (January 2024) does this. Our version scores the best epoch. In our 25 folds validation
+AUPRC is 1.49 lower at the last epoch than at the best (0.70 on mortality). That accounts for about half of the 3.15; the rest, about 1.7, would lie inside the
+band and is unexplained (cohort v2.2 against v2.0, other fixes since). Nothing further is tried, as registered.
+**Consequences.** (1) The published numbers come from a scoring bug that has since been fixed, so they are too low for sequence models. **Our layers are compared
+with our own GRU rerun, 72.75, never with 69.6**; a score of 71 would beat the paper and still be worse than their model. (2) Repetitions differ by only 0.15 here (1.60 on
+mortality), so the 0.5-point threshold of step 2 can be resolved on this task. (3) Step 1b stays REPRODUCED; allowing for the same bug its AUPRC gap would be about −1.6, still inside.
+
+**Step 2, made precise before any run of ours:** "in every repetition" means above zero in each one, together with at least 0.5 on average.
+**New script:** `work/yaib/final.py`: runs the settings tuning chose on all 25 folds, resumable, settings checked in every fold; `--score` prints questions A, B and C by the
+registered rule. If tuning keeps the paper's setting for GRU, the 25 folds above are its final runs. Tuning and final runs now restart by themselves after
+`CUDA error: unknown error` (up to 5 attempts); any other error stops them. Tested on demo data: rules A, B and C on made-up scores, missing repetition, wrong setting,
+retry, other error not retried; scores agree with `read_run.py`.
+
+### Is the high kidney-injury score a bug? Leakage and scoring checks — 26 December (asked for by Utkarsh)
+
+**No fault found.** Checked on YAIB's public demo data and on two synthetic cohorts, CPU, the same YAIB version:
+| check | result |
+|---|---|
+| a stay in more than one of training, validation, test | 0 of 25 folds |
+| test patients' values changed wildly: does any training input change? | no (0.0); control: changing training values does change test inputs |
+| only hours after 10 changed: do the inputs of hours 1–10 change? | no (0.0) |
+| GRU's output when only later hours change | no change (0.0) |
+| labels given to the scorer against the cohort file, padding left out | identical |
+| whole pipeline on pure noise (1,500 stays, 10.5% positive hours) | AUROC 0.519 and 0.501, AUPRC 0.109 and 0.099: chance, so nothing leaks |
+| control: label hidden in one feature | AUROC 0.995 and 0.996: a leak would show |
+| our own scoring of the saved model (scikit-learn) against YAIB's | equal to 4 decimals in 4 folds |
+| the scored checkpoint | the epoch with the lowest validation loss |
+**What it does not cover:** the real cohort files (their content passed `check_cohort.py` on 25 December). **Known and shared with the paper:** splits are by stay, so one patient's
+stays can fall in both training and test; hours up to 6 h after the onset are scored, which makes the task easier than pure prediction.
+**So the score is accepted as our baseline.** The verdict of step 1c by the registered rule does not change. Script: `work/yaib/check_leakage.py` (first five rows).
+
+### YAIB step 2, smoke of the largest settings on kidney injury — 26 December: passed
+One fold, 2 epochs, the widest setting of each model: GRU 10.1 min, [1,1] 11.4, [2,1] 11.1, [2,2] 10.5. All four ran and none slowed down, so none
+appears to spill out of the 6 GB. Most of the time is loading (about 9 min), so the order of the four times says nothing about the models' speed.
+**4 settings per model confirmed:** with the epoch counts of GRU's full runs, 4 settings need about 17 h and 8 about 33 h, over the 20 h limit. Estimate.
+
+### YAIB step 2: tuning paused after 6 of 16 trials; our layer is well behind GRU — 27 December
+**Validation loss so far, kidney injury** (2 folds each, lower is better; files in `results/yaib_tune_aki/`, no test score seen):
+| trial | GRU | [1,1] | [2,1] | [2,2] |
+|---|---|---|---|---|
+| 0 | **0.3718** (width 139, lr 2.8e-4) | 0.4336 (width 128, lr 2.4e-4) | 0.4447 | 0.4546 |
+| 1 | 0.3992 (width 110, lr 3.6e-5) | 0.4307 (width 32, lr 8.0e-5) | not run | not run |
+In trial 0 more factors go with a higher loss: one setting, two folds, no conclusion. Ours reaches its best epoch at 4–7 at width 128, GRU at 17–18. **As it stands, question C is
+heading for WORSE.**
+**Is it our fault? Checked on the CPU** with an imitation of the task (creatinine and urine rules, sparse values carried forward, 2,500 stays, one seed each, so
+indications only). The gap appears there too: GRU 0.333, ours 0.377. Not the cause: outliers (gap also without them), clipping the inputs, giving the hour as an input, the final norm.
+A forget gate gave little (0.372). **Dropout 0.3 closed about half of the gap (0.352).** I had fixed dropout at 0 for our layer when step 2 was registered, without testing
+it: **an error of design, ours**. The rest of the gap may be a true weakness of the layer on this kind of data. The rule of 25 December (a pilot before anything longer than one night) was not
+applied to step 2 either; it would have shown this.
+**Pilot, registered now:** `work/yaib/pilot_dropout.py`, real data, fold 0, [1,1], the setting of trial 0 with dropout 0.3 instead of 0. Reference: 0.4306 (dropout 0, same
+fold), GRU 0.3700. **DROPOUT HELPS** if the loss is 0.4206 or lower: our layers' tuning starts again with dropout among the settings drawn, still 4 trials per model and shared by the three shapes;
+GRU's finished trials stay. Otherwise tuning continues as registered. **Prediction:** it helps, and our layer stays behind GRU.
+**Times:** trials took 46 to 138 min, so the earlier estimates (17 h of tuning, 28 h of final runs) were too low. New ones after the pilot.
+
+### Dropout pilot on the real data, result — 27 December: DROPOUT HELPS (prediction held); tuning of our layer starts again
+**[1,1], fold 0, dropout 0.3: validation loss 0.3969** (best epoch 22 of 32, 34.6 min; `results/yaib_pilot_dropout.json`) against 0.4306 without dropout and GRU's 0.3700
+on the same fold. Registered bar 0.4206, passed. About 56% of the gap to GRU is closed; 0.027 remains. One fold, one run.
+**So part of our layer's weakness was our own choice of no dropout.** The trials without dropout are not used to judge our layer.
+**Tuning restarted, settings fixed now:** widths and learning rates stay as first drawn; dropout is added: 0.3 in trial 0 (the pilot's setting), then 0.1, 0.2 and 0.4 in trials
+1 to 3, in drawn order. The three shapes share the settings, 4 trials each. GRU keeps its settings and its two finished trials; YAIB's GRU has no dropout option, as in the paper.
+**To be stated with any result:** our layer had help GRU did not have: one pilot, and a design change made after seeing validation losses. No test score has been seen.
+**Rules A, B and C are unchanged. Prediction for C is now WORSE** (it was COMPARABLE): the remaining gap is larger than tuning is likely to close.
+**Time:** 14 trials, about 20 to 30 h; above the 20 h limit, but 4 settings is already the minimum. Final runs of [1,1] and [2,2]: about 35 h at the pilot's pace.
+**Files:** `tune.py` and `final.py` updated (separate folders `...-dropout` for the new trials; every finished trial and the final scores are copied to `results/`, settings and scores only).
+
+### YAIB step 2: a retry now continues instead of starting again — 28 December (runner only; settings and rules unchanged)
+
+**State at 14:23 IST:** 4 of the 14 trials finished in 14.0 h; mean validation loss of two folds (lower is better):
+
+| Trial | Setting | [1,1] | [2,1] | [2,2] | without dropout |
+|---|---|---|---|---|---|
+| 0 | width 128, dropout 0.3, lr 2.38e-4 | 0.3996 | 0.4057 | 0.4022 | 0.4336 / 0.4447 / 0.4546 |
+| 1 | width 32, dropout 0.1, lr 8.03e-5 | **0.3873** | running | next | 0.4307 / not run / not run |
+
+GRU, the paper's setting: 0.3718. Dropout helped in all four trials. Our best is 0.0155 behind GRU (0.0589 before dropout).
+Nothing is decided: the registered questions are read on test AUPRC after the final runs. No test score has been seen.
+
+**Problem.** Five `CUDA error: unknown error` in 14 h, about one in 3 h. Each retry started both folds from the first epoch. From the time per
+epoch of the runs without dropout, about 6 of the 14 h were lost (an estimate). Trial 1 needs about 6 to 7 h for [2,1] and [2,2]; at that
+rate of faults five attempts would more likely fail than succeed, and the runner would stop. This was a weakness of our runner, known since 26 December
+(faults in the kidney-injury runs), and not dealt with then.
+
+**Change.** New `work/yaib/continue_repetition.py`, used by `tune.py` and `final.py`: the newest run in the log folder is picked up, finished
+folds are kept, an unfinished fold goes on from the last complete epoch with its optimizer and early-stopping state. Attempts 5 → 20. `read_fold` joins the
+loss records of several attempts. `one_repetition.py` is unchanged (`run_cv.sh` uses it, and so did the job running at the time). A laptop
+shutdown or Ctrl-C is continued in the same way. After an interruption only the order of the examples and the dropout draws differ from an uninterrupted run.
+
+**Tests (demo data, CPU).** With shuffling switched off, five fault patterns (up to 8 faults, in training, before the first checkpoint, and in scoring)
+gave the same losses, best epochs, numbers of epochs and scores as the uninterrupted run. Three faults of my first versions were found this way: YAIB's
+`last.ckpt` is written only at a new best epoch; the state was saved before early stopping had counted the epoch; the learning rate was missing from
+the settings record. Also passed: a run started with the old scripts, stopped by Ctrl-C or killed, and continued with the new ones; a damaged
+checkpoint (the fold starts again); GRU; `final.py` with three faults in five folds. Not tested on the GPU.
+
+**Note for the record:** `minutes` of a trial counts from the last start of `tune.py`.
+
+**Time left:** 10 trials, about 25 to 30 h of running. **Final runs may take much longer than the 35 h planned:** that figure is for trial 0's setting (about 30
+epochs a fold). If trial 1's setting wins (about 110 epochs a fold), 25 folds of [1,1] and [2,2] would take about 4 to 5 days. To be decided, with a dated
+amendment, before the final runs start.
+
+### SCONE chosen as the next benchmark; first runs; where the promises stand — 28 December
+
+**Decision (Utkarsh, 28 Dec):** SCONE (Long et al., ACL 2016) comes after YAIB and before MultiWOZ. It is objective 6 of the September report
+(planned there for March) and had dropped out of our plan. Aim: a second dataset, not designed by us, for the first-layer result, and the learned gate on a benchmark with
+published scores. Data: github.com/lil-lab/scone, CC BY-SA 4.0. Training / dev / test examples: Alchemy 3,657 / 245 / 899, Scene 3,352 / 198 / 1,035, Tangrams 4,189 / 199 / 800.
+Published test scores after five instructions (Alchemy / Scene / Tangrams): Guu 2017 52.9 / 46.2 / 37.1; Suhr and Artzi 2018 62.7 / 62.0 / 62.4;
+Fried 2018 72.0 / 72.7 / 69.6; FlowQA 76.4 / 74.5 / 72.3 (tables of Suhr and Artzi and of FlowQA, read through a page summary; to be checked against the PDFs before use).
+
+**A limit on the comparison.** The published systems are given the current world at every step. Our model gets only the first world and the
+instructions and must carry the state itself. The nearest published row is Suhr and Artzi's ablation without the current state, on dev: 62.9 / 54.0 / 60.8.
+
+**Code.** `work/exp_scone.py` (self-test 26 checks; no deliberately broken versions yet, needed before registration). 7% of the training examples choose the epoch; dev is scored once per run; the
+test file is refused without `--final`. `blind` is a control that sees only the first world and the current instruction. `--relabel` renames
+the five Tangrams shapes at random in every training example (the text almost never names a shape, so the example stays right).
+
+**First runs: exploratory, one run each, Tangrams, 30 epochs, CPU of the workspace, not registered.** Dev, whole world right after 1 / 5 instructions, %:
+
+| | [1,1] | [2,2] | LSTM |
+|---|---|---|---|
+| without relabelling | 89.4 / 4.0 | not run | 82.4 / 5.0 |
+| with relabelling | 94.0 / 4.0 | 95.0 / 11.1 | 96.0 / 19.1 |
+
+One instruction is learned; five are not, far below the published range. Relabelling helps the LSTM, and the LSTM is ahead of our layer. [2,2] above [1,1] is 22
+against 8 of 199 examples in one run each: a hint, not a result. **SCONE has not passed our own rule** (the task must separate a model that should work
+from one that should not). Next, on the GPU after the tuning: longer training, then a registered pilot with 3 runs and the blind control. If no model gets clearly
+beyond the control there, SCONE is dropped.
+
+**The brief of 20 November and the minutes of 28 November, checked today.** Done: the three-task clinical benchmark; the comparison of Transformer, LSTM, decay models and
+our layer at equal size. Partly: speed (measured only between our own shapes; the Transformer, LSTM and decay model are all faster than our PyTorch layer);
+the learned gate itself was not run on the clinical benchmark (its rule was not met), only the shape [2,1]. Not done: release of code, pipeline and synthetic data.
+Two sentences of the brief need narrower wording in anything we write next: "we proved that the number of updates needed depends on the task's whole structure" (proved for
+representations of the group itself, not as a lower bound for a layer), and "at measured lower cost" (lower than full DeltaProduct, not than Transformers).
+Minutes: items 1, 2 and 4 are in the literature review (draft; lacks Pay at the Event and Howe); item 3 is YAIB, running; Chomsky was tried and not reproduced.
+
+**YAIB tuning:** [2,1] trial 1 finished, validation loss 0.3941 ([1,1] at the same setting 0.3873). Continuing after an interruption is confirmed on the GPU
+(fold 0 went on after epoch 89). 5 of 14 trials done.
+
+### WikiText-103 and supervised SQuAD — registered 28 December, before any run (Utkarsh's decision: this study goes first)
+
+**Why.** Pay at the Event (Lee, Lee and Yang, ICLR 2027) pretrains 50.7M-parameter language models on WikiText-103 and fine-tunes them on
+SQuAD (their Appendix E.2, Table 14). Their table gives published numbers in a fixed procedure, on a famous benchmark, with their code public
+(github.com/Brain-Inspired-Computing-Lab/FLINT-EGAM, Apache-2.0, commit aa5e577). Published, mean ± SD of 3 seeds: WikiText-103 perplexity
+DeltaNet 30.726 ± 0.110, Gated DeltaProduct (2 factors) 29.876 ± 0.108; SQuAD exact match DeltaNet 19.33 ± 1.03, xLSTM 19.23, Mamba2 15.37,
+their model 13.80, attention 9.57. DeltaProduct takes several steps per token on an associative-recall loss, so a second factor may help
+SQuAD-style recall; whether it is needed only in the first layer is our question. **YAIB tuning is paused** (it continues from where it stopped).
+
+**Models** (their WikiText backbone: 8 layers, width 512, PDiag branch, the mixer, GELU MLP, sized to their combined model, 50.7M):
+| name | what | parameters |
+|---|---|---|
+| deltanet | their DeltaNet arm, unchanged | 50,714,904 |
+| gdp:2,2,2,2,2,2,2,2 | their Gated DeltaProduct arm; built by our code it is identical to theirs, weight for weight | 50,716,992 |
+| gdp:1,1,1,1,1,1,1,1 | one factor in every layer | 50,721,104 |
+| gdp:2,1,1,1,1,1,1,1 | two factors in layer 1, one elsewhere | 50,714,440 |
+Seeds 1234, 1235, 1236 (theirs), seed-major order. Pretraining: their train_lm.py settings (14,400 steps, batch 16 × 1,024, AdamW 1.2e-3,
+betas 0.9/0.995, weight decay 0.1, 300 warm-up steps, cosine to 10%, clipping 1, bf16, final checkpoint), their batches step by step. The paper
+gives no separate optimiser settings for the fla arms; their script's defaults are used (stated as an assumption).
+**Fine-tuning and scoring** (Appendix E.2): followed where specified (see `work/squad/squad.py`). **Not in the paper, fixed by us now:** prompt
+`window + "\nQuestion: " + q + "\nAnswer:"`, answer `" " + text + EOS`; training window = first window holding the whole answer; AdamW
+betas 0.9/0.95, weight decay 0.1, 100 warm-up steps, cosine to 10%, clipping 1; learning rate from {1e-4, 3e-4, 1e-3}, chosen once on DeltaNet
+seed 1234 by exact match on 1,000 held-out training questions (5% of contexts by SHA-256), then used for every model; stop at EOS or newline.
+
+**Rules, fixed now.**
+- **R (reproduction)**, means over 3 seeds: DeltaNet perplexity within ±0.5 of 30.726 and exact match within ±2.5 of 19.33 → REPRODUCED;
+  Gated DeltaProduct [2×8] perplexity within ±0.5 of 29.876 → REPRODUCED. Otherwise no comparison with their table is claimed, and the cause is
+  looked for first. Early stop: if DeltaNet seed 1234 is more than 1.5 perplexity from 30.726, the study pauses for attribution.
+- **A (second factor)**: mean perplexity [1×8] − [2×8] ≥ 0.20 and positive in each of the 3 seed pairs → YES; otherwise NOT SHOWN.
+- **B (first layer; read only if A is YES)**: g = (mean [1×8] − mean [2,1×7]) / (mean [1×8] − mean [2×8]). g ≥ 0.8 FIRST LAYER ENOUGH;
+  0.5 ≤ g < 0.8 FIRST LAYER HELPS; g < 0.5 NOT FIRST LAYER.
+- **C (SQuAD)**: the same comparisons on exact match; a difference counts only if ≥ 2.0 points and of the same sign in all 3 seed pairs;
+  otherwise NO CLEAR DIFFERENCE. Means ± SD reported beside their Table 14.
+- **Timing**: [2,1×7] against [2×8] with fla's kernels, registered separately after the accuracy runs (rule of every earlier timing).
+**Predictions.** R: REPRODUCED for perplexity (moderately held: their code and library versions), exact match less sure (our fine-tuning
+choices). A: YES (weakly: at 392M parameters the DeltaProduct paper's gain from a second factor was only 0.14 perplexity). B: FIRST LAYER HELPS
+(weakly; against it: in their language models the busiest layer of the learned gate differed by seed). C: NO CLEAR DIFFERENCE (moderately).
+
+**Environment (amended 28 December, before any run, at Utkarsh's request: no separate environment).** The project's environment
+(`mp`: torch 2.6.0, Triton 3.2.0, transformers 4.49.0, datasets 3.3.0, our patched fla 0.2.2) is used; their `flint` code needs only
+torch ≥ 2.2 (its own Triton kernel serves FLINT arms, not used here). The paper used torch 2.11 (nightly), Triton 3.6.0, fla 0.5.2.
+Checked by reading both fla versions: DeltaNet takes the same arguments; Gated DeltaProduct takes the arguments their wrapper passes
+(head_dim, num_heads, expand_v, num_householder, use_short_conv, allow_neg_eigval) and computes the same thing with the short convolution
+off (SiLU on q, k, v; beta = 2 sigmoid(W x); same forget gate; output gate on). Differences: 0.2.2 has one projection per factor where
+0.5.2 has one wide projection (same parameter count, different random start); our copy adds a trainable beta bias
+(PATCH(beta-parametrisation)), which `models.py` freezes at zero (check, broken version caught); the kernels are older versions of the
+same algorithm. Their `flint` package and our scripts import and pass all CPU tests under torch 2.6 (checked here); fla 0.2.2 needs a GPU
+to import, so `models.py`'s self-test and the forward pass are checked on the laptop. Rule R (reproduction of their DeltaNet) is what
+shows whether the older library matters. A separate environment with fla 0.5.2 (fla 0.5.2 declares torch ≥ 2.7, Triton ≥ 3.3) is the
+fallback only if R fails and nothing else explains it.
+**Changes to their procedure that change no result, each tested on CPU (deliberately broken versions caught):** batches of 16 cut into
+micro-batches of 4 (`pretrain.py`; two steps equal their step written out; 3/3 broken caught); continuing after an interruption (equal to an
+uninterrupted run); WikiText prepared article by article (`prepare_wikitext.py`, byte-identical to their script; 2/2 broken caught);
+SQuAD script 9 checks, 6/6 broken caught; driver `study.py` 5 checks, 2/2 broken caught; `models.py` 8 checks, 2/2 broken caught.
+**Cost**, to be measured by the smoke (`study.py --smoke`): estimate 2–5 h per pretraining, about 1 h per fine-tuning, minutes per scoring:
+12 pretrainings and 14 fine-tunings, about 40–75 h.
+
+### YAIB step 2: tuning finished; SQuAD study code passes on the laptop; one fix to `models.py` — 29 December
+
+**YAIB tuning on kidney injury: all 16 trials finished** (`work/yaib/tune.py ... --trials 4`, 37.3 h of training; CUDA faults
+continued from the last epoch, as designed). Validation loss, mean of 2 folds (lower is better):
+| setting | GRU | [1,1] | [2,1] | [2,2] |
+|---|---|---|---|---|
+| trial 0 (GRU: the paper's setting; ours: width 128, dropout 0.3) | **0.3718** | 0.3996 | 0.4057 | 0.4022 |
+| trial 1 (width 32, dropout 0.1, lr 8.03e-5) | 0.3992 | **0.3873** | 0.3941 | **0.3939** |
+| trial 2 (width 64, dropout 0.2, lr 1.77e-4) | 0.4005 | 0.3955 | **0.3934** | 0.3941 |
+| trial 3 (width 96, dropout 0.4, lr 2.72e-4) | 0.3915 | 0.3941 | 0.4063 | 0.4037 |
+Chosen by the registered rule (lowest validation loss): GRU trial 0 (the paper's setting, so its run_cv.sh runs are used), [1,1] trial 1,
+[2,1] trial 2, [2,2] trial 1. GRU stays best on validation, 0.0155 below our best. The three shapes are within 0.007 of each other at
+their chosen settings, and the order between them changes from trial to trial: nothing is read from these differences. By the
+registered rule, [2,1] enters the final runs only if question A is YES or it has the lowest validation loss; it has not, so the final
+runs are [1,1] and [2,2] (`final.py ... --models 1-1,2-2`). Both chose the slow width-32 setting: estimated 20–27 h per repetition of 5
+folds, 4–5.5 days for 5 repetitions. **Decision still open, to be recorded before the final runs start:** 5 repetitions as registered,
+or 3. The final runs come after the SQuAD study (Utkarsh's order).
+
+**SQuAD study (registered 28 Dec): amendment of 29 December, before any run.** `models.py` failed on the laptop: our fla 0.2.2
+refuses DeltaNet with the short convolution off (`raise UserWarning`), where fla 0.5.2, which the paper used, only warns and builds the
+layer. The comparison of the two versions on 28 Dec had missed this (my error: I read the arguments and the forward pass, not this
+guard; fla 0.2.2 cannot be imported here without a GPU). Gated DeltaProduct has no such guard. Fix, in `models.py` only (their code and
+our fla copy unchanged): a DeltaNet subclass builds what 0.2.2 would build without the refusal, the convolutions skipped so that no
+module, parameter or random draw is added; with the convolution off, 0.2.2's forward pass applies SiLU to q, k, v as 0.5.2 does
+(checked in the source), and beta = 2 sigmoid(W x) in both. Test, in the workspace: a copy of fla 0.5.2 given 0.2.2's refusal fails
+without the fix, and with it builds DeltaNet weight for weight equal to the true 0.5.2 build; a broken fix (build the convolutions,
+then remove them) gives different weights and is caught. The self-test gains two checks (no convolution in any DeltaNet layer) and,
+on the GPU, one forward and backward pass of DeltaNet and [2,1×7] (12 checks on the laptop).
+**On the laptop, 29 Dec (torch 2.6.0+cu126, fla 0.2.2):** all self-tests pass: models 12, pretrain 5, SQuAD 9, study 5, WikiText 1
+(same bytes as their preparation). Parameter counts: DeltaNet 50,714,904 (as under 0.5.2); [1×8] 50,721,136, [2,1×7] 50,714,476,
+[2×8] 50,717,056: each is the 0.5.2 count plus our frozen beta bias (4 per factor per layer: 32, 36, 64), which is not trained, so the
+trained counts equal the 0.5.2 counts. Data prepared: WikiText-103 118,225,638 / 247,910 / 283,996 GPT-2 tokens (train / validation /
+test); SQuAD 87,599 and 10,570 questions (official counts), 83,180 training questions after the held-out split, 134 dropped for answers
+longer than 32 tokens, every kept answer decodes to its text. Next: `study.py --root ~/squad_study --smoke` (timing and memory).
+
+### SQuAD study: smoke, speed check and two fixes — 29 December (amendment before any real run; no result changes)
+
+**Smoke** (`study.py --smoke`, 60 pretraining and 60 fine-tuning steps per model, 10 questions scored; first attempt failed on my bug:
+`study.py` did not create a log's folder, so the full study would have failed too; fixed, with a check that the old version fails).
+Projected from the logs: pretraining 16.8 h (DeltaNet), 18.7 h ([1×8]), 22.9 h ([2,1×7]), 40.3 h ([2×8]) per run, peak memory 5.88–6.19 GB;
+fine-tuning 22.5 / 9.8 / 11.2 / 23.1 h; scoring 318–425 s for 10 questions. In total over 500 h: not feasible.
+**Speed check** (`work/squad/diag_speed.py`, laptop, nothing else running). A fine-tuning step (micro-batch 4): DeltaNet 0.43 s at one
+fixed length, 3.37 s at a new length each step; [1×8] 0.57 s and 2.33 s. A scoring pass: DeltaNet 0.114 s fixed, 0.605 s new length,
+0.119 s padded to a fixed length; [1×8] about 0.11 s in all three. So the GPU kernels are slow on every new length (fine-tuning batches
+and scoring passes all had new lengths; pretraining always uses 1,024). Right padding changed no output (largest change 0, same top
+token at 100% of positions, DeltaNet and [1×8]). Pretraining at micro-batch 4 needs 6.14 GB (DeltaNet) and 6.45 GB ([2×8]), more than the
+card: the run spills into system memory; at micro-batch 2, 3.64 and 3.79 GB, and 4,374 and 4,469 tokens/s (gradients only).
+**Fixes, in `squad.py` and `pretrain.py` (changes to procedure that change no result):** (1) every fine-tuning micro-batch and every
+scoring pass is padded on the right to a multiple of 64 tokens (`PAD_TO`); labels stay on the answer tokens and the next token is read
+at the last real token. New check in `test_squad.py` (10 checks): greedy answers with padding equal an unpadded reference, 32-token
+answers crossing a padding boundary; broken version (next token read at the end of the padding) caught; all 7 broken versions caught.
+(2) micro-batch 2 instead of 4 for pretraining and fine-tuning (micro-batching already tested equal to the full batch). Also: the smoke
+now starts afresh each time and prints the speed after compilation (steps 51–60).
+**Cost now expected** (to be confirmed by a second smoke): pretraining about 15 h per run for every model (236M tokens at about
+4,400 tokens/s), fine-tuning and scoring about 1–2 h each; one seed of the four models about 3 days, three seeds about 8–9 days.
 
 ### Revised plan, 8 October (supersedes the October list below)
 
@@ -5736,6 +7196,7 @@ these were mine and stated as findings before being caught.
 | **Verdict compared medians of a bimodal distribution** — 2/4 vs 1/4 escapes gave medians of 0.98 vs 0.12, an apparent 8× effect at Fisher p = 1.000 | replaying real numbers through the new code |
 | **Single-seed reporting on bistable cells**, plus a noise floor measured on a stable cell and applied globally. Cost: the Part 3b training wall, now retracted | the escape census, 33 runs |
 | **`par[pred]` indexed a 120-entry table with a 127-token argmax** — device-side assert killed the census at run 34 of 40. Latent in the original; exposed ~5× by fixing the truncated eval above | the crash; now self-test T5b |
+| **"Their answer conventions" read one token late**: Grazzi et al.'s targets are shifted by one, so they predict at '=' (or the last bit); our `--answer grazzi` read at the PAD slot after it. Used in test D and protocol v2 | reading their dataset code for test E, 16 Dec |
 
 The last four are the ones that matter: **two would have put a false result in
 this document**, and both were caught by a test written to fail rather than to
