@@ -1,0 +1,244 @@
+{
+ "T1": {
+  "admissions": 16938,
+  "medicines": [
+   9.0,
+   18.0,
+   35.0,
+   108.0
+  ],
+  "starts": [
+   10.0,
+   23.0,
+   69.0,
+   564.0
+  ],
+  "stops_before_discharge": [
+   0.0,
+   7.0,
+   47.0,
+   518.0
+  ],
+  "pairs_after_start": 50268541,
+  "pairs_stopped": 15852033,
+  "share_stopped": 0.3153469880894295
+ },
+ "T2": {
+  "warfarin_admissions": 39162,
+  "with_interacting": 13651,
+  "both_active_hours": 1035798,
+  "episodes": 24195,
+  "episodes_ending_by_stop": 16300,
+  "false_alarm_hours": 1024796,
+  "episode_hours": [
+   9.5,
+   30.0,
+   94.0,
+   1123.0
+  ]
+ },
+ "T3": {
+  "stays": 71983,
+  "drip_rows": [
+   2.0,
+   21.0,
+   178.0,
+   5312.0
+  ],
+  "rate_changes": [
+   0.0,
+   10.0,
+   123.0,
+   3780.0
+  ],
+  "starts": [
+   2.0,
+   9.0,
+   57.0,
+   2104.0
+  ],
+  "stops": [
+   2.0,
+   9.0,
+   57.0,
+   2104.0
+  ],
+  "drugs": [
+   1.0,
+   5.0,
+   14.0,
+   46.0
+  ],
+  "max_concurrent": [
+   1.0,
+   4.0,
+   11.0,
+   37.0
+  ],
+  "hours": [
+   10.6,
+   40.0,
+   183.7,
+   3830.8
+  ],
+  "stays_viable": 29258,
+  "top_drugs": [
+   {
+    "drug": "NaCl 0.9%",
+    "rows": 1206787,
+    "stays": 62185,
+    "rate_unit": "mL/hour"
+   },
+   {
+    "drug": "Dextrose 5%",
+    "rows": 700909,
+    "stays": 37905,
+    "rate_unit": "mL/hour"
+   },
+   {
+    "drug": "Solution",
+    "rows": 530336,
+    "stays": 31265,
+    "rate_unit": "mL/hour"
+   },
+   {
+    "drug": "Norepinephrine",
+    "rows": 414480,
+    "stays": 14288,
+    "rate_unit": "mcg/kg/min"
+   },
+   {
+    "drug": "Propofol",
+    "rows": 361599,
+    "stays": 25339,
+    "rate_unit": "mcg/kg/min"
+   },
+   {
+    "drug": "Phenylephrine",
+    "rows": 187866,
+    "stays": 12939,
+    "rate_unit": "mcg/kg/min"
+   },
+   {
+    "drug": "Insulin - Regular",
+    "rows": 143382,
+    "stays": 12010,
+    "rate_unit": "units/hour"
+   },
+   {
+    "drug": "Fentanyl (Concentrate)",
+    "rows": 124994,
+    "stays": 12474,
+    "rate_unit": "mcg/hour"
+   },
+   {
+    "drug": "KCL (Bolus)",
+    "rows": 103326,
+    "stays": 18915,
+    "rate_unit": "mL/hour"
+   },
+   {
+    "drug": "Piggyback",
+    "rows": 97992,
+    "stays": 23039,
+    "rate_unit": "mL/hour"
+   },
+   {
+    "drug": "Sterile Water",
+    "rows": 84927,
+    "stays": 7903,
+    "rate_unit": "mL/hour"
+   },
+   {
+    "drug": "Dexmedetomidine (Precedex)",
+    "rows": 84149,
+    "stays": 4302,
+    "rate_unit": "mcg/kg/hour"
+   },
+   {
+    "drug": "Heparin Sodium",
+    "rows": 80078,
+    "stays": 10503,
+    "rate_unit": "units/hour"
+   },
+   {
+    "drug": "Nitroglycerin",
+    "rows": 79808,
+    "stays": 8033,
+    "rate_unit": "mcg/kg/min"
+   },
+   {
+    "drug": "KCl (CRRT)",
+    "rows": 65587,
+    "stays": 1845,
+    "rate_unit": "mEq./hour"
+   },
+   {
+    "drug": "LR",
+    "rows": 62716,
+    "stays": 17289,
+    "rate_unit": "mL/hour"
+   },
+   {
+    "drug": "Midazolam (Versed)",
+    "rows": 55773,
+    "stays": 6849,
+    "rate_unit": "mg/hour"
+   },
+   {
+    "drug": "Packed Red Blood Cells",
+    "rows": 55736,
+    "stays": 16901,
+    "rate_unit": "mL/hour"
+   },
+   {
+    "drug": "Phenylephrine (50/250)",
+    "rows": 55266,
+    "stays": 3411,
+    "rate_unit": "mcg/kg/min"
+   },
+   {
+    "drug": "Magnesium Sulfate (Bolus)",
+    "rows": 52924,
+    "stays": 26418,
+    "rate_unit": "mL/hour"
+   },
+   {
+    "drug": "Dexmedetomidine (Precedex)",
+    "rows": 43384,
+    "stays": 3087,
+    "rate_unit": "mcg/kg/hour"
+   },
+   {
+    "drug": "Calcium Gluconate (CRRT)",
+    "rows": 42904,
+    "stays": 2067,
+    "rate_unit": "grams/hour"
+   },
+   {
+    "drug": "ACD-A Citrate (1000ml)",
+    "rows": 38378,
+    "stays": 1731,
+    "rate_unit": "mL/hour"
+   },
+   {
+    "drug": "Nicardipine",
+    "rows": 37703,
+    "stays": 2973,
+    "rate_unit": "mcg/kg/min"
+   },
+   {
+    "drug": "Acetaminophen-IV",
+    "rows": 34094,
+    "stays": 8822,
+    "rate_unit": "mg/min"
+   }
+  ]
+ },
+ "minutes": 3.9852429072062177,
+ "verdict": {
+  "T1": "VIABLE",
+  "T2": "VIABLE",
+  "T3": "VIABLE"
+ }
+}

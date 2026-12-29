@@ -1,0 +1,76 @@
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+G0  the medical task and sweep pieces (work/exp_med_order.py, work/med_lib.py)
+M1  the medical task loader (work/med_lib.py)
+med: vocab 21, train 2, UNK tokens in eval: 63
+  ok   tokeniser: drug names stay one token
+  ok   train: only numops <= 2 (the numops-3 row is dropped)
+  ok   encode: answer = list tokens + '.'
+  ok   encode: prompt ends with the query 'Medications now'
+  ok   groups: ops=0, ops=1, ops=3, len=0, len1-2, len5-6, hard>=3 (empty groups omitted)
+  ok   groups: each dev example once per family (4 + 4)
+  ok   hard>=3: of the two numops-3 rows, only the one no shortcut answers; floor E_any 0.5
+  ok   kinds: description, then visits, then query, then answer, in order
+  ok   UNK: 'sodium_fluoride' unseen in train counts as UNK in dev
+med: vocab 22, train 2, UNK tokens in eval: 69
+  caught  boxes_tokeniser    (2 fail: tokeniser: drug names stay one token)
+med: vocab 27, train 3, UNK tokens in eval: 37
+  caught  no_train_filter    (1 fail: train: only numops <= 2 (the numops-3 row is dropped))
+med: vocab 21, train 2, UNK tokens in eval: 63
+  caught  len_from_start     (1 fail: groups: ops=0, ops=1, ops=3, len=0, len1-2, len5-6, hard>=3 (empty groups omitted))
+med: vocab 21, train 2, UNK tokens in eval: 78
+  caught  hard_all_extrap    (1 fail: hard>=3: of the two numops-3 rows, only the one no shortcut answers; floor E_any 0.5)
+
+9 checks: ALL PASS; mutants caught 4/4
+M2  the sweep's own pieces
+  ok   E: mean of ops=3, ops=4, ops>=5 only (0.5); length groups do not enter
+  ok   signature: changes with the data folder, the eval split and the generation settings
+  ok   keys: med runs never collide with Boxes runs
+  ok   late E: mean over the last 4 quick evaluations (0.65), unsorted input
+  ok   late training loss: points after 12 000 of 16 000 (3.0)
+  ok   floor: best run 0.54 < 0.55 -> UNINFORMATIVE; 0.60 vs 0.70 -> ORDER MATTERS; 0.55 = floor -> NO GAIN
+  ok   convergence: a rise of 0.067 -> NOT CONVERGED; 0.02 -> NO GAIN; left out -> NO GAIN
+  ok   smoke gate: 3 orders at 1.2 min pass; one at 9.5 min (RAM spill) fails; one stopped at 120 steps fails
+  caught  E_all_groups       (1 fail: E: mean of ops=3, ops=4, ops>=5 only (0.5); length groups do not enter)
+  caught  sig_ignores_data   (1 fail: signature: changes with the data folder, the eval split and the generation settings)
+  caught  late_E_last3       (1 fail: late E: mean over the last 4 quick evaluations (0.65), unsorted input)
+  caught  late_loss_inclusive (1 fail: late training loss: points after 12 000 of 16 000 (3.0))
+  caught  floor_ignored      (1 fail: floor: best run 0.54 < 0.55 -> UNINFORMATIVE; 0.60 vs 0.70 -> ORDER MATTERS; 0.55 = floor -> NO GAIN)
+  caught  floor_strict       (1 fail: floor: best run 0.54 < 0.55 -> UNINFORMATIVE; 0.60 vs 0.70 -> ORDER MATTERS; 0.55 = floor -> NO GAIN)
+  caught  smoke_ignores_time (1 fail: smoke gate: 3 orders at 1.2 min pass; one at 9.5 min (RAM spill) fails; one stopped at 120 steps fails)
+  caught  convergence_ignored (1 fail: convergence: a rise of 0.067 -> NOT CONVERGED; 0.02 -> NO GAIN; left out -> NO GAIN)
+
+exp_med_order self-test: ALL PASS
+G1  this script
+  ok   gated in both layers, K = 3, every factor open at init (order exactly 3.0)
+  ok   open gates: identical output to the plain n_h = 3 model
+  ok   parameters matched to 503 680 within one MLP unit (503,686 at d_ff 288)
+  ok   C0: median L(2) - median L(3) = 4 - 2 = 2 (K = 3)
+  ok   MW below: [1..5] all below [6..10] -> p = 1/252; reversed -> 1
+  ok   decide: 1.10 -> FINDS; 2.90 -> NO SAVING; 2.00 -> PARTIAL; E 0.79 -> LOSES
+  ok   decide: at the bar but every run below fixed 1 (p = 1/252) -> LOSES; order exactly 1.25 -> FINDS; best run 0.50 -> UNINFORMATIVE
+  ok   anchor: C0 gamma from the 32 000-step sweep = 0.000126 (K = 3)
+  ok   anchor: fixed n_h = 1 median late E 0.852 (5 runs)
+  caught  c0_reversed              (2 fail: C0: median L(2) - median L(3) = 4 - 2 = 2 (K = 3))
+  caught  mw_greater               (2 fail: MW below: [1..5] all below [6..10] -> p = 1/252; reversed -> 1)
+  caught  acc_ignores_mw           (1 fail: decide: at the bar but every run below fixed 1 (p = 1/252) -> LOSES; order exactly 1.25 -> FINDS; best run 0.50 -> UNINFORMATIVE)
+  caught  closes_strict            (1 fail: decide: at the bar but every run below fixed 1 (p = 1/252) -> LOSES; order exactly 1.25 -> FINDS; best run 0.50 -> UNINFORMATIVE)
+  caught  k_minus_one              (2 fail: gated in both layers, K = 3, every factor open at init (order exactly 3.0))
+  caught  gate_first_layer_only    (1 fail: crash: AttributeError)
+
+exp_med_gate self-test: ALL PASS  (9 checks, 6/6 broken versions caught)
+med: vocab 258, train 87898, UNK tokens in eval: 66
+    train on numops<=2 (87898 ex), eval on dev: ops=0 2000, ops=1 2000, ops=2 2000, ops=3 1212, ops=4 1098, ops>=5 1089, len=0 2000, len1-2 2000, len3-4 2000, len5-6 1817, len>=7 1925, hard>=3 1876
+    K 3, gamma (C0) 0.000125819, d_ff 288, params 503,686 (target 503,680); UNINFORMATIVE below 0.551
+
+>>> med|gate|K3|seed0  (04:04)
+  [gate seed0] step    250  task 1.7373  order 2.948  zmax 4.16  gamma_eff 0.000008  1.5 min
+<<< med|gate|K3|seed0  E 0.333  hard 0.167  order 2.975  (2.1 min)
+
+==============================================================================
+THE GATE ON THE MEDICATION TASK  (K = 3, gamma = 0.00012581897404753478, by the C0 rule)
+==============================================================================
+  fixed n_h = 1 late E (reference): [0.822, 0.848, 0.852, 0.865, 0.884]  median 0.852
+  seed 0: E late None  order 2.975  hard 0.167  early order 250:2.91  zmax end 4.2  2 min
+          order by kind {'description': 3.0, 'visits': 2.967, 'query': 2.999, 'answer': 3.0}
+
+  1 of 5 runs: no decision yet

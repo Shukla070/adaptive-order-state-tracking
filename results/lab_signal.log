@@ -1,0 +1,51 @@
+  ok   points: the next value is the label; a currently abnormal value is not an onset point; no point whose next measurement is more than 72 h away ([(0, 1), (3, 1)])
+  ok   creatinine: rise of 0.3 over the lowest value in the 48 h up to now ([(0, 0), (1, 1)])
+  ok   medication state at t: active = started and not yet stopped; ever = started; nothing after t
+  ok   readings: +0.02 [+0.01, +0.03] -> SIGNAL; +0.004 -> no; state +0.006 [+0.001, ..] -> STATE MATTERS; overall GO / SIGNAL, NOT STATE / NO SIGNAL
+  ok   planted effect found: potassium SIGNAL and STATE MATTERS (F2-F1 +0.052, F2-F3 +0.008); glucose SIGNAL; verdict GO
+  ok   the drug with the largest weight for potassium is the planted one (['spiro'])
+  ok   no patient in two splits; no test admission used; the result holds no identifier or date
+  ok   the data and cache folders may not be inside the repository
+  caught  label_current        (4 fail: points: the next value is the label; a currently abnormal value is not)
+  caught  no_onset_filter      (3 fail: points: the next value is the label; a currently abnormal value is not)
+  caught  active_is_ever       (2 fail: medication state at t: active = started and not yet stopped; ever = st)
+  caught  future_drug          (1 fail: medication state at t: active = started and not yet stopped; ever = st)
+  caught  split_by_admission   (1 fail: no patient in two splits; no test admission used; the result holds no )
+  caught  test_used            (1 fail: no patient in two splits; no test admission used; the result holds no )
+  caught  no_size_check        (1 fail: readings: +0.02 [+0.01, +0.03] -> SIGNAL; +0.004 -> no; state +0.006 [)
+
+lab_signal_screen self-test: ALL PASS (8 checks, 7/7 broken versions caught)
+admissions: 545,848 in all; sampled 50,000 train, 25,000 dev; the test split is not read
+    labevents: 22 M rows read, 0.4 M kept
+    labevents: 42 M rows read, 0.8 M kept
+    labevents: 63 M rows read, 1.1 M kept
+    labevents: 84 M rows read, 1.5 M kept
+    labevents: 105 M rows read, 1.9 M kept
+    labevents: 126 M rows read, 2.3 M kept
+    labevents: 147 M rows read, 2.6 M kept
+labevents: 158,374,764 rows read, 2,818,700 kept (1.0 min)
+prescriptions read for 63,604 sampled admissions (2.4 min)
+  potassium: dev 42,152 points, prevalence 0.013; trees AUROC F1 0.841 F2 0.837 F3 0.839 (3.8 min)
+  glucose: dev 41,000 points, prevalence 0.017; trees AUROC F1 0.747 F2 0.762 F3 0.771 (5.1 min)
+  sodium: dev 41,643 points, prevalence 0.014; trees AUROC F1 0.925 F2 0.924 F3 0.921 (6.3 min)
+  platelets: dev 39,073 points, prevalence 0.019; trees AUROC F1 0.956 F2 0.957 F3 0.957 (7.5 min)
+  creatinine: dev 41,612 points, prevalence 0.071; trees AUROC F1 0.831 F2 0.835 F3 0.836 (8.8 min)
+
+Lab signal screen: 50,000 train / 25,000 dev admissions sampled (limit none); 200 medicines; patients in two splits 0; test admissions used 0
+  AUROC on dev (trees / logistic); F1 labs, F2 + active now, F3 + ever started; differences are trees, 95% patient bootstrap
+  potassium   dev 42,152 points, positives 545, prevalence 0.013 | F0 0.831/0.835  F1 0.841/0.844  F2 0.837/0.840  F3 0.839/0.841
+              F2-F1 -0.0036 [-0.0112, +0.0041] -> no signal;  F2-F3 -0.0023 [-0.0085, +0.0038] -> state not shown
+              largest logistic weights (F2): insulin_human_regular +0.15, oxycodone +0.12, insulin +0.11, dextrose +0.10, magnesium_oxide +0.10, albuterol +0.08, pregabalin +0.07, polyethylene_glycol +0.07, propofol +0.07, diltiazem +0.07
+  glucose     dev 41,000 points, positives 708, prevalence 0.017 | F0 0.744/0.646  F1 0.747/0.656  F2 0.762/0.675  F3 0.771/0.670
+              F2-F1 +0.0151 [+0.0045, +0.0265] -> SIGNAL;  F2-F3 -0.0085 [-0.0179, +0.0004] -> state not shown
+              largest logistic weights (F2): insulin +0.42, dextrose +0.11, prednisone +0.10, insulin_human_regular +0.08, ipratropium_bromide_neb +0.07, mirtazapine +0.07, pantoprazole +0.07, phosphorus +0.06, valsartan +0.06, ondansetron +0.06
+  sodium      dev 41,643 points, positives 583, prevalence 0.014 | F0 0.925/0.934  F1 0.925/0.933  F2 0.924/0.929  F3 0.921/0.930
+              F2-F1 -0.0014 [-0.0050, +0.0023] -> no signal;  F2-F3 +0.0030 [-0.0009, +0.0073] -> state not shown
+              largest logistic weights (F2): insulin_human_regular +0.10, furosemide +0.08, morphine_sulfate +0.07, simethicone +0.07, spironolactone +0.07, ranitidine +0.06, ciprofloxacin_iv +0.06, influenza_virus_vaccine +0.06, trazodone +0.06, lisinopril +0.06
+  platelets   dev 39,073 points, positives 752, prevalence 0.019 | F0 0.955/0.955  F1 0.956/0.957  F2 0.957/0.958  F3 0.957/0.956
+              F2-F1 +0.0007 [-0.0020, +0.0033] -> no signal;  F2-F3 +0.0000 [-0.0018, +0.0020] -> state not shown
+              largest logistic weights (F2): phenylephrine +0.09, lactulose +0.09, cephalexin +0.08, norepinephrine +0.08, prochlorperazine +0.07, mirtazapine +0.07, sodium_chloride_nasal +0.07, glycopyrrolate +0.07, heparin_flush +0.06, miconazole_powder +0.06
+  creatinine  dev 41,612 points, positives 2970, prevalence 0.071 | F0 0.825/0.760  F1 0.831/0.756  F2 0.835/0.774  F3 0.836/0.768
+              F2-F1 +0.0035 [+0.0003, +0.0071] -> no signal;  F2-F3 -0.0013 [-0.0042, +0.0013] -> state not shown
+              largest logistic weights (F2): nephrocaps +0.15, dextrose +0.13, nitroglycerin +0.11, sulfameth+trimethoprim_ds +0.09, torsemide +0.09, furosemide +0.07, cephalexin +0.07, midodrine +0.06, labetalol +0.06, albumin +0.06
+LAB SIGNAL SCREEN: NO SIGNAL   (9 min)

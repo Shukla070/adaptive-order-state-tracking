@@ -1,0 +1,14 @@
+MIMIC switch-off on saved models: 10 models; 29617 examples to choose, 29618 to report, none in any training-time evaluation set.
+  every model's E on the two halves together equals the E stored by the re-score (within 0.002)
+  fixed 2 (5 models; full E on the report half, sorted [0.8015, 0.869, 0.878, 0.8962, 0.9077])
+    layer 1 reduced to 1 factor: drop sorted [0.801, 0.8686, 0.8777, 0.8944, 0.9073], median 0.8777
+    layer 2 reduced to 1 factor: drop sorted [0.2774, 0.283, 0.429, 0.4781, 0.883], median 0.4290
+    both layers reduced to one factor: drop sorted [0.8011, 0.8689, 0.8778, 0.8962, 0.9077]
+MIMIC ABLATION: BOTH LAYERS   (to one factor: layer 1 median drop 0.8777, layer 2 0.4290; layer 1 larger in 5/5)
+  fixed 3 (5 models; full E on the report half, sorted [0.788, 0.8833, 0.8835, 0.8861, 0.9])
+    layer 1 reduced to 2 factors: drop sorted [0.772, 0.8604, 0.8793, 0.8803, 0.8995], median 0.8793
+    layer 2 reduced to 2 factors: drop sorted [0.0544, 0.142, 0.4534, 0.5542, 0.6362], median 0.4534
+    layer 1 reduced to 1 factor: drop sorted [0.7879, 0.8827, 0.8835, 0.8857, 0.8995], median 0.8835
+    layer 2 reduced to 1 factor: drop sorted [0.326, 0.7336, 0.7595, 0.7663, 0.8779], median 0.7595
+    both layers reduced to one factor: drop sorted [0.788, 0.8833, 0.8835, 0.8861, 0.9]
+    report only, fixed 3: BOTH LAYERS   (to one factor: layer 1 median drop 0.8835, layer 2 0.7595; layer 1 larger in 5/5)

@@ -1,0 +1,44 @@
+[
+ {
+  "file": "chomsky_parity_dp1_s1.pt",
+  "task": "parity",
+  "model": "dp1",
+  "seed": 1,
+  "variant": "authors",
+  "test_scaled_logged": 0.16552734375,
+  "bf16_chunk": 0.16552734375,
+  "bf16_chunk_indist": 0.9990234375,
+  "bf16_recurrent": 0.166259765625,
+  "bf16_recurrent_indist": 0.9990234375,
+  "float32_recurrent": 0.16455078125,
+  "float32_recurrent_indist": 0.9990234375
+ },
+ {
+  "file": "chomsky_parity_dp1_s2.pt",
+  "task": "parity",
+  "model": "dp1",
+  "seed": 2,
+  "variant": "authors",
+  "test_scaled_logged": 0.8310546875,
+  "bf16_chunk": 0.8310546875,
+  "bf16_chunk_indist": 1.0,
+  "bf16_recurrent": 0.849365234375,
+  "bf16_recurrent_indist": 1.0,
+  "float32_recurrent": 0.85107421875,
+  "float32_recurrent_indist": 1.0
+ },
+ {
+  "file": "chomsky_parity_dp1_s3.pt",
+  "task": "parity",
+  "model": "dp1",
+  "seed": 3,
+  "variant": "authors",
+  "test_scaled_logged": 0.763427734375,
+  "bf16_chunk": 0.763427734375,
+  "bf16_chunk_indist": 1.0,
+  "bf16_recurrent": 0.7685546875,
+  "bf16_recurrent_indist": 1.0,
+  "float32_recurrent": 0.77001953125,
+  "float32_recurrent_indist": 1.0
+ }
+]

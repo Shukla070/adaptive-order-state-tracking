@@ -1,0 +1,317 @@
+{
+ "all": {
+  "n": 13683,
+  "exact": 0.9793904845428634,
+  "precision": 0.9946606153640792,
+  "recall": 0.9924306326304106,
+  "f1_micro": 0.9935443727152524,
+  "f1_per_answer": 0.9959382949983475,
+  "wrong_per_answer": 0.042461448512753054,
+  "malformed": 0.0039465029598772195,
+  "exact_sequence": 0.9752247314185486,
+  "right_set_wrong_order": 0.0041657531243148435
+ },
+ "by_group": {
+  "hard>=3": {
+   "n": 1876,
+   "exact": 0.9067164179104478,
+   "precision": 0.986922406277245,
+   "recall": 0.9702461124035754,
+   "f1_micro": 0.9785132131390467,
+   "f1_per_answer": 0.9827590422651524,
+   "wrong_per_answer": 0.18550106609808104,
+   "malformed": 0.011194029850746268,
+   "exact_sequence": 0.8933901918976546
+  },
+  "len1-2": {
+   "n": 4930,
+   "exact": 0.9904665314401623,
+   "precision": 0.9969891884494321,
+   "recall": 0.9973986856516976,
+   "f1_micro": 0.9971938950106083,
+   "f1_per_answer": 0.9964435429344151,
+   "wrong_per_answer": 0.008316430020283976,
+   "malformed": 0.004056795131845842,
+   "exact_sequence": 0.99026369168357
+  },
+  "len3-4": {
+   "n": 2993,
+   "exact": 0.9859672569328433,
+   "precision": 0.9978793136687873,
+   "recall": 0.9964385407642699,
+   "f1_micro": 0.9971584067812936,
+   "f1_per_answer": 0.997119204068753,
+   "wrong_per_answer": 0.01971266288005346,
+   "malformed": 0.0003341129301703976,
+   "exact_sequence": 0.9826261276311393
+  },
+  "len5-6": {
+   "n": 1817,
+   "exact": 0.9675288937809576,
+   "precision": 0.9875506072874494,
+   "recall": 0.9914642820851539,
+   "f1_micro": 0.9895035748694284,
+   "f1_per_answer": 0.9917113889596002,
+   "wrong_per_answer": 0.11392405063291139,
+   "malformed": 0.007705008255365988,
+   "exact_sequence": 0.9570720968629609
+  },
+  "len=0": {
+   "n": 2018,
+   "exact": 1.0,
+   "precision": null,
+   "recall": null,
+   "f1_micro": null,
+   "f1_per_answer": 1.0,
+   "wrong_per_answer": 0.0,
+   "malformed": 0.0,
+   "exact_sequence": 1.0
+  },
+  "len>=7": {
+   "n": 1925,
+   "exact": 0.9303896103896104,
+   "precision": 0.9958017023234415,
+   "recall": 0.9885247773464261,
+   "f1_micro": 0.9921498968599587,
+   "f1_per_answer": 0.9925400791056369,
+   "wrong_per_answer": 0.14233766233766235,
+   "malformed": 0.009870129870129871,
+   "exact_sequence": 0.9163636363636364
+  },
+  "ops=0": {
+   "n": 5586,
+   "exact": 0.9948084496956677,
+   "precision": 0.9967574025087464,
+   "recall": 0.9980774981843038,
+   "f1_micro": 0.9974170135553421,
+   "f1_per_answer": 0.9988571685828393,
+   "wrong_per_answer": 0.02166129609738632,
+   "malformed": 0.0014321518080916578,
+   "exact_sequence": 0.9915861081274615
+  },
+  "ops=1": {
+   "n": 2173,
+   "exact": 0.9930971007823286,
+   "precision": 0.9963275798751378,
+   "recall": 0.9965105601469237,
+   "f1_micro": 0.9964190616105042,
+   "f1_per_answer": 0.9987881591508341,
+   "wrong_per_answer": 0.017947537965945698,
+   "malformed": 0.0018407731247123793,
+   "exact_sequence": 0.9912563276576162
+  },
+  "ops=2": {
+   "n": 2525,
+   "exact": 0.9904950495049505,
+   "precision": 0.9957300049269174,
+   "recall": 0.9963845521774857,
+   "f1_micro": 0.9960571710202071,
+   "f1_per_answer": 0.9981994838428686,
+   "wrong_per_answer": 0.01900990099009901,
+   "malformed": 0.001188118811881188,
+   "exact_sequence": 0.9865346534653465
+  },
+  "ops=3": {
+   "n": 1212,
+   "exact": 0.9818481848184818,
+   "precision": 0.9970193740685543,
+   "recall": 0.9925816023738873,
+   "f1_micro": 0.9947955390334573,
+   "f1_per_answer": 0.9978449881298677,
+   "wrong_per_answer": 0.028877887788778877,
+   "malformed": 0.005775577557755775,
+   "exact_sequence": 0.9727722772277227
+  },
+  "ops=4": {
+   "n": 1098,
+   "exact": 0.9744990892531876,
+   "precision": 0.9903696800248525,
+   "recall": 0.9919103920348475,
+   "f1_micro": 0.9911394372765429,
+   "f1_per_answer": 0.9950813783907446,
+   "wrong_per_answer": 0.05191256830601093,
+   "malformed": 0.004553734061930784,
+   "exact_sequence": 0.9653916211293261
+  },
+  "ops>=5": {
+   "n": 1089,
+   "exact": 0.8494031221303948,
+   "precision": 0.977366255144033,
+   "recall": 0.9421932558798527,
+   "f1_micro": 0.9594575097388545,
+   "f1_per_answer": 0.9687784216108408,
+   "wrong_per_answer": 0.2580348943985308,
+   "malformed": 0.024793388429752067,
+   "exact_sequence": 0.8457300275482094
+  }
+ },
+ "examples": {
+  "right": [
+   {
+    "prompt": "At the start the patient takes no medications. Visit 1 (emergency): started ibuprofen. Visit 2 (wellness): stopped ibuprofen. Visit 3 (ambulatory): given sodium_fluoride. Visit 4 (virtual): no medication changes. Visit 5 (ambulatory): started amoxicillin+clavulanate. Visit 6 (wellness): stopped amoxicillin+clavulanate. Visit 7 (ambulatory): no medication changes. Visit 8 (ambulatory): no medication changes. Medications now:",
+    "true": "none",
+    "model": "none .",
+    "numops": 4,
+    "missing": [],
+    "extra": []
+   },
+   {
+    "prompt": "At the start the patient takes lisinopril. Visit 1 (outpatient): renewed lisinopril. Visit 2 (ambulatory): given sodium_fluoride. Visit 3 (emergency): started naproxen_sodium. Visit 4 (ambulatory): no medication changes. Visit 5 (ambulatory): stopped naproxen_sodium. Visit 6 (wellness): renewed lisinopril. Visit 7 (ambulatory): no medication changes. Visit 8 (ambulatory): started acetaminophen. Medications now:",
+    "true": "acetaminophen and lisinopril",
+    "model": "acetaminophen and lisinopril .",
+    "numops": 3,
+    "missing": [],
+    "extra": []
+   },
+   {
+    "prompt": "At the start the patient takes lisinopril and naproxen_sodium. Visit 1 (ambulatory): stopped naproxen_sodium. Visit 2 (wellness): renewed lisinopril. Visit 3 (ambulatory): no medication changes. Visit 4 (ambulatory): started acetaminophen. Visit 5 (urgentcare): renewed lisinopril. Visit 6 (urgentcare): stopped acetaminophen, renewed lisinopril. Visit 7 (ambulatory): no medication changes. Visit 8 (wellness): renewed lisinopril. Medications now:",
+    "true": "lisinopril",
+    "model": "lisinopril .",
+    "numops": 3,
+    "missing": [],
+    "extra": []
+   },
+   {
+    "prompt": "At the start the patient takes no medications. Visit 1 (wellness): no medication changes. Visit 2 (ambulatory): given sodium_fluoride. Visit 3 (ambulatory): started penicillin_v_potassium. Visit 4 (wellness): stopped penicillin_v_potassium. Visit 5 (ambulatory): no medication changes. Visit 6 (ambulatory): started acetaminophen. Visit 7 (outpatient): no medication changes. Visit 8 (wellness): stopped acetaminophen. Medications now:",
+    "true": "none",
+    "model": "none .",
+    "numops": 4,
+    "missing": [],
+    "extra": []
+   },
+   {
+    "prompt": "At the start the patient takes no medications. Visit 1 (wellness): no medication changes. Visit 2 (wellness): no medication changes. Visit 3 (wellness): no medication changes. Visit 4 (outpatient): started medroxyprogesterone_acetate. Visit 5 (outpatient): stopped medroxyprogesterone_acetate, started levonorgestrel. Visit 6 (outpatient): no medication changes. Visit 7 (wellness): no medication changes. Visit 8 (ambulatory): given sodium_fluoride. Medications now:",
+    "true": "levonorgestrel",
+    "model": "levonorgestrel .",
+    "numops": 3,
+    "missing": [],
+    "extra": []
+   },
+   {
+    "prompt": "At the start the patient takes medroxyprogesterone_acetate. Visit 1 (outpatient): stopped medroxyprogesterone_acetate, started levonorgestrel. Visit 2 (outpatient): no medication changes. Visit 3 (wellness): no medication changes. Visit 4 (ambulatory): given sodium_fluoride. Visit 5 (outpatient): stopped levonorgestrel. Visit 6 (ambulatory): started acetaminophen+dextromethorphan_hydrobromide+doxylamine_succinate. Visit 7 (wellness): stopped acetaminophen+dextromethorphan_hydrobromide+doxylamine_succinate. Visit 8 (outpatient): no medication changes. Medications now:",
+    "true": "none",
+    "model": "none .",
+    "numops": 5,
+    "missing": [],
+    "extra": []
+   },
+   {
+    "prompt": "At the start the patient takes levonorgestrel. Visit 1 (outpatient): stopped levonorgestrel. Visit 2 (ambulatory): started acetaminophen+dextromethorphan_hydrobromide+doxylamine_succinate. Visit 3 (wellness): stopped acetaminophen+dextromethorphan_hydrobromide+doxylamine_succinate. Visit 4 (outpatient): no medication changes. Visit 5 (outpatient): started norethindrone. Visit 6 (outpatient): no medication changes. Visit 7 (outpatient): no medication changes. Visit 8 (wellness): no medication changes. Medications now:",
+    "true": "norethindrone",
+    "model": "norethindrone .",
+    "numops": 4,
+    "missing": [],
+    "extra": []
+   },
+   {
+    "prompt": "At the start the patient takes norethindrone. Visit 1 (inpatient): no medication changes. Visit 2 (wellness): no medication changes. Visit 3 (outpatient): stopped norethindrone. Visit 4 (ambulatory): no medication changes. Visit 5 (ambulatory): started acetaminophen. Visit 6 (outpatient): started hydrochlorothiazide. Visit 7 (wellness): renewed hydrochlorothiazide. Visit 8 (ambulatory): stopped acetaminophen, given sodium_fluoride. Medications now:",
+    "true": "hydrochlorothiazide",
+    "model": "hydrochlorothiazide .",
+    "numops": 4,
+    "missing": [],
+    "extra": []
+   }
+  ],
+  "wrong": [
+   {
+    "prompt": "At the start the patient takes no medications. Visit 1 (emergency): started acetaminophen. Visit 2 (wellness): no medication changes. Visit 3 (wellness): stopped acetaminophen. Visit 4 (ambulatory): given sodium_fluoride. Visit 5 (outpatient): started amoxicillin, started ibuprofen. Visit 6 (wellness): stopped amoxicillin, stopped ibuprofen. Visit 7 (ambulatory): given sodium_fluoride. Visit 8 (ambulatory): started acetaminophen. Medications now:",
+    "true": "acetaminophen",
+    "model": "acetaminophen and none .",
+    "numops": 7,
+    "missing": [],
+    "extra": []
+   },
+   {
+    "prompt": "At the start the patient takes doxycycline_hyclate and hydrocortisone and naproxen_sodium. Visit 1 (outpatient): no medication changes. Visit 2 (ambulatory): no medication changes. Visit 3 (wellness): no medication changes. Visit 4 (wellness): no medication changes. Visit 5 (wellness): started amlodipine, started fentanyl, started hydrochlorothiazide, started hydrocodone_bitartrate, started lisinopril, started oxycodone_hydrochloride, started tramadol_hydrochloride. Visit 6 (emergency): no medication changes. Visit 7 (snf): no medication changes. Visit 8 (emergency): given aspirin, given heparin_sodium_porcine, given nitroglycerin. Medications now:",
+    "true": "amlodipine and doxycycline_hyclate and fentanyl and hydrochlorothiazide and hydrocodone_bitartrate and hydrocortisone and lisinopril and naproxen_sodium and oxycodone_hydrochloride and tramadol_hydrochloride",
+    "model": "amlodipine and doxycycline_hyclate and fluticasone_propionate and hydrochlorothiazide and hydrocodone_bitartrate and hydrocortisone and lisinopril and naproxen_sodium and oxycodone_hydrochloride and tramadol_hydrochloride .",
+    "numops": 7,
+    "missing": [
+     "fentanyl"
+    ],
+    "extra": [
+     "fluticasone_propionate"
+    ]
+   },
+   {
+    "prompt": "At the start the patient takes doxycycline_hyclate and hydrocortisone and naproxen_sodium. Visit 1 (wellness): started amlodipine, started fentanyl, started hydrochlorothiazide, started hydrocodone_bitartrate, started lisinopril, started oxycodone_hydrochloride, started tramadol_hydrochloride. Visit 2 (emergency): no medication changes. Visit 3 (snf): no medication changes. Visit 4 (emergency): given aspirin, given heparin_sodium_porcine, given nitroglycerin. Visit 5 (inpatient): started aspirin, started atenolol, started atorvastatin, started irbesartan, started prasugrel, given heparin_sodium_porcine, given ticagrelor. Visit 6 (ambulatory): stopped naproxen_sodium. Visit 7 (wellness): renewed amlodipine, renewed fentanyl, renewed hydrochlorothiazide, renewed hydrocodone_bitartrate, renewed lisinopril, renewed oxycodone_hydrochloride, renewed tramadol_hydrochloride. Visit 8 (ambulatory): given sodium_fluoride. Medications now:",
+    "true": "amlodipine and aspirin and atenolol and atorvastatin and doxycycline_hyclate and fentanyl and hydrochlorothiazide and hydrocodone_bitartrate and hydrocortisone and irbesartan and lisinopril and oxycodone_hydrochloride and prasugrel and tramadol_hydrochloride",
+    "model": "amlodipine and aspirin and atorvastatin and doxycycline_hyclate and hydrocortisone and lisinopril and tramadol_hydrochloride .",
+    "numops": 13,
+    "missing": [
+     "atenolol",
+     "fentanyl",
+     "hydrochlorothiazide",
+     "hydrocodone_bitartrate",
+     "irbesartan",
+     "oxycodone_hydrochloride",
+     "prasugrel"
+    ],
+    "extra": []
+   },
+   {
+    "prompt": "At the start the patient takes amlodipine and doxycycline_hyclate and fentanyl and hydrochlorothiazide and hydrocodone_bitartrate and hydrocortisone and lisinopril and naproxen_sodium and oxycodone_hydrochloride and tramadol_hydrochloride. Visit 1 (inpatient): started aspirin, started atenolol, started atorvastatin, started irbesartan, started prasugrel, given heparin_sodium_porcine, given ticagrelor. Visit 2 (ambulatory): stopped naproxen_sodium. Visit 3 (wellness): renewed amlodipine, renewed fentanyl, renewed hydrochlorothiazide, renewed hydrocodone_bitartrate, renewed lisinopril, renewed oxycodone_hydrochloride, renewed tramadol_hydrochloride. Visit 4 (ambulatory): given sodium_fluoride. Visit 5 (ambulatory): started acetaminophen. Visit 6 (outpatient): renewed amlodipine, renewed fentanyl, renewed hydrochlorothiazide, renewed hydrocodone_bitartrate, renewed lisinopril, renewed oxycodone_hydrochloride, renewed tramadol_hydrochloride. Visit 7 (ambulatory): stopped acetaminophen, given sodium_fluoride. Visit 8 (wellness): renewed amlodipine, renewed fentanyl, renewed hydrochlorothiazide, renewed hydrocodone_bitartrate, renewed lisinopril, renewed oxycodone_hydrochloride, renewed tramadol_hydrochloride. Medications now:",
+    "true": "amlodipine and aspirin and atenolol and atorvastatin and doxycycline_hyclate and fentanyl and hydrochlorothiazide and hydrocodone_bitartrate and hydrocortisone and irbesartan and lisinopril and oxycodone_hydrochloride and prasugrel and tramadol_hydrochloride",
+    "model": "amlodipine and aspirin and atenolol and atorvastatin and fentanyl and hydrochlorothiazide and hydrocodone_bitartrate and hydrocortisone and lisinopril and oxycodone_hydrochloride and tramadol_hydrochloride .",
+    "numops": 8,
+    "missing": [
+     "doxycycline_hyclate",
+     "irbesartan",
+     "prasugrel"
+    ],
+    "extra": []
+   },
+   {
+    "prompt": "At the start the patient takes amlodipine and aspirin and atenolol and atorvastatin and doxycycline_hyclate and fentanyl and hydrochlorothiazide and hydrocodone_bitartrate and hydrocortisone and irbesartan and lisinopril and oxycodone_hydrochloride and prasugrel and tramadol_hydrochloride. Visit 1 (ambulatory): started acetaminophen. Visit 2 (outpatient): renewed amlodipine, renewed fentanyl, renewed hydrochlorothiazide, renewed hydrocodone_bitartrate, renewed lisinopril, renewed oxycodone_hydrochloride, renewed tramadol_hydrochloride. Visit 3 (ambulatory): stopped acetaminophen, given sodium_fluoride. Visit 4 (wellness): renewed amlodipine, renewed fentanyl, renewed hydrochlorothiazide, renewed hydrocodone_bitartrate, renewed lisinopril, renewed oxycodone_hydrochloride, renewed tramadol_hydrochloride. Visit 5 (ambulatory): no medication changes. Visit 6 (ambulatory): no medication changes. Visit 7 (ambulatory): given sodium_fluoride. Visit 8 (wellness): renewed amlodipine, renewed fentanyl, renewed hydrochlorothiazide, renewed hydrocodone_bitartrate, renewed lisinopril, renewed oxycodone_hydrochloride, renewed tramadol_hydrochloride. Medications now:",
+    "true": "amlodipine and aspirin and atenolol and atorvastatin and doxycycline_hyclate and fentanyl and hydrochlorothiazide and hydrocodone_bitartrate and hydrocortisone and irbesartan and lisinopril and oxycodone_hydrochloride and prasugrel and tramadol_hydrochloride",
+    "model": "amlodipine and aspirin and atenolol and atorvastatin and doxycycline_hyclate and fentanyl and hydrochlorothiazide and hydrocodone_bitartrate and hydrocortisone and lisinopril and oxycodone_hydrochloride and prasugrel and tramadol_hydrochloride .",
+    "numops": 2,
+    "missing": [
+     "irbesartan"
+    ],
+    "extra": []
+   },
+   {
+    "prompt": "At the start the patient takes amlodipine and aspirin and atenolol and atorvastatin and doxycycline_hyclate and fentanyl and hydrochlorothiazide and hydrocodone_bitartrate and hydrocortisone and irbesartan and lisinopril and oxycodone_hydrochloride and prasugrel and tramadol_hydrochloride. Visit 1 (ambulatory): no medication changes. Visit 2 (ambulatory): no medication changes. Visit 3 (ambulatory): given sodium_fluoride. Visit 4 (wellness): renewed amlodipine, renewed fentanyl, renewed hydrochlorothiazide, renewed hydrocodone_bitartrate, renewed lisinopril, renewed oxycodone_hydrochloride, renewed tramadol_hydrochloride. Visit 5 (emergency): started acetaminophen. Visit 6 (wellness): stopped acetaminophen, renewed amlodipine, renewed fentanyl, renewed hydrochlorothiazide, renewed hydrocodone_bitartrate, renewed lisinopril, renewed oxycodone_hydrochloride, renewed tramadol_hydrochloride. Visit 7 (outpatient): no medication changes. Visit 8 (outpatient): no medication changes. Medications now:",
+    "true": "amlodipine and aspirin and atenolol and atorvastatin and doxycycline_hyclate and fentanyl and hydrochlorothiazide and hydrocodone_bitartrate and hydrocortisone and irbesartan and lisinopril and oxycodone_hydrochloride and prasugrel and tramadol_hydrochloride",
+    "model": "amlodipine and aspirin and atenolol and atorvastatin and doxycycline_hyclate and fentanyl and hydrochlorothiazide and hydrocodone_bitartrate and hydrocortisone and lisinopril and oxycodone_hydrochloride and prasugrel and tramadol_hydrochloride .",
+    "numops": 2,
+    "missing": [
+     "irbesartan"
+    ],
+    "extra": []
+   },
+   {
+    "prompt": "At the start the patient takes amlodipine and aspirin and atenolol and atorvastatin and doxycycline_hyclate and fentanyl and hydrochlorothiazide and hydrocodone_bitartrate and hydrocortisone and irbesartan and lisinopril and oxycodone_hydrochloride and prasugrel and tramadol_hydrochloride. Visit 1 (emergency): started acetaminophen. Visit 2 (wellness): stopped acetaminophen, renewed amlodipine, renewed fentanyl, renewed hydrochlorothiazide, renewed hydrocodone_bitartrate, renewed lisinopril, renewed oxycodone_hydrochloride, renewed tramadol_hydrochloride. Visit 3 (outpatient): no medication changes. Visit 4 (outpatient): no medication changes. Visit 5 (emergency): started acetaminophen. Visit 6 (ambulatory): stopped acetaminophen. Visit 7 (ambulatory): no medication changes. Visit 8 (wellness): renewed amlodipine, renewed fentanyl, renewed hydrochlorothiazide, renewed hydrocodone_bitartrate, renewed lisinopril, renewed oxycodone_hydrochloride, renewed tramadol_hydrochloride. Medications now:",
+    "true": "amlodipine and aspirin and atenolol and atorvastatin and doxycycline_hyclate and fentanyl and hydrochlorothiazide and hydrocodone_bitartrate and hydrocortisone and irbesartan and lisinopril and oxycodone_hydrochloride and prasugrel and tramadol_hydrochloride",
+    "model": "amlodipine and aspirin and atenolol and atorvastatin and doxycycline_hyclate and fentanyl and hydrochlorothiazide and hydrocodone_bitartrate and hydrocortisone and lisinopril and oxycodone_hydrochloride and prasugrel and tramadol_hydrochloride .",
+    "numops": 4,
+    "missing": [
+     "irbesartan"
+    ],
+    "extra": []
+   },
+   {
+    "prompt": "At the start the patient takes amlodipine and aspirin and atenolol and atorvastatin and doxycycline_hyclate and fentanyl and hydrochlorothiazide and hydrocodone_bitartrate and hydrocortisone and irbesartan and lisinopril and oxycodone_hydrochloride and prasugrel and tramadol_hydrochloride. Visit 1 (emergency): started acetaminophen. Visit 2 (ambulatory): stopped acetaminophen. Visit 3 (ambulatory): no medication changes. Visit 4 (wellness): renewed amlodipine, renewed fentanyl, renewed hydrochlorothiazide, renewed hydrocodone_bitartrate, renewed lisinopril, renewed oxycodone_hydrochloride, renewed tramadol_hydrochloride. Visit 5 (wellness): renewed amlodipine, renewed fentanyl, renewed hydrochlorothiazide, renewed hydrocodone_bitartrate, renewed lisinopril, renewed oxycodone_hydrochloride, renewed tramadol_hydrochloride. Visit 6 (ambulatory): started simvastatin. Visit 7 (wellness): renewed amlodipine, renewed fentanyl, renewed hydrochlorothiazide, renewed hydrocodone_bitartrate, renewed lisinopril, renewed oxycodone_hydrochloride, renewed tramadol_hydrochloride. Visit 8 (ambulatory): given sodium_fluoride. Medications now:",
+    "true": "amlodipine and aspirin and atenolol and atorvastatin and doxycycline_hyclate and fentanyl and hydrochlorothiazide and hydrocodone_bitartrate and hydrocortisone and irbesartan and lisinopril and oxycodone_hydrochloride and prasugrel and simvastatin and tramadol_hydrochloride",
+    "model": "amlodipine and aspirin and atenolol and atorvastatin and doxycycline_hyclate and fentanyl and hydrochlorothiazide and hydrocodone_bitartrate and hydrocortisone and lisinopril and oxycodone_hydrochloride and prasugrel and simvastatin and tramadol_hydrochloride .",
+    "numops": 3,
+    "missing": [
+     "irbesartan"
+    ],
+    "extra": []
+   }
+  ]
+ },
+ "exact_check": {
+  "teacher_forced": 0.9752247314185486,
+  "greedy": 0.9752247314185486,
+  "disagreements": 0
+ },
+ "checkpoint": "checkpoints/med_gate/gate_K3_seed2.pt",
+ "seed": 2,
+ "K": 3,
+ "gamma": 0.00012581897404753478,
+ "n_dev": 13683,
+ "limit": 0
+}

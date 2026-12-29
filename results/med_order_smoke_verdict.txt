@@ -1,0 +1,5 @@
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+n_h=1: OK   steps 500  0.72 min  diverged False  E final 0.456
+n_h=2: OK   steps 500  1.22 min  diverged False  E final 0.449
+n_h=3: OK   steps 500  2.52 min  diverged False  E final 0.499
+SMOKE OK

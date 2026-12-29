@@ -1,0 +1,11 @@
+State-tracking benchmark build: medicine vocabulary 310, drip vocabulary 64; patients in two splits 0; streams written outside the repository: True
+  train med streams 2549 (warfarin 236), tokens [33.0, 87.0, 280.0, 2974.0]; icu streams 2996, tokens [15.0, 75.0, 353.5, 3659.0]
+        queries T1 active 10442 stopped 4363 never 2634; T2 on 82 ended 48 warfarin-only 113; T3 on 11351 off-after 6330 never 3135
+  dev   med streams 2512 (warfarin 267), tokens [32.0, 85.0, 295.8, 2362.0]; icu streams 2990, tokens [15.0, 77.0, 366.0, 6077.0]
+        queries T1 active 10292 stopped 4317 never 2546; T2 on 124 ended 61 warfarin-only 125; T3 on 11216 off-after 6428 never 3124
+  test  med streams 2522 (warfarin 251), tokens [34.0, 88.0, 299.0, 2744.0]; icu streams 2991, tokens [15.0, 79.0, 357.0, 6526.0]
+        queries T1 active 10286 stopped 4536 never 2574; T2 on 90 ended 58 warfarin-only 142; T3 on 11289 off-after 6440 never 3105
+  recount: T2 alert episodes ending by a stop (systemic routes only, train + dev) 164; T3 stays with >= 2 medication drips at once and >= 20 rate changes (train + dev) 2072
+  a list that ignores stops, dev state accuracy (must be 0.5): {'T1': 0.5, 'T2': 0.5, 'T3': 0.5}
+  drips kept (most frequent): propofol, norepinephrine, phenylephrine, fentanyl_(concentrate), insulin_-_regular, heparin_sodium, acetaminophen-iv, nitroglycerin, dexmedetomidine_(precedex), midazolam_(versed), vasopressin, epinephrine, phenylephrine_(50+250), furosemide_(lasix)_250+50, nicardipine, pantoprazole_(protonix), morphine_sulfate, calcium_gluconate_(crrt), levetiracetam_(keppra), furosemide_(lasix), dopamine, kcl_(crrt), amiodarone_600+500, octreotide, diltiazem, cisatracurium, milrinone, nicardipine_40mg+200, amiodarone, esmolol
+BUILD DONE (7 min)

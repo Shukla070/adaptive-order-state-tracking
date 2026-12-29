@@ -1,0 +1,9 @@
+Tue Nov  3 04:01:58 UTC 2026 smoke: seed 0, 300 steps
+Tue Nov  3 04:10:27 UTC 2026 smoke OK:
+    torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+    seed 0: OK   steps 300  2.05 min  order 2.975  early {'order': 2.911911964416504, 'task_loss': 0.4004952013492584, 'zmax': 4.161620140075684}
+    SMOKE OK
+Tue Nov  3 04:10:28 UTC 2026 runs: seeds 0-4, 32 000 steps (attempt 1)
+Tue Nov  3 17:28:01 UTC 2026 runs: exit 0
+Tue Nov  3 17:30:12 UTC 2026 read-out in results/med_gate_summary.txt
+Tue Nov  3 17:30:12 UTC 2026 COMPLETE: the runs finished (5 finished-run lines in the log)

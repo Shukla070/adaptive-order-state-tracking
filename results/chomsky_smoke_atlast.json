@@ -1,0 +1,17 @@
+[
+ {
+  "task": "mod_arith",
+  "model": "dp1",
+  "params": 531904,
+  "hidden": 128,
+  "heads": 4,
+  "head_dim": 32,
+  "variant": "authors",
+  "ms_per_step": 69.7361889052748,
+  "data_ms_per_step": 6.338083365699276,
+  "peak_mem_gb": 1.304614912,
+  "loss": 1.4550679922103882,
+  "hours_per_run": 1.9427893555214029,
+  "steps_per_run": 100000
+ }
+]

@@ -1,0 +1,71 @@
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+  ok   decay recurrence: chunked equals the step-by-step reference (max error 3.8e-15)
+  ok   every model is causal and right padding changes nothing ({'transformer': True, 'lstm': True, 'decay': True, 'deltanet': True, 'dp22': True, 'dp21': True}, {'transformer': True, 'lstm': True, 'decay': True, 'deltanet': True, 'dp22': True, 'dp21': True})
+  ok   layer orders [1,1] / [2,2] / [2,1] ({'deltanet': [1, 1], 'dp22': [2, 2], 'dp21': [2, 1]}); every model's size matched to [2,2] within half an MLP step ({'transformer': 49376, 'lstm': 49376, 'decay': 49380, 'deltanet': 49376, 'dp22': 49376, 'dp21': 49312} against 49376)
+  ok   data: 0 unknown tokens; every label sits on its query token; T2 weighted 10.0; 59 batches within the token budget, every stream exactly once
+  ok   dev subsets match the floors' per-kind counts (icu problems [], med problems []; 163 judged T3 queries; T3 verdict SHORTCUT, report only)
+  ok   state accuracy by hand: full (0.5 + 0) / 2 = 0.25, judged (1 + 0) / 2 = 0.5
+  ok   predictions are read at the query token (gathered position holds '?ALERT' or a queried drug)
+  ok   every model trains end to end, is scored, saved and reloads identically (last losses {'transformer': 0.759, 'lstm': 0.689, 'decay': 0.791, 'deltanet': 0.739, 'dp22': 0.87, 'dp21': 0.674})
+  ok   decisions: ORDER MATTERS when [2,2] leads by 0.06 in 5/5 (ORDER MATTERS); [2,1] KEEPS; against the transformer NO CLEAR DIFFERENCE, the LSTM BETTER; a still-rising [1,1] gives NOT CONVERGED; late average of the last 4 (0.45)
+  ok   the results hold no identifier or date
+  caught  decay_future      (2 fail: decay recurrence: chunked equals the step-by-step reference (max error)
+  caught  decay_no_decay    (1 fail: decay recurrence: chunked equals the step-by-step reference (max error)
+  caught  attn_noncausal    (1 fail: every model is causal and right padding changes nothing ({'transformer)
+  caught  params_unmatched  (1 fail: layer orders [1,1] / [2,2] / [2,1] ({'deltanet': [1, 1], 'dp22': [2, 2)
+  caught  label_off_by_one  (2 fail: data: 0 unknown tokens; every label sits on its query token; T2 weight)
+  caught  t2_unweighted     (1 fail: data: 0 unknown tokens; every label sits on its query token; T2 weight)
+  caught  subset_shift      (1 fail: dev subsets match the floors' per-kind counts (icu problems ['T3 ON: 8)
+  caught  late_last3        (1 fail: decisions: ORDER MATTERS when [2,2] leads by 0.06 in 5/5 (ORDER MATTER)
+
+state_bench_train self-test: ALL PASS (10 checks, 8/8 broken versions caught)
+med: 127,340 training streams, unknown tokens 0; dev check against the floors: OK
+/mnt/c/D/B.Tech/Major Project/adaptive-order-state-tracking/work/boxes_lib.py:195: UserWarning: Memory efficient kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:776.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=self.causal).transpose(1, 2)  # (B,T,H,dh)
+/mnt/c/D/B.Tech/Major Project/adaptive-order-state-tracking/work/boxes_lib.py:195: UserWarning: All fused kernels require the last dimension of the input to have stride 1. Got Query.stride(-1): 1, Key.stride(-1): 1, Value.stride(-1): 221 instead. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:518.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=self.causal).transpose(1, 2)  # (B,T,H,dh)
+/mnt/c/D/B.Tech/Major Project/adaptive-order-state-tracking/work/boxes_lib.py:195: UserWarning: Flash attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:778.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=self.causal).transpose(1, 2)  # (B,T,H,dh)
+/mnt/c/D/B.Tech/Major Project/adaptive-order-state-tracking/work/boxes_lib.py:195: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:539.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=self.causal).transpose(1, 2)  # (B,T,H,dh)
+/mnt/c/D/B.Tech/Major Project/adaptive-order-state-tracking/work/boxes_lib.py:195: UserWarning: CuDNN attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:780.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=self.causal).transpose(1, 2)  # (B,T,H,dh)
+/mnt/c/D/B.Tech/Major Project/adaptive-order-state-tracking/work/boxes_lib.py:195: UserWarning: CuDNN attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:528.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=self.causal).transpose(1, 2)  # (B,T,H,dh)
+SMOKE med transformer  FAIL  RuntimeError: No available kernel. Aborting execution.  (peak 0.11 GB; worst batch 2 x 6195 tokens)
+  [med lstm run0] step     50  loss 0.6873  0.1 min
+  [med lstm run0] step    100  loss 0.5987  0.1 min
+SMOKE med lstm         OK   params 652,928 (target 652,928)  d_ff 74  0.8 min / 1,000 steps  eval 0.03 min  worst batch 0.43 GB  -> 0.14 h per run at 10000 steps
+  [med decay run0] step     50  loss 0.7013  0.1 min
+  [med decay run0] step    100  loss 0.6104  0.1 min
+SMOKE med decay        OK   params 652,936 (target 652,928)  d_ff 390  1.1 min / 1,000 steps  eval 0.05 min  worst batch 0.90 GB  -> 0.20 h per run at 10000 steps
+  [med deltanet run0] step     50  loss 0.7237  0.1 min
+  [med deltanet run0] step    100  loss 0.6460  0.2 min
+SMOKE med deltanet     OK   params 652,928 (target 652,928)  d_ff 390  1.5 min / 1,000 steps  eval 0.06 min  worst batch 0.77 GB  -> 0.27 h per run at 10000 steps
+  [med dp22 run0] step     50  loss 0.7135  0.2 min
+  [med dp22 run0] step    100  loss 0.6454  0.5 min
+SMOKE med dp22         OK   params 652,928 (target 652,928)  d_ff 256  4.6 min / 1,000 steps  eval 0.09 min  worst batch 0.99 GB  -> 0.79 h per run at 10000 steps
+  [med dp21 run0] step     50  loss 0.7065  0.2 min
+  [med dp21 run0] step    100  loss 0.6502  0.3 min
+SMOKE med dp21         OK   params 652,928 (target 652,928)  d_ff 323  3.4 min / 1,000 steps  eval 0.08 min  worst batch 0.83 GB  -> 0.60 h per run at 10000 steps
+icu: 44,802 training streams, unknown tokens 0; dev check against the floors: OK
+/mnt/c/D/B.Tech/Major Project/adaptive-order-state-tracking/work/boxes_lib.py:195: UserWarning: All fused kernels require the last dimension of the input to have stride 1. Got Query.stride(-1): 1, Key.stride(-1): 1, Value.stride(-1): 1938 instead. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:518.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=self.causal).transpose(1, 2)  # (B,T,H,dh)
+SMOKE icu transformer  FAIL  RuntimeError: No available kernel. Aborting execution.  (peak 0.12 GB; worst batch 2 x 8121 tokens)
+  [icu lstm run0] step     50  loss 1.2611  0.0 min
+  [icu lstm run0] step    100  loss 1.0599  0.1 min
+SMOKE icu lstm         OK   params 652,928 (target 652,928)  d_ff 74  0.5 min / 1,000 steps  eval 0.01 min  worst batch 0.44 GB  -> 0.05 h per run at 5000 steps
+  [icu decay run0] step     50  loss 1.3350  0.1 min
+  [icu decay run0] step    100  loss 1.0210  0.1 min
+SMOKE icu decay        OK   params 652,936 (target 652,928)  d_ff 390  1.3 min / 1,000 steps  eval 0.02 min  worst batch 1.01 GB  -> 0.11 h per run at 5000 steps
+  [icu deltanet run0] step     50  loss 1.3937  0.1 min
+  [icu deltanet run0] step    100  loss 1.0394  0.2 min
+SMOKE icu deltanet     OK   params 652,928 (target 652,928)  d_ff 390  1.7 min / 1,000 steps  eval 0.03 min  worst batch 0.76 GB  -> 0.15 h per run at 5000 steps
+  [icu dp22 run0] step     50  loss 1.4256  0.4 min
+  [icu dp22 run0] step    100  loss 1.0577  0.8 min
+SMOKE icu dp22         OK   params 652,928 (target 652,928)  d_ff 256  7.9 min / 1,000 steps  eval 0.04 min  worst batch 0.95 GB  -> 0.67 h per run at 5000 steps
+  [icu dp21 run0] step     50  loss 1.3975  0.2 min
+  [icu dp21 run0] step    100  loss 1.0345  0.5 min
+SMOKE icu dp21         OK   params 652,928 (target 652,928)  d_ff 323  4.9 min / 1,000 steps  eval 0.04 min  worst batch 0.88 GB  -> 0.42 h per run at 5000 steps
+
+SMOKE FAILED; the full sweep at the provisional steps would take about 17 h (5 runs per model and setting)

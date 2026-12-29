@@ -1,0 +1,7 @@
+MIMIC switch-off on saved models: 1 models; 29617 examples to choose, 29618 to report, none in any training-time evaluation set.
+  every model's E on the two halves together equals the E stored by the re-score (within 0.002)
+  fixed 2 (1 models; full E on the report half, sorted [0.878])
+    layer 1 reduced to 1 factor: drop sorted [0.8777], median 0.8777
+    layer 2 reduced to 1 factor: drop sorted [0.4781], median 0.4781
+    both layers reduced to one factor: drop sorted [0.8778]
+MIMIC ABLATION: BOTH LAYERS   (to one factor: layer 1 median drop 0.8777, layer 2 0.4781; layer 1 larger in 1/1)

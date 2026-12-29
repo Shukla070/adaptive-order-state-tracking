@@ -1,0 +1,4 @@
+MIMIC re-score on fresh validation examples: 1 models, 1500 examples (500 per history length), none of them in any earlier score. REPORT ONLY.
+  one model's E is known to about +/- 0.0220 from the examples (95%)
+  configuration  n  median E  sorted E                                   W4 / W8 / W12 (medians)
+  fixed 1       1    0.8520  [0.852]                                    0.940 / 0.872 / 0.832

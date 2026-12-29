@@ -1,0 +1,1 @@
+CHOMSKY mod_arith dp1: best 0.464 (as published), median 0.463, solved 0/3, sorted [0.426, 0.463, 0.464]

@@ -1,0 +1,36 @@
+  ok   orders: base rows set aside, local route marked and not interacting (['warfarin', 'fluconazole', 'metronidazole_local', 'acetaminophen', 'acetaminophen'], {'base_rows': 1})
+  ok   med labels agree with an independent replay at every query; queries of each kind present ({('T1', 'ACTIVE'): 116, ('T2', 'ON'): 40, ('T2', 'ENDED'): 80, ('T1', 'STOPPED'): 44, ('T2', 'WARFARIN_ONLY'): 9, ('T1', 'NEVER'): 20})
+  ok   no answer enters the stream: tokens = 2 per event + gap tokens + query tokens (53 = 20 + 9 + 24)
+  ok   alert episodes: one, ending when fluconazole stops; the local metronidazole does not start another (1, 1)
+  ok   icu: a rate change of the same order overwrites (no OFF between), the order's end gives OFF, one pair per drug per time ([(0.0, 'nore', 'B1'), (5.0, 'prop', 'B3'), (10.0, 'nore', 'B3'), (15.0, 'prop', 'OFF'), (20.0, 'nore', 'B4'), (30.0, 'nore', 'OFF')])
+  ok   bands: quartile edges, value by edge
+  ok   a list that ignores stops scores 0.5 state accuracy on every task
+  ok   build: fluids and boluses dropped from the drips (['norepinephrine', 'propofol']); no patient in two splits; streams in all three splits
+  ok   bands are the quartiles of the training split's rates only (norepinephrine [0.247, 0.42, 0.58] against [0.247, 0.42, 0.58]); the propofol bolus of 999 is not a drip ([33.25, 50.5, 65.75])
+  ok   the summary holds no identifier or date
+  ok   dev: a list that ignores stops scores 0.5 ({'T1': 0.5, 'T2': 0.5, 'T3': 0.5})
+  caught  count_ignored        (1 fail: med labels agree with an independent replay at every query; queries of)
+  caught  local_counts         (2 fail: orders: base rows set aside, local route marked and not interacting ([)
+  caught  pair_per_row         (1 fail: icu: a rate change of the same order overwrites (no OFF between), the )
+  caught  answer_in_stream     (1 fail: no answer enters the stream: tokens = 2 per event + gap tokens + query)
+  caught  split_by_admission   (2 fail: build: fluids and boluses dropped from the drips (['norepinephrine', ')
+  caught  bands_all_splits     (1 fail: bands are the quartiles of the training split's rates only (norepineph)
+
+state_bench_build self-test: ALL PASS (11 checks, 6/6 broken versions caught)
+admissions sampled: 190,000; medicine vocabulary 1178 (seen at least 20 times in train, plus 19 warfarin / interacting names) (1.8 min)
+  med part 1/4 written (3.4 min)
+  med part 2/4 written (5.0 min)
+  med part 3/4 written (6.6 min)
+  med part 4/4 written (8.2 min)
+
+State-tracking benchmark build: medicine vocabulary 1178, drip vocabulary 64; patients in two splits 0; streams written outside the repository: True
+  train med streams 127348 (warfarin 12329), tokens [33.0, 87.0, 296.0, 6195.0]; icu streams 44806, tokens [15.0, 76.0, 356.0, 8121.0]
+        queries T1 active 514662 stopped 229836 never 131817; T2 on 4475 ended 2320 warfarin-only 5443; T3 on 168972 off-after 96125 never 46985
+  dev   med streams 16827 (warfarin 1735), tokens [33.0, 87.0, 294.0, 2968.0]; icu streams 5589, tokens [15.0, 77.0, 364.2, 6077.0]
+        queries T1 active 68294 stopped 30407 never 17269; T2 on 723 ended 315 warfarin-only 796; T3 on 20898 off-after 12050 never 5920
+  test  med streams 16947 (warfarin 1676), tokens [33.0, 86.0, 293.0, 2988.0]; icu streams 5609, tokens [15.0, 78.0, 349.0, 6526.0]
+        queries T1 active 68933 stopped 30381 never 17410; T2 on 653 ended 262 warfarin-only 735; T3 on 21184 off-after 12110 never 5802
+  recount: T2 alert episodes ending by a stop (systemic routes only, train + dev) 5066; T3 stays with >= 2 medication drips at once and >= 20 rate changes (train + dev) 17865
+  a list that ignores stops, dev state accuracy (must be 0.5): {'T1': 0.5, 'T2': 0.5, 'T3': 0.5}
+  drips kept (most frequent): propofol, norepinephrine, phenylephrine, fentanyl_(concentrate), insulin_-_regular, heparin_sodium, acetaminophen-iv, nitroglycerin, dexmedetomidine_(precedex), midazolam_(versed), vasopressin, epinephrine, phenylephrine_(50+250), furosemide_(lasix)_250+50, nicardipine, pantoprazole_(protonix), morphine_sulfate, calcium_gluconate_(crrt), levetiracetam_(keppra), furosemide_(lasix), dopamine, kcl_(crrt), amiodarone_600+500, octreotide, diltiazem, cisatracurium, milrinone, nicardipine_40mg+200, amiodarone, esmolol
+BUILD DONE (10 min)

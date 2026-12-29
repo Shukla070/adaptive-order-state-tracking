@@ -1,0 +1,1 @@
+CHOMSKY parity dp1: best 0.831 (as published), median 0.763, solved 0/3, sorted [0.166, 0.763, 0.831]

@@ -1,0 +1,67 @@
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+
+==============================================================================
+MEDICATION ORDER SWEEP  (exact match; per-run values sorted, then median)
+==============================================================================
+  data /mnt/c/D/B.Tech/Major Project/adaptive-order-state-tracking/med_data/v1  eval dev  vocab 258  UNK tokens in eval 66
+  shortcuts on the eval split (E over ops=3, ops=4, ops>=5): copy_start 0.186  last_visit 0.388  none 0.178  any 0.451  order_ignored 0.949   -> UNINFORMATIVE below E 0.551;  hard>=3 holds 1876 of 3399
+
+  n_h = 1: 5 runs, params 503,680, d_ff 589, 32.2 min/run
+     ops=0    [0.984 0.989 0.992 0.992 0.993]   median 0.992
+     ops=1    [0.982 0.987 0.987 0.990 0.992]   median 0.987
+     ops=2    [0.982 0.983 0.984 0.985 0.989]   median 0.984
+     ops=3    [0.922 0.942 0.948 0.949 0.957]   median 0.948
+     ops=4    [0.889 0.893 0.893 0.903 0.932]   median 0.893
+     ops>=5   [0.651 0.669 0.701 0.760 0.783]   median 0.701
+     len=0    [0.942 0.982 0.987 0.989 0.995]   median 0.987   (report only)
+     len1-2   [0.965 0.979 0.982 0.984 0.984]   median 0.982   (report only)
+     len3-4   [0.958 0.962 0.965 0.965 0.973]   median 0.965   (report only)
+     len5-6   [0.910 0.914 0.927 0.939 0.956]   median 0.927   (report only)
+     len>=7   [0.854 0.867 0.872 0.903 0.908]   median 0.872   (report only)
+     hard>=3  [0.764 0.770 0.804 0.813 0.863]   median 0.804   (report only)
+     E final  [0.825 0.835 0.845 0.868 0.891]   median 0.845   (report only)
+     E late   [0.822 0.848 0.852 0.865 0.884]   median 0.852   <- decides
+     late training loss (steps > 75% of T) [0.00102 0.00104 0.00104 0.00122 0.00126]   median 0.00104
+     rise over the last quarter: -0.007
+
+  n_h = 2: 5 runs, params 503,680, d_ff 455, 66.8 min/run
+     ops=0    [0.991 0.994 0.995 0.997 0.997]   median 0.995
+     ops=1    [0.989 0.990 0.992 0.993 0.993]   median 0.992
+     ops=2    [0.979 0.987 0.988 0.988 0.991]   median 0.988
+     ops=3    [0.904 0.940 0.955 0.957 0.969]   median 0.955
+     ops=4    [0.828 0.882 0.895 0.903 0.956]   median 0.895
+     ops>=5   [0.590 0.621 0.642 0.648 0.820]   median 0.642
+     len=0    [0.946 0.955 0.970 0.989 0.989]   median 0.970   (report only)
+     len1-2   [0.971 0.972 0.975 0.980 0.995]   median 0.975   (report only)
+     len3-4   [0.924 0.946 0.957 0.976 0.978]   median 0.957   (report only)
+     len5-6   [0.898 0.918 0.925 0.930 0.953]   median 0.925   (report only)
+     len>=7   [0.871 0.885 0.890 0.914 0.926]   median 0.890   (report only)
+     hard>=3  [0.731 0.765 0.800 0.803 0.880]   median 0.800   (report only)
+     E final  [0.774 0.819 0.831 0.831 0.915]   median 0.831   (report only)
+     E late   [0.816 0.833 0.843 0.869 0.890]   median 0.843   <- decides
+     late training loss (steps > 75% of T) [0.00085 0.00087 0.00089 0.00102 0.00104]   median 0.00089
+     rise over the last quarter: +0.025
+
+  n_h = 3: 5 runs, params 503,680, d_ff 321, 137.7 min/run
+     ops=0    [0.988 0.989 0.993 0.993 0.997]   median 0.993
+     ops=1    [0.986 0.989 0.991 0.992 0.992]   median 0.991
+     ops=2    [0.984 0.985 0.988 0.989 0.990]   median 0.988
+     ops=3    [0.934 0.966 0.968 0.968 0.969]   median 0.968
+     ops=4    [0.873 0.916 0.921 0.929 0.931]   median 0.921
+     ops>=5   [0.579 0.684 0.711 0.766 0.788]   median 0.711
+     len=0    [0.965 0.989 0.992 0.993 0.994]   median 0.992   (report only)
+     len1-2   [0.958 0.982 0.986 0.988 0.988]   median 0.986   (report only)
+     len3-4   [0.961 0.964 0.966 0.970 0.973]   median 0.966   (report only)
+     len5-6   [0.914 0.925 0.931 0.937 0.939]   median 0.931   (report only)
+     len>=7   [0.873 0.878 0.888 0.899 0.924]   median 0.888   (report only)
+     hard>=3  [0.749 0.805 0.809 0.842 0.845]   median 0.809   (report only)
+     E final  [0.795 0.860 0.865 0.888 0.892]   median 0.865   (report only)
+     E late   [0.825 0.847 0.856 0.860 0.882]   median 0.856   <- decides
+     late training loss (steps > 75% of T) [0.00076 0.00076 0.00077 0.00078 0.00081]   median 0.00077
+     rise over the last quarter: +0.009
+
+  DECISION (Boxes sweep rule on late averages, floor amended 31 Oct; E = mean of ops=3, ops=4, ops>=5):  NO GAIN
+     m1 (median E at n_h=1) = 0.852
+     n_h=2: gain -0.009, 2/5 runs above m1
+     n_h=3: gain +0.005, 3/5 runs above m1
+

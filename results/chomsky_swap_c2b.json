@@ -1,0 +1,246 @@
+{
+ "task": "parity",
+ "steps": 20000,
+ "protocol": "grazzi_repo",
+ "setting": "grazzi_repo",
+ "variant": "authors",
+ "backend": "fla",
+ "pad_to": 256,
+ "backward_in_autocast": true,
+ "runs": [
+  {
+   "task": "parity",
+   "model": "dp1",
+   "n_h": 1,
+   "seed": 1,
+   "steps": 20000,
+   "params": 530112,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_repo",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "test_acc": 0.9617919921875,
+   "test_scaled": 0.923583984375,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0,
+     0.8682
+    ],
+    [
+     4000,
+     0.0,
+     0.6348
+    ],
+    [
+     6000,
+     0.0,
+     0.6436
+    ],
+    [
+     8000,
+     0.0001,
+     0.9004
+    ],
+    [
+     10000,
+     0.0,
+     0.8955
+    ],
+    [
+     12000,
+     0.0,
+     0.9131
+    ],
+    [
+     14000,
+     0.0,
+     0.9199
+    ],
+    [
+     16000,
+     0.0,
+     0.915
+    ],
+    [
+     18000,
+     0.0,
+     0.9209
+    ],
+    [
+     20000,
+     0.0,
+     0.916
+    ]
+   ],
+   "minutes": 22.890557109800042,
+   "data_fraction": 0.37531946955143675
+  },
+  {
+   "task": "parity",
+   "model": "dp1",
+   "n_h": 1,
+   "seed": 2,
+   "steps": 20000,
+   "params": 530112,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_repo",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "test_acc": 0.94775390625,
+   "test_scaled": 0.8955078125,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0,
+     0.6602
+    ],
+    [
+     4000,
+     0.0,
+     0.8008
+    ],
+    [
+     6000,
+     0.0,
+     0.8281
+    ],
+    [
+     8000,
+     0.0,
+     0.8955
+    ],
+    [
+     10000,
+     0.0,
+     0.9199
+    ],
+    [
+     12000,
+     0.0,
+     0.918
+    ],
+    [
+     14000,
+     0.0,
+     0.918
+    ],
+    [
+     16000,
+     0.0,
+     0.8887
+    ],
+    [
+     18000,
+     0.0,
+     0.8857
+    ],
+    [
+     20000,
+     0.0,
+     0.8867
+    ]
+   ],
+   "minutes": 21.47752735160005,
+   "data_fraction": 0.39726923070189424
+  },
+  {
+   "task": "parity",
+   "model": "dp1",
+   "n_h": 1,
+   "seed": 3,
+   "steps": 20000,
+   "params": 530112,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_repo",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "test_acc": 0.985595703125,
+   "test_scaled": 0.97119140625,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0146,
+     0.625
+    ],
+    [
+     4000,
+     0.0,
+     0.8721
+    ],
+    [
+     6000,
+     0.0,
+     0.9189
+    ],
+    [
+     8000,
+     0.0,
+     0.9404
+    ],
+    [
+     10000,
+     0.0,
+     0.9521
+    ],
+    [
+     12000,
+     0.0,
+     0.9512
+    ],
+    [
+     14000,
+     0.0,
+     0.9521
+    ],
+    [
+     16000,
+     0.0,
+     0.9512
+    ],
+    [
+     18000,
+     0.0,
+     0.9658
+    ],
+    [
+     20000,
+     0.0,
+     0.9648
+    ]
+   ],
+   "minutes": 21.205884841566633,
+   "data_fraction": 0.40251652017815587
+  }
+ ]
+}

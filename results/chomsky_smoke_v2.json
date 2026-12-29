@@ -1,0 +1,62 @@
+[
+ {
+  "task": "parity",
+  "model": "dp1",
+  "params": 530112,
+  "hidden": 128,
+  "heads": 4,
+  "head_dim": 32,
+  "variant": "authors",
+  "ms_per_step": 68.56787364837753,
+  "data_ms_per_step": 6.476608781667892,
+  "peak_mem_gb": 1.303686656,
+  "loss": 0.6724714040756226,
+  "hours_per_run": 0.38249228919265016,
+  "steps_per_run": 20000
+ },
+ {
+  "task": "parity",
+  "model": "dp2",
+  "params": 599744,
+  "hidden": 128,
+  "heads": 4,
+  "head_dim": 32,
+  "variant": "authors",
+  "ms_per_step": 102.75048078328837,
+  "data_ms_per_step": 7.589950583254297,
+  "peak_mem_gb": 1.598155776,
+  "loss": 0.6800632476806641,
+  "hours_per_run": 0.5722082298827769,
+  "steps_per_run": 20000
+ },
+ {
+  "task": "parity",
+  "model": "dp3",
+  "params": 669376,
+  "hidden": 128,
+  "heads": 4,
+  "head_dim": 32,
+  "variant": "authors",
+  "ms_per_step": 133.32707606556747,
+  "data_ms_per_step": 8.893463232864937,
+  "peak_mem_gb": 2.092111872,
+  "loss": 0.6669729948043823,
+  "hours_per_run": 0.7425084549597899,
+  "steps_per_run": 20000
+ },
+ {
+  "task": "parity",
+  "model": "dp4",
+  "params": 739008,
+  "hidden": 128,
+  "heads": 4,
+  "head_dim": 32,
+  "variant": "authors",
+  "ms_per_step": 161.63290648401016,
+  "data_ms_per_step": 8.243443066506492,
+  "peak_mem_gb": 2.651963392,
+  "loss": 0.6059820055961609,
+  "hours_per_run": 0.8999920145856434,
+  "steps_per_run": 20000
+ }
+]

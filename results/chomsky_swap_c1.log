@@ -1,0 +1,25 @@
+torch 2.6.0+cu126 | NVIDIA GeForce RTX 4050 Laptop GPU
+/home/hp/ext/unlocking_state_tracking/flash-linear-attention_mod/fla/layers/attn.py:23: UserWarning: Flash Attention is not installed. Please install it via `pip install flash-attn --no-build-isolation`
+  warnings.warn("Flash Attention is not installed. Please install it via `pip install flash-attn --no-build-isolation`")
+Traceback (most recent call last):
+  File "/mnt/c/D/B.Tech/Major Project/adaptive-order-state-tracking/work/exp_chomsky.py", line 698, in <module>
+    main()
+  File "/mnt/c/D/B.Tech/Major Project/adaptive-order-state-tracking/work/exp_chomsky.py", line 679, in main
+    row = train_one(a.task, int(name[2:]), seed, steps, "cuda", save_path=sp, **run_kwargs(a))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/D/B.Tech/Major Project/adaptive-order-state-tracking/work/exp_chomsky.py", line 311, in train_one
+    loss.backward()
+  File "/home/hp/venvs/grazzi/lib/python3.12/site-packages/torch/_tensor.py", line 626, in backward
+    torch.autograd.backward(
+  File "/home/hp/venvs/grazzi/lib/python3.12/site-packages/torch/autograd/__init__.py", line 347, in backward
+    _engine_run_backward(
+  File "/home/hp/venvs/grazzi/lib/python3.12/site-packages/torch/autograd/graph.py", line 823, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hp/venvs/grazzi/lib/python3.12/site-packages/torch/autograd/function.py", line 307, in apply
+    return user_fn(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/hp/ext/unlocking_state_tracking/flash-linear-attention_mod/fla/modules/activations.py", line 374, in backward
+    dz = F.linear(dout, weight.t()).view_as(x)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: expected mat1 and mat2 to have the same dtype, but got: c10::BFloat16 != float

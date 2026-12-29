@@ -1,0 +1,11 @@
+Sat Nov  7 09:58:52 UTC 2026 smoke: gamma 0.003, seed 0, 300 steps
+Sat Nov  7 10:09:27 UTC 2026 smoke OK:
+    torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+    g0.003 seed 0: OK   steps 300  2.83 min  order 2.897 (layers [2.91, 2.88])  early {'order': 2.928760051727295, 'task_loss': 1.3784292936325073, 'zmax': 4.487300395965576}
+    SMOKE OK
+Sat Nov  7 10:09:27 UTC 2026 stage probe (attempt 1)
+Sun Nov  8 07:05:33 UTC 2026 stage probe: exit 0
+Sun Nov  8 07:05:33 UTC 2026 stage final (attempt 1)
+Sun Nov  8 17:52:33 UTC 2026 stage final: exit 0
+Sun Nov  8 17:55:44 UTC 2026 read-out in results/mimic_gate_summary.txt
+Sun Nov  8 17:55:45 UTC 2026 COMPLETE: both stages finished (9 finished-run lines in the log)

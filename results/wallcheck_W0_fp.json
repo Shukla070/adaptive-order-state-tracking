@@ -1,0 +1,342 @@
+{
+  "config": {
+    "p": 0.1,
+    "k": 128,
+    "data_dir": "state_tracking/data",
+    "n_train": 100000,
+    "n_test": 2000,
+    "steps": 1,
+    "batch": 128,
+    "lr": 0.001,
+    "n_heads": 12,
+    "head_dim": 32,
+    "hidden": 128,
+    "n_layers": 1,
+    "max_order": 4,
+    "gammas": "0",
+    "seeds": "11,12,13,14,15",
+    "budget_warmup": 0,
+    "budget_ramp": 4000,
+    "gate_lr": null,
+    "gate_init_bias": 4.0,
+    "gate_init": "repaired",
+    "logit_walls": "5",
+    "demand": "ell",
+    "min_order": 1,
+    "hard_froms": "1",
+    "logit_wall_weight": 1.0,
+    "fingerprint": "results/gate_early_B20.json",
+    "arms": "learned",
+    "log_every": 2000,
+    "log_dense_until": 4000,
+    "out": "results/wallcheck_W0_fp.json",
+    "save_dir": null,
+    "restart_below": 0.0,
+    "restart_at": 500,
+    "max_attempts": 5,
+    "selftest": false,
+    "vocab": 127
+  },
+  "results": [
+    {
+      "arm": "learned(g=0,wall=5,hard@1)",
+      "mode": "learned",
+      "n_h": 4,
+      "gamma": 0.0,
+      "seed": 11,
+      "token_acc": 0.01484765625,
+      "seq_acc": 0.0,
+      "train_s": 104.06238392100204,
+      "gate_lr": null,
+      "gate_init": "repaired",
+      "gate_init_bias": 4.0,
+      "fingerprint": {
+        "verdict": "MATCH",
+        "detail": "task 4.8698 vs 4.8698  n_t 4.0000 vs 4.0000  |W| 0.1879 vs 0.1876"
+      },
+      "logit_wall": 5.0,
+      "min_order": 1,
+      "hard_from": 1,
+      "demand_rule": "ell",
+      "soft_eval": {
+        "token_acc": 0.01491015625,
+        "seq_acc": 0.0,
+        "mean_n_t_all": 3.8931737518310547
+      },
+      "logit_wall_weight": 1.0,
+      "gate_w_final": 0.18786950409412384,
+      "order_at_check": null,
+      "restart_rule": null,
+      "loss_trace": [
+        [
+          1,
+          4.8698,
+          4.0,
+          0.18787,
+          4.0,
+          0.0
+        ]
+      ],
+      "alloc": {
+        "n_eval": 256000,
+        "n_special_excluded": 0,
+        "mean_n_t": 4.0,
+        "mean_demand": 1.2984648447036744,
+        "by_demand": {
+          "1": {
+            "n": 230531,
+            "mean_n_t": 3.99999993901442
+          },
+          "4": {
+            "n": 25469,
+            "mean_n_t": 3.9999999542240823
+          }
+        },
+        "mae": 2.7015351600646973,
+        "under_frac": 0.0,
+        "over_frac": 0.9005117192268371,
+        "corr": 0.0
+      }
+    },
+    {
+      "arm": "learned(g=0,wall=5,hard@1)",
+      "mode": "learned",
+      "n_h": 4,
+      "gamma": 0.0,
+      "seed": 12,
+      "token_acc": 0.01265234375,
+      "seq_acc": 0.0,
+      "train_s": 0.22018578700954095,
+      "gate_lr": null,
+      "gate_init": "repaired",
+      "gate_init_bias": 4.0,
+      "fingerprint": {
+        "verdict": "MATCH",
+        "detail": "task 4.8731 vs 4.8731  n_t 4.0000 vs 4.0000  |W| 0.1891 vs 0.1891"
+      },
+      "logit_wall": 5.0,
+      "min_order": 1,
+      "hard_from": 1,
+      "demand_rule": "ell",
+      "soft_eval": {
+        "token_acc": 0.01272265625,
+        "seq_acc": 0.0,
+        "mean_n_t_all": 3.893181869506836
+      },
+      "logit_wall_weight": 1.0,
+      "gate_w_final": 0.18912751972675323,
+      "order_at_check": null,
+      "restart_rule": null,
+      "loss_trace": [
+        [
+          1,
+          4.8731,
+          4.0,
+          0.189128,
+          4.0,
+          0.0
+        ]
+      ],
+      "alloc": {
+        "n_eval": 256000,
+        "n_special_excluded": 0,
+        "mean_n_t": 4.0,
+        "mean_demand": 1.2984648447036744,
+        "by_demand": {
+          "1": {
+            "n": 230531,
+            "mean_n_t": 3.99999993901442
+          },
+          "4": {
+            "n": 25469,
+            "mean_n_t": 3.9999999542240823
+          }
+        },
+        "mae": 2.7015351600646973,
+        "under_frac": 0.0,
+        "over_frac": 0.9005117192268371,
+        "corr": 0.0
+      }
+    },
+    {
+      "arm": "learned(g=0,wall=5,hard@1)",
+      "mode": "learned",
+      "n_h": 4,
+      "gamma": 0.0,
+      "seed": 13,
+      "token_acc": 0.01328125,
+      "seq_acc": 0.0,
+      "train_s": 0.07457450201036409,
+      "gate_lr": null,
+      "gate_init": "repaired",
+      "gate_init_bias": 4.0,
+      "fingerprint": {
+        "verdict": "MATCH",
+        "detail": "task 4.8676 vs 4.8676  n_t 4.0000 vs 4.0000  |W| 0.1843 vs 0.1836"
+      },
+      "logit_wall": 5.0,
+      "min_order": 1,
+      "hard_from": 1,
+      "demand_rule": "ell",
+      "soft_eval": {
+        "token_acc": 0.01331640625,
+        "seq_acc": 0.0,
+        "mean_n_t_all": 3.8932640228271485
+      },
+      "logit_wall_weight": 1.0,
+      "gate_w_final": 0.18426428735256195,
+      "order_at_check": null,
+      "restart_rule": null,
+      "loss_trace": [
+        [
+          1,
+          4.8676,
+          4.0,
+          0.184264,
+          4.0,
+          0.0
+        ]
+      ],
+      "alloc": {
+        "n_eval": 256000,
+        "n_special_excluded": 0,
+        "mean_n_t": 4.0,
+        "mean_demand": 1.2984648447036744,
+        "by_demand": {
+          "1": {
+            "n": 230531,
+            "mean_n_t": 3.99999993901442
+          },
+          "4": {
+            "n": 25469,
+            "mean_n_t": 3.9999999542240823
+          }
+        },
+        "mae": 2.7015351600646973,
+        "under_frac": 0.0,
+        "over_frac": 0.9005117192268371,
+        "corr": 0.0
+      }
+    },
+    {
+      "arm": "learned(g=0,wall=5,hard@1)",
+      "mode": "learned",
+      "n_h": 4,
+      "gamma": 0.0,
+      "seed": 14,
+      "token_acc": 0.0134296875,
+      "seq_acc": 0.0,
+      "train_s": 0.08893644897034392,
+      "gate_lr": null,
+      "gate_init": "repaired",
+      "gate_init_bias": 4.0,
+      "fingerprint": {
+        "verdict": "MATCH",
+        "detail": "task 4.8697 vs 4.8697  n_t 4.0000 vs 4.0000  |W| 0.1886 vs 0.1890"
+      },
+      "logit_wall": 5.0,
+      "min_order": 1,
+      "hard_from": 1,
+      "demand_rule": "ell",
+      "soft_eval": {
+        "token_acc": 0.01353515625,
+        "seq_acc": 0.0,
+        "mean_n_t_all": 3.8931911926269533
+      },
+      "logit_wall_weight": 1.0,
+      "gate_w_final": 0.18860304355621338,
+      "order_at_check": null,
+      "restart_rule": null,
+      "loss_trace": [
+        [
+          1,
+          4.8697,
+          4.0,
+          0.188603,
+          4.0,
+          0.0
+        ]
+      ],
+      "alloc": {
+        "n_eval": 256000,
+        "n_special_excluded": 0,
+        "mean_n_t": 4.0,
+        "mean_demand": 1.2984648447036744,
+        "by_demand": {
+          "1": {
+            "n": 230531,
+            "mean_n_t": 3.99999993901442
+          },
+          "4": {
+            "n": 25469,
+            "mean_n_t": 3.9999999542240823
+          }
+        },
+        "mae": 2.7015351600646973,
+        "under_frac": 0.0,
+        "over_frac": 0.9005117192268371,
+        "corr": 0.0
+      }
+    },
+    {
+      "arm": "learned(g=0,wall=5,hard@1)",
+      "mode": "learned",
+      "n_h": 4,
+      "gamma": 0.0,
+      "seed": 15,
+      "token_acc": 0.01467578125,
+      "seq_acc": 0.0,
+      "train_s": 0.1292145030456595,
+      "gate_lr": null,
+      "gate_init": "repaired",
+      "gate_init_bias": 4.0,
+      "fingerprint": {
+        "verdict": "MATCH",
+        "detail": "task 4.8712 vs 4.8712  n_t 4.0000 vs 4.0000  |W| 0.1866 vs 0.1860"
+      },
+      "logit_wall": 5.0,
+      "min_order": 1,
+      "hard_from": 1,
+      "demand_rule": "ell",
+      "soft_eval": {
+        "token_acc": 0.01459765625,
+        "seq_acc": 0.0,
+        "mean_n_t_all": 3.8934815521240234
+      },
+      "logit_wall_weight": 1.0,
+      "gate_w_final": 0.18660497665405273,
+      "order_at_check": null,
+      "restart_rule": null,
+      "loss_trace": [
+        [
+          1,
+          4.8712,
+          4.0,
+          0.186605,
+          4.0,
+          0.0
+        ]
+      ],
+      "alloc": {
+        "n_eval": 256000,
+        "n_special_excluded": 0,
+        "mean_n_t": 4.0,
+        "mean_demand": 1.2984648447036744,
+        "by_demand": {
+          "1": {
+            "n": 230531,
+            "mean_n_t": 3.99999993901442
+          },
+          "4": {
+            "n": 25469,
+            "mean_n_t": 3.9999999542240823
+          }
+        },
+        "mae": 2.7015351600646973,
+        "under_frac": 0.0,
+        "over_frac": 0.9005117192268371,
+        "corr": 0.0
+      }
+    }
+  ]
+}

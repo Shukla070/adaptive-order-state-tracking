@@ -1,0 +1,9 @@
+MIMIC [2,1] against [1,2]: 10 runs; E on 59235 fresh validation examples (final checkpoint).
+  [2,1]  n 5  median 0.8655  sorted [0.842, 0.8627, 0.8655, 0.866, 0.8726]   (d_ff 522, 1,728,640 parameters, 55 min/run; late E on the 1 000 training-time examples, sorted [0.838, 0.839, 0.846, 0.853, 0.859])
+  [1,2]  n 5  median 0.8422  sorted [0.6359, 0.7093, 0.8422, 0.866, 0.8908]   (d_ff 522, 1,728,640 parameters, 54 min/run; late E on the 1 000 training-time examples, sorted [0.733, 0.736, 0.827, 0.832, 0.851])
+  fixed 1 n 5  median 0.8235  sorted [0.3242, 0.8177, 0.8235, 0.835, 0.8682]   (stored by the re-score)
+  fixed 2 n 5  median 0.8793  sorted [0.8007, 0.8705, 0.8793, 0.8933, 0.908]   (stored by the re-score)
+  fixed 3 n 5  median 0.8850  sorted [0.7863, 0.8808, 0.885, 0.8872, 0.8981]   (stored by the re-score)
+PLACEMENT: NO CLEAR DIFFERENCE   ([2,1] 0.8655 against [1,2] 0.8422, difference +0.0233; 4/5 [2,1] runs above the [1,2] median, 2/5 [1,2] runs above the [2,1] median; p([1,2] below [2,1]) 0.345)
+[2,1]: KEEPS [2,2]'s ACCURACY   (median 0.8655 against fixed-2 0.8793, difference -0.0138; p(below fixed 2) 0.111; p(below fixed 1) 0.972)
+[1,2]: LOSES   (median 0.8422 against fixed-2 0.8793, difference -0.0371; p(below fixed 2) 0.075; p(below fixed 1) 0.726)

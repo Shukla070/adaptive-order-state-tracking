@@ -1,0 +1,18 @@
+Lab signal screen: 50,000 train / 25,000 dev admissions sampled (limit 2000); 200 medicines; patients in two splits 0; test admissions used 0
+  AUROC on dev (trees / logistic); F1 labs, F2 + active now, F3 + ever started; differences are trees, 95% patient bootstrap
+  potassium   dev 3,353 points, positives 39, prevalence 0.012 | F0 0.658/0.765  F1 0.682/0.775  F2 0.716/0.760  F3 0.720/0.710
+              F2-F1 +0.0337 [-0.0264, +0.1135] -> no signal;  F2-F3 -0.0043 [-0.0590, +0.0494] -> state not shown
+              largest logistic weights (F2): albuterol_inhaler +0.29, propofol +0.25, mycophenolate_mofetil +0.23, vancomycin_oral_liquid +0.23, loperamide +0.21, tamsulosin +0.20, levofloxacin +0.20, cefazolin +0.20, methylprednisolone_sodium_succ +0.19, labetalol +0.19
+  glucose     dev 3,234 points, positives 73, prevalence 0.023 | F0 0.668/0.612  F1 0.736/0.679  F2 0.701/0.511  F3 0.713/0.583
+              F2-F1 -0.0349 [-0.0803, +0.0062] -> no signal;  F2-F3 -0.0121 [-0.0543, +0.0279] -> state not shown
+              largest logistic weights (F2): insulin +0.31, lisinopril +0.28, glucose_gel +0.27, ferrous_sulfate +0.27, heparin +0.26, sulfameth+trimethoprim_ds +0.24, multivitamins_w+minerals +0.22, diazepam +0.22, sulfameth+trimethoprim_ss +0.21, ondansetron_odt +0.21
+  sodium      dev 3,295 points, positives 49, prevalence 0.015 | F0 0.892/0.934  F1 0.920/0.936  F2 0.896/0.809  F3 0.896/0.787
+              F2-F1 -0.0239 [-0.0654, +0.0058] -> no signal;  F2-F3 +0.0000 [-0.0399, +0.0318] -> state not shown
+              largest logistic weights (F2): artificial_tears +0.29, potassium_chloride_replacement +0.28, tamsulosin +0.26, lactulose +0.24, acetaminophen_iv +0.22, lisinopril +0.22, guaifenesin +0.20, hydralazine +0.20, calcium_carbonate +0.19, quetiapine_fumarate +0.19
+  platelets   dev 3,133 points, positives 53, prevalence 0.017 | F0 0.946/0.947  F1 0.943/0.936  F2 0.957/0.808  F3 0.945/0.819
+              F2-F1 +0.0137 [+0.0017, +0.0303] -> SIGNAL;  F2-F3 +0.0120 [+0.0001, +0.0303] -> STATE MATTERS
+              largest logistic weights (F2): potassium_phosphate +0.31, alteplase +0.25, acetylcysteine +0.24, furosemide +0.22, prednisone +0.22, albuterol +0.21, norepinephrine +0.20, atenolol +0.20, multivitamins +0.20, haloperidol +0.20
+  creatinine  dev 3,284 points, positives 242, prevalence 0.074 | F0 0.803/0.748  F1 0.801/0.722  F2 0.811/0.693  F3 0.801/0.674
+              F2-F1 +0.0097 [-0.0071, +0.0265] -> no signal;  F2-F3 +0.0101 [-0.0036, +0.0254] -> state not shown
+              largest logistic weights (F2): sulfameth+trimethoprim_ds +0.28, epoetin_alfa +0.21, sevelamer_carbonate +0.21, nephrocaps +0.21, escitalopram_oxalate +0.20, nitroglycerin +0.19, midodrine +0.17, influenza_virus_vaccine +0.17, docusate_sodium +0.17, glycopyrrolate +0.15
+LAB SIGNAL SCREEN: NO SIGNAL   (3 min)

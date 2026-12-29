@@ -1,0 +1,18 @@
+Lab signal screen: 50,000 train / 25,000 dev admissions sampled (limit none); 200 medicines; patients in two splits 0; test admissions used 0
+  AUROC on dev (trees / logistic); F1 labs, F2 + active now, F3 + ever started; differences are trees, 95% patient bootstrap
+  potassium   dev 42,152 points, positives 545, prevalence 0.013 | F0 0.831/0.835  F1 0.841/0.844  F2 0.837/0.840  F3 0.839/0.841
+              F2-F1 -0.0036 [-0.0112, +0.0041] -> no signal;  F2-F3 -0.0023 [-0.0085, +0.0038] -> state not shown
+              largest logistic weights (F2): insulin_human_regular +0.15, oxycodone +0.12, insulin +0.11, dextrose +0.10, magnesium_oxide +0.10, albuterol +0.08, pregabalin +0.07, polyethylene_glycol +0.07, propofol +0.07, diltiazem +0.07
+  glucose     dev 41,000 points, positives 708, prevalence 0.017 | F0 0.744/0.646  F1 0.747/0.656  F2 0.762/0.675  F3 0.771/0.670
+              F2-F1 +0.0151 [+0.0045, +0.0265] -> SIGNAL;  F2-F3 -0.0085 [-0.0179, +0.0004] -> state not shown
+              largest logistic weights (F2): insulin +0.42, dextrose +0.11, prednisone +0.10, insulin_human_regular +0.08, ipratropium_bromide_neb +0.07, mirtazapine +0.07, pantoprazole +0.07, phosphorus +0.06, valsartan +0.06, ondansetron +0.06
+  sodium      dev 41,643 points, positives 583, prevalence 0.014 | F0 0.925/0.934  F1 0.925/0.933  F2 0.924/0.929  F3 0.921/0.930
+              F2-F1 -0.0014 [-0.0050, +0.0023] -> no signal;  F2-F3 +0.0030 [-0.0009, +0.0073] -> state not shown
+              largest logistic weights (F2): insulin_human_regular +0.10, furosemide +0.08, morphine_sulfate +0.07, simethicone +0.07, spironolactone +0.07, ranitidine +0.06, ciprofloxacin_iv +0.06, influenza_virus_vaccine +0.06, trazodone +0.06, lisinopril +0.06
+  platelets   dev 39,073 points, positives 752, prevalence 0.019 | F0 0.955/0.955  F1 0.956/0.957  F2 0.957/0.958  F3 0.957/0.956
+              F2-F1 +0.0007 [-0.0020, +0.0033] -> no signal;  F2-F3 +0.0000 [-0.0018, +0.0020] -> state not shown
+              largest logistic weights (F2): phenylephrine +0.09, lactulose +0.09, cephalexin +0.08, norepinephrine +0.08, prochlorperazine +0.07, mirtazapine +0.07, sodium_chloride_nasal +0.07, glycopyrrolate +0.07, heparin_flush +0.06, miconazole_powder +0.06
+  creatinine  dev 41,612 points, positives 2970, prevalence 0.071 | F0 0.825/0.760  F1 0.831/0.756  F2 0.835/0.774  F3 0.836/0.768
+              F2-F1 +0.0035 [+0.0003, +0.0071] -> no signal;  F2-F3 -0.0013 [-0.0042, +0.0013] -> state not shown
+              largest logistic weights (F2): nephrocaps +0.15, dextrose +0.13, nitroglycerin +0.11, sulfameth+trimethoprim_ds +0.09, torsemide +0.09, furosemide +0.07, cephalexin +0.07, midodrine +0.06, labetalol +0.06, albumin +0.06
+LAB SIGNAL SCREEN: NO SIGNAL   (9 min)

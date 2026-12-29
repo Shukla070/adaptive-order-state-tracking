@@ -1,0 +1,191 @@
+==============================================================================
+OBJECTIVE O4 — the halting gate, trained end-to-end
+==============================================================================
+  data        S5_limit_to_het_p100=128.csv   p = 0.1
+  demand      E[D] = 1.300 by transposition length   fixed order must provision 4
+  scoring     --demand ell: alphabet of 34 tokens generates a group of order 120; per-token demand over the alphabet [1, 4] (mean over alphabet tokens 3.12)
+  budget      1 steps x batch 128, lr 0.001
+  gammas      0.00295   (0 = gate present, never penalised)
+  schedule    penalty off for 0 steps, then ramped over 4000
+  gate        init repaired, bias 4 (lambda = 0.9820 at init)   lr = model lr
+  min order   first 1 factor(s) always on
+  hard gates  from step {1}  (straight-through; soft before)
+  fingerprint step 1 compared against results/gate_early_B20.json
+  seeds       11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+
+  Gates are soft while training and hard at evaluation, so the
+  reported cost is an integer factor count.
+
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 11
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8698  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.879e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8698 vs 4.8698  n_t 4.0000 vs 4.0000  |W| 0.1879 vs 0.1876
+      eval   hard gates: token 0.0148   |   soft gates: token 0.0149, seq 0.0000, mean n_t 3.893
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 12
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8731  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.891e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8731 vs 4.8731  n_t 4.0000 vs 4.0000  |W| 0.1891 vs 0.1891
+      eval   hard gates: token 0.0126   |   soft gates: token 0.0127, seq 0.0000, mean n_t 3.893
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 13
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8676  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.843e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8676 vs 4.8676  n_t 4.0000 vs 4.0000  |W| 0.1843 vs 0.1836
+      eval   hard gates: token 0.0133   |   soft gates: token 0.0133, seq 0.0000, mean n_t 3.893
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 14
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8697  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.886e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8697 vs 4.8697  n_t 4.0000 vs 4.0000  |W| 0.1886 vs 0.1890
+      eval   hard gates: token 0.0134   |   soft gates: token 0.0135, seq 0.0000, mean n_t 3.893
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 15
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8712  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.866e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8712 vs 4.8712  n_t 4.0000 vs 4.0000  |W| 0.1866 vs 0.1860
+      eval   hard gates: token 0.0147   |   soft gates: token 0.0146, seq 0.0000, mean n_t 3.893
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 16
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8695  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.872e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8695 vs 4.8695  n_t 4.0000 vs 4.0000  |W| 0.1872 vs 0.1863
+      eval   hard gates: token 0.0141   |   soft gates: token 0.0142, seq 0.0000, mean n_t 3.894
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 17
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8709  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.843e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8709 vs 4.8709  n_t 4.0000 vs 4.0000  |W| 0.1843 vs 0.1857
+      eval   hard gates: token 0.0130   |   soft gates: token 0.0129, seq 0.0000, mean n_t 3.893
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 18
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8644  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.872e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8644 vs 4.8644  n_t 4.0000 vs 4.0000  |W| 0.1872 vs 0.1881
+      eval   hard gates: token 0.0149   |   soft gates: token 0.0149, seq 0.0000, mean n_t 3.893
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 19
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8696  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.872e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8696 vs 4.8696  n_t 4.0000 vs 4.0000  |W| 0.1872 vs 0.1863
+      eval   hard gates: token 0.0135   |   soft gates: token 0.0134, seq 0.0000, mean n_t 3.893
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 20
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8704  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.879e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8704 vs 4.8704  n_t 4.0000 vs 4.0000  |W| 0.1879 vs 0.1881
+      eval   hard gates: token 0.0141   |   soft gates: token 0.0141, seq 0.0000, mean n_t 3.894
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 21
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8690  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.870e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8690 vs 4.8690  n_t 4.0000 vs 4.0000  |W| 0.1870 vs 0.1873
+      eval   hard gates: token 0.0127   |   soft gates: token 0.0127, seq 0.0000, mean n_t 3.894
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 22
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8699  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.873e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8699 vs 4.8699  n_t 4.0000 vs 4.0000  |W| 0.1873 vs 0.1877
+      eval   hard gates: token 0.0139   |   soft gates: token 0.0139, seq 0.0000, mean n_t 3.894
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 23
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8696  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.858e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8696 vs 4.8696  n_t 4.0000 vs 4.0000  |W| 0.1858 vs 0.1863
+      eval   hard gates: token 0.0141   |   soft gates: token 0.0141, seq 0.0000, mean n_t 3.893
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 24
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8649  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.875e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8649 vs 4.8649  n_t 4.0000 vs 4.0000  |W| 0.1875 vs 0.1874
+      eval   hard gates: token 0.0126   |   soft gates: token 0.0126, seq 0.0000, mean n_t 3.893
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 25
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8675  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.881e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8675 vs 4.8675  n_t 4.0000 vs 4.0000  |W| 0.1881 vs 0.1878
+      eval   hard gates: token 0.0143   |   soft gates: token 0.0143, seq 0.0000, mean n_t 3.894
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 26
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8644  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.899e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8644 vs 4.8644  n_t 4.0000 vs 4.0000  |W| 0.1899 vs 0.1899
+      eval   hard gates: token 0.0133   |   soft gates: token 0.0133, seq 0.0000, mean n_t 3.893
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 27
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8713  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.871e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8713 vs 4.8713  n_t 4.0000 vs 4.0000  |W| 0.1871 vs 0.1875
+      eval   hard gates: token 0.0140   |   soft gates: token 0.0140, seq 0.0000, mean n_t 3.893
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 28
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8668  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.859e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8668 vs 4.8668  n_t 4.0000 vs 4.0000  |W| 0.1859 vs 0.1863
+      eval   hard gates: token 0.0130   |   soft gates: token 0.0130, seq 0.0000, mean n_t 3.893
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 29
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8703  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.864e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8703 vs 4.8703  n_t 4.0000 vs 4.0000  |W| 0.1864 vs 0.1858
+      eval   hard gates: token 0.0117   |   soft gates: token 0.0117, seq 0.0000, mean n_t 3.894
+------------------------------------------------------------------------------
+learned  gamma 0.00295  wall 0  hard from 1  seed 30
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8695  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.862e-01  zmax 4.00  sat 0.000
+      fingerprint vs gate_early_B20.json: MATCH   task 4.8695 vs 4.8695  n_t 4.0000 vs 4.0000  |W| 0.1862 vs 0.1857
+      eval   hard gates: token 0.0129   |   soft gates: token 0.0129, seq 0.0000, mean n_t 3.894
+==============================================================================
+arm                            seed   token    soft    seq    cost   mae  under  corr
+------------------------------------------------------------------------------
+learned(g=0.00295,hard@1)        11  0.0148  0.0149  0.000   4.000  2.70   0.00  0.00
+learned(g=0.00295,hard@1)        12  0.0126  0.0127  0.000   4.000  2.70   0.00  0.00
+learned(g=0.00295,hard@1)        13  0.0133  0.0133  0.000   4.000  2.70   0.00  0.00
+learned(g=0.00295,hard@1)        14  0.0134  0.0135  0.000   4.000  2.70   0.00  0.00
+learned(g=0.00295,hard@1)        15  0.0147  0.0146  0.000   4.000  2.70   0.00  0.00
+learned(g=0.00295,hard@1)        16  0.0141  0.0142  0.000   4.000  2.70   0.00  0.00
+learned(g=0.00295,hard@1)        17  0.0130  0.0129  0.000   4.000  2.70   0.00  0.00
+learned(g=0.00295,hard@1)        18  0.0149  0.0149  0.000   4.000  2.70   0.00  0.00
+learned(g=0.00295,hard@1)        19  0.0135  0.0134  0.000   4.000  2.70   0.00  0.00
+learned(g=0.00295,hard@1)        20  0.0141  0.0141  0.000   4.000  2.70   0.00  0.00
+learned(g=0.00295,hard@1)        21  0.0127  0.0127  0.000   4.000  2.70   0.00  0.00
+learned(g=0.00295,hard@1)        22  0.0139  0.0139  0.000   4.000  2.70   0.00  0.00
+learned(g=0.00295,hard@1)        23  0.0141  0.0141  0.000   4.000  2.70   0.00  0.00
+learned(g=0.00295,hard@1)        24  0.0126  0.0126  0.000   4.000  2.70   0.00  0.00
+learned(g=0.00295,hard@1)        25  0.0143  0.0143  0.000   4.000  2.70   0.00  0.00
+learned(g=0.00295,hard@1)        26  0.0133  0.0133  0.000   4.000  2.70   0.00  0.00
+learned(g=0.00295,hard@1)        27  0.0140  0.0140  0.000   4.000  2.70   0.00  0.00
+learned(g=0.00295,hard@1)        28  0.0130  0.0130  0.000   4.000  2.70   0.00  0.00
+learned(g=0.00295,hard@1)        29  0.0117  0.0117  0.000   4.000  2.70   0.00  0.00
+learned(g=0.00295,hard@1)        30  0.0129  0.0129  0.000   4.000  2.70   0.00  0.00
+==============================================================================
+  LEARNED-GATE ARMS  (separated = corr >= 0.99 and token >= 0.99;
+                      exact = every class gets min(D, K), token >= 0.99)
+  gamma 0.00295  wall 0  hard from 1   separated 0/20 [0.00, 0.16]   exact 0/20 [0.00, 0.16]
+      separated if judged by SOFT-gate accuracy: 0/20 [0.00, 0.16]
+      costs, sorted: 4.0000 4.0000 4.0000 4.0000 4.0000 4.0000 4.0000 4.0000 4.0000 4.0000 4.0000 4.0000 4.0000 4.0000 4.0000 4.0000 4.0000 4.0000 4.0000 4.0000
+
+  NO VERDICT: no oracle arm in this run to compare against.
+
+written: results/s5check_R1_fp.json

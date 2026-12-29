@@ -1,0 +1,32 @@
+[
+ {
+  "task": "mod_arith",
+  "model": "dp2-1",
+  "params": 566720,
+  "hidden": 128,
+  "heads": 4,
+  "head_dim": 32,
+  "variant": "authors",
+  "ms_per_step": 128.04269371263217,
+  "data_ms_per_step": 12.21219039580319,
+  "peak_mem_gb": 1.474690048,
+  "loss": 1.4496798515319824,
+  "hours_per_run": 3.562604187553225,
+  "steps_per_run": 100000
+ },
+ {
+  "task": "mod_arith",
+  "model": "dp1-2",
+  "params": 566720,
+  "hidden": 128,
+  "heads": 4,
+  "head_dim": 32,
+  "variant": "authors",
+  "ms_per_step": 205.95114991398682,
+  "data_ms_per_step": 10.019519049092196,
+  "peak_mem_gb": 1.4287488,
+  "loss": 1.4344199895858765,
+  "hours_per_run": 5.7290084736945355,
+  "steps_per_run": 100000
+ }
+]

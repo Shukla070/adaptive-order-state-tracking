@@ -1,0 +1,64 @@
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+PART 1: checks
+  ok   C1 cut model = parent with first layer open and second layer's factor 2 closed (float64)  1.1e-15
+  ok   C1b control: with the parent's factor 2 open the outputs differ  1.9e+00
+  ok   C1c control: closing the first layer's factor 2 instead also differs  2.9e+00
+  ok   C2 layer orders [2, 1], no gate modules left  
+  ok   C2b parameters = parent - gates - the cut layer's factor 1  17312 vs 24164 - 4484 - 2368
+  ok   C2c a parent with a missing tensor is refused  
+  ok   C3 a gamma-0.003 checkpoint reloads exactly; another gamma or build is refused  
+  ok   C4 fine-tune: 8 evaluations, late E = mean of the last 4 (0.65), finite losses  
+  ok   C4b fine-tune data order differs from the parent run's  
+  ok   C4c cut0: one evaluation, no training  
+  ok   C4d evaluation alone changes no weight  
+  ok   C5 shortest passing length wins: cut0 drops, cut2000 holds -> CUT WORKS at 2000  
+  ok   C5b cut0 holds -> CUT WORKS at 0  
+  ok   C5c the control passing too -> NOT ATTRIBUTABLE  
+  ok   C5d nothing passes -> CUT LOSES  
+  ok   C5e paired tolerance 0.03: a 0.025 drop still passes, a 0.10 drop does not  
+  ok   C5f the label still applies: no paired drop but median below 0.825 fails  
+  ok   C6 pairing: cut0 against the parent's same-weights quick E, fine-tuned arms against its late average  
+PART 2: deliberately broken versions -- each must make some check fail
+  caught  cut_layer0           (1 fail: raised ValueError: blocks.0.mix.delta.base.k.weight: parent (64, 32) vs cut (32, 32))
+  caught  slice_factor1        (1 fail: C1 cut model = parent with first layer open and second layer's factor 2 closed (float64))
+  caught  slice_interleaved    (1 fail: C1 cut model = parent with first layer open and second layer's factor 2 closed (float64))
+  caught  conv_second_half     (1 fail: C1 cut model = parent with first layer open and second layer's factor 2 closed (float64))
+  caught  same_data_order      (1 fail: C4b fine-tune data order differs from the parent run's)
+  caught  late_from_start      (2 fail: C4 fine-tune: 8 evaluations, late E = mean of the last 4 (0.65), finite losses)
+  caught  paired_strict        (1 fail: C5e paired tolerance 0.03: a 0.025 drop still passes, a 0.10 drop does not)
+  caught  longest_first        (2 fail: C5 shortest passing length wins: cut0 drops, cut2000 holds -> CUT WORKS at 2000)
+  caught  ignore_control       (1 fail: C5c the control passing too -> NOT ATTRIBUTABLE)
+  caught  cut0_vs_late         (1 fail: C6 pairing: cut0 against the parent's same-weights quick E, fine-tuned arms against its late average)
+
+18 checks: ALL PASS; mutants caught 10/10
+boxes: vocab 123, train 78402, eval [2000, 2000, 2000, 2000, 2000, 1020], UNK tokens in eval: 0
+
+>>> boxes_cut|cut0|seed10  (20:33)
+<<< boxes_cut|cut0|seed10  late E 0.872  (parent late 0.862)  full-test E 0.875  train 0.0 min, eval 0.1 min
+
+>>> boxes_cut|cut2000|seed10  (20:34)
+    step    25  task 0.0024  quick-eval E 0.875
+    step    50  task 0.0008  quick-eval E 0.873
+    step    75  task 0.0013  quick-eval E 0.875
+    step   100  task 0.0006  quick-eval E 0.895
+<<< boxes_cut|cut2000|seed10  late E 0.880  (parent late 0.862)  full-test E 0.900  train 0.7 min, eval 0.4 min
+
+>>> boxes_cut|cut4000|seed10  (20:36)
+    step    25  task 0.0024  quick-eval E 0.875
+    step    50  task 0.0008  quick-eval E 0.873
+    step    75  task 0.0013  quick-eval E 0.875
+    step   100  task 0.0006  quick-eval E 0.895
+<<< boxes_cut|cut4000|seed10  late E 0.880  (parent late 0.862)  full-test E 0.900  train 0.7 min, eval 0.4 min
+
+>>> boxes_cut|scratch4000|seed0  (20:37)
+    step    25  task 4.5208  quick-eval E 0.001
+    step    50  task 2.3963  quick-eval E 0.000
+    step    75  task 1.5804  quick-eval E 0.000
+    step   100  task 1.4279  quick-eval E 0.000
+<<< boxes_cut|scratch4000|seed0  late E 0.000  (parent late 0.854)  full-test E 0.000  train 0.7 min, eval 0.4 min
+  cut0         n=1 late E 0.872  median 0.872  p 0.778 -> WORKS;  paired change median -0.023  train 0.0 min;  below [2,1]-from-scratch p 0.333 (reported, not used)
+               parent quick E (learned gates) -> cut0 E: 0.895->0.872
+  cut2000      n=1 late E 0.880  median 0.880  p 0.778 -> WORKS;  paired change median +0.017  train 0.7 min;  below [2,1]-from-scratch p 0.778 (reported, not used)
+  cut4000      n=1 late E 0.880  median 0.880  p 0.778 -> WORKS;  paired change median +0.017  train 0.7 min;  below [2,1]-from-scratch p 0.778 (reported, not used)
+  scratch4000  n=1 late E 0.000  median 0.000  p 0.111 -> LOSES;  paired change median -0.854  train 0.7 min;  below [2,1]-from-scratch p 0.111 (reported, not used)
+  (incomplete)

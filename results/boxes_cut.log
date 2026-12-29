@@ -1,0 +1,329 @@
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+PART 1: checks
+  ok   C1 cut model = parent with first layer open and second layer's factor 2 closed (float64)  1.1e-15
+  ok   C1b control: with the parent's factor 2 open the outputs differ  1.9e+00
+  ok   C1c control: closing the first layer's factor 2 instead also differs  2.9e+00
+  ok   C2 layer orders [2, 1], no gate modules left  
+  ok   C2b parameters = parent - gates - the cut layer's factor 1  17312 vs 24164 - 4484 - 2368
+  ok   C2c a parent with a missing tensor is refused  
+  ok   C3 a gamma-0.003 checkpoint reloads exactly; another gamma or build is refused  
+  ok   C4 fine-tune: 8 evaluations, late E = mean of the last 4 (0.65), finite losses  
+  ok   C4b fine-tune data order differs from the parent run's  
+  ok   C4c cut0: one evaluation, no training  
+  ok   C4d evaluation alone changes no weight  
+  ok   C5 shortest passing length wins: cut0 drops, cut2000 holds -> CUT WORKS at 2000  
+  ok   C5b cut0 holds -> CUT WORKS at 0  
+  ok   C5c the control passing too -> NOT ATTRIBUTABLE  
+  ok   C5d nothing passes -> CUT LOSES  
+  ok   C5e paired tolerance 0.03: a 0.025 drop still passes, a 0.10 drop does not  
+  ok   C5f the label still applies: no paired drop but median below 0.825 fails  
+  ok   C6 pairing: cut0 against the parent's same-weights quick E, fine-tuned arms against its late average  
+PART 2: deliberately broken versions -- each must make some check fail
+  caught  cut_layer0           (1 fail: raised ValueError: blocks.0.mix.delta.base.k.weight: parent (64, 32) vs cut (32, 32))
+  caught  slice_factor1        (1 fail: C1 cut model = parent with first layer open and second layer's factor 2 closed (float64))
+  caught  slice_interleaved    (1 fail: C1 cut model = parent with first layer open and second layer's factor 2 closed (float64))
+  caught  conv_second_half     (1 fail: C1 cut model = parent with first layer open and second layer's factor 2 closed (float64))
+  caught  same_data_order      (1 fail: C4b fine-tune data order differs from the parent run's)
+  caught  late_from_start      (2 fail: C4 fine-tune: 8 evaluations, late E = mean of the last 4 (0.65), finite losses)
+  caught  paired_strict        (1 fail: C5e paired tolerance 0.03: a 0.025 drop still passes, a 0.10 drop does not)
+  caught  longest_first        (2 fail: C5 shortest passing length wins: cut0 drops, cut2000 holds -> CUT WORKS at 2000)
+  caught  ignore_control       (1 fail: C5c the control passing too -> NOT ATTRIBUTABLE)
+  caught  cut0_vs_late         (1 fail: C6 pairing: cut0 against the parent's same-weights quick E, fine-tuned arms against its late average)
+
+18 checks: ALL PASS; mutants caught 10/10
+boxes: vocab 123, train 78402, eval [2000, 2000, 2000, 2000, 2000, 1020], UNK tokens in eval: 0
+
+>>> boxes_cut|cut0|seed0  (20:58)
+<<< boxes_cut|cut0|seed0  late E 0.889  (parent late 0.876)  full-test E 0.891  train 0.0 min, eval 0.1 min
+
+>>> boxes_cut|cut0|seed1  (20:59)
+<<< boxes_cut|cut0|seed1  late E 0.778  (parent late 0.767)  full-test E 0.773  train 0.0 min, eval 0.1 min
+
+>>> boxes_cut|cut0|seed2  (20:59)
+<<< boxes_cut|cut0|seed2  late E 0.920  (parent late 0.858)  full-test E 0.923  train 0.0 min, eval 0.1 min
+
+>>> boxes_cut|cut0|seed10  (21:00)
+<<< boxes_cut|cut0|seed10  late E 0.872  (parent late 0.862)  full-test E 0.875  train 0.0 min, eval 0.1 min
+
+>>> boxes_cut|cut0|seed11  (21:00)
+<<< boxes_cut|cut0|seed11  late E 0.878  (parent late 0.851)  full-test E 0.888  train 0.0 min, eval 0.1 min
+
+>>> boxes_cut|cut0|seed12  (21:01)
+<<< boxes_cut|cut0|seed12  late E 0.615  (parent late 0.876)  full-test E 0.628  train 0.0 min, eval 0.1 min
+
+>>> boxes_cut|cut0|seed13  (21:02)
+<<< boxes_cut|cut0|seed13  late E 0.551  (parent late 0.697)  full-test E 0.529  train 0.0 min, eval 0.1 min
+
+>>> boxes_cut|cut0|seed14  (21:02)
+<<< boxes_cut|cut0|seed14  late E 0.853  (parent late 0.850)  full-test E 0.852  train 0.0 min, eval 0.1 min
+
+>>> boxes_cut|cut2000|seed0  (21:03)
+    step   250  task 0.0011  quick-eval E 0.887
+    step   500  task 0.0024  quick-eval E 0.910
+    step   750  task 0.0025  quick-eval E 0.872
+    step  1000  task 0.0021  quick-eval E 0.875
+    step  1250  task 0.0030  quick-eval E 0.868
+    step  1500  task 0.0021  quick-eval E 0.903
+    step  1750  task 0.0020  quick-eval E 0.895
+    step  2000  task 0.0027  quick-eval E 0.891
+<<< boxes_cut|cut2000|seed0  late E 0.889  (parent late 0.876)  full-test E 0.897  train 14.1 min, eval 0.8 min
+
+>>> boxes_cut|cut2000|seed1  (21:18)
+    step   250  task 0.0017  quick-eval E 0.777
+    step   500  task 0.0028  quick-eval E 0.762
+    step   750  task 0.0024  quick-eval E 0.784
+    step  1000  task 0.0020  quick-eval E 0.785
+    step  1250  task 0.0025  quick-eval E 0.705
+    step  1500  task 0.0028  quick-eval E 0.799
+    step  1750  task 0.0027  quick-eval E 0.761
+    step  2000  task 0.0026  quick-eval E 0.736
+<<< boxes_cut|cut2000|seed1  late E 0.750  (parent late 0.767)  full-test E 0.737  train 13.9 min, eval 0.8 min
+
+>>> boxes_cut|cut2000|seed2  (21:33)
+    step   250  task 0.0016  quick-eval E 0.877
+    step   500  task 0.0026  quick-eval E 0.910
+    step   750  task 0.0024  quick-eval E 0.891
+    step  1000  task 0.0025  quick-eval E 0.913
+    step  1250  task 0.0027  quick-eval E 0.933
+    step  1500  task 0.0027  quick-eval E 0.901
+    step  1750  task 0.0030  quick-eval E 0.895
+    step  2000  task 0.0023  quick-eval E 0.929
+<<< boxes_cut|cut2000|seed2  late E 0.915  (parent late 0.858)  full-test E 0.931  train 13.9 min, eval 0.8 min
+
+>>> boxes_cut|cut2000|seed10  (21:48)
+    step   250  task 0.0015  quick-eval E 0.836
+    step   500  task 0.0023  quick-eval E 0.875
+    step   750  task 0.0027  quick-eval E 0.832
+    step  1000  task 0.0024  quick-eval E 0.863
+    step  1250  task 0.0023  quick-eval E 0.811
+    step  1500  task 0.0026  quick-eval E 0.874
+    step  1750  task 0.0025  quick-eval E 0.838
+    step  2000  task 0.0020  quick-eval E 0.888
+<<< boxes_cut|cut2000|seed10  late E 0.853  (parent late 0.862)  full-test E 0.890  train 13.8 min, eval 0.8 min
+
+>>> boxes_cut|cut2000|seed11  (22:03)
+    step   250  task 0.0014  quick-eval E 0.903
+    step   500  task 0.0026  quick-eval E 0.897
+    step   750  task 0.0019  quick-eval E 0.902
+    step  1000  task 0.0018  quick-eval E 0.915
+    step  1250  task 0.0018  quick-eval E 0.890
+    step  1500  task 0.0018  quick-eval E 0.895
+    step  1750  task 0.0017  quick-eval E 0.902
+    step  2000  task 0.0020  quick-eval E 0.905
+<<< boxes_cut|cut2000|seed11  late E 0.898  (parent late 0.851)  full-test E 0.905  train 13.9 min, eval 0.8 min
+
+>>> boxes_cut|cut2000|seed12  (22:19)
+    step   250  task 0.0155  quick-eval E 0.893
+    step   500  task 0.0018  quick-eval E 0.887
+    step   750  task 0.0020  quick-eval E 0.892
+    step  1000  task 0.0027  quick-eval E 0.873
+    step  1250  task 0.0025  quick-eval E 0.902
+    step  1500  task 0.0020  quick-eval E 0.904
+    step  1750  task 0.0019  quick-eval E 0.882
+    step  2000  task 0.0020  quick-eval E 0.876
+<<< boxes_cut|cut2000|seed12  late E 0.891  (parent late 0.876)  full-test E 0.883  train 13.9 min, eval 0.8 min
+
+>>> boxes_cut|cut2000|seed13  (22:34)
+    step   250  task 0.0216  quick-eval E 0.723
+    step   500  task 0.0029  quick-eval E 0.707
+    step   750  task 0.0031  quick-eval E 0.675
+    step  1000  task 0.0038  quick-eval E 0.668
+    step  1250  task 0.0033  quick-eval E 0.669
+    step  1500  task 0.0029  quick-eval E 0.692
+    step  1750  task 0.0031  quick-eval E 0.675
+    step  2000  task 0.0026  quick-eval E 0.660
+<<< boxes_cut|cut2000|seed13  late E 0.674  (parent late 0.697)  full-test E 0.679  train 13.9 min, eval 0.8 min
+
+>>> boxes_cut|cut2000|seed14  (22:49)
+    step   250  task 0.0021  quick-eval E 0.867
+    step   500  task 0.0021  quick-eval E 0.891
+    step   750  task 0.0025  quick-eval E 0.858
+    step  1000  task 0.0025  quick-eval E 0.888
+    step  1250  task 0.0023  quick-eval E 0.869
+    step  1500  task 0.0019  quick-eval E 0.893
+    step  1750  task 0.0017  quick-eval E 0.858
+    step  2000  task 0.0018  quick-eval E 0.895
+<<< boxes_cut|cut2000|seed14  late E 0.879  (parent late 0.850)  full-test E 0.896  train 13.8 min, eval 0.7 min
+
+>>> boxes_cut|cut4000|seed0  (23:04)
+    step   500  task 0.0018  quick-eval E 0.910
+    step  1000  task 0.0023  quick-eval E 0.875
+    step  1500  task 0.0026  quick-eval E 0.903
+    step  2000  task 0.0024  quick-eval E 0.891
+    step  2500  task 0.0020  quick-eval E 0.874
+    step  3000  task 0.0023  quick-eval E 0.873
+    step  3500  task 0.0024  quick-eval E 0.861
+    step  4000  task 0.0019  quick-eval E 0.873
+<<< boxes_cut|cut4000|seed0  late E 0.870  (parent late 0.876)  full-test E 0.882  train 27.7 min, eval 0.8 min
+
+>>> boxes_cut|cut4000|seed1  (23:33)
+    step   500  task 0.0022  quick-eval E 0.762
+    step  1000  task 0.0022  quick-eval E 0.785
+    step  1500  task 0.0027  quick-eval E 0.799
+    step  2000  task 0.0026  quick-eval E 0.736
+    step  2500  task 0.0023  quick-eval E 0.778
+    step  3000  task 0.0025  quick-eval E 0.782
+    step  3500  task 0.0021  quick-eval E 0.782
+    step  4000  task 0.0021  quick-eval E 0.796
+<<< boxes_cut|cut4000|seed1  late E 0.784  (parent late 0.767)  full-test E 0.797  train 27.7 min, eval 0.8 min
+
+>>> boxes_cut|cut4000|seed2  (00:02)
+    step   500  task 0.0021  quick-eval E 0.910
+    step  1000  task 0.0024  quick-eval E 0.913
+    step  1500  task 0.0027  quick-eval E 0.901
+    step  2000  task 0.0026  quick-eval E 0.929
+    step  2500  task 0.0024  quick-eval E 0.929
+    step  3000  task 0.0024  quick-eval E 0.923
+    step  3500  task 0.0025  quick-eval E 0.923
+    step  4000  task 0.0019  quick-eval E 0.909
+<<< boxes_cut|cut4000|seed2  late E 0.921  (parent late 0.858)  full-test E 0.916  train 27.7 min, eval 0.8 min
+
+>>> boxes_cut|cut4000|seed10  (00:31)
+    step   500  task 0.0019  quick-eval E 0.875
+    step  1000  task 0.0026  quick-eval E 0.863
+    step  1500  task 0.0025  quick-eval E 0.874
+    step  2000  task 0.0023  quick-eval E 0.888
+    step  2500  task 0.0020  quick-eval E 0.867
+    step  3000  task 0.0022  quick-eval E 0.848
+    step  3500  task 0.0023  quick-eval E 0.864
+    step  4000  task 0.0022  quick-eval E 0.862
+<<< boxes_cut|cut4000|seed10  late E 0.860  (parent late 0.862)  full-test E 0.866  train 27.7 min, eval 0.8 min
+
+>>> boxes_cut|cut4000|seed11  (01:00)
+    step   500  task 0.0020  quick-eval E 0.897
+    step  1000  task 0.0019  quick-eval E 0.915
+    step  1500  task 0.0018  quick-eval E 0.895
+    step  2000  task 0.0019  quick-eval E 0.905
+    step  2500  task 0.0020  quick-eval E 0.901
+    step  3000  task 0.0017  quick-eval E 0.914
+    step  3500  task 0.0021  quick-eval E 0.907
+    step  4000  task 0.0015  quick-eval E 0.903
+<<< boxes_cut|cut4000|seed11  late E 0.906  (parent late 0.851)  full-test E 0.899  train 27.8 min, eval 0.8 min
+
+>>> boxes_cut|cut4000|seed12  (01:29)
+    step   500  task 0.0086  quick-eval E 0.887
+    step  1000  task 0.0023  quick-eval E 0.873
+    step  1500  task 0.0022  quick-eval E 0.904
+    step  2000  task 0.0019  quick-eval E 0.876
+    step  2500  task 0.0016  quick-eval E 0.914
+    step  3000  task 0.0017  quick-eval E 0.876
+    step  3500  task 0.0018  quick-eval E 0.867
+    step  4000  task 0.0016  quick-eval E 0.885
+<<< boxes_cut|cut4000|seed12  late E 0.886  (parent late 0.876)  full-test E 0.881  train 27.7 min, eval 0.8 min
+
+>>> boxes_cut|cut4000|seed13  (01:58)
+    step   500  task 0.0122  quick-eval E 0.707
+    step  1000  task 0.0034  quick-eval E 0.668
+    step  1500  task 0.0031  quick-eval E 0.692
+    step  2000  task 0.0028  quick-eval E 0.660
+    step  2500  task 0.0029  quick-eval E 0.658
+    step  3000  task 0.0028  quick-eval E 0.687
+    step  3500  task 0.0028  quick-eval E 0.672
+    step  4000  task 0.0026  quick-eval E 0.685
+<<< boxes_cut|cut4000|seed13  late E 0.676  (parent late 0.697)  full-test E 0.700  train 27.8 min, eval 0.8 min
+
+>>> boxes_cut|cut4000|seed14  (02:27)
+    step   500  task 0.0021  quick-eval E 0.891
+    step  1000  task 0.0025  quick-eval E 0.888
+    step  1500  task 0.0021  quick-eval E 0.893
+    step  2000  task 0.0018  quick-eval E 0.895
+    step  2500  task 0.0016  quick-eval E 0.877
+    step  3000  task 0.0019  quick-eval E 0.815
+    step  3500  task 0.0021  quick-eval E 0.837
+    step  4000  task 0.0017  quick-eval E 0.939
+<<< boxes_cut|cut4000|seed14  late E 0.867  (parent late 0.850)  full-test E 0.932  train 27.7 min, eval 0.8 min
+
+>>> boxes_cut|scratch4000|seed0  (02:56)
+    step   500  task 1.5111  quick-eval E 0.103
+    step  1000  task 0.8967  quick-eval E 0.254
+    step  1500  task 0.2964  quick-eval E 0.502
+    step  2000  task 0.0905  quick-eval E 0.589
+    step  2500  task 0.0527  quick-eval E 0.571
+    step  3000  task 0.0351  quick-eval E 0.679
+    step  3500  task 0.0265  quick-eval E 0.675
+    step  4000  task 0.0195  quick-eval E 0.685
+<<< boxes_cut|scratch4000|seed0  late E 0.653  (parent late 0.854)  full-test E 0.700  train 27.8 min, eval 0.8 min
+
+>>> boxes_cut|scratch4000|seed1  (03:25)
+    step   500  task 1.5145  quick-eval E 0.027
+    step  1000  task 0.9242  quick-eval E 0.284
+    step  1500  task 0.2212  quick-eval E 0.423
+    step  2000  task 0.0756  quick-eval E 0.615
+    step  2500  task 0.0441  quick-eval E 0.653
+    step  3000  task 0.0274  quick-eval E 0.675
+    step  3500  task 0.0196  quick-eval E 0.792
+    step  4000  task 0.0151  quick-eval E 0.741
+<<< boxes_cut|scratch4000|seed1  late E 0.716  (parent late 0.854)  full-test E 0.735  train 27.8 min, eval 0.8 min
+
+>>> boxes_cut|scratch4000|seed2  (03:54)
+    step   500  task 1.5119  quick-eval E 0.081
+    step  1000  task 0.8714  quick-eval E 0.310
+    step  1500  task 0.2143  quick-eval E 0.535
+    step  2000  task 0.0822  quick-eval E 0.569
+    step  2500  task 0.0448  quick-eval E 0.637
+    step  3000  task 0.0294  quick-eval E 0.729
+    step  3500  task 0.0221  quick-eval E 0.759
+    step  4000  task 0.0170  quick-eval E 0.783
+<<< boxes_cut|scratch4000|seed2  late E 0.727  (parent late 0.854)  full-test E 0.776  train 27.9 min, eval 0.8 min
+
+>>> boxes_cut|scratch4000|seed3  (04:23)
+    step   500  task 1.4973  quick-eval E 0.121
+    step  1000  task 0.8850  quick-eval E 0.295
+    step  1500  task 0.2918  quick-eval E 0.497
+    step  2000  task 0.0694  quick-eval E 0.628
+    step  2500  task 0.0360  quick-eval E 0.695
+    step  3000  task 0.0237  quick-eval E 0.721
+    step  3500  task 0.0178  quick-eval E 0.725
+    step  4000  task 0.0154  quick-eval E 0.723
+<<< boxes_cut|scratch4000|seed3  late E 0.716  (parent late 0.854)  full-test E 0.702  train 28.1 min, eval 0.8 min
+
+>>> boxes_cut|scratch4000|seed4  (04:52)
+    step   500  task 1.4960  quick-eval E 0.062
+    step  1000  task 0.8271  quick-eval E 0.397
+    step  1500  task 0.1429  quick-eval E 0.429
+    step  2000  task 0.0585  quick-eval E 0.591
+    step  2500  task 0.0367  quick-eval E 0.679
+    step  3000  task 0.0255  quick-eval E 0.635
+    step  3500  task 0.0191  quick-eval E 0.675
+    step  4000  task 0.0153  quick-eval E 0.713
+<<< boxes_cut|scratch4000|seed4  late E 0.675  (parent late 0.854)  full-test E 0.700  train 28.1 min, eval 0.8 min
+
+>>> boxes_cut|scratch4000|seed5  (05:22)
+    step   500  task 1.5075  quick-eval E 0.058
+    step  1000  task 0.9858  quick-eval E 0.140
+    step  1500  task 0.3725  quick-eval E 0.383
+    step  2000  task 0.0998  quick-eval E 0.543
+    step  2500  task 0.0467  quick-eval E 0.722
+    step  3000  task 0.0292  quick-eval E 0.710
+    step  3500  task 0.0220  quick-eval E 0.733
+    step  4000  task 0.0187  quick-eval E 0.613
+<<< boxes_cut|scratch4000|seed5  late E 0.695  (parent late 0.854)  full-test E 0.599  train 28.0 min, eval 0.8 min
+
+>>> boxes_cut|scratch4000|seed6  (05:51)
+    step   500  task 1.5169  quick-eval E 0.001
+    step  1000  task 0.9118  quick-eval E 0.253
+    step  1500  task 0.3083  quick-eval E 0.367
+    step  2000  task 0.1010  quick-eval E 0.526
+    step  2500  task 0.0547  quick-eval E 0.520
+    step  3000  task 0.0322  quick-eval E 0.603
+    step  3500  task 0.0243  quick-eval E 0.587
+    step  4000  task 0.0183  quick-eval E 0.663
+<<< boxes_cut|scratch4000|seed6  late E 0.593  (parent late 0.854)  full-test E 0.662  train 28.1 min, eval 0.8 min
+
+>>> boxes_cut|scratch4000|seed7  (06:20)
+    step   500  task 1.5029  quick-eval E 0.017
+    step  1000  task 0.8136  quick-eval E 0.230
+    step  1500  task 0.1871  quick-eval E 0.595
+    step  2000  task 0.0469  quick-eval E 0.721
+    step  2500  task 0.0227  quick-eval E 0.769
+    step  3000  task 0.0160  quick-eval E 0.824
+    step  3500  task 0.0113  quick-eval E 0.812
+    step  4000  task 0.0098  quick-eval E 0.818
+<<< boxes_cut|scratch4000|seed7  late E 0.806  (parent late 0.854)  full-test E 0.813  train 28.1 min, eval 0.8 min
+  cut0         n=8 late E 0.551 0.615 0.778 0.853 0.872 0.878 0.889 0.920  median 0.863  p 0.480 -> WORKS;  paired change median -0.021  train 0.0 min;  below [2,1]-from-scratch p 0.253 (reported, not used)
+               parent quick E (learned gates) -> cut0 E: 0.893->0.889  0.822->0.778  0.921->0.920  0.895->0.872  0.868->0.878  0.865->0.615  0.721->0.551  0.873->0.853
+  cut2000      n=8 late E 0.674 0.750 0.853 0.879 0.889 0.891 0.898 0.915  median 0.884  p 0.713 -> WORKS;  paired change median +0.014  train 13.9 min;  below [2,1]-from-scratch p 0.747 (reported, not used)
+  cut4000      n=8 late E 0.676 0.784 0.860 0.867 0.870 0.886 0.906 0.921  median 0.869  p 0.779 -> WORKS;  paired change median +0.013  train 27.7 min;  below [2,1]-from-scratch p 0.399 (reported, not used)
+  scratch4000  n=8 late E 0.593 0.653 0.675 0.695 0.716 0.716 0.727 0.806  median 0.705  p 0.003 -> LOSES;  paired change median -0.149  train 28.0 min;  below [2,1]-from-scratch p 0.001 (reported, not used)
+
+  DECISION: CUT WORKS at 0 fine-tune steps

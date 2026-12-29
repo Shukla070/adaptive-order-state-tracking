@@ -1,0 +1,250 @@
+{
+ "task": "parity",
+ "steps": 20000,
+ "protocol": "grazzi_repo",
+ "setting": "grazzi_repo",
+ "variant": "authors",
+ "backend": "grazzi_deltanet",
+ "pad_to": 256,
+ "backward_in_autocast": true,
+ "answer": "grazzi",
+ "runs": [
+  {
+   "task": "parity",
+   "model": "dp1",
+   "n_h": 1,
+   "seed": 1,
+   "steps": 20000,
+   "params": 530112,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "grazzi_deltanet",
+   "setting": "grazzi_repo",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "grazzi_deltanet",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 0.947265625,
+   "test_scaled": 0.89453125,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0028,
+     0.5869
+    ],
+    [
+     4000,
+     0.0009,
+     0.5732
+    ],
+    [
+     6000,
+     0.0,
+     0.8037
+    ],
+    [
+     8000,
+     0.0,
+     0.8535
+    ],
+    [
+     10000,
+     0.0,
+     0.8701
+    ],
+    [
+     12000,
+     0.0,
+     0.8809
+    ],
+    [
+     14000,
+     0.0,
+     0.875
+    ],
+    [
+     16000,
+     0.0,
+     0.8818
+    ],
+    [
+     18000,
+     0.0,
+     0.8789
+    ],
+    [
+     20000,
+     0.0,
+     0.8779
+    ]
+   ],
+   "minutes": 29.286496215399772,
+   "data_fraction": 0.4399691597350696
+  },
+  {
+   "task": "parity",
+   "model": "dp1",
+   "n_h": 1,
+   "seed": 2,
+   "steps": 20000,
+   "params": 530112,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "grazzi_deltanet",
+   "setting": "grazzi_repo",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "grazzi_deltanet",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 0.991455078125,
+   "test_scaled": 0.98291015625,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     0.6699
+    ],
+    [
+     4000,
+     0.0002,
+     0.9902
+    ],
+    [
+     6000,
+     0.0,
+     0.9873
+    ],
+    [
+     8000,
+     0.0,
+     0.9844
+    ],
+    [
+     10000,
+     0.0,
+     0.9873
+    ],
+    [
+     12000,
+     0.0,
+     0.9854
+    ],
+    [
+     14000,
+     0.0,
+     0.9854
+    ],
+    [
+     16000,
+     0.0,
+     0.9844
+    ],
+    [
+     18000,
+     0.0,
+     0.9844
+    ],
+    [
+     20000,
+     0.0,
+     0.9883
+    ]
+   ],
+   "minutes": 28.932193332166694,
+   "data_fraction": 0.4451325213075181
+  },
+  {
+   "task": "parity",
+   "model": "dp1",
+   "n_h": 1,
+   "seed": 3,
+   "steps": 20000,
+   "params": 530112,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "grazzi_deltanet",
+   "setting": "grazzi_repo",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "grazzi_deltanet",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 0.9075927734375,
+   "test_scaled": 0.815185546875,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     0.6533
+    ],
+    [
+     4000,
+     0.0,
+     0.7686
+    ],
+    [
+     6000,
+     0.0,
+     0.7754
+    ],
+    [
+     8000,
+     0.0,
+     0.7705
+    ],
+    [
+     10000,
+     0.0,
+     0.7676
+    ],
+    [
+     12000,
+     0.0,
+     0.7773
+    ],
+    [
+     14000,
+     0.0,
+     0.7744
+    ],
+    [
+     16000,
+     0.0,
+     0.7773
+    ],
+    [
+     18000,
+     0.0,
+     0.8008
+    ],
+    [
+     20000,
+     0.0,
+     0.8027
+    ]
+   ],
+   "minutes": 28.826704512716727,
+   "data_fraction": 0.4478000982336707
+  }
+ ]
+}

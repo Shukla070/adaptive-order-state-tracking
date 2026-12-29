@@ -1,0 +1,45 @@
+  ok   collate right-pads with PAD and points at each example's QUERY
+  ok   the logits read at QUERY equal those of each example run alone (padding after QUERY changes nothing)
+  ok   answers are read from the class outputs only
+  ok   learning rate: warm-up over the first 10% to 0.0005, cosine down to 1e-06 (start 0.010, step 100 1.000, end 1.00e-06)
+  ok   gradient clipping for modular arithmetic only
+  ok   each data worker draws its own stream, and the same seed repeats the same batches
+  ok   test examples have the test lengths (40-256) and differ from validation
+  ok   aggregation: best as published, plus median and runs solved
+  ok   variant authors: 3 layers, 0 with an output gate, 0 live beta biases, 6 weights outside the optimiser; as_run: 3 gated, 3 live biases
+  ok   evaluation can swap the layer's recurrence for the float32-state recurrent kernel, and restores it
+  ok   end to end on CPU with a stand-in model (learning rate 1e-2): even pairs learned in 400 steps (in-distribution scaled 1.00), one evaluation logged, test scored on 8,192 examples
+  ok   every run option reaches train_one: ['backend', 'backward_in_autocast', 'batch', 'lr', 'variant', 'workers']
+  ok   --answer grazzi: the answer slot is PAD, targets are symbol tokens (class + 2), loss over every output
+  ok   setting grazzi_repo_mod: {'batch': 256, 'lr': 0.001}, weight decay 0.1, 2 layers, clipping None; under --answer grazzi a modular-arithmetic target is the number token itself, after '=' and a PAD slot
+  ok   --answer at_last: read at the last symbol ('=' for modular arithmetic, the last bit for parity), no PAD slot; same examples and targets as grazzi, one token shorter
+  ok   H2 conventions: even pairs answers with its symbol tokens; cycle navigation with 5 position tokens after its 5-token vocabulary (outputs 10), never seen as input; read at the last symbol
+  ok   setting grazzi_parity_cfg: {'batch': 256, 'lr': 0.001}, weight decay 0.0, 2 layers of (4, 32); accepted for even pairs and cycle navigation only; dp5 built with 2 layers of [5] factors, embedding rows [10]
+  ok   per-layer shapes: dp2-1 -> [2, 1], dp1-2 -> [1, 2], dp2 -> [2, 2]; names round-trip
+  ok   --pad_to 256 pads batches to 256 tokens with PAD after QUERY; QUERY positions unchanged
+  ok   setting grazzi_repo: batch 256, lr 0.001, weight decay 0.0, 2 layers, built 2 layers with heads [4]; c2 restored
+  caught  gather_wrong       (3 fail: collate right-pads with PAD and points at each example's QUERY)
+  caught  argmax_full        (1 fail: answers are read from the class outputs only)
+  caught  no_warmup          (1 fail: learning rate: warm-up over the first 10% to 0.0005, cosine down to 1e)
+  caught  clip_all           (2 fail: gradient clipping for modular arithmetic only)
+  caught  same_worker_seed   (1 fail: each data worker draws its own stream, and the same seed repeats the s)
+  caught  eval_short         (1 fail: test examples have the test lengths (3-40) and differ from validation)
+  caught  gate_kept          (1 fail: variant authors: 3 layers, 3 with an output gate, 0 live beta biases, )
+  caught  bias_trainable     (1 fail: variant authors: 3 layers, 0 with an output gate, 3 live beta biases, )
+  caught  kernel_not_swapped (1 fail: evaluation can swap the layer's recurrence for the float32-state recur)
+  caught  setting_ignored    (4 fail: setting grazzi_repo_mod: {'batch': 1024, 'lr': 0.0005}, weight decay 0)
+  caught  pad_ignored        (1 fail: --pad_to 256 pads batches to 3 tokens with PAD after QUERY; QUERY posi)
+  caught  backend_dropped    (1 fail: every run option reaches train_one: ['backward_in_autocast', 'batch', )
+  caught  convention_ignored (4 fail: --answer grazzi: the answer slot is PAD, targets are symbol tokens (cl)
+  caught  clip_kept          (1 fail: setting grazzi_repo_mod: {'batch': 256, 'lr': 0.001}, weight decay 0.1)
+  caught  slot_kept          (2 fail: --answer at_last: read at the last symbol ('=' for modular arithmetic,)
+  caught  cycle_on_symbols   (1 fail: H2 conventions: even pairs answers with its symbol tokens; cycle navig)
+  caught  guard_open         (1 fail: setting grazzi_parity_cfg: {'batch': 256, 'lr': 0.001}, weight decay 0)
+  caught  shape_ignored      (1 fail: per-layer shapes: dp2-1 -> [2, 2], dp1-2 -> [1, 1], dp2 -> [2, 2]; nam)
+
+exp_chomsky self-test: ALL PASS (20 checks, 18/18 broken versions caught)
+torch 2.6.0+cu126 | NVIDIA GeForce RTX 4050 Laptop GPU
+  mod_arith           dp2-1    566,720 params   128.0 ms/step (data 12.2)  peak 1.47 GB  ->  3.56 h per run of 100,000 steps
+  mod_arith           dp1-2    566,720 params   206.0 ms/step (data 10.0)  peak 1.43 GB  ->  5.73 h per run of 100,000 steps
+
+hours for 3 runs of every model listed: mod_arith 27.9; all 27.9

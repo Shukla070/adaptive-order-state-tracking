@@ -1,0 +1,22 @@
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+
+==============================================================================
+THE GATE ON THE MEDICATION TASK  (K = 3, gamma = 0.00012581897404753478, by the C0 rule)
+==============================================================================
+  fixed n_h = 1 late E (reference): [0.822, 0.848, 0.852, 0.865, 0.884]  median 0.852
+  seed 0: E late 0.883  order 1.867  hard 0.844  early order 250:2.91 500:2.90 1000:2.89 4000:2.34  zmax end 9.6  158 min
+          order by kind {'description': 2.233, 'visits': 1.724, 'query': 2.33, 'answer': 2.39}
+  seed 1: E late 0.893  order 1.834  hard 0.822  early order 250:2.91 500:2.77 1000:2.93 4000:2.66  zmax end 9.9  160 min
+          order by kind {'description': 2.099, 'visits': 1.679, 'query': 2.402, 'answer': 2.635}
+  seed 2: E late 0.884  order 1.628  hard 0.893  early order 250:2.86 500:2.87 1000:2.96 4000:2.38  zmax end 10.8  157 min
+          order by kind {'description': 2.099, 'visits': 1.424, 'query': 2.173, 'answer': 2.505}
+  seed 3: E late 0.873  order 1.699  hard 0.866  early order 250:2.81 500:2.95 1000:2.97 4000:2.15  zmax end 10.8  160 min
+          order by kind {'description': 2.011, 'visits': 1.543, 'query': 2.31, 'answer': 2.398}
+  seed 4: E late 0.858  order 1.761  hard 0.847  early order 250:2.85 500:2.92 1000:3.00 4000:2.67  zmax end 7.3  158 min
+          order by kind {'description': 2.075, 'visits': 1.595, 'query': 2.587, 'answer': 2.485}
+
+  orders [1.628, 1.699, 1.761, 1.834, 1.867]; runs at order <= 1.25: 0/5 [0.00, 0.43]
+  late E [0.858, 0.873, 0.883, 0.884, 0.893]; median 0.883
+  DECISION (pre-registered 3 November): PARTIAL SAVING   {'median_E': 0.883, 'median_E_fixed1': 0.8518, 'bar': 0.8218, 'p_below_fixed1': 0.9524, 'median_order': 1.7605}
+  C0 prospective test: does not pass
+  convergence (reported, not acted on): median quick-eval E rise over the last quarter +0.020

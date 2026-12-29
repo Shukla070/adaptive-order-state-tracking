@@ -1,0 +1,7 @@
+Thu Oct 29 14:42:25 UTC 2026 float32 control (scratch4000) start; completed runs are skipped
+Thu Oct 29 15:39:28 UTC 2026 float32 control exit 0
+Thu Oct 29 15:40:13 UTC 2026 C0: step-1 fingerprint, gamma 0.113
+Thu Oct 29 15:50:13 UTC 2026 C0: fingerprint OK; 20 runs start
+Thu Oct 29 22:08:12 UTC 2026 C0: exit 0
+Thu Oct 29 22:08:58 UTC 2026 C0: read-out in results/s5check_C0_readout.txt
+Thu Oct 29 22:08:58 UTC 2026 all done

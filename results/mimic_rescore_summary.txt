@@ -1,0 +1,17 @@
+MIMIC re-score on fresh validation examples: 24 models, 59235 examples (20000 per history length), none of them in any earlier score. REPORT ONLY.
+  one model's E is known to about +/- 0.0034 from the examples (95%)
+  configuration  n  median E  sorted E                                   W4 / W8 / W12 (medians)
+  fixed 1       5    0.8235  [0.3242, 0.8177, 0.8235, 0.835, 0.8682]    0.938 / 0.872 / 0.791
+  fixed 2       5    0.8793  [0.8007, 0.8705, 0.8793, 0.8933, 0.908]    0.949 / 0.913 / 0.846
+  fixed 3       5    0.8850  [0.7863, 0.8808, 0.885, 0.8872, 0.8981]    0.950 / 0.914 / 0.851
+  gate 0.001    2    0.8535  [0.8287, 0.8784]                           0.946 / 0.895 / 0.812
+  gate 0.003    5    0.8587  [0.7948, 0.8513, 0.8587, 0.8753, 0.8875]   0.943 / 0.900 / 0.817
+  gate 0.01     2    0.7893  [0.7601, 0.8184]                           0.940 / 0.853 / 0.726
+  gate 0.001: factors per token [2.087, 2.253]; layer 1 [2.72, 2.73], layer 2 [1.44, 1.79]
+  gate 0.003: factors per token [1.608, 1.639, 1.646, 1.701, 1.723]; layer 1 [2.0, 2.03, 2.03, 2.13, 2.19], layer 2 [1.19, 1.21, 1.25, 1.29, 1.31]
+  gate 0.01: factors per token [1.158, 1.204]; layer 1 [1.28, 1.34], layer 2 [1.04, 1.07]
+  bar on fresh examples: fixed-3 median 0.8850 - 0.03 = 0.8550
+  gate 0.001: median 0.8535 (BELOW the bar by 0.0015); p(below fixed 1) 0.905  p(below fixed 2) 0.286  p(below fixed 3) 0.190
+  gate 0.003: median 0.8587 (at or above the bar by 0.0037); p(below fixed 1) 0.925  p(below fixed 2) 0.155  p(below fixed 3) 0.210
+      runs not used to choose the penalty (seeds [2, 3, 4]): [0.7948, 0.8753, 0.8875], median 0.8753
+  gate 0.01: median 0.7893 (BELOW the bar by 0.0658); p(below fixed 1) 0.286  p(below fixed 2) 0.095  p(below fixed 3) 0.095

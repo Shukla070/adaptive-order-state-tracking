@@ -1,0 +1,1340 @@
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+  ok   each new shape is built with its factors in the stated layers ([1, 3], [3, 1])
+  ok   matched widths [522, 455, 388, 455, 388]: every shape within 0.2% of 469,120
+  ok   [n, n] built here is boxes_lib's fixed-n network, n = 1 and 3: given its weights, the same output (so the sweep's runs can be reused; their initial draw differs, as between any two seeds)
+  ok   Q1: first-heavy clearly higher -> FIRST LAYER; reversed -> SECOND LAYER; the same -> NO DIFFERENCE SHOWN
+  ok   exact one-sided test: equals listing every split on small cases, ties included (0.0286 = 1/35)
+  ok   Q2: cheapest within 0.03 of the best is [2, 1] on a hand-made table; the unbeaten shapes are [1,1], [2,1], [3,1], [3,2], [3,3]
+  ok   Q3: 0.02 lower without the wider MLP keeps accuracy; 0.05 lower does not
+  ok   reused scores: the sweep's late average (0.75, not the final 0.9), seeds 0-4 only, [2,1] from its own file ({(2, 2): {0: 0.75}, (2, 1): {1: 0.66}})
+  ok   a run records its shape, layer orders [1, 3], order 2.0 and a late average; a second call trains nothing (1, 0)
+  caught  swap_layers              (2 fail: each new shape is built with its factors in the stated layers ([)
+  caught  no_match                 (1 fail: matched widths [455, 455, 455, 455, 455]: every shape within 0.2)
+  caught  diag_wrong_shape         (1 fail: [n, n] built here is boxes_lib's fixed-n network, n = 1 and 3: g)
+  caught  q1_sides_reversed        (1 fail: Q1: first-heavy clearly higher -> FIRST LAYER; reversed -> SECON)
+  caught  no_tolerance             (1 fail: Q2: cheapest within 0.03 of the best is [2, 1] on a hand-made ta)
+  caught  cost_first_layer_only    (1 fail: Q2: cheapest within 0.03 of the best is [2, 1] on a hand-made ta)
+  caught  final_not_late           (1 fail: reused scores: the sweep's late average (0.75, not the final 0.9)
+  caught  no_resume                (1 fail: a run records its shape, layer orders [1, 3], order 2.0 and a la)
+  caught  p_wrong_side             (1 fail: exact one-sided test: equals listing every split on small cases,)
+
+exp_boxes_grid self-test: ALL PASS (9 checks, 9/9 broken versions caught)
+boxes: vocab 123, train 78402, eval [2000, 2000, 2000, 2000, 2000, 1020], UNK tokens in eval: 0
+    [1, 2]: MLP width 522, 469,120 parameters (target 469,120)
+    [1, 3]: MLP width 455, 469,120 parameters (target 469,120)
+    [2, 3]: MLP width 388, 469,120 parameters (target 469,120)
+    [3, 1]: MLP width 455, 469,120 parameters (target 469,120)
+    [3, 2]: MLP width 388, 469,120 parameters (target 469,120)
+
+>>> boxes_grid|12|dff522|seed0  (06:34)
+  [grid12 g0.0 seed0] step    500  task 1.4712  order 1.500  gamma_eff 0.0000  0.8 min
+  [grid12 g0.0 seed0] step   1000  task 0.5487  order 1.500  gamma_eff 0.0000  1.6 min
+  [grid12 g0.0 seed0] step   1500  task 0.1661  order 1.500  gamma_eff 0.0000  2.3 min
+  [grid12 g0.0 seed0] step   2000  task 0.0911  order 1.500  gamma_eff 0.0000  3.1 min
+  [grid12 g0.0 seed0]   quick-eval E 0.510  order 1.500
+  [grid12 g0.0 seed0] step   2500  task 0.0561  order 1.500  gamma_eff 0.0000  3.8 min
+  [grid12 g0.0 seed0] step   3000  task 0.0382  order 1.500  gamma_eff 0.0000  4.6 min
+  [grid12 g0.0 seed0] step   3500  task 0.0274  order 1.500  gamma_eff 0.0000  5.3 min
+  [grid12 g0.0 seed0] step   4000  task 0.0224  order 1.500  gamma_eff 0.0000  6.1 min
+  [grid12 g0.0 seed0]   quick-eval E 0.738  order 1.500
+  [grid12 g0.0 seed0] step   4500  task 0.0175  order 1.500  gamma_eff 0.0000  6.8 min
+  [grid12 g0.0 seed0] step   5000  task 0.0153  order 1.500  gamma_eff 0.0000  7.6 min
+  [grid12 g0.0 seed0] step   5500  task 0.0136  order 1.500  gamma_eff 0.0000  8.3 min
+  [grid12 g0.0 seed0] step   6000  task 0.0122  order 1.500  gamma_eff 0.0000  9.0 min
+  [grid12 g0.0 seed0]   quick-eval E 0.765  order 1.500
+  [grid12 g0.0 seed0] step   6500  task 0.0108  order 1.500  gamma_eff 0.0000  9.8 min
+  [grid12 g0.0 seed0] step   7000  task 0.0099  order 1.500  gamma_eff 0.0000  10.5 min
+  [grid12 g0.0 seed0] step   7500  task 0.0090  order 1.500  gamma_eff 0.0000  11.3 min
+  [grid12 g0.0 seed0] step   8000  task 0.0086  order 1.500  gamma_eff 0.0000  12.0 min
+  [grid12 g0.0 seed0]   quick-eval E 0.792  order 1.500
+  [grid12 g0.0 seed0] step   8500  task 0.0076  order 1.500  gamma_eff 0.0000  12.8 min
+  [grid12 g0.0 seed0] step   9000  task 0.0072  order 1.500  gamma_eff 0.0000  13.5 min
+  [grid12 g0.0 seed0] step   9500  task 0.0070  order 1.500  gamma_eff 0.0000  14.2 min
+  [grid12 g0.0 seed0] step  10000  task 0.0069  order 1.500  gamma_eff 0.0000  14.9 min
+  [grid12 g0.0 seed0]   quick-eval E 0.809  order 1.500  dev E 0.801
+  [grid12 g0.0 seed0] step  10500  task 0.0061  order 1.500  gamma_eff 0.0000  15.7 min
+  [grid12 g0.0 seed0] step  11000  task 0.0059  order 1.500  gamma_eff 0.0000  16.4 min
+  [grid12 g0.0 seed0] step  11500  task 0.0055  order 1.500  gamma_eff 0.0000  17.2 min
+  [grid12 g0.0 seed0] step  12000  task 0.0055  order 1.500  gamma_eff 0.0000  17.9 min
+  [grid12 g0.0 seed0]   quick-eval E 0.834  order 1.500  dev E 0.825
+  [grid12 g0.0 seed0] step  12500  task 0.0048  order 1.500  gamma_eff 0.0000  18.7 min
+  [grid12 g0.0 seed0] step  13000  task 0.0048  order 1.500  gamma_eff 0.0000  19.4 min
+  [grid12 g0.0 seed0] step  13500  task 0.0047  order 1.500  gamma_eff 0.0000  20.1 min
+  [grid12 g0.0 seed0] step  14000  task 0.0045  order 1.500  gamma_eff 0.0000  20.9 min
+  [grid12 g0.0 seed0]   quick-eval E 0.858  order 1.500  dev E 0.849
+  [grid12 g0.0 seed0] step  14500  task 0.0040  order 1.500  gamma_eff 0.0000  21.6 min
+  [grid12 g0.0 seed0] step  15000  task 0.0041  order 1.500  gamma_eff 0.0000  22.4 min
+  [grid12 g0.0 seed0] step  15500  task 0.0041  order 1.500  gamma_eff 0.0000  23.1 min
+  [grid12 g0.0 seed0] step  16000  task 0.0040  order 1.500  gamma_eff 0.0000  23.8 min
+  [grid12 g0.0 seed0]   quick-eval E 0.835  order 1.500  dev E 0.829
+<<< boxes_grid|12|dff522|seed0  late E 0.834  final E 0.838  (24.0 min)
+
+>>> boxes_grid|13|dff455|seed0  (06:58)
+  [grid13 g0.0 seed0] step    500  task 1.4970  order 2.000  gamma_eff 0.0000  1.5 min
+  [grid13 g0.0 seed0] step   1000  task 0.6712  order 2.000  gamma_eff 0.0000  3.0 min
+  [grid13 g0.0 seed0] step   1500  task 0.2185  order 2.000  gamma_eff 0.0000  4.4 min
+  [grid13 g0.0 seed0] step   2000  task 0.1140  order 2.000  gamma_eff 0.0000  5.9 min
+  [grid13 g0.0 seed0]   quick-eval E 0.512  order 2.000
+  [grid13 g0.0 seed0] step   2500  task 0.0764  order 2.000  gamma_eff 0.0000  7.4 min
+  [grid13 g0.0 seed0] step   3000  task 0.0531  order 2.000  gamma_eff 0.0000  8.8 min
+  [grid13 g0.0 seed0] step   3500  task 0.0396  order 2.000  gamma_eff 0.0000  10.3 min
+  [grid13 g0.0 seed0] step   4000  task 0.0313  order 2.000  gamma_eff 0.0000  11.7 min
+  [grid13 g0.0 seed0]   quick-eval E 0.613  order 2.000
+  [grid13 g0.0 seed0] step   4500  task 0.0267  order 2.000  gamma_eff 0.0000  13.2 min
+  [grid13 g0.0 seed0] step   5000  task 0.0230  order 2.000  gamma_eff 0.0000  14.6 min
+  [grid13 g0.0 seed0] step   5500  task 0.0190  order 2.000  gamma_eff 0.0000  16.0 min
+  [grid13 g0.0 seed0] step   6000  task 0.0189  order 2.000  gamma_eff 0.0000  17.4 min
+  [grid13 g0.0 seed0]   quick-eval E 0.715  order 2.000
+  [grid13 g0.0 seed0] step   6500  task 0.0154  order 2.000  gamma_eff 0.0000  18.9 min
+  [grid13 g0.0 seed0] step   7000  task 0.0148  order 2.000  gamma_eff 0.0000  20.3 min
+  [grid13 g0.0 seed0] step   7500  task 0.0138  order 2.000  gamma_eff 0.0000  21.8 min
+  [grid13 g0.0 seed0] step   8000  task 0.0126  order 2.000  gamma_eff 0.0000  23.3 min
+  [grid13 g0.0 seed0]   quick-eval E 0.715  order 2.000
+  [grid13 g0.0 seed0] step   8500  task 0.0119  order 2.000  gamma_eff 0.0000  24.8 min
+  [grid13 g0.0 seed0] step   9000  task 0.0104  order 2.000  gamma_eff 0.0000  26.2 min
+  [grid13 g0.0 seed0] step   9500  task 0.0110  order 2.000  gamma_eff 0.0000  27.6 min
+  [grid13 g0.0 seed0] step  10000  task 0.0094  order 2.000  gamma_eff 0.0000  29.1 min
+  [grid13 g0.0 seed0]   quick-eval E 0.738  order 2.000  dev E 0.737
+  [grid13 g0.0 seed0] step  10500  task 0.0096  order 2.000  gamma_eff 0.0000  30.5 min
+  [grid13 g0.0 seed0] step  11000  task 0.0094  order 2.000  gamma_eff 0.0000  31.9 min
+  [grid13 g0.0 seed0] step  11500  task 0.0088  order 2.000  gamma_eff 0.0000  33.4 min
+  [grid13 g0.0 seed0] step  12000  task 0.0080  order 2.000  gamma_eff 0.0000  34.8 min
+  [grid13 g0.0 seed0]   quick-eval E 0.710  order 2.000  dev E 0.669
+  [grid13 g0.0 seed0] step  12500  task 0.0076  order 2.000  gamma_eff 0.0000  36.3 min
+  [grid13 g0.0 seed0] step  13000  task 0.0074  order 2.000  gamma_eff 0.0000  37.7 min
+  [grid13 g0.0 seed0] step  13500  task 0.0073  order 2.000  gamma_eff 0.0000  39.1 min
+  [grid13 g0.0 seed0] step  14000  task 0.0070  order 2.000  gamma_eff 0.0000  40.5 min
+  [grid13 g0.0 seed0]   quick-eval E 0.776  order 2.000  dev E 0.793
+  [grid13 g0.0 seed0] step  14500  task 0.0060  order 2.000  gamma_eff 0.0000  42.0 min
+  [grid13 g0.0 seed0] step  15000  task 0.0067  order 2.000  gamma_eff 0.0000  43.4 min
+  [grid13 g0.0 seed0] step  15500  task 0.0061  order 2.000  gamma_eff 0.0000  44.8 min
+  [grid13 g0.0 seed0] step  16000  task 0.0059  order 2.000  gamma_eff 0.0000  46.3 min
+  [grid13 g0.0 seed0]   quick-eval E 0.777  order 2.000  dev E 0.765
+<<< boxes_grid|13|dff455|seed0  late E 0.750  final E 0.785  (46.5 min)
+
+>>> boxes_grid|23|dff388|seed0  (07:44)
+  [grid23 g0.0 seed0] step    500  task 1.5256  order 2.500  gamma_eff 0.0000  1.7 min
+  [grid23 g0.0 seed0] step   1000  task 0.7857  order 2.500  gamma_eff 0.0000  3.4 min
+  [grid23 g0.0 seed0] step   1500  task 0.1387  order 2.500  gamma_eff 0.0000  5.0 min
+  [grid23 g0.0 seed0] step   2000  task 0.0510  order 2.500  gamma_eff 0.0000  6.7 min
+  [grid23 g0.0 seed0]   quick-eval E 0.676  order 2.500
+  [grid23 g0.0 seed0] step   2500  task 0.0321  order 2.500  gamma_eff 0.0000  8.4 min
+  [grid23 g0.0 seed0] step   3000  task 0.0223  order 2.500  gamma_eff 0.0000  10.1 min
+  [grid23 g0.0 seed0] step   3500  task 0.0166  order 2.500  gamma_eff 0.0000  11.8 min
+  [grid23 g0.0 seed0] step   4000  task 0.0137  order 2.500  gamma_eff 0.0000  13.5 min
+  [grid23 g0.0 seed0]   quick-eval E 0.831  order 2.500
+  [grid23 g0.0 seed0] step   4500  task 0.0116  order 2.500  gamma_eff 0.0000  15.2 min
+  [grid23 g0.0 seed0] step   5000  task 0.0104  order 2.500  gamma_eff 0.0000  16.9 min
+  [grid23 g0.0 seed0] step   5500  task 0.0091  order 2.500  gamma_eff 0.0000  18.6 min
+  [grid23 g0.0 seed0] step   6000  task 0.0081  order 2.500  gamma_eff 0.0000  20.3 min
+  [grid23 g0.0 seed0]   quick-eval E 0.803  order 2.500
+  [grid23 g0.0 seed0] step   6500  task 0.0066  order 2.500  gamma_eff 0.0000  22.0 min
+  [grid23 g0.0 seed0] step   7000  task 0.0062  order 2.500  gamma_eff 0.0000  23.6 min
+  [grid23 g0.0 seed0] step   7500  task 0.0052  order 2.500  gamma_eff 0.0000  25.3 min
+  [grid23 g0.0 seed0] step   8000  task 0.0051  order 2.500  gamma_eff 0.0000  27.0 min
+  [grid23 g0.0 seed0]   quick-eval E 0.887  order 2.500
+  [grid23 g0.0 seed0] step   8500  task 0.0045  order 2.500  gamma_eff 0.0000  28.7 min
+  [grid23 g0.0 seed0] step   9000  task 0.0042  order 2.500  gamma_eff 0.0000  30.4 min
+  [grid23 g0.0 seed0] step   9500  task 0.0044  order 2.500  gamma_eff 0.0000  32.1 min
+  [grid23 g0.0 seed0] step  10000  task 0.0041  order 2.500  gamma_eff 0.0000  33.7 min
+  [grid23 g0.0 seed0]   quick-eval E 0.895  order 2.500  dev E 0.891
+  [grid23 g0.0 seed0] step  10500  task 0.0036  order 2.500  gamma_eff 0.0000  35.5 min
+  [grid23 g0.0 seed0] step  11000  task 0.0040  order 2.500  gamma_eff 0.0000  37.1 min
+  [grid23 g0.0 seed0] step  11500  task 0.0035  order 2.500  gamma_eff 0.0000  38.8 min
+  [grid23 g0.0 seed0] step  12000  task 0.0031  order 2.500  gamma_eff 0.0000  40.4 min
+  [grid23 g0.0 seed0]   quick-eval E 0.877  order 2.500  dev E 0.895
+  [grid23 g0.0 seed0] step  12500  task 0.0032  order 2.500  gamma_eff 0.0000  42.2 min
+  [grid23 g0.0 seed0] step  13000  task 0.0030  order 2.500  gamma_eff 0.0000  43.8 min
+  [grid23 g0.0 seed0] step  13500  task 0.0026  order 2.500  gamma_eff 0.0000  45.5 min
+  [grid23 g0.0 seed0] step  14000  task 0.0027  order 2.500  gamma_eff 0.0000  47.2 min
+  [grid23 g0.0 seed0]   quick-eval E 0.890  order 2.500  dev E 0.905
+  [grid23 g0.0 seed0] step  14500  task 0.0026  order 2.500  gamma_eff 0.0000  48.9 min
+  [grid23 g0.0 seed0] step  15000  task 0.0023  order 2.500  gamma_eff 0.0000  50.6 min
+  [grid23 g0.0 seed0] step  15500  task 0.0025  order 2.500  gamma_eff 0.0000  52.2 min
+  [grid23 g0.0 seed0] step  16000  task 0.0023  order 2.500  gamma_eff 0.0000  53.9 min
+  [grid23 g0.0 seed0]   quick-eval E 0.891  order 2.500  dev E 0.903
+<<< boxes_grid|23|dff388|seed0  late E 0.889  final E 0.894  (54.1 min)
+
+>>> boxes_grid|31|dff455|seed0  (08:38)
+  [grid31 g0.0 seed0] step    500  task 1.5214  order 2.000  gamma_eff 0.0000  1.4 min
+  [grid31 g0.0 seed0] step   1000  task 1.0112  order 2.000  gamma_eff 0.0000  2.8 min
+  [grid31 g0.0 seed0] step   1500  task 0.3059  order 2.000  gamma_eff 0.0000  4.2 min
+  [grid31 g0.0 seed0] step   2000  task 0.0666  order 2.000  gamma_eff 0.0000  5.7 min
+  [grid31 g0.0 seed0]   quick-eval E 0.628  order 2.000
+  [grid31 g0.0 seed0] step   2500  task 0.0329  order 2.000  gamma_eff 0.0000  7.1 min
+  [grid31 g0.0 seed0] step   3000  task 0.0210  order 2.000  gamma_eff 0.0000  8.5 min
+  [grid31 g0.0 seed0] step   3500  task 0.0151  order 2.000  gamma_eff 0.0000  9.9 min
+  [grid31 g0.0 seed0] step   4000  task 0.0127  order 2.000  gamma_eff 0.0000  11.3 min
+  [grid31 g0.0 seed0]   quick-eval E 0.813  order 2.000
+  [grid31 g0.0 seed0] step   4500  task 0.0093  order 2.000  gamma_eff 0.0000  12.8 min
+  [grid31 g0.0 seed0] step   5000  task 0.0084  order 2.000  gamma_eff 0.0000  14.2 min
+  [grid31 g0.0 seed0] step   5500  task 0.0081  order 2.000  gamma_eff 0.0000  15.6 min
+  [grid31 g0.0 seed0] step   6000  task 0.0058  order 2.000  gamma_eff 0.0000  17.0 min
+  [grid31 g0.0 seed0]   quick-eval E 0.831  order 2.000
+  [grid31 g0.0 seed0] step   6500  task 0.0055  order 2.000  gamma_eff 0.0000  18.4 min
+  [grid31 g0.0 seed0] step   7000  task 0.0052  order 2.000  gamma_eff 0.0000  19.8 min
+  [grid31 g0.0 seed0] step   7500  task 0.0057  order 2.000  gamma_eff 0.0000  21.2 min
+  [grid31 g0.0 seed0] step   8000  task 0.0041  order 2.000  gamma_eff 0.0000  22.7 min
+  [grid31 g0.0 seed0]   quick-eval E 0.813  order 2.000
+  [grid31 g0.0 seed0] step   8500  task 0.0040  order 2.000  gamma_eff 0.0000  24.1 min
+  [grid31 g0.0 seed0] step   9000  task 0.0035  order 2.000  gamma_eff 0.0000  25.5 min
+  [grid31 g0.0 seed0] step   9500  task 0.0034  order 2.000  gamma_eff 0.0000  26.9 min
+  [grid31 g0.0 seed0] step  10000  task 0.0033  order 2.000  gamma_eff 0.0000  28.3 min
+  [grid31 g0.0 seed0]   quick-eval E 0.851  order 2.000  dev E 0.827
+  [grid31 g0.0 seed0] step  10500  task 0.0030  order 2.000  gamma_eff 0.0000  29.7 min
+  [grid31 g0.0 seed0] step  11000  task 0.0028  order 2.000  gamma_eff 0.0000  31.1 min
+  [grid31 g0.0 seed0] step  11500  task 0.0028  order 2.000  gamma_eff 0.0000  32.6 min
+  [grid31 g0.0 seed0] step  12000  task 0.0027  order 2.000  gamma_eff 0.0000  34.0 min
+  [grid31 g0.0 seed0]   quick-eval E 0.872  order 2.000  dev E 0.871
+  [grid31 g0.0 seed0] step  12500  task 0.0027  order 2.000  gamma_eff 0.0000  35.4 min
+  [grid31 g0.0 seed0] step  13000  task 0.0021  order 2.000  gamma_eff 0.0000  36.8 min
+  [grid31 g0.0 seed0] step  13500  task 0.0025  order 2.000  gamma_eff 0.0000  38.2 min
+  [grid31 g0.0 seed0] step  14000  task 0.0024  order 2.000  gamma_eff 0.0000  39.6 min
+  [grid31 g0.0 seed0]   quick-eval E 0.891  order 2.000  dev E 0.887
+  [grid31 g0.0 seed0] step  14500  task 0.0023  order 2.000  gamma_eff 0.0000  41.1 min
+  [grid31 g0.0 seed0] step  15000  task 0.0023  order 2.000  gamma_eff 0.0000  42.5 min
+  [grid31 g0.0 seed0] step  15500  task 0.0019  order 2.000  gamma_eff 0.0000  43.9 min
+  [grid31 g0.0 seed0] step  16000  task 0.0019  order 2.000  gamma_eff 0.0000  45.3 min
+  [grid31 g0.0 seed0]   quick-eval E 0.839  order 2.000  dev E 0.867
+<<< boxes_grid|31|dff455|seed0  late E 0.863  final E 0.850  (45.4 min)
+
+>>> boxes_grid|32|dff388|seed0  (09:24)
+  [grid32 g0.0 seed0] step    500  task 1.5446  order 2.500  gamma_eff 0.0000  1.7 min
+  [grid32 g0.0 seed0] step   1000  task 1.0732  order 2.500  gamma_eff 0.0000  3.4 min
+  [grid32 g0.0 seed0] step   1500  task 0.4954  order 2.500  gamma_eff 0.0000  5.0 min
+  [grid32 g0.0 seed0] step   2000  task 0.0752  order 2.500  gamma_eff 0.0000  6.7 min
+  [grid32 g0.0 seed0]   quick-eval E 0.701  order 2.500
+  [grid32 g0.0 seed0] step   2500  task 0.0271  order 2.500  gamma_eff 0.0000  8.4 min
+  [grid32 g0.0 seed0] step   3000  task 0.0175  order 2.500  gamma_eff 0.0000  10.1 min
+  [grid32 g0.0 seed0] step   3500  task 0.0125  order 2.500  gamma_eff 0.0000  11.8 min
+  [grid32 g0.0 seed0] step   4000  task 0.0102  order 2.500  gamma_eff 0.0000  13.4 min
+  [grid32 g0.0 seed0]   quick-eval E 0.698  order 2.500
+  [grid32 g0.0 seed0] step   4500  task 0.0088  order 2.500  gamma_eff 0.0000  15.2 min
+  [grid32 g0.0 seed0] step   5000  task 0.0078  order 2.500  gamma_eff 0.0000  16.8 min
+  [grid32 g0.0 seed0] step   5500  task 0.0069  order 2.500  gamma_eff 0.0000  18.5 min
+  [grid32 g0.0 seed0] step   6000  task 0.0060  order 2.500  gamma_eff 0.0000  20.2 min
+  [grid32 g0.0 seed0]   quick-eval E 0.859  order 2.500
+  [grid32 g0.0 seed0] step   6500  task 0.0056  order 2.500  gamma_eff 0.0000  21.9 min
+  [grid32 g0.0 seed0] step   7000  task 0.0050  order 2.500  gamma_eff 0.0000  23.6 min
+  [grid32 g0.0 seed0] step   7500  task 0.0044  order 2.500  gamma_eff 0.0000  25.2 min
+  [grid32 g0.0 seed0] step   8000  task 0.0046  order 2.500  gamma_eff 0.0000  26.9 min
+  [grid32 g0.0 seed0]   quick-eval E 0.930  order 2.500
+  [grid32 g0.0 seed0] step   8500  task 0.0036  order 2.500  gamma_eff 0.0000  28.6 min
+  [grid32 g0.0 seed0] step   9000  task 0.0040  order 2.500  gamma_eff 0.0000  30.3 min
+  [grid32 g0.0 seed0] step   9500  task 0.0036  order 2.500  gamma_eff 0.0000  32.0 min
+  [grid32 g0.0 seed0] step  10000  task 0.0036  order 2.500  gamma_eff 0.0000  33.7 min
+  [grid32 g0.0 seed0]   quick-eval E 0.895  order 2.500  dev E 0.879
+  [grid32 g0.0 seed0] step  10500  task 0.0030  order 2.500  gamma_eff 0.0000  35.4 min
+  [grid32 g0.0 seed0] step  11000  task 0.0033  order 2.500  gamma_eff 0.0000  37.0 min
+  [grid32 g0.0 seed0] step  11500  task 0.0027  order 2.500  gamma_eff 0.0000  38.7 min
+  [grid32 g0.0 seed0] step  12000  task 0.0029  order 2.500  gamma_eff 0.0000  40.4 min
+  [grid32 g0.0 seed0]   quick-eval E 0.887  order 2.500  dev E 0.871
+  [grid32 g0.0 seed0] step  12500  task 0.0025  order 2.500  gamma_eff 0.0000  42.1 min
+  [grid32 g0.0 seed0] step  13000  task 0.0027  order 2.500  gamma_eff 0.0000  43.8 min
+  [grid32 g0.0 seed0] step  13500  task 0.0027  order 2.500  gamma_eff 0.0000  45.5 min
+  [grid32 g0.0 seed0] step  14000  task 0.0025  order 2.500  gamma_eff 0.0000  47.1 min
+  [grid32 g0.0 seed0]   quick-eval E 0.892  order 2.500  dev E 0.906
+  [grid32 g0.0 seed0] step  14500  task 0.0027  order 2.500  gamma_eff 0.0000  48.9 min
+  [grid32 g0.0 seed0] step  15000  task 0.0021  order 2.500  gamma_eff 0.0000  50.5 min
+  [grid32 g0.0 seed0] step  15500  task 0.0020  order 2.500  gamma_eff 0.0000  52.2 min
+  [grid32 g0.0 seed0] step  16000  task 0.0023  order 2.500  gamma_eff 0.0000  53.9 min
+  [grid32 g0.0 seed0]   quick-eval E 0.931  order 2.500  dev E 0.914
+<<< boxes_grid|32|dff388|seed0  late E 0.901  final E 0.929  (54.1 min)
+
+>>> boxes_grid|21|dff455|seed0  (10:18)
+  [grid21 g0.0 seed0] step    500  task 1.5189  order 1.500  gamma_eff 0.0000  0.7 min
+  [grid21 g0.0 seed0] step   1000  task 0.9359  order 1.500  gamma_eff 0.0000  1.5 min
+  [grid21 g0.0 seed0] step   1500  task 0.2920  order 1.500  gamma_eff 0.0000  2.2 min
+  [grid21 g0.0 seed0] step   2000  task 0.0824  order 1.500  gamma_eff 0.0000  2.9 min
+  [grid21 g0.0 seed0]   quick-eval E 0.519  order 1.500
+  [grid21 g0.0 seed0] step   2500  task 0.0430  order 1.500  gamma_eff 0.0000  3.7 min
+  [grid21 g0.0 seed0] step   3000  task 0.0300  order 1.500  gamma_eff 0.0000  4.4 min
+  [grid21 g0.0 seed0] step   3500  task 0.0216  order 1.500  gamma_eff 0.0000  5.1 min
+  [grid21 g0.0 seed0] step   4000  task 0.0164  order 1.500  gamma_eff 0.0000  5.9 min
+  [grid21 g0.0 seed0]   quick-eval E 0.753  order 1.500
+  [grid21 g0.0 seed0] step   4500  task 0.0141  order 1.500  gamma_eff 0.0000  6.6 min
+  [grid21 g0.0 seed0] step   5000  task 0.0120  order 1.500  gamma_eff 0.0000  7.4 min
+  [grid21 g0.0 seed0] step   5500  task 0.0104  order 1.500  gamma_eff 0.0000  8.2 min
+  [grid21 g0.0 seed0] step   6000  task 0.0087  order 1.500  gamma_eff 0.0000  8.9 min
+  [grid21 g0.0 seed0]   quick-eval E 0.794  order 1.500
+  [grid21 g0.0 seed0] step   6500  task 0.0084  order 1.500  gamma_eff 0.0000  9.7 min
+  [grid21 g0.0 seed0] step   7000  task 0.0069  order 1.500  gamma_eff 0.0000  10.5 min
+  [grid21 g0.0 seed0] step   7500  task 0.0065  order 1.500  gamma_eff 0.0000  11.2 min
+  [grid21 g0.0 seed0] step   8000  task 0.0058  order 1.500  gamma_eff 0.0000  12.0 min
+  [grid21 g0.0 seed0]   quick-eval E 0.826  order 1.500
+  [grid21 g0.0 seed0] step   8500  task 0.0057  order 1.500  gamma_eff 0.0000  12.8 min
+  [grid21 g0.0 seed0] step   9000  task 0.0052  order 1.500  gamma_eff 0.0000  13.5 min
+  [grid21 g0.0 seed0] step   9500  task 0.0046  order 1.500  gamma_eff 0.0000  14.3 min
+  [grid21 g0.0 seed0] step  10000  task 0.0046  order 1.500  gamma_eff 0.0000  15.0 min
+  [grid21 g0.0 seed0]   quick-eval E 0.815  order 1.500  dev E 0.796
+  [grid21 g0.0 seed0] step  10500  task 0.0045  order 1.500  gamma_eff 0.0000  15.8 min
+  [grid21 g0.0 seed0] step  11000  task 0.0044  order 1.500  gamma_eff 0.0000  16.6 min
+  [grid21 g0.0 seed0] step  11500  task 0.0042  order 1.500  gamma_eff 0.0000  17.4 min
+  [grid21 g0.0 seed0] step  12000  task 0.0033  order 1.500  gamma_eff 0.0000  18.1 min
+  [grid21 g0.0 seed0]   quick-eval E 0.837  order 1.500  dev E 0.813
+  [grid21 g0.0 seed0] step  12500  task 0.0034  order 1.500  gamma_eff 0.0000  19.0 min
+  [grid21 g0.0 seed0] step  13000  task 0.0034  order 1.500  gamma_eff 0.0000  19.7 min
+  [grid21 g0.0 seed0] step  13500  task 0.0035  order 1.500  gamma_eff 0.0000  20.5 min
+  [grid21 g0.0 seed0] step  14000  task 0.0033  order 1.500  gamma_eff 0.0000  21.2 min
+  [grid21 g0.0 seed0]   quick-eval E 0.847  order 1.500  dev E 0.840
+  [grid21 g0.0 seed0] step  14500  task 0.0031  order 1.500  gamma_eff 0.0000  22.0 min
+  [grid21 g0.0 seed0] step  15000  task 0.0029  order 1.500  gamma_eff 0.0000  22.7 min
+  [grid21 g0.0 seed0] step  15500  task 0.0023  order 1.500  gamma_eff 0.0000  23.5 min
+  [grid21 g0.0 seed0] step  16000  task 0.0024  order 1.500  gamma_eff 0.0000  24.2 min
+  [grid21 g0.0 seed0]   quick-eval E 0.845  order 1.500  dev E 0.850
+<<< boxes_grid|21|dff455|seed0  late E 0.836  final E 0.840  (24.4 min)
+
+>>> boxes_grid|12|dff522|seed1  (10:42)
+  [grid12 g0.0 seed1] step    500  task 1.4959  order 1.500  gamma_eff 0.0000  0.7 min
+  [grid12 g0.0 seed1] step   1000  task 0.6061  order 1.500  gamma_eff 0.0000  1.5 min
+  [grid12 g0.0 seed1] step   1500  task 0.1509  order 1.500  gamma_eff 0.0000  2.2 min
+  [grid12 g0.0 seed1] step   2000  task 0.0879  order 1.500  gamma_eff 0.0000  2.9 min
+  [grid12 g0.0 seed1]   quick-eval E 0.589  order 1.500
+  [grid12 g0.0 seed1] step   2500  task 0.0587  order 1.500  gamma_eff 0.0000  3.7 min
+  [grid12 g0.0 seed1] step   3000  task 0.0401  order 1.500  gamma_eff 0.0000  4.4 min
+  [grid12 g0.0 seed1] step   3500  task 0.0298  order 1.500  gamma_eff 0.0000  5.2 min
+  [grid12 g0.0 seed1] step   4000  task 0.0222  order 1.500  gamma_eff 0.0000  5.9 min
+  [grid12 g0.0 seed1]   quick-eval E 0.731  order 1.500
+  [grid12 g0.0 seed1] step   4500  task 0.0185  order 1.500  gamma_eff 0.0000  6.7 min
+  [grid12 g0.0 seed1] step   5000  task 0.0158  order 1.500  gamma_eff 0.0000  7.4 min
+  [grid12 g0.0 seed1] step   5500  task 0.0136  order 1.500  gamma_eff 0.0000  8.2 min
+  [grid12 g0.0 seed1] step   6000  task 0.0122  order 1.500  gamma_eff 0.0000  8.9 min
+  [grid12 g0.0 seed1]   quick-eval E 0.793  order 1.500
+  [grid12 g0.0 seed1] step   6500  task 0.0108  order 1.500  gamma_eff 0.0000  9.7 min
+  [grid12 g0.0 seed1] step   7000  task 0.0089  order 1.500  gamma_eff 0.0000  10.5 min
+  [grid12 g0.0 seed1] step   7500  task 0.0088  order 1.500  gamma_eff 0.0000  11.2 min
+  [grid12 g0.0 seed1] step   8000  task 0.0084  order 1.500  gamma_eff 0.0000  12.0 min
+  [grid12 g0.0 seed1]   quick-eval E 0.840  order 1.500
+  [grid12 g0.0 seed1] step   8500  task 0.0069  order 1.500  gamma_eff 0.0000  12.8 min
+  [grid12 g0.0 seed1] step   9000  task 0.0066  order 1.500  gamma_eff 0.0000  13.6 min
+  [grid12 g0.0 seed1] step   9500  task 0.0066  order 1.500  gamma_eff 0.0000  14.3 min
+  [grid12 g0.0 seed1] step  10000  task 0.0063  order 1.500  gamma_eff 0.0000  15.1 min
+  [grid12 g0.0 seed1]   quick-eval E 0.827  order 1.500  dev E 0.843
+  [grid12 g0.0 seed1] step  10500  task 0.0058  order 1.500  gamma_eff 0.0000  16.2 min
+  [grid12 g0.0 seed1] step  11000  task 0.0060  order 1.500  gamma_eff 0.0000  17.0 min
+  [grid12 g0.0 seed1] step  11500  task 0.0052  order 1.500  gamma_eff 0.0000  17.8 min
+  [grid12 g0.0 seed1] step  12000  task 0.0050  order 1.500  gamma_eff 0.0000  18.7 min
+  [grid12 g0.0 seed1]   quick-eval E 0.876  order 1.500  dev E 0.887
+  [grid12 g0.0 seed1] step  12500  task 0.0051  order 1.500  gamma_eff 0.0000  19.9 min
+  [grid12 g0.0 seed1] step  13000  task 0.0043  order 1.500  gamma_eff 0.0000  20.8 min
+  [grid12 g0.0 seed1] step  13500  task 0.0045  order 1.500  gamma_eff 0.0000  21.6 min
+  [grid12 g0.0 seed1] step  14000  task 0.0049  order 1.500  gamma_eff 0.0000  22.3 min
+  [grid12 g0.0 seed1]   quick-eval E 0.863  order 1.500  dev E 0.872
+  [grid12 g0.0 seed1] step  14500  task 0.0046  order 1.500  gamma_eff 0.0000  23.1 min
+  [grid12 g0.0 seed1] step  15000  task 0.0039  order 1.500  gamma_eff 0.0000  23.8 min
+  [grid12 g0.0 seed1] step  15500  task 0.0037  order 1.500  gamma_eff 0.0000  24.5 min
+  [grid12 g0.0 seed1] step  16000  task 0.0038  order 1.500  gamma_eff 0.0000  25.3 min
+  [grid12 g0.0 seed1]   quick-eval E 0.886  order 1.500  dev E 0.879
+<<< boxes_grid|12|dff522|seed1  late E 0.863  final E 0.877  (25.4 min)
+
+>>> boxes_grid|13|dff455|seed1  (11:08)
+  [grid13 g0.0 seed1] step    500  task 1.5055  order 2.000  gamma_eff 0.0000  1.4 min
+  [grid13 g0.0 seed1] step   1000  task 0.7042  order 2.000  gamma_eff 0.0000  2.9 min
+  [grid13 g0.0 seed1] step   1500  task 0.2368  order 2.000  gamma_eff 0.0000  4.3 min
+  [grid13 g0.0 seed1] step   2000  task 0.1475  order 2.000  gamma_eff 0.0000  5.7 min
+  [grid13 g0.0 seed1]   quick-eval E 0.451  order 2.000
+  [grid13 g0.0 seed1] step   2500  task 0.1029  order 2.000  gamma_eff 0.0000  7.2 min
+  [grid13 g0.0 seed1] step   3000  task 0.0780  order 2.000  gamma_eff 0.0000  8.7 min
+  [grid13 g0.0 seed1] step   3500  task 0.0643  order 2.000  gamma_eff 0.0000  10.1 min
+  [grid13 g0.0 seed1] step   4000  task 0.0505  order 2.000  gamma_eff 0.0000  11.6 min
+  [grid13 g0.0 seed1]   quick-eval E 0.393  order 2.000
+  [grid13 g0.0 seed1] step   4500  task 0.0451  order 2.000  gamma_eff 0.0000  13.1 min
+  [grid13 g0.0 seed1] step   5000  task 0.0383  order 2.000  gamma_eff 0.0000  14.5 min
+  [grid13 g0.0 seed1] step   5500  task 0.0312  order 2.000  gamma_eff 0.0000  16.0 min
+  [grid13 g0.0 seed1] step   6000  task 0.0278  order 2.000  gamma_eff 0.0000  17.4 min
+  [grid13 g0.0 seed1]   quick-eval E 0.581  order 2.000
+  [grid13 g0.0 seed1] step   6500  task 0.0237  order 2.000  gamma_eff 0.0000  18.9 min
+  [grid13 g0.0 seed1] step   7000  task 0.0211  order 2.000  gamma_eff 0.0000  20.3 min
+  [grid13 g0.0 seed1] step   7500  task 0.0188  order 2.000  gamma_eff 0.0000  21.7 min
+  [grid13 g0.0 seed1] step   8000  task 0.0157  order 2.000  gamma_eff 0.0000  23.1 min
+  [grid13 g0.0 seed1]   quick-eval E 0.549  order 2.000
+  [grid13 g0.0 seed1] step   8500  task 0.0146  order 2.000  gamma_eff 0.0000  24.6 min
+  [grid13 g0.0 seed1] step   9000  task 0.0145  order 2.000  gamma_eff 0.0000  26.0 min
+  [grid13 g0.0 seed1] step   9500  task 0.0120  order 2.000  gamma_eff 0.0000  27.4 min
+  [grid13 g0.0 seed1] step  10000  task 0.0115  order 2.000  gamma_eff 0.0000  28.9 min
+  [grid13 g0.0 seed1]   quick-eval E 0.654  order 2.000  dev E 0.653
+  [grid13 g0.0 seed1] step  10500  task 0.0113  order 2.000  gamma_eff 0.0000  30.3 min
+  [grid13 g0.0 seed1] step  11000  task 0.0096  order 2.000  gamma_eff 0.0000  31.8 min
+  [grid13 g0.0 seed1] step  11500  task 0.0093  order 2.000  gamma_eff 0.0000  33.2 min
+  [grid13 g0.0 seed1] step  12000  task 0.0088  order 2.000  gamma_eff 0.0000  34.6 min
+  [grid13 g0.0 seed1]   quick-eval E 0.686  order 2.000  dev E 0.666
+  [grid13 g0.0 seed1] step  12500  task 0.0082  order 2.000  gamma_eff 0.0000  36.1 min
+  [grid13 g0.0 seed1] step  13000  task 0.0074  order 2.000  gamma_eff 0.0000  37.5 min
+  [grid13 g0.0 seed1] step  13500  task 0.0068  order 2.000  gamma_eff 0.0000  39.0 min
+  [grid13 g0.0 seed1] step  14000  task 0.0066  order 2.000  gamma_eff 0.0000  40.4 min
+  [grid13 g0.0 seed1]   quick-eval E 0.702  order 2.000  dev E 0.674
+  [grid13 g0.0 seed1] step  14500  task 0.0061  order 2.000  gamma_eff 0.0000  41.9 min
+  [grid13 g0.0 seed1] step  15000  task 0.0068  order 2.000  gamma_eff 0.0000  43.3 min
+  [grid13 g0.0 seed1] step  15500  task 0.0056  order 2.000  gamma_eff 0.0000  44.8 min
+  [grid13 g0.0 seed1] step  16000  task 0.0057  order 2.000  gamma_eff 0.0000  46.2 min
+  [grid13 g0.0 seed1]   quick-eval E 0.684  order 2.000  dev E 0.695
+<<< boxes_grid|13|dff455|seed1  late E 0.681  final E 0.678  (46.4 min)
+
+>>> boxes_grid|23|dff388|seed1  (11:54)
+  [grid23 g0.0 seed1] step    500  task 1.5126  order 2.500  gamma_eff 0.0000  1.7 min
+  [grid23 g0.0 seed1] step   1000  task 0.9162  order 2.500  gamma_eff 0.0000  3.3 min
+  [grid23 g0.0 seed1] step   1500  task 0.3143  order 2.500  gamma_eff 0.0000  5.0 min
+  [grid23 g0.0 seed1] step   2000  task 0.0901  order 2.500  gamma_eff 0.0000  6.7 min
+  [grid23 g0.0 seed1]   quick-eval E 0.589  order 2.500
+  [grid23 g0.0 seed1] step   2500  task 0.0426  order 2.500  gamma_eff 0.0000  8.4 min
+  [grid23 g0.0 seed1] step   3000  task 0.0299  order 2.500  gamma_eff 0.0000  10.1 min
+  [grid23 g0.0 seed1] step   3500  task 0.0208  order 2.500  gamma_eff 0.0000  11.8 min
+  [grid23 g0.0 seed1] step   4000  task 0.0152  order 2.500  gamma_eff 0.0000  13.5 min
+  [grid23 g0.0 seed1]   quick-eval E 0.809  order 2.500
+  [grid23 g0.0 seed1] step   4500  task 0.0109  order 2.500  gamma_eff 0.0000  15.3 min
+  [grid23 g0.0 seed1] step   5000  task 0.0099  order 2.500  gamma_eff 0.0000  17.0 min
+  [grid23 g0.0 seed1] step   5500  task 0.0083  order 2.500  gamma_eff 0.0000  18.8 min
+  [grid23 g0.0 seed1] step   6000  task 0.0065  order 2.500  gamma_eff 0.0000  20.5 min
+  [grid23 g0.0 seed1]   quick-eval E 0.845  order 2.500
+  [grid23 g0.0 seed1] step   6500  task 0.0061  order 2.500  gamma_eff 0.0000  22.2 min
+  [grid23 g0.0 seed1] step   7000  task 0.0053  order 2.500  gamma_eff 0.0000  23.9 min
+  [grid23 g0.0 seed1] step   7500  task 0.0048  order 2.500  gamma_eff 0.0000  25.6 min
+  [grid23 g0.0 seed1] step   8000  task 0.0047  order 2.500  gamma_eff 0.0000  27.3 min
+  [grid23 g0.0 seed1]   quick-eval E 0.878  order 2.500
+  [grid23 g0.0 seed1] step   8500  task 0.0041  order 2.500  gamma_eff 0.0000  29.0 min
+  [grid23 g0.0 seed1] step   9000  task 0.0040  order 2.500  gamma_eff 0.0000  30.7 min
+  [grid23 g0.0 seed1] step   9500  task 0.0035  order 2.500  gamma_eff 0.0000  32.4 min
+  [grid23 g0.0 seed1] step  10000  task 0.0035  order 2.500  gamma_eff 0.0000  34.0 min
+  [grid23 g0.0 seed1]   quick-eval E 0.906  order 2.500  dev E 0.899
+  [grid23 g0.0 seed1] step  10500  task 0.0030  order 2.500  gamma_eff 0.0000  35.8 min
+  [grid23 g0.0 seed1] step  11000  task 0.0029  order 2.500  gamma_eff 0.0000  37.5 min
+  [grid23 g0.0 seed1] step  11500  task 0.0028  order 2.500  gamma_eff 0.0000  39.1 min
+  [grid23 g0.0 seed1] step  12000  task 0.0025  order 2.500  gamma_eff 0.0000  40.8 min
+  [grid23 g0.0 seed1]   quick-eval E 0.903  order 2.500  dev E 0.894
+  [grid23 g0.0 seed1] step  12500  task 0.0024  order 2.500  gamma_eff 0.0000  42.5 min
+  [grid23 g0.0 seed1] step  13000  task 0.0026  order 2.500  gamma_eff 0.0000  44.2 min
+  [grid23 g0.0 seed1] step  13500  task 0.0025  order 2.500  gamma_eff 0.0000  45.9 min
+  [grid23 g0.0 seed1] step  14000  task 0.0020  order 2.500  gamma_eff 0.0000  47.6 min
+  [grid23 g0.0 seed1]   quick-eval E 0.889  order 2.500  dev E 0.877
+  [grid23 g0.0 seed1] step  14500  task 0.0020  order 2.500  gamma_eff 0.0000  49.3 min
+  [grid23 g0.0 seed1] step  15000  task 0.0019  order 2.500  gamma_eff 0.0000  51.0 min
+  [grid23 g0.0 seed1] step  15500  task 0.0017  order 2.500  gamma_eff 0.0000  52.7 min
+  [grid23 g0.0 seed1] step  16000  task 0.0018  order 2.500  gamma_eff 0.0000  54.3 min
+  [grid23 g0.0 seed1]   quick-eval E 0.890  order 2.500  dev E 0.879
+<<< boxes_grid|23|dff388|seed1  late E 0.897  final E 0.885  (54.6 min)
+
+>>> boxes_grid|31|dff455|seed1  (12:49)
+  [grid31 g0.0 seed1] step    500  task 1.5296  order 2.000  gamma_eff 0.0000  1.4 min
+  [grid31 g0.0 seed1] step   1000  task 1.1038  order 2.000  gamma_eff 0.0000  2.8 min
+  [grid31 g0.0 seed1] step   1500  task 0.7309  order 2.000  gamma_eff 0.0000  4.5 min
+  [grid31 g0.0 seed1] step   2000  task 0.2191  order 2.000  gamma_eff 0.0000  6.0 min
+  [grid31 g0.0 seed1]   quick-eval E 0.543  order 2.000
+  [grid31 g0.0 seed1] step   2500  task 0.0500  order 2.000  gamma_eff 0.0000  7.4 min
+  [grid31 g0.0 seed1] step   3000  task 0.0236  order 2.000  gamma_eff 0.0000  8.8 min
+  [grid31 g0.0 seed1] step   3500  task 0.0160  order 2.000  gamma_eff 0.0000  10.2 min
+  [grid31 g0.0 seed1] step   4000  task 0.0115  order 2.000  gamma_eff 0.0000  11.7 min
+  [grid31 g0.0 seed1]   quick-eval E 0.823  order 2.000
+  [grid31 g0.0 seed1] step   4500  task 0.0096  order 2.000  gamma_eff 0.0000  13.1 min
+  [grid31 g0.0 seed1] step   5000  task 0.0079  order 2.000  gamma_eff 0.0000  14.5 min
+  [grid31 g0.0 seed1] step   5500  task 0.0069  order 2.000  gamma_eff 0.0000  15.9 min
+  [grid31 g0.0 seed1] step   6000  task 0.0064  order 2.000  gamma_eff 0.0000  17.3 min
+  [grid31 g0.0 seed1]   quick-eval E 0.786  order 2.000
+  [grid31 g0.0 seed1] step   6500  task 0.0058  order 2.000  gamma_eff 0.0000  18.8 min
+  [grid31 g0.0 seed1] step   7000  task 0.0050  order 2.000  gamma_eff 0.0000  20.2 min
+  [grid31 g0.0 seed1] step   7500  task 0.0049  order 2.000  gamma_eff 0.0000  21.6 min
+  [grid31 g0.0 seed1] step   8000  task 0.0041  order 2.000  gamma_eff 0.0000  23.0 min
+  [grid31 g0.0 seed1]   quick-eval E 0.863  order 2.000
+  [grid31 g0.0 seed1] step   8500  task 0.0039  order 2.000  gamma_eff 0.0000  24.5 min
+  [grid31 g0.0 seed1] step   9000  task 0.0037  order 2.000  gamma_eff 0.0000  25.8 min
+  [grid31 g0.0 seed1] step   9500  task 0.0036  order 2.000  gamma_eff 0.0000  27.3 min
+  [grid31 g0.0 seed1] step  10000  task 0.0036  order 2.000  gamma_eff 0.0000  28.7 min
+  [grid31 g0.0 seed1]   quick-eval E 0.907  order 2.000  dev E 0.925
+  [grid31 g0.0 seed1] step  10500  task 0.0031  order 2.000  gamma_eff 0.0000  30.1 min
+  [grid31 g0.0 seed1] step  11000  task 0.0030  order 2.000  gamma_eff 0.0000  31.6 min
+  [grid31 g0.0 seed1] step  11500  task 0.0026  order 2.000  gamma_eff 0.0000  33.0 min
+  [grid31 g0.0 seed1] step  12000  task 0.0027  order 2.000  gamma_eff 0.0000  34.4 min
+  [grid31 g0.0 seed1]   quick-eval E 0.849  order 2.000  dev E 0.856
+  [grid31 g0.0 seed1] step  12500  task 0.0026  order 2.000  gamma_eff 0.0000  35.8 min
+  [grid31 g0.0 seed1] step  13000  task 0.0024  order 2.000  gamma_eff 0.0000  37.2 min
+  [grid31 g0.0 seed1] step  13500  task 0.0023  order 2.000  gamma_eff 0.0000  38.6 min
+  [grid31 g0.0 seed1] step  14000  task 0.0020  order 2.000  gamma_eff 0.0000  40.1 min
+  [grid31 g0.0 seed1]   quick-eval E 0.888  order 2.000  dev E 0.891
+  [grid31 g0.0 seed1] step  14500  task 0.0021  order 2.000  gamma_eff 0.0000  41.5 min
+  [grid31 g0.0 seed1] step  15000  task 0.0022  order 2.000  gamma_eff 0.0000  43.0 min
+  [grid31 g0.0 seed1] step  15500  task 0.0021  order 2.000  gamma_eff 0.0000  44.4 min
+  [grid31 g0.0 seed1] step  16000  task 0.0020  order 2.000  gamma_eff 0.0000  45.8 min
+  [grid31 g0.0 seed1]   quick-eval E 0.911  order 2.000  dev E 0.905
+<<< boxes_grid|31|dff455|seed1  late E 0.889  final E 0.907  (46.0 min)
+
+>>> boxes_grid|32|dff388|seed1  (13:35)
+  [grid32 g0.0 seed1] step    500  task 1.5380  order 2.500  gamma_eff 0.0000  1.7 min
+  [grid32 g0.0 seed1] step   1000  task 1.0308  order 2.500  gamma_eff 0.0000  3.5 min
+  [grid32 g0.0 seed1] step   1500  task 0.3687  order 2.500  gamma_eff 0.0000  5.2 min
+  [grid32 g0.0 seed1] step   2000  task 0.0606  order 2.500  gamma_eff 0.0000  6.8 min
+  [grid32 g0.0 seed1]   quick-eval E 0.734  order 2.500
+  [grid32 g0.0 seed1] step   2500  task 0.0222  order 2.500  gamma_eff 0.0000  8.6 min
+  [grid32 g0.0 seed1] step   3000  task 0.0139  order 2.500  gamma_eff 0.0000  10.3 min
+  [grid32 g0.0 seed1] step   3500  task 0.0111  order 2.500  gamma_eff 0.0000  12.0 min
+  [grid32 g0.0 seed1] step   4000  task 0.0080  order 2.500  gamma_eff 0.0000  13.7 min
+  [grid32 g0.0 seed1]   quick-eval E 0.854  order 2.500
+  [grid32 g0.0 seed1] step   4500  task 0.0069  order 2.500  gamma_eff 0.0000  15.5 min
+  [grid32 g0.0 seed1] step   5000  task 0.0060  order 2.500  gamma_eff 0.0000  17.4 min
+  [grid32 g0.0 seed1] step   5500  task 0.0053  order 2.500  gamma_eff 0.0000  19.2 min
+  [grid32 g0.0 seed1] step   6000  task 0.0045  order 2.500  gamma_eff 0.0000  20.8 min
+  [grid32 g0.0 seed1]   quick-eval E 0.882  order 2.500
+  [grid32 g0.0 seed1] step   6500  task 0.0042  order 2.500  gamma_eff 0.0000  22.6 min
+  [grid32 g0.0 seed1] step   7000  task 0.0039  order 2.500  gamma_eff 0.0000  24.3 min
+  [grid32 g0.0 seed1] step   7500  task 0.0036  order 2.500  gamma_eff 0.0000  26.0 min
+  [grid32 g0.0 seed1] step   8000  task 0.0033  order 2.500  gamma_eff 0.0000  27.7 min
+  [grid32 g0.0 seed1]   quick-eval E 0.878  order 2.500
+  [grid32 g0.0 seed1] step   8500  task 0.0030  order 2.500  gamma_eff 0.0000  29.4 min
+  [grid32 g0.0 seed1] step   9000  task 0.0029  order 2.500  gamma_eff 0.0000  31.1 min
+  [grid32 g0.0 seed1] step   9500  task 0.0027  order 2.500  gamma_eff 0.0000  32.8 min
+  [grid32 g0.0 seed1] step  10000  task 0.0025  order 2.500  gamma_eff 0.0000  34.5 min
+  [grid32 g0.0 seed1]   quick-eval E 0.933  order 2.500  dev E 0.956
+  [grid32 g0.0 seed1] step  10500  task 0.0022  order 2.500  gamma_eff 0.0000  36.3 min
+  [grid32 g0.0 seed1] step  11000  task 0.0025  order 2.500  gamma_eff 0.0000  38.0 min
+  [grid32 g0.0 seed1] step  11500  task 0.0022  order 2.500  gamma_eff 0.0000  39.7 min
+  [grid32 g0.0 seed1] step  12000  task 0.0021  order 2.500  gamma_eff 0.0000  41.4 min
+  [grid32 g0.0 seed1]   quick-eval E 0.922  order 2.500  dev E 0.938
+  [grid32 g0.0 seed1] step  12500  task 0.0019  order 2.500  gamma_eff 0.0000  43.2 min
+  [grid32 g0.0 seed1] step  13000  task 0.0019  order 2.500  gamma_eff 0.0000  44.9 min
+  [grid32 g0.0 seed1] step  13500  task 0.0016  order 2.500  gamma_eff 0.0000  46.6 min
+  [grid32 g0.0 seed1] step  14000  task 0.0017  order 2.500  gamma_eff 0.0000  48.3 min
+  [grid32 g0.0 seed1]   quick-eval E 0.902  order 2.500  dev E 0.898
+  [grid32 g0.0 seed1] step  14500  task 0.0015  order 2.500  gamma_eff 0.0000  50.1 min
+  [grid32 g0.0 seed1] step  15000  task 0.0017  order 2.500  gamma_eff 0.0000  51.8 min
+  [grid32 g0.0 seed1] step  15500  task 0.0015  order 2.500  gamma_eff 0.0000  53.5 min
+  [grid32 g0.0 seed1] step  16000  task 0.0014  order 2.500  gamma_eff 0.0000  55.2 min
+  [grid32 g0.0 seed1]   quick-eval E 0.932  order 2.500  dev E 0.918
+<<< boxes_grid|32|dff388|seed1  late E 0.922  final E 0.933  (55.4 min)
+
+>>> boxes_grid|21|dff455|seed1  (14:30)
+  [grid21 g0.0 seed1] step    500  task 1.5131  order 1.500  gamma_eff 0.0000  0.7 min
+  [grid21 g0.0 seed1] step   1000  task 0.9510  order 1.500  gamma_eff 0.0000  1.5 min
+  [grid21 g0.0 seed1] step   1500  task 0.3448  order 1.500  gamma_eff 0.0000  2.2 min
+  [grid21 g0.0 seed1] step   2000  task 0.0881  order 1.500  gamma_eff 0.0000  2.9 min
+  [grid21 g0.0 seed1]   quick-eval E 0.624  order 1.500
+  [grid21 g0.0 seed1] step   2500  task 0.0423  order 1.500  gamma_eff 0.0000  3.7 min
+  [grid21 g0.0 seed1] step   3000  task 0.0274  order 1.500  gamma_eff 0.0000  4.4 min
+  [grid21 g0.0 seed1] step   3500  task 0.0213  order 1.500  gamma_eff 0.0000  5.1 min
+  [grid21 g0.0 seed1] step   4000  task 0.0171  order 1.500  gamma_eff 0.0000  5.9 min
+  [grid21 g0.0 seed1]   quick-eval E 0.682  order 1.500
+  [grid21 g0.0 seed1] step   4500  task 0.0142  order 1.500  gamma_eff 0.0000  6.6 min
+  [grid21 g0.0 seed1] step   5000  task 0.0123  order 1.500  gamma_eff 0.0000  7.4 min
+  [grid21 g0.0 seed1] step   5500  task 0.0103  order 1.500  gamma_eff 0.0000  8.1 min
+  [grid21 g0.0 seed1] step   6000  task 0.0084  order 1.500  gamma_eff 0.0000  8.8 min
+  [grid21 g0.0 seed1]   quick-eval E 0.816  order 1.500
+  [grid21 g0.0 seed1] step   6500  task 0.0074  order 1.500  gamma_eff 0.0000  9.5 min
+  [grid21 g0.0 seed1] step   7000  task 0.0068  order 1.500  gamma_eff 0.0000  10.3 min
+  [grid21 g0.0 seed1] step   7500  task 0.0065  order 1.500  gamma_eff 0.0000  11.0 min
+  [grid21 g0.0 seed1] step   8000  task 0.0059  order 1.500  gamma_eff 0.0000  11.7 min
+  [grid21 g0.0 seed1]   quick-eval E 0.849  order 1.500
+  [grid21 g0.0 seed1] step   8500  task 0.0047  order 1.500  gamma_eff 0.0000  12.5 min
+  [grid21 g0.0 seed1] step   9000  task 0.0049  order 1.500  gamma_eff 0.0000  13.2 min
+  [grid21 g0.0 seed1] step   9500  task 0.0050  order 1.500  gamma_eff 0.0000  13.9 min
+  [grid21 g0.0 seed1] step  10000  task 0.0046  order 1.500  gamma_eff 0.0000  14.6 min
+  [grid21 g0.0 seed1]   quick-eval E 0.862  order 1.500  dev E 0.846
+  [grid21 g0.0 seed1] step  10500  task 0.0037  order 1.500  gamma_eff 0.0000  15.4 min
+  [grid21 g0.0 seed1] step  11000  task 0.0039  order 1.500  gamma_eff 0.0000  16.1 min
+  [grid21 g0.0 seed1] step  11500  task 0.0038  order 1.500  gamma_eff 0.0000  16.9 min
+  [grid21 g0.0 seed1] step  12000  task 0.0040  order 1.500  gamma_eff 0.0000  17.6 min
+  [grid21 g0.0 seed1]   quick-eval E 0.831  order 1.500  dev E 0.821
+  [grid21 g0.0 seed1] step  12500  task 0.0033  order 1.500  gamma_eff 0.0000  18.4 min
+  [grid21 g0.0 seed1] step  13000  task 0.0031  order 1.500  gamma_eff 0.0000  19.1 min
+  [grid21 g0.0 seed1] step  13500  task 0.0028  order 1.500  gamma_eff 0.0000  19.8 min
+  [grid21 g0.0 seed1] step  14000  task 0.0027  order 1.500  gamma_eff 0.0000  20.6 min
+  [grid21 g0.0 seed1]   quick-eval E 0.859  order 1.500  dev E 0.869
+  [grid21 g0.0 seed1] step  14500  task 0.0029  order 1.500  gamma_eff 0.0000  21.3 min
+  [grid21 g0.0 seed1] step  15000  task 0.0033  order 1.500  gamma_eff 0.0000  22.1 min
+  [grid21 g0.0 seed1] step  15500  task 0.0029  order 1.500  gamma_eff 0.0000  22.8 min
+  [grid21 g0.0 seed1] step  16000  task 0.0024  order 1.500  gamma_eff 0.0000  23.5 min
+  [grid21 g0.0 seed1]   quick-eval E 0.865  order 1.500  dev E 0.878
+<<< boxes_grid|21|dff455|seed1  late E 0.854  final E 0.875  (23.7 min)
+
+>>> boxes_grid|12|dff522|seed2  (14:54)
+  [grid12 g0.0 seed2] step    500  task 1.4772  order 1.500  gamma_eff 0.0000  0.7 min
+  [grid12 g0.0 seed2] step   1000  task 0.5652  order 1.500  gamma_eff 0.0000  1.5 min
+  [grid12 g0.0 seed2] step   1500  task 0.1918  order 1.500  gamma_eff 0.0000  2.2 min
+  [grid12 g0.0 seed2] step   2000  task 0.1140  order 1.500  gamma_eff 0.0000  3.0 min
+  [grid12 g0.0 seed2]   quick-eval E 0.470  order 1.500
+  [grid12 g0.0 seed2] step   2500  task 0.0726  order 1.500  gamma_eff 0.0000  3.8 min
+  [grid12 g0.0 seed2] step   3000  task 0.0486  order 1.500  gamma_eff 0.0000  4.5 min
+  [grid12 g0.0 seed2] step   3500  task 0.0372  order 1.500  gamma_eff 0.0000  5.2 min
+  [grid12 g0.0 seed2] step   4000  task 0.0292  order 1.500  gamma_eff 0.0000  6.0 min
+  [grid12 g0.0 seed2]   quick-eval E 0.621  order 1.500
+  [grid12 g0.0 seed2] step   4500  task 0.0252  order 1.500  gamma_eff 0.0000  6.8 min
+  [grid12 g0.0 seed2] step   5000  task 0.0218  order 1.500  gamma_eff 0.0000  7.5 min
+  [grid12 g0.0 seed2] step   5500  task 0.0193  order 1.500  gamma_eff 0.0000  8.3 min
+  [grid12 g0.0 seed2] step   6000  task 0.0160  order 1.500  gamma_eff 0.0000  9.0 min
+  [grid12 g0.0 seed2]   quick-eval E 0.703  order 1.500
+  [grid12 g0.0 seed2] step   6500  task 0.0151  order 1.500  gamma_eff 0.0000  9.8 min
+  [grid12 g0.0 seed2] step   7000  task 0.0137  order 1.500  gamma_eff 0.0000  10.6 min
+  [grid12 g0.0 seed2] step   7500  task 0.0125  order 1.500  gamma_eff 0.0000  11.3 min
+  [grid12 g0.0 seed2] step   8000  task 0.0110  order 1.500  gamma_eff 0.0000  12.0 min
+  [grid12 g0.0 seed2]   quick-eval E 0.663  order 1.500
+  [grid12 g0.0 seed2] step   8500  task 0.0112  order 1.500  gamma_eff 0.0000  12.8 min
+  [grid12 g0.0 seed2] step   9000  task 0.0103  order 1.500  gamma_eff 0.0000  13.6 min
+  [grid12 g0.0 seed2] step   9500  task 0.0093  order 1.500  gamma_eff 0.0000  14.3 min
+  [grid12 g0.0 seed2] step  10000  task 0.0082  order 1.500  gamma_eff 0.0000  15.0 min
+  [grid12 g0.0 seed2]   quick-eval E 0.726  order 1.500  dev E 0.720
+  [grid12 g0.0 seed2] step  10500  task 0.0087  order 1.500  gamma_eff 0.0000  15.8 min
+  [grid12 g0.0 seed2] step  11000  task 0.0079  order 1.500  gamma_eff 0.0000  16.5 min
+  [grid12 g0.0 seed2] step  11500  task 0.0073  order 1.500  gamma_eff 0.0000  17.3 min
+  [grid12 g0.0 seed2] step  12000  task 0.0071  order 1.500  gamma_eff 0.0000  18.0 min
+  [grid12 g0.0 seed2]   quick-eval E 0.727  order 1.500  dev E 0.741
+  [grid12 g0.0 seed2] step  12500  task 0.0070  order 1.500  gamma_eff 0.0000  18.8 min
+  [grid12 g0.0 seed2] step  13000  task 0.0069  order 1.500  gamma_eff 0.0000  19.5 min
+  [grid12 g0.0 seed2] step  13500  task 0.0067  order 1.500  gamma_eff 0.0000  20.3 min
+  [grid12 g0.0 seed2] step  14000  task 0.0062  order 1.500  gamma_eff 0.0000  21.0 min
+  [grid12 g0.0 seed2]   quick-eval E 0.746  order 1.500  dev E 0.727
+  [grid12 g0.0 seed2] step  14500  task 0.0058  order 1.500  gamma_eff 0.0000  21.8 min
+  [grid12 g0.0 seed2] step  15000  task 0.0055  order 1.500  gamma_eff 0.0000  22.5 min
+  [grid12 g0.0 seed2] step  15500  task 0.0060  order 1.500  gamma_eff 0.0000  23.2 min
+  [grid12 g0.0 seed2] step  16000  task 0.0049  order 1.500  gamma_eff 0.0000  24.0 min
+  [grid12 g0.0 seed2]   quick-eval E 0.723  order 1.500  dev E 0.725
+<<< boxes_grid|12|dff522|seed2  late E 0.731  final E 0.725  (24.1 min)
+
+>>> boxes_grid|13|dff455|seed2  (15:18)
+  [grid13 g0.0 seed2] step    500  task 1.4977  order 2.000  gamma_eff 0.0000  1.4 min
+  [grid13 g0.0 seed2] step   1000  task 0.5739  order 2.000  gamma_eff 0.0000  2.9 min
+  [grid13 g0.0 seed2] step   1500  task 0.2292  order 2.000  gamma_eff 0.0000  4.3 min
+  [grid13 g0.0 seed2] step   2000  task 0.1500  order 2.000  gamma_eff 0.0000  5.7 min
+  [grid13 g0.0 seed2]   quick-eval E 0.425  order 2.000
+  [grid13 g0.0 seed2] step   2500  task 0.1081  order 2.000  gamma_eff 0.0000  7.2 min
+  [grid13 g0.0 seed2] step   3000  task 0.0798  order 2.000  gamma_eff 0.0000  8.6 min
+  [grid13 g0.0 seed2] step   3500  task 0.0614  order 2.000  gamma_eff 0.0000  10.0 min
+  [grid13 g0.0 seed2] step   4000  task 0.0490  order 2.000  gamma_eff 0.0000  11.5 min
+  [grid13 g0.0 seed2]   quick-eval E 0.554  order 2.000
+  [grid13 g0.0 seed2] step   4500  task 0.0374  order 2.000  gamma_eff 0.0000  12.9 min
+  [grid13 g0.0 seed2] step   5000  task 0.0299  order 2.000  gamma_eff 0.0000  14.3 min
+  [grid13 g0.0 seed2] step   5500  task 0.0251  order 2.000  gamma_eff 0.0000  15.8 min
+  [grid13 g0.0 seed2] step   6000  task 0.0220  order 2.000  gamma_eff 0.0000  17.2 min
+  [grid13 g0.0 seed2]   quick-eval E 0.647  order 2.000
+  [grid13 g0.0 seed2] step   6500  task 0.0186  order 2.000  gamma_eff 0.0000  18.6 min
+  [grid13 g0.0 seed2] step   7000  task 0.0175  order 2.000  gamma_eff 0.0000  20.1 min
+  [grid13 g0.0 seed2] step   7500  task 0.0157  order 2.000  gamma_eff 0.0000  21.5 min
+  [grid13 g0.0 seed2] step   8000  task 0.0132  order 2.000  gamma_eff 0.0000  22.9 min
+  [grid13 g0.0 seed2]   quick-eval E 0.645  order 2.000
+  [grid13 g0.0 seed2] step   8500  task 0.0121  order 2.000  gamma_eff 0.0000  24.4 min
+  [grid13 g0.0 seed2] step   9000  task 0.0114  order 2.000  gamma_eff 0.0000  25.8 min
+  [grid13 g0.0 seed2] step   9500  task 0.0109  order 2.000  gamma_eff 0.0000  27.2 min
+  [grid13 g0.0 seed2] step  10000  task 0.0107  order 2.000  gamma_eff 0.0000  28.7 min
+  [grid13 g0.0 seed2]   quick-eval E 0.670  order 2.000  dev E 0.692
+  [grid13 g0.0 seed2] step  10500  task 0.0088  order 2.000  gamma_eff 0.0000  30.1 min
+  [grid13 g0.0 seed2] step  11000  task 0.0091  order 2.000  gamma_eff 0.0000  31.5 min
+  [grid13 g0.0 seed2] step  11500  task 0.0078  order 2.000  gamma_eff 0.0000  33.0 min
+  [grid13 g0.0 seed2] step  12000  task 0.0073  order 2.000  gamma_eff 0.0000  34.4 min
+  [grid13 g0.0 seed2]   quick-eval E 0.669  order 2.000  dev E 0.662
+  [grid13 g0.0 seed2] step  12500  task 0.0076  order 2.000  gamma_eff 0.0000  35.8 min
+  [grid13 g0.0 seed2] step  13000  task 0.0071  order 2.000  gamma_eff 0.0000  37.3 min
+  [grid13 g0.0 seed2] step  13500  task 0.0068  order 2.000  gamma_eff 0.0000  38.7 min
+  [grid13 g0.0 seed2] step  14000  task 0.0065  order 2.000  gamma_eff 0.0000  40.2 min
+  [grid13 g0.0 seed2]   quick-eval E 0.719  order 2.000  dev E 0.721
+  [grid13 g0.0 seed2] step  14500  task 0.0064  order 2.000  gamma_eff 0.0000  41.6 min
+  [grid13 g0.0 seed2] step  15000  task 0.0053  order 2.000  gamma_eff 0.0000  43.1 min
+  [grid13 g0.0 seed2] step  15500  task 0.0055  order 2.000  gamma_eff 0.0000  44.5 min
+  [grid13 g0.0 seed2] step  16000  task 0.0053  order 2.000  gamma_eff 0.0000  45.9 min
+  [grid13 g0.0 seed2]   quick-eval E 0.667  order 2.000  dev E 0.698
+<<< boxes_grid|13|dff455|seed2  late E 0.681  final E 0.672  (46.1 min)
+
+>>> boxes_grid|23|dff388|seed2  (16:04)
+  [grid23 g0.0 seed2] step    500  task 1.5187  order 2.500  gamma_eff 0.0000  1.7 min
+  [grid23 g0.0 seed2] step   1000  task 0.8198  order 2.500  gamma_eff 0.0000  3.4 min
+  [grid23 g0.0 seed2] step   1500  task 0.1858  order 2.500  gamma_eff 0.0000  5.0 min
+  [grid23 g0.0 seed2] step   2000  task 0.0620  order 2.500  gamma_eff 0.0000  6.7 min
+  [grid23 g0.0 seed2]   quick-eval E 0.623  order 2.500
+  [grid23 g0.0 seed2] step   2500  task 0.0342  order 2.500  gamma_eff 0.0000  8.4 min
+  [grid23 g0.0 seed2] step   3000  task 0.0208  order 2.500  gamma_eff 0.0000  10.1 min
+  [grid23 g0.0 seed2] step   3500  task 0.0154  order 2.500  gamma_eff 0.0000  11.8 min
+  [grid23 g0.0 seed2] step   4000  task 0.0130  order 2.500  gamma_eff 0.0000  13.4 min
+  [grid23 g0.0 seed2]   quick-eval E 0.783  order 2.500
+  [grid23 g0.0 seed2] step   4500  task 0.0099  order 2.500  gamma_eff 0.0000  15.1 min
+  [grid23 g0.0 seed2] step   5000  task 0.0090  order 2.500  gamma_eff 0.0000  16.8 min
+  [grid23 g0.0 seed2] step   5500  task 0.0074  order 2.500  gamma_eff 0.0000  18.5 min
+  [grid23 g0.0 seed2] step   6000  task 0.0065  order 2.500  gamma_eff 0.0000  20.1 min
+  [grid23 g0.0 seed2]   quick-eval E 0.844  order 2.500
+  [grid23 g0.0 seed2] step   6500  task 0.0063  order 2.500  gamma_eff 0.0000  21.8 min
+  [grid23 g0.0 seed2] step   7000  task 0.0061  order 2.500  gamma_eff 0.0000  23.5 min
+  [grid23 g0.0 seed2] step   7500  task 0.0052  order 2.500  gamma_eff 0.0000  25.2 min
+  [grid23 g0.0 seed2] step   8000  task 0.0047  order 2.500  gamma_eff 0.0000  26.9 min
+  [grid23 g0.0 seed2]   quick-eval E 0.835  order 2.500
+  [grid23 g0.0 seed2] step   8500  task 0.0045  order 2.500  gamma_eff 0.0000  28.6 min
+  [grid23 g0.0 seed2] step   9000  task 0.0043  order 2.500  gamma_eff 0.0000  30.3 min
+  [grid23 g0.0 seed2] step   9500  task 0.0043  order 2.500  gamma_eff 0.0000  31.9 min
+  [grid23 g0.0 seed2] step  10000  task 0.0037  order 2.500  gamma_eff 0.0000  33.6 min
+  [grid23 g0.0 seed2]   quick-eval E 0.840  order 2.500  dev E 0.852
+  [grid23 g0.0 seed2] step  10500  task 0.0035  order 2.500  gamma_eff 0.0000  35.3 min
+  [grid23 g0.0 seed2] step  11000  task 0.0038  order 2.500  gamma_eff 0.0000  37.0 min
+  [grid23 g0.0 seed2] step  11500  task 0.0033  order 2.500  gamma_eff 0.0000  38.7 min
+  [grid23 g0.0 seed2] step  12000  task 0.0033  order 2.500  gamma_eff 0.0000  40.4 min
+  [grid23 g0.0 seed2]   quick-eval E 0.876  order 2.500  dev E 0.884
+  [grid23 g0.0 seed2] step  12500  task 0.0033  order 2.500  gamma_eff 0.0000  42.1 min
+  [grid23 g0.0 seed2] step  13000  task 0.0025  order 2.500  gamma_eff 0.0000  43.8 min
+  [grid23 g0.0 seed2] step  13500  task 0.0031  order 2.500  gamma_eff 0.0000  45.5 min
+  [grid23 g0.0 seed2] step  14000  task 0.0026  order 2.500  gamma_eff 0.0000  47.2 min
+  [grid23 g0.0 seed2]   quick-eval E 0.856  order 2.500  dev E 0.874
+  [grid23 g0.0 seed2] step  14500  task 0.0030  order 2.500  gamma_eff 0.0000  48.9 min
+  [grid23 g0.0 seed2] step  15000  task 0.0026  order 2.500  gamma_eff 0.0000  50.6 min
+  [grid23 g0.0 seed2] step  15500  task 0.0023  order 2.500  gamma_eff 0.0000  52.2 min
+  [grid23 g0.0 seed2] step  16000  task 0.0028  order 2.500  gamma_eff 0.0000  53.9 min
+  [grid23 g0.0 seed2]   quick-eval E 0.907  order 2.500  dev E 0.918
+<<< boxes_grid|23|dff388|seed2  late E 0.870  final E 0.904  (54.1 min)
+
+>>> boxes_grid|31|dff455|seed2  (16:58)
+  [grid31 g0.0 seed2] step    500  task 1.5332  order 2.000  gamma_eff 0.0000  1.4 min
+  [grid31 g0.0 seed2] step   1000  task 0.8509  order 2.000  gamma_eff 0.0000  2.8 min
+  [grid31 g0.0 seed2] step   1500  task 0.1363  order 2.000  gamma_eff 0.0000  4.2 min
+  [grid31 g0.0 seed2] step   2000  task 0.0570  order 2.000  gamma_eff 0.0000  5.6 min
+  [grid31 g0.0 seed2]   quick-eval E 0.651  order 2.000
+  [grid31 g0.0 seed2] step   2500  task 0.0369  order 2.000  gamma_eff 0.0000  7.1 min
+  [grid31 g0.0 seed2] step   3000  task 0.0253  order 2.000  gamma_eff 0.0000  8.5 min
+  [grid31 g0.0 seed2] step   3500  task 0.0194  order 2.000  gamma_eff 0.0000  9.9 min
+  [grid31 g0.0 seed2] step   4000  task 0.0152  order 2.000  gamma_eff 0.0000  11.3 min
+  [grid31 g0.0 seed2]   quick-eval E 0.793  order 2.000
+  [grid31 g0.0 seed2] step   4500  task 0.0129  order 2.000  gamma_eff 0.0000  12.8 min
+  [grid31 g0.0 seed2] step   5000  task 0.0111  order 2.000  gamma_eff 0.0000  14.2 min
+  [grid31 g0.0 seed2] step   5500  task 0.0099  order 2.000  gamma_eff 0.0000  15.6 min
+  [grid31 g0.0 seed2] step   6000  task 0.0075  order 2.000  gamma_eff 0.0000  17.1 min
+  [grid31 g0.0 seed2]   quick-eval E 0.798  order 2.000
+  [grid31 g0.0 seed2] step   6500  task 0.0074  order 2.000  gamma_eff 0.0000  18.5 min
+  [grid31 g0.0 seed2] step   7000  task 0.0067  order 2.000  gamma_eff 0.0000  19.9 min
+  [grid31 g0.0 seed2] step   7500  task 0.0062  order 2.000  gamma_eff 0.0000  21.4 min
+  [grid31 g0.0 seed2] step   8000  task 0.0056  order 2.000  gamma_eff 0.0000  22.8 min
+  [grid31 g0.0 seed2]   quick-eval E 0.832  order 2.000
+  [grid31 g0.0 seed2] step   8500  task 0.0051  order 2.000  gamma_eff 0.0000  24.2 min
+  [grid31 g0.0 seed2] step   9000  task 0.0049  order 2.000  gamma_eff 0.0000  25.6 min
+  [grid31 g0.0 seed2] step   9500  task 0.0045  order 2.000  gamma_eff 0.0000  27.0 min
+  [grid31 g0.0 seed2] step  10000  task 0.0045  order 2.000  gamma_eff 0.0000  28.4 min
+  [grid31 g0.0 seed2]   quick-eval E 0.811  order 2.000  dev E 0.848
+  [grid31 g0.0 seed2] step  10500  task 0.0038  order 2.000  gamma_eff 0.0000  29.9 min
+  [grid31 g0.0 seed2] step  11000  task 0.0035  order 2.000  gamma_eff 0.0000  31.3 min
+  [grid31 g0.0 seed2] step  11500  task 0.0037  order 2.000  gamma_eff 0.0000  32.7 min
+  [grid31 g0.0 seed2] step  12000  task 0.0033  order 2.000  gamma_eff 0.0000  34.1 min
+  [grid31 g0.0 seed2]   quick-eval E 0.817  order 2.000  dev E 0.835
+  [grid31 g0.0 seed2] step  12500  task 0.0033  order 2.000  gamma_eff 0.0000  35.6 min
+  [grid31 g0.0 seed2] step  13000  task 0.0032  order 2.000  gamma_eff 0.0000  37.0 min
+  [grid31 g0.0 seed2] step  13500  task 0.0026  order 2.000  gamma_eff 0.0000  38.4 min
+  [grid31 g0.0 seed2] step  14000  task 0.0027  order 2.000  gamma_eff 0.0000  39.8 min
+  [grid31 g0.0 seed2]   quick-eval E 0.798  order 2.000  dev E 0.809
+  [grid31 g0.0 seed2] step  14500  task 0.0025  order 2.000  gamma_eff 0.0000  41.3 min
+  [grid31 g0.0 seed2] step  15000  task 0.0028  order 2.000  gamma_eff 0.0000  42.7 min
+  [grid31 g0.0 seed2] step  15500  task 0.0023  order 2.000  gamma_eff 0.0000  44.1 min
+  [grid31 g0.0 seed2] step  16000  task 0.0025  order 2.000  gamma_eff 0.0000  45.6 min
+  [grid31 g0.0 seed2]   quick-eval E 0.801  order 2.000  dev E 0.841
+<<< boxes_grid|31|dff455|seed2  late E 0.806  final E 0.815  (45.8 min)
+
+>>> boxes_grid|32|dff388|seed2  (17:44)
+  [grid32 g0.0 seed2] step    500  task 1.5337  order 2.500  gamma_eff 0.0000  1.7 min
+  [grid32 g0.0 seed2] step   1000  task 0.9816  order 2.500  gamma_eff 0.0000  3.4 min
+  [grid32 g0.0 seed2] step   1500  task 0.2737  order 2.500  gamma_eff 0.0000  5.1 min
+  [grid32 g0.0 seed2] step   2000  task 0.0704  order 2.500  gamma_eff 0.0000  6.7 min
+  [grid32 g0.0 seed2]   quick-eval E 0.635  order 2.500
+  [grid32 g0.0 seed2] step   2500  task 0.0322  order 2.500  gamma_eff 0.0000  8.5 min
+  [grid32 g0.0 seed2] step   3000  task 0.0198  order 2.500  gamma_eff 0.0000  10.1 min
+  [grid32 g0.0 seed2] step   3500  task 0.0138  order 2.500  gamma_eff 0.0000  11.8 min
+  [grid32 g0.0 seed2] step   4000  task 0.0124  order 2.500  gamma_eff 0.0000  13.5 min
+  [grid32 g0.0 seed2]   quick-eval E 0.793  order 2.500
+  [grid32 g0.0 seed2] step   4500  task 0.0094  order 2.500  gamma_eff 0.0000  15.2 min
+  [grid32 g0.0 seed2] step   5000  task 0.0080  order 2.500  gamma_eff 0.0000  16.9 min
+  [grid32 g0.0 seed2] step   5500  task 0.0073  order 2.500  gamma_eff 0.0000  18.6 min
+  [grid32 g0.0 seed2] step   6000  task 0.0067  order 2.500  gamma_eff 0.0000  20.3 min
+  [grid32 g0.0 seed2]   quick-eval E 0.893  order 2.500
+  [grid32 g0.0 seed2] step   6500  task 0.0058  order 2.500  gamma_eff 0.0000  22.0 min
+  [grid32 g0.0 seed2] step   7000  task 0.0053  order 2.500  gamma_eff 0.0000  23.7 min
+  [grid32 g0.0 seed2] step   7500  task 0.0049  order 2.500  gamma_eff 0.0000  25.4 min
+  [grid32 g0.0 seed2] step   8000  task 0.0047  order 2.500  gamma_eff 0.0000  27.1 min
+  [grid32 g0.0 seed2]   quick-eval E 0.857  order 2.500
+  [grid32 g0.0 seed2] step   8500  task 0.0043  order 2.500  gamma_eff 0.0000  28.9 min
+  [grid32 g0.0 seed2] step   9000  task 0.0043  order 2.500  gamma_eff 0.0000  30.6 min
+  [grid32 g0.0 seed2] step   9500  task 0.0037  order 2.500  gamma_eff 0.0000  32.3 min
+  [grid32 g0.0 seed2] step  10000  task 0.0038  order 2.500  gamma_eff 0.0000  34.0 min
+  [grid32 g0.0 seed2]   quick-eval E 0.877  order 2.500  dev E 0.895
+  [grid32 g0.0 seed2] step  10500  task 0.0040  order 2.500  gamma_eff 0.0000  35.7 min
+  [grid32 g0.0 seed2] step  11000  task 0.0033  order 2.500  gamma_eff 0.0000  37.4 min
+  [grid32 g0.0 seed2] step  11500  task 0.0032  order 2.500  gamma_eff 0.0000  39.1 min
+  [grid32 g0.0 seed2] step  12000  task 0.0029  order 2.500  gamma_eff 0.0000  40.8 min
+  [grid32 g0.0 seed2]   quick-eval E 0.847  order 2.500  dev E 0.872
+  [grid32 g0.0 seed2] step  12500  task 0.0029  order 2.500  gamma_eff 0.0000  42.6 min
+  [grid32 g0.0 seed2] step  13000  task 0.0032  order 2.500  gamma_eff 0.0000  44.2 min
+  [grid32 g0.0 seed2] step  13500  task 0.0025  order 2.500  gamma_eff 0.0000  46.0 min
+  [grid32 g0.0 seed2] step  14000  task 0.0025  order 2.500  gamma_eff 0.0000  47.7 min
+  [grid32 g0.0 seed2]   quick-eval E 0.859  order 2.500  dev E 0.888
+  [grid32 g0.0 seed2] step  14500  task 0.0025  order 2.500  gamma_eff 0.0000  49.4 min
+  [grid32 g0.0 seed2] step  15000  task 0.0025  order 2.500  gamma_eff 0.0000  51.1 min
+  [grid32 g0.0 seed2] step  15500  task 0.0019  order 2.500  gamma_eff 0.0000  52.8 min
+  [grid32 g0.0 seed2] step  16000  task 0.0023  order 2.500  gamma_eff 0.0000  54.5 min
+  [grid32 g0.0 seed2]   quick-eval E 0.915  order 2.500  dev E 0.904
+<<< boxes_grid|32|dff388|seed2  late E 0.875  final E 0.922  (54.7 min)
+
+>>> boxes_grid|21|dff455|seed2  (18:39)
+  [grid21 g0.0 seed2] step    500  task 1.5242  order 1.500  gamma_eff 0.0000  0.7 min
+  [grid21 g0.0 seed2] step   1000  task 0.9657  order 1.500  gamma_eff 0.0000  1.5 min
+  [grid21 g0.0 seed2] step   1500  task 0.3540  order 1.500  gamma_eff 0.0000  2.2 min
+  [grid21 g0.0 seed2] step   2000  task 0.0964  order 1.500  gamma_eff 0.0000  2.9 min
+  [grid21 g0.0 seed2]   quick-eval E 0.506  order 1.500
+  [grid21 g0.0 seed2] step   2500  task 0.0502  order 1.500  gamma_eff 0.0000  3.6 min
+  [grid21 g0.0 seed2] step   3000  task 0.0313  order 1.500  gamma_eff 0.0000  4.4 min
+  [grid21 g0.0 seed2] step   3500  task 0.0241  order 1.500  gamma_eff 0.0000  5.1 min
+  [grid21 g0.0 seed2] step   4000  task 0.0184  order 1.500  gamma_eff 0.0000  5.8 min
+  [grid21 g0.0 seed2]   quick-eval E 0.698  order 1.500
+  [grid21 g0.0 seed2] step   4500  task 0.0147  order 1.500  gamma_eff 0.0000  6.6 min
+  [grid21 g0.0 seed2] step   5000  task 0.0121  order 1.500  gamma_eff 0.0000  7.3 min
+  [grid21 g0.0 seed2] step   5500  task 0.0110  order 1.500  gamma_eff 0.0000  8.0 min
+  [grid21 g0.0 seed2] step   6000  task 0.0098  order 1.500  gamma_eff 0.0000  8.7 min
+  [grid21 g0.0 seed2]   quick-eval E 0.697  order 1.500
+  [grid21 g0.0 seed2] step   6500  task 0.0084  order 1.500  gamma_eff 0.0000  9.5 min
+  [grid21 g0.0 seed2] step   7000  task 0.0080  order 1.500  gamma_eff 0.0000  10.2 min
+  [grid21 g0.0 seed2] step   7500  task 0.0071  order 1.500  gamma_eff 0.0000  10.9 min
+  [grid21 g0.0 seed2] step   8000  task 0.0065  order 1.500  gamma_eff 0.0000  11.6 min
+  [grid21 g0.0 seed2]   quick-eval E 0.742  order 1.500
+  [grid21 g0.0 seed2] step   8500  task 0.0058  order 1.500  gamma_eff 0.0000  12.4 min
+  [grid21 g0.0 seed2] step   9000  task 0.0050  order 1.500  gamma_eff 0.0000  13.1 min
+  [grid21 g0.0 seed2] step   9500  task 0.0051  order 1.500  gamma_eff 0.0000  13.8 min
+  [grid21 g0.0 seed2] step  10000  task 0.0046  order 1.500  gamma_eff 0.0000  14.6 min
+  [grid21 g0.0 seed2]   quick-eval E 0.724  order 1.500  dev E 0.732
+  [grid21 g0.0 seed2] step  10500  task 0.0047  order 1.500  gamma_eff 0.0000  15.3 min
+  [grid21 g0.0 seed2] step  11000  task 0.0040  order 1.500  gamma_eff 0.0000  16.0 min
+  [grid21 g0.0 seed2] step  11500  task 0.0039  order 1.500  gamma_eff 0.0000  16.8 min
+  [grid21 g0.0 seed2] step  12000  task 0.0039  order 1.500  gamma_eff 0.0000  17.5 min
+  [grid21 g0.0 seed2]   quick-eval E 0.679  order 1.500  dev E 0.687
+  [grid21 g0.0 seed2] step  12500  task 0.0040  order 1.500  gamma_eff 0.0000  18.2 min
+  [grid21 g0.0 seed2] step  13000  task 0.0035  order 1.500  gamma_eff 0.0000  19.0 min
+  [grid21 g0.0 seed2] step  13500  task 0.0032  order 1.500  gamma_eff 0.0000  19.7 min
+  [grid21 g0.0 seed2] step  14000  task 0.0028  order 1.500  gamma_eff 0.0000  20.4 min
+  [grid21 g0.0 seed2]   quick-eval E 0.755  order 1.500  dev E 0.809
+  [grid21 g0.0 seed2] step  14500  task 0.0033  order 1.500  gamma_eff 0.0000  21.2 min
+  [grid21 g0.0 seed2] step  15000  task 0.0029  order 1.500  gamma_eff 0.0000  21.9 min
+  [grid21 g0.0 seed2] step  15500  task 0.0030  order 1.500  gamma_eff 0.0000  22.6 min
+  [grid21 g0.0 seed2] step  16000  task 0.0025  order 1.500  gamma_eff 0.0000  23.3 min
+  [grid21 g0.0 seed2]   quick-eval E 0.751  order 1.500  dev E 0.787
+<<< boxes_grid|21|dff455|seed2  late E 0.727  final E 0.757  (23.5 min)
+
+>>> boxes_grid|12|dff522|seed3  (19:02)
+  [grid12 g0.0 seed3] step    500  task 1.4695  order 1.500  gamma_eff 0.0000  0.7 min
+  [grid12 g0.0 seed3] step   1000  task 0.5911  order 1.500  gamma_eff 0.0000  1.5 min
+  [grid12 g0.0 seed3] step   1500  task 0.1589  order 1.500  gamma_eff 0.0000  2.2 min
+  [grid12 g0.0 seed3] step   2000  task 0.0807  order 1.500  gamma_eff 0.0000  2.9 min
+  [grid12 g0.0 seed3]   quick-eval E 0.585  order 1.500
+  [grid12 g0.0 seed3] step   2500  task 0.0511  order 1.500  gamma_eff 0.0000  3.7 min
+  [grid12 g0.0 seed3] step   3000  task 0.0356  order 1.500  gamma_eff 0.0000  4.4 min
+  [grid12 g0.0 seed3] step   3500  task 0.0275  order 1.500  gamma_eff 0.0000  5.1 min
+  [grid12 g0.0 seed3] step   4000  task 0.0217  order 1.500  gamma_eff 0.0000  5.9 min
+  [grid12 g0.0 seed3]   quick-eval E 0.749  order 1.500
+  [grid12 g0.0 seed3] step   4500  task 0.0182  order 1.500  gamma_eff 0.0000  6.6 min
+  [grid12 g0.0 seed3] step   5000  task 0.0168  order 1.500  gamma_eff 0.0000  7.4 min
+  [grid12 g0.0 seed3] step   5500  task 0.0142  order 1.500  gamma_eff 0.0000  8.1 min
+  [grid12 g0.0 seed3] step   6000  task 0.0132  order 1.500  gamma_eff 0.0000  8.8 min
+  [grid12 g0.0 seed3]   quick-eval E 0.642  order 1.500
+  [grid12 g0.0 seed3] step   6500  task 0.0114  order 1.500  gamma_eff 0.0000  9.6 min
+  [grid12 g0.0 seed3] step   7000  task 0.0108  order 1.500  gamma_eff 0.0000  10.3 min
+  [grid12 g0.0 seed3] step   7500  task 0.0095  order 1.500  gamma_eff 0.0000  11.0 min
+  [grid12 g0.0 seed3] step   8000  task 0.0082  order 1.500  gamma_eff 0.0000  11.8 min
+  [grid12 g0.0 seed3]   quick-eval E 0.715  order 1.500
+  [grid12 g0.0 seed3] step   8500  task 0.0090  order 1.500  gamma_eff 0.0000  12.5 min
+  [grid12 g0.0 seed3] step   9000  task 0.0072  order 1.500  gamma_eff 0.0000  13.3 min
+  [grid12 g0.0 seed3] step   9500  task 0.0066  order 1.500  gamma_eff 0.0000  14.0 min
+  [grid12 g0.0 seed3] step  10000  task 0.0069  order 1.500  gamma_eff 0.0000  14.7 min
+  [grid12 g0.0 seed3]   quick-eval E 0.816  order 1.500  dev E 0.801
+  [grid12 g0.0 seed3] step  10500  task 0.0065  order 1.500  gamma_eff 0.0000  15.5 min
+  [grid12 g0.0 seed3] step  11000  task 0.0059  order 1.500  gamma_eff 0.0000  16.2 min
+  [grid12 g0.0 seed3] step  11500  task 0.0061  order 1.500  gamma_eff 0.0000  17.0 min
+  [grid12 g0.0 seed3] step  12000  task 0.0055  order 1.500  gamma_eff 0.0000  17.7 min
+  [grid12 g0.0 seed3]   quick-eval E 0.828  order 1.500  dev E 0.824
+  [grid12 g0.0 seed3] step  12500  task 0.0051  order 1.500  gamma_eff 0.0000  18.5 min
+  [grid12 g0.0 seed3] step  13000  task 0.0052  order 1.500  gamma_eff 0.0000  19.2 min
+  [grid12 g0.0 seed3] step  13500  task 0.0048  order 1.500  gamma_eff 0.0000  19.9 min
+  [grid12 g0.0 seed3] step  14000  task 0.0046  order 1.500  gamma_eff 0.0000  20.6 min
+  [grid12 g0.0 seed3]   quick-eval E 0.811  order 1.500  dev E 0.797
+  [grid12 g0.0 seed3] step  14500  task 0.0045  order 1.500  gamma_eff 0.0000  21.4 min
+  [grid12 g0.0 seed3] step  15000  task 0.0044  order 1.500  gamma_eff 0.0000  22.2 min
+  [grid12 g0.0 seed3] step  15500  task 0.0043  order 1.500  gamma_eff 0.0000  22.9 min
+  [grid12 g0.0 seed3] step  16000  task 0.0042  order 1.500  gamma_eff 0.0000  23.6 min
+  [grid12 g0.0 seed3]   quick-eval E 0.765  order 1.500  dev E 0.767
+<<< boxes_grid|12|dff522|seed3  late E 0.805  final E 0.776  (23.8 min)
+
+>>> boxes_grid|13|dff455|seed3  (19:26)
+  [grid13 g0.0 seed3] step    500  task 1.4779  order 2.000  gamma_eff 0.0000  1.4 min
+  [grid13 g0.0 seed3] step   1000  task 0.5656  order 2.000  gamma_eff 0.0000  2.8 min
+  [grid13 g0.0 seed3] step   1500  task 0.1920  order 2.000  gamma_eff 0.0000  4.3 min
+  [grid13 g0.0 seed3] step   2000  task 0.1135  order 2.000  gamma_eff 0.0000  5.7 min
+  [grid13 g0.0 seed3]   quick-eval E 0.546  order 2.000
+  [grid13 g0.0 seed3] step   2500  task 0.0793  order 2.000  gamma_eff 0.0000  7.1 min
+  [grid13 g0.0 seed3] step   3000  task 0.0573  order 2.000  gamma_eff 0.0000  8.6 min
+  [grid13 g0.0 seed3] step   3500  task 0.0450  order 2.000  gamma_eff 0.0000  10.0 min
+  [grid13 g0.0 seed3] step   4000  task 0.0362  order 2.000  gamma_eff 0.0000  11.4 min
+  [grid13 g0.0 seed3]   quick-eval E 0.676  order 2.000
+  [grid13 g0.0 seed3] step   4500  task 0.0310  order 2.000  gamma_eff 0.0000  12.9 min
+  [grid13 g0.0 seed3] step   5000  task 0.0263  order 2.000  gamma_eff 0.0000  14.4 min
+  [grid13 g0.0 seed3] step   5500  task 0.0234  order 2.000  gamma_eff 0.0000  15.8 min
+  [grid13 g0.0 seed3] step   6000  task 0.0221  order 2.000  gamma_eff 0.0000  17.2 min
+  [grid13 g0.0 seed3]   quick-eval E 0.683  order 2.000
+  [grid13 g0.0 seed3] step   6500  task 0.0194  order 2.000  gamma_eff 0.0000  18.6 min
+  [grid13 g0.0 seed3] step   7000  task 0.0179  order 2.000  gamma_eff 0.0000  20.1 min
+  [grid13 g0.0 seed3] step   7500  task 0.0164  order 2.000  gamma_eff 0.0000  21.5 min
+  [grid13 g0.0 seed3] step   8000  task 0.0149  order 2.000  gamma_eff 0.0000  22.9 min
+  [grid13 g0.0 seed3]   quick-eval E 0.733  order 2.000
+  [grid13 g0.0 seed3] step   8500  task 0.0144  order 2.000  gamma_eff 0.0000  24.4 min
+  [grid13 g0.0 seed3] step   9000  task 0.0139  order 2.000  gamma_eff 0.0000  25.8 min
+  [grid13 g0.0 seed3] step   9500  task 0.0120  order 2.000  gamma_eff 0.0000  27.3 min
+  [grid13 g0.0 seed3] step  10000  task 0.0111  order 2.000  gamma_eff 0.0000  28.7 min
+  [grid13 g0.0 seed3]   quick-eval E 0.768  order 2.000  dev E 0.716
+  [grid13 g0.0 seed3] step  10500  task 0.0108  order 2.000  gamma_eff 0.0000  30.2 min
+  [grid13 g0.0 seed3] step  11000  task 0.0100  order 2.000  gamma_eff 0.0000  31.6 min
+  [grid13 g0.0 seed3] step  11500  task 0.0099  order 2.000  gamma_eff 0.0000  33.1 min
+  [grid13 g0.0 seed3] step  12000  task 0.0101  order 2.000  gamma_eff 0.0000  34.5 min
+  [grid13 g0.0 seed3]   quick-eval E 0.693  order 2.000  dev E 0.671
+  [grid13 g0.0 seed3] step  12500  task 0.0092  order 2.000  gamma_eff 0.0000  36.0 min
+  [grid13 g0.0 seed3] step  13000  task 0.0087  order 2.000  gamma_eff 0.0000  37.4 min
+  [grid13 g0.0 seed3] step  13500  task 0.0088  order 2.000  gamma_eff 0.0000  38.8 min
+  [grid13 g0.0 seed3] step  14000  task 0.0081  order 2.000  gamma_eff 0.0000  40.3 min
+  [grid13 g0.0 seed3]   quick-eval E 0.739  order 2.000  dev E 0.750
+  [grid13 g0.0 seed3] step  14500  task 0.0078  order 2.000  gamma_eff 0.0000  41.8 min
+  [grid13 g0.0 seed3] step  15000  task 0.0080  order 2.000  gamma_eff 0.0000  43.2 min
+  [grid13 g0.0 seed3] step  15500  task 0.0072  order 2.000  gamma_eff 0.0000  44.6 min
+  [grid13 g0.0 seed3] step  16000  task 0.0070  order 2.000  gamma_eff 0.0000  46.1 min
+  [grid13 g0.0 seed3]   quick-eval E 0.777  order 2.000  dev E 0.756
+<<< boxes_grid|13|dff455|seed3  late E 0.744  final E 0.769  (46.3 min)
+
+>>> boxes_grid|23|dff388|seed3  (20:12)
+  [grid23 g0.0 seed3] step    500  task 1.5148  order 2.500  gamma_eff 0.0000  1.7 min
+  [grid23 g0.0 seed3] step   1000  task 0.7762  order 2.500  gamma_eff 0.0000  3.4 min
+  [grid23 g0.0 seed3] step   1500  task 0.1964  order 2.500  gamma_eff 0.0000  5.0 min
+  [grid23 g0.0 seed3] step   2000  task 0.0672  order 2.500  gamma_eff 0.0000  6.7 min
+  [grid23 g0.0 seed3]   quick-eval E 0.619  order 2.500
+  [grid23 g0.0 seed3] step   2500  task 0.0346  order 2.500  gamma_eff 0.0000  8.4 min
+  [grid23 g0.0 seed3] step   3000  task 0.0210  order 2.500  gamma_eff 0.0000  10.1 min
+  [grid23 g0.0 seed3] step   3500  task 0.0160  order 2.500  gamma_eff 0.0000  11.8 min
+  [grid23 g0.0 seed3] step   4000  task 0.0122  order 2.500  gamma_eff 0.0000  13.5 min
+  [grid23 g0.0 seed3]   quick-eval E 0.801  order 2.500
+  [grid23 g0.0 seed3] step   4500  task 0.0102  order 2.500  gamma_eff 0.0000  15.2 min
+  [grid23 g0.0 seed3] step   5000  task 0.0086  order 2.500  gamma_eff 0.0000  16.9 min
+  [grid23 g0.0 seed3] step   5500  task 0.0083  order 2.500  gamma_eff 0.0000  18.6 min
+  [grid23 g0.0 seed3] step   6000  task 0.0066  order 2.500  gamma_eff 0.0000  20.3 min
+  [grid23 g0.0 seed3]   quick-eval E 0.821  order 2.500
+  [grid23 g0.0 seed3] step   6500  task 0.0059  order 2.500  gamma_eff 0.0000  21.9 min
+  [grid23 g0.0 seed3] step   7000  task 0.0056  order 2.500  gamma_eff 0.0000  23.4 min
+  [grid23 g0.0 seed3] step   7500  task 0.0051  order 2.500  gamma_eff 0.0000  25.1 min
+  [grid23 g0.0 seed3] step   8000  task 0.0045  order 2.500  gamma_eff 0.0000  26.7 min
+  [grid23 g0.0 seed3]   quick-eval E 0.865  order 2.500
+  [grid23 g0.0 seed3] step   8500  task 0.0043  order 2.500  gamma_eff 0.0000  28.4 min
+  [grid23 g0.0 seed3] step   9000  task 0.0037  order 2.500  gamma_eff 0.0000  30.1 min
+  [grid23 g0.0 seed3] step   9500  task 0.0038  order 2.500  gamma_eff 0.0000  31.8 min
+  [grid23 g0.0 seed3] step  10000  task 0.0037  order 2.500  gamma_eff 0.0000  33.5 min
+  [grid23 g0.0 seed3]   quick-eval E 0.876  order 2.500  dev E 0.867
+  [grid23 g0.0 seed3] step  10500  task 0.0032  order 2.500  gamma_eff 0.0000  35.2 min
+  [grid23 g0.0 seed3] step  11000  task 0.0031  order 2.500  gamma_eff 0.0000  36.9 min
+  [grid23 g0.0 seed3] step  11500  task 0.0029  order 2.500  gamma_eff 0.0000  38.5 min
+  [grid23 g0.0 seed3] step  12000  task 0.0030  order 2.500  gamma_eff 0.0000  40.2 min
+  [grid23 g0.0 seed3]   quick-eval E 0.871  order 2.500  dev E 0.862
+  [grid23 g0.0 seed3] step  12500  task 0.0027  order 2.500  gamma_eff 0.0000  42.0 min
+  [grid23 g0.0 seed3] step  13000  task 0.0022  order 2.500  gamma_eff 0.0000  43.6 min
+  [grid23 g0.0 seed3] step  13500  task 0.0022  order 2.500  gamma_eff 0.0000  45.3 min
+  [grid23 g0.0 seed3] step  14000  task 0.0025  order 2.500  gamma_eff 0.0000  47.0 min
+  [grid23 g0.0 seed3]   quick-eval E 0.917  order 2.500  dev E 0.904
+  [grid23 g0.0 seed3] step  14500  task 0.0024  order 2.500  gamma_eff 0.0000  48.7 min
+  [grid23 g0.0 seed3] step  15000  task 0.0022  order 2.500  gamma_eff 0.0000  50.4 min
+  [grid23 g0.0 seed3] step  15500  task 0.0025  order 2.500  gamma_eff 0.0000  52.1 min
+  [grid23 g0.0 seed3] step  16000  task 0.0021  order 2.500  gamma_eff 0.0000  53.7 min
+  [grid23 g0.0 seed3]   quick-eval E 0.921  order 2.500  dev E 0.913
+<<< boxes_grid|23|dff388|seed3  late E 0.896  final E 0.918  (54.0 min)
+
+>>> boxes_grid|31|dff455|seed3  (21:06)
+  [grid31 g0.0 seed3] step    500  task 1.5265  order 2.000  gamma_eff 0.0000  1.4 min
+  [grid31 g0.0 seed3] step   1000  task 0.9890  order 2.000  gamma_eff 0.0000  2.8 min
+  [grid31 g0.0 seed3] step   1500  task 0.4114  order 2.000  gamma_eff 0.0000  4.3 min
+  [grid31 g0.0 seed3] step   2000  task 0.0699  order 2.000  gamma_eff 0.0000  5.7 min
+  [grid31 g0.0 seed3]   quick-eval E 0.639  order 2.000
+  [grid31 g0.0 seed3] step   2500  task 0.0305  order 2.000  gamma_eff 0.0000  7.1 min
+  [grid31 g0.0 seed3] step   3000  task 0.0204  order 2.000  gamma_eff 0.0000  8.5 min
+  [grid31 g0.0 seed3] step   3500  task 0.0142  order 2.000  gamma_eff 0.0000  10.0 min
+  [grid31 g0.0 seed3] step   4000  task 0.0116  order 2.000  gamma_eff 0.0000  11.4 min
+  [grid31 g0.0 seed3]   quick-eval E 0.807  order 2.000
+  [grid31 g0.0 seed3] step   4500  task 0.0090  order 2.000  gamma_eff 0.0000  12.8 min
+  [grid31 g0.0 seed3] step   5000  task 0.0081  order 2.000  gamma_eff 0.0000  14.2 min
+  [grid31 g0.0 seed3] step   5500  task 0.0075  order 2.000  gamma_eff 0.0000  15.6 min
+  [grid31 g0.0 seed3] step   6000  task 0.0058  order 2.000  gamma_eff 0.0000  17.1 min
+  [grid31 g0.0 seed3]   quick-eval E 0.859  order 2.000
+  [grid31 g0.0 seed3] step   6500  task 0.0058  order 2.000  gamma_eff 0.0000  18.5 min
+  [grid31 g0.0 seed3] step   7000  task 0.0057  order 2.000  gamma_eff 0.0000  19.9 min
+  [grid31 g0.0 seed3] step   7500  task 0.0051  order 2.000  gamma_eff 0.0000  21.3 min
+  [grid31 g0.0 seed3] step   8000  task 0.0047  order 2.000  gamma_eff 0.0000  22.7 min
+  [grid31 g0.0 seed3]   quick-eval E 0.808  order 2.000
+  [grid31 g0.0 seed3] step   8500  task 0.0042  order 2.000  gamma_eff 0.0000  24.2 min
+  [grid31 g0.0 seed3] step   9000  task 0.0042  order 2.000  gamma_eff 0.0000  25.6 min
+  [grid31 g0.0 seed3] step   9500  task 0.0040  order 2.000  gamma_eff 0.0000  27.0 min
+  [grid31 g0.0 seed3] step  10000  task 0.0040  order 2.000  gamma_eff 0.0000  28.4 min
+  [grid31 g0.0 seed3]   quick-eval E 0.789  order 2.000  dev E 0.816
+  [grid31 g0.0 seed3] step  10500  task 0.0036  order 2.000  gamma_eff 0.0000  29.9 min
+  [grid31 g0.0 seed3] step  11000  task 0.0031  order 2.000  gamma_eff 0.0000  31.3 min
+  [grid31 g0.0 seed3] step  11500  task 0.0027  order 2.000  gamma_eff 0.0000  32.7 min
+  [grid31 g0.0 seed3] step  12000  task 0.0031  order 2.000  gamma_eff 0.0000  34.1 min
+  [grid31 g0.0 seed3]   quick-eval E 0.828  order 2.000  dev E 0.809
+  [grid31 g0.0 seed3] step  12500  task 0.0030  order 2.000  gamma_eff 0.0000  35.6 min
+  [grid31 g0.0 seed3] step  13000  task 0.0026  order 2.000  gamma_eff 0.0000  37.0 min
+  [grid31 g0.0 seed3] step  13500  task 0.0031  order 2.000  gamma_eff 0.0000  38.4 min
+  [grid31 g0.0 seed3] step  14000  task 0.0028  order 2.000  gamma_eff 0.0000  39.8 min
+  [grid31 g0.0 seed3]   quick-eval E 0.877  order 2.000  dev E 0.891
+  [grid31 g0.0 seed3] step  14500  task 0.0027  order 2.000  gamma_eff 0.0000  41.3 min
+  [grid31 g0.0 seed3] step  15000  task 0.0025  order 2.000  gamma_eff 0.0000  42.7 min
+  [grid31 g0.0 seed3] step  15500  task 0.0023  order 2.000  gamma_eff 0.0000  44.1 min
+  [grid31 g0.0 seed3] step  16000  task 0.0023  order 2.000  gamma_eff 0.0000  45.5 min
+  [grid31 g0.0 seed3]   quick-eval E 0.899  order 2.000  dev E 0.900
+<<< boxes_grid|31|dff455|seed3  late E 0.848  final E 0.912  (45.7 min)
+
+>>> boxes_grid|32|dff388|seed3  (21:52)
+  [grid32 g0.0 seed3] step    500  task 1.5127  order 2.500  gamma_eff 0.0000  1.7 min
+  [grid32 g0.0 seed3] step   1000  task 1.0029  order 2.500  gamma_eff 0.0000  3.3 min
+  [grid32 g0.0 seed3] step   1500  task 0.2789  order 2.500  gamma_eff 0.0000  5.0 min
+  [grid32 g0.0 seed3] step   2000  task 0.0435  order 2.500  gamma_eff 0.0000  6.7 min
+  [grid32 g0.0 seed3]   quick-eval E 0.744  order 2.500
+  [grid32 g0.0 seed3] step   2500  task 0.0217  order 2.500  gamma_eff 0.0000  8.4 min
+  [grid32 g0.0 seed3] step   3000  task 0.0146  order 2.500  gamma_eff 0.0000  10.1 min
+  [grid32 g0.0 seed3] step   3500  task 0.0111  order 2.500  gamma_eff 0.0000  11.9 min
+  [grid32 g0.0 seed3] step   4000  task 0.0089  order 2.500  gamma_eff 0.0000  13.6 min
+  [grid32 g0.0 seed3]   quick-eval E 0.841  order 2.500
+  [grid32 g0.0 seed3] step   4500  task 0.0077  order 2.500  gamma_eff 0.0000  15.3 min
+  [grid32 g0.0 seed3] step   5000  task 0.0059  order 2.500  gamma_eff 0.0000  17.0 min
+  [grid32 g0.0 seed3] step   5500  task 0.0057  order 2.500  gamma_eff 0.0000  18.6 min
+  [grid32 g0.0 seed3] step   6000  task 0.0051  order 2.500  gamma_eff 0.0000  20.3 min
+  [grid32 g0.0 seed3]   quick-eval E 0.863  order 2.500
+  [grid32 g0.0 seed3] step   6500  task 0.0045  order 2.500  gamma_eff 0.0000  22.1 min
+  [grid32 g0.0 seed3] step   7000  task 0.0041  order 2.500  gamma_eff 0.0000  23.7 min
+  [grid32 g0.0 seed3] step   7500  task 0.0038  order 2.500  gamma_eff 0.0000  25.4 min
+  [grid32 g0.0 seed3] step   8000  task 0.0036  order 2.500  gamma_eff 0.0000  27.1 min
+  [grid32 g0.0 seed3]   quick-eval E 0.889  order 2.500
+  [grid32 g0.0 seed3] step   8500  task 0.0033  order 2.500  gamma_eff 0.0000  28.9 min
+  [grid32 g0.0 seed3] step   9000  task 0.0028  order 2.500  gamma_eff 0.0000  30.6 min
+  [grid32 g0.0 seed3] step   9500  task 0.0028  order 2.500  gamma_eff 0.0000  32.3 min
+  [grid32 g0.0 seed3] step  10000  task 0.0031  order 2.500  gamma_eff 0.0000  33.9 min
+  [grid32 g0.0 seed3]   quick-eval E 0.876  order 2.500  dev E 0.856
+  [grid32 g0.0 seed3] step  10500  task 0.0031  order 2.500  gamma_eff 0.0000  35.7 min
+  [grid32 g0.0 seed3] step  11000  task 0.0027  order 2.500  gamma_eff 0.0000  37.4 min
+  [grid32 g0.0 seed3] step  11500  task 0.0028  order 2.500  gamma_eff 0.0000  39.1 min
+  [grid32 g0.0 seed3] step  12000  task 0.0022  order 2.500  gamma_eff 0.0000  40.8 min
+  [grid32 g0.0 seed3]   quick-eval E 0.891  order 2.500  dev E 0.892
+  [grid32 g0.0 seed3] step  12500  task 0.0020  order 2.500  gamma_eff 0.0000  42.5 min
+  [grid32 g0.0 seed3] step  13000  task 0.0022  order 2.500  gamma_eff 0.0000  44.2 min
+  [grid32 g0.0 seed3] step  13500  task 0.0019  order 2.500  gamma_eff 0.0000  45.9 min
+  [grid32 g0.0 seed3] step  14000  task 0.0021  order 2.500  gamma_eff 0.0000  47.6 min
+  [grid32 g0.0 seed3]   quick-eval E 0.865  order 2.500  dev E 0.853
+  [grid32 g0.0 seed3] step  14500  task 0.0020  order 2.500  gamma_eff 0.0000  49.3 min
+  [grid32 g0.0 seed3] step  15000  task 0.0018  order 2.500  gamma_eff 0.0000  51.0 min
+  [grid32 g0.0 seed3] step  15500  task 0.0019  order 2.500  gamma_eff 0.0000  52.7 min
+  [grid32 g0.0 seed3] step  16000  task 0.0016  order 2.500  gamma_eff 0.0000  54.4 min
+  [grid32 g0.0 seed3]   quick-eval E 0.934  order 2.500  dev E 0.905
+<<< boxes_grid|32|dff388|seed3  late E 0.892  final E 0.926  (54.6 min)
+
+>>> boxes_grid|21|dff455|seed3  (22:47)
+  [grid21 g0.0 seed3] step    500  task 1.5169  order 1.500  gamma_eff 0.0000  0.7 min
+  [grid21 g0.0 seed3] step   1000  task 0.8413  order 1.500  gamma_eff 0.0000  1.5 min
+  [grid21 g0.0 seed3] step   1500  task 0.1833  order 1.500  gamma_eff 0.0000  2.2 min
+  [grid21 g0.0 seed3] step   2000  task 0.0494  order 1.500  gamma_eff 0.0000  2.9 min
+  [grid21 g0.0 seed3]   quick-eval E 0.719  order 1.500
+  [grid21 g0.0 seed3] step   2500  task 0.0224  order 1.500  gamma_eff 0.0000  3.6 min
+  [grid21 g0.0 seed3] step   3000  task 0.0150  order 1.500  gamma_eff 0.0000  4.4 min
+  [grid21 g0.0 seed3] step   3500  task 0.0114  order 1.500  gamma_eff 0.0000  5.1 min
+  [grid21 g0.0 seed3] step   4000  task 0.0088  order 1.500  gamma_eff 0.0000  5.8 min
+  [grid21 g0.0 seed3]   quick-eval E 0.808  order 1.500
+  [grid21 g0.0 seed3] step   4500  task 0.0075  order 1.500  gamma_eff 0.0000  6.6 min
+  [grid21 g0.0 seed3] step   5000  task 0.0067  order 1.500  gamma_eff 0.0000  7.3 min
+  [grid21 g0.0 seed3] step   5500  task 0.0066  order 1.500  gamma_eff 0.0000  8.0 min
+  [grid21 g0.0 seed3] step   6000  task 0.0049  order 1.500  gamma_eff 0.0000  8.7 min
+  [grid21 g0.0 seed3]   quick-eval E 0.908  order 1.500
+  [grid21 g0.0 seed3] step   6500  task 0.0049  order 1.500  gamma_eff 0.0000  9.5 min
+  [grid21 g0.0 seed3] step   7000  task 0.0044  order 1.500  gamma_eff 0.0000  10.2 min
+  [grid21 g0.0 seed3] step   7500  task 0.0038  order 1.500  gamma_eff 0.0000  10.9 min
+  [grid21 g0.0 seed3] step   8000  task 0.0039  order 1.500  gamma_eff 0.0000  11.6 min
+  [grid21 g0.0 seed3]   quick-eval E 0.833  order 1.500
+  [grid21 g0.0 seed3] step   8500  task 0.0038  order 1.500  gamma_eff 0.0000  12.4 min
+  [grid21 g0.0 seed3] step   9000  task 0.0033  order 1.500  gamma_eff 0.0000  13.1 min
+  [grid21 g0.0 seed3] step   9500  task 0.0027  order 1.500  gamma_eff 0.0000  13.8 min
+  [grid21 g0.0 seed3] step  10000  task 0.0032  order 1.500  gamma_eff 0.0000  14.6 min
+  [grid21 g0.0 seed3]   quick-eval E 0.901  order 1.500  dev E 0.891
+  [grid21 g0.0 seed3] step  10500  task 0.0028  order 1.500  gamma_eff 0.0000  15.3 min
+  [grid21 g0.0 seed3] step  11000  task 0.0023  order 1.500  gamma_eff 0.0000  16.0 min
+  [grid21 g0.0 seed3] step  11500  task 0.0029  order 1.500  gamma_eff 0.0000  16.8 min
+  [grid21 g0.0 seed3] step  12000  task 0.0025  order 1.500  gamma_eff 0.0000  17.5 min
+  [grid21 g0.0 seed3]   quick-eval E 0.934  order 1.500  dev E 0.915
+  [grid21 g0.0 seed3] step  12500  task 0.0019  order 1.500  gamma_eff 0.0000  18.3 min
+  [grid21 g0.0 seed3] step  13000  task 0.0026  order 1.500  gamma_eff 0.0000  19.0 min
+  [grid21 g0.0 seed3] step  13500  task 0.0022  order 1.500  gamma_eff 0.0000  19.7 min
+  [grid21 g0.0 seed3] step  14000  task 0.0020  order 1.500  gamma_eff 0.0000  20.4 min
+  [grid21 g0.0 seed3]   quick-eval E 0.939  order 1.500  dev E 0.932
+  [grid21 g0.0 seed3] step  14500  task 0.0021  order 1.500  gamma_eff 0.0000  21.2 min
+  [grid21 g0.0 seed3] step  15000  task 0.0023  order 1.500  gamma_eff 0.0000  21.9 min
+  [grid21 g0.0 seed3] step  15500  task 0.0017  order 1.500  gamma_eff 0.0000  22.6 min
+  [grid21 g0.0 seed3] step  16000  task 0.0018  order 1.500  gamma_eff 0.0000  23.4 min
+  [grid21 g0.0 seed3]   quick-eval E 0.945  order 1.500  dev E 0.919
+<<< boxes_grid|21|dff455|seed3  late E 0.930  final E 0.951  (23.5 min)
+
+>>> boxes_grid|12|dff522|seed4  (23:10)
+  [grid12 g0.0 seed4] step    500  task 1.5076  order 1.500  gamma_eff 0.0000  0.7 min
+  [grid12 g0.0 seed4] step   1000  task 0.7626  order 1.500  gamma_eff 0.0000  1.5 min
+  [grid12 g0.0 seed4] step   1500  task 0.2411  order 1.500  gamma_eff 0.0000  2.2 min
+  [grid12 g0.0 seed4] step   2000  task 0.1089  order 1.500  gamma_eff 0.0000  2.9 min
+  [grid12 g0.0 seed4]   quick-eval E 0.453  order 1.500
+  [grid12 g0.0 seed4] step   2500  task 0.0643  order 1.500  gamma_eff 0.0000  3.7 min
+  [grid12 g0.0 seed4] step   3000  task 0.0453  order 1.500  gamma_eff 0.0000  4.4 min
+  [grid12 g0.0 seed4] step   3500  task 0.0342  order 1.500  gamma_eff 0.0000  5.2 min
+  [grid12 g0.0 seed4] step   4000  task 0.0295  order 1.500  gamma_eff 0.0000  5.9 min
+  [grid12 g0.0 seed4]   quick-eval E 0.561  order 1.500
+  [grid12 g0.0 seed4] step   4500  task 0.0223  order 1.500  gamma_eff 0.0000  6.7 min
+  [grid12 g0.0 seed4] step   5000  task 0.0206  order 1.500  gamma_eff 0.0000  7.4 min
+  [grid12 g0.0 seed4] step   5500  task 0.0163  order 1.500  gamma_eff 0.0000  8.1 min
+  [grid12 g0.0 seed4] step   6000  task 0.0155  order 1.500  gamma_eff 0.0000  8.8 min
+  [grid12 g0.0 seed4]   quick-eval E 0.660  order 1.500
+  [grid12 g0.0 seed4] step   6500  task 0.0136  order 1.500  gamma_eff 0.0000  9.6 min
+  [grid12 g0.0 seed4] step   7000  task 0.0129  order 1.500  gamma_eff 0.0000  10.3 min
+  [grid12 g0.0 seed4] step   7500  task 0.0107  order 1.500  gamma_eff 0.0000  11.1 min
+  [grid12 g0.0 seed4] step   8000  task 0.0101  order 1.500  gamma_eff 0.0000  11.8 min
+  [grid12 g0.0 seed4]   quick-eval E 0.657  order 1.500
+  [grid12 g0.0 seed4] step   8500  task 0.0102  order 1.500  gamma_eff 0.0000  12.5 min
+  [grid12 g0.0 seed4] step   9000  task 0.0090  order 1.500  gamma_eff 0.0000  13.3 min
+  [grid12 g0.0 seed4] step   9500  task 0.0083  order 1.500  gamma_eff 0.0000  14.0 min
+  [grid12 g0.0 seed4] step  10000  task 0.0076  order 1.500  gamma_eff 0.0000  14.7 min
+  [grid12 g0.0 seed4]   quick-eval E 0.594  order 1.500  dev E 0.566
+  [grid12 g0.0 seed4] step  10500  task 0.0076  order 1.500  gamma_eff 0.0000  15.5 min
+  [grid12 g0.0 seed4] step  11000  task 0.0074  order 1.500  gamma_eff 0.0000  16.3 min
+  [grid12 g0.0 seed4] step  11500  task 0.0059  order 1.500  gamma_eff 0.0000  17.0 min
+  [grid12 g0.0 seed4] step  12000  task 0.0062  order 1.500  gamma_eff 0.0000  17.7 min
+  [grid12 g0.0 seed4]   quick-eval E 0.621  order 1.500  dev E 0.608
+  [grid12 g0.0 seed4] step  12500  task 0.0057  order 1.500  gamma_eff 0.0000  18.5 min
+  [grid12 g0.0 seed4] step  13000  task 0.0059  order 1.500  gamma_eff 0.0000  19.2 min
+  [grid12 g0.0 seed4] step  13500  task 0.0053  order 1.500  gamma_eff 0.0000  19.9 min
+  [grid12 g0.0 seed4] step  14000  task 0.0056  order 1.500  gamma_eff 0.0000  20.7 min
+  [grid12 g0.0 seed4]   quick-eval E 0.619  order 1.500  dev E 0.623
+  [grid12 g0.0 seed4] step  14500  task 0.0051  order 1.500  gamma_eff 0.0000  21.5 min
+  [grid12 g0.0 seed4] step  15000  task 0.0042  order 1.500  gamma_eff 0.0000  22.2 min
+  [grid12 g0.0 seed4] step  15500  task 0.0045  order 1.500  gamma_eff 0.0000  22.9 min
+  [grid12 g0.0 seed4] step  16000  task 0.0045  order 1.500  gamma_eff 0.0000  23.7 min
+  [grid12 g0.0 seed4]   quick-eval E 0.638  order 1.500  dev E 0.616
+<<< boxes_grid|12|dff522|seed4  late E 0.618  final E 0.621  (23.8 min)
+
+>>> boxes_grid|13|dff455|seed4  (23:34)
+  [grid13 g0.0 seed4] step    500  task 1.5150  order 2.000  gamma_eff 0.0000  1.4 min
+  [grid13 g0.0 seed4] step   1000  task 0.7166  order 2.000  gamma_eff 0.0000  2.9 min
+  [grid13 g0.0 seed4] step   1500  task 0.2236  order 2.000  gamma_eff 0.0000  4.3 min
+  [grid13 g0.0 seed4] step   2000  task 0.1163  order 2.000  gamma_eff 0.0000  5.8 min
+  [grid13 g0.0 seed4]   quick-eval E 0.509  order 2.000
+  [grid13 g0.0 seed4] step   2500  task 0.0749  order 2.000  gamma_eff 0.0000  7.2 min
+  [grid13 g0.0 seed4] step   3000  task 0.0542  order 2.000  gamma_eff 0.0000  8.7 min
+  [grid13 g0.0 seed4] step   3500  task 0.0421  order 2.000  gamma_eff 0.0000  10.1 min
+  [grid13 g0.0 seed4] step   4000  task 0.0361  order 2.000  gamma_eff 0.0000  11.5 min
+  [grid13 g0.0 seed4]   quick-eval E 0.668  order 2.000
+  [grid13 g0.0 seed4] step   4500  task 0.0296  order 2.000  gamma_eff 0.0000  13.0 min
+  [grid13 g0.0 seed4] step   5000  task 0.0259  order 2.000  gamma_eff 0.0000  14.4 min
+  [grid13 g0.0 seed4] step   5500  task 0.0232  order 2.000  gamma_eff 0.0000  15.9 min
+  [grid13 g0.0 seed4] step   6000  task 0.0207  order 2.000  gamma_eff 0.0000  17.3 min
+  [grid13 g0.0 seed4]   quick-eval E 0.634  order 2.000
+  [grid13 g0.0 seed4] step   6500  task 0.0189  order 2.000  gamma_eff 0.0000  18.7 min
+  [grid13 g0.0 seed4] step   7000  task 0.0170  order 2.000  gamma_eff 0.0000  20.2 min
+  [grid13 g0.0 seed4] step   7500  task 0.0161  order 2.000  gamma_eff 0.0000  21.6 min
+  [grid13 g0.0 seed4] step   8000  task 0.0143  order 2.000  gamma_eff 0.0000  23.1 min
+  [grid13 g0.0 seed4]   quick-eval E 0.655  order 2.000
+  [grid13 g0.0 seed4] step   8500  task 0.0143  order 2.000  gamma_eff 0.0000  24.5 min
+  [grid13 g0.0 seed4] step   9000  task 0.0126  order 2.000  gamma_eff 0.0000  25.9 min
+  [grid13 g0.0 seed4] step   9500  task 0.0120  order 2.000  gamma_eff 0.0000  27.4 min
+  [grid13 g0.0 seed4] step  10000  task 0.0107  order 2.000  gamma_eff 0.0000  28.8 min
+  [grid13 g0.0 seed4]   quick-eval E 0.725  order 2.000  dev E 0.671
+  [grid13 g0.0 seed4] step  10500  task 0.0101  order 2.000  gamma_eff 0.0000  30.3 min
+  [grid13 g0.0 seed4] step  11000  task 0.0097  order 2.000  gamma_eff 0.0000  31.7 min
+  [grid13 g0.0 seed4] step  11500  task 0.0096  order 2.000  gamma_eff 0.0000  33.2 min
+  [grid13 g0.0 seed4] step  12000  task 0.0089  order 2.000  gamma_eff 0.0000  34.6 min
+  [grid13 g0.0 seed4]   quick-eval E 0.755  order 2.000  dev E 0.723
+  [grid13 g0.0 seed4] step  12500  task 0.0080  order 2.000  gamma_eff 0.0000  36.1 min
+  [grid13 g0.0 seed4] step  13000  task 0.0076  order 2.000  gamma_eff 0.0000  37.5 min
+  [grid13 g0.0 seed4] step  13500  task 0.0069  order 2.000  gamma_eff 0.0000  39.0 min
+  [grid13 g0.0 seed4] step  14000  task 0.0065  order 2.000  gamma_eff 0.0000  40.4 min
+  [grid13 g0.0 seed4]   quick-eval E 0.733  order 2.000  dev E 0.690
+  [grid13 g0.0 seed4] step  14500  task 0.0065  order 2.000  gamma_eff 0.0000  41.9 min
+  [grid13 g0.0 seed4] step  15000  task 0.0058  order 2.000  gamma_eff 0.0000  43.3 min
+  [grid13 g0.0 seed4] step  15500  task 0.0051  order 2.000  gamma_eff 0.0000  44.7 min
+  [grid13 g0.0 seed4] step  16000  task 0.0051  order 2.000  gamma_eff 0.0000  46.2 min
+  [grid13 g0.0 seed4]   quick-eval E 0.769  order 2.000  dev E 0.718
+<<< boxes_grid|13|dff455|seed4  late E 0.745  final E 0.770  (46.4 min)
+
+>>> boxes_grid|23|dff388|seed4  (00:20)
+  [grid23 g0.0 seed4] step    500  task 1.5341  order 2.500  gamma_eff 0.0000  1.7 min
+  [grid23 g0.0 seed4] step   1000  task 0.8994  order 2.500  gamma_eff 0.0000  3.4 min
+  [grid23 g0.0 seed4] step   1500  task 0.3086  order 2.500  gamma_eff 0.0000  5.1 min
+  [grid23 g0.0 seed4] step   2000  task 0.0849  order 2.500  gamma_eff 0.0000  6.8 min
+  [grid23 g0.0 seed4]   quick-eval E 0.645  order 2.500
+  [grid23 g0.0 seed4] step   2500  task 0.0373  order 2.500  gamma_eff 0.0000  8.5 min
+  [grid23 g0.0 seed4] step   3000  task 0.0228  order 2.500  gamma_eff 0.0000  10.1 min
+  [grid23 g0.0 seed4] step   3500  task 0.0155  order 2.500  gamma_eff 0.0000  11.8 min
+  [grid23 g0.0 seed4] step   4000  task 0.0125  order 2.500  gamma_eff 0.0000  13.5 min
+  [grid23 g0.0 seed4]   quick-eval E 0.793  order 2.500
+  [grid23 g0.0 seed4] step   4500  task 0.0110  order 2.500  gamma_eff 0.0000  15.2 min
+  [grid23 g0.0 seed4] step   5000  task 0.0088  order 2.500  gamma_eff 0.0000  16.9 min
+  [grid23 g0.0 seed4] step   5500  task 0.0079  order 2.500  gamma_eff 0.0000  18.5 min
+  [grid23 g0.0 seed4] step   6000  task 0.0072  order 2.500  gamma_eff 0.0000  20.2 min
+  [grid23 g0.0 seed4]   quick-eval E 0.838  order 2.500
+  [grid23 g0.0 seed4] step   6500  task 0.0063  order 2.500  gamma_eff 0.0000  21.9 min
+  [grid23 g0.0 seed4] step   7000  task 0.0059  order 2.500  gamma_eff 0.0000  23.6 min
+  [grid23 g0.0 seed4] step   7500  task 0.0055  order 2.500  gamma_eff 0.0000  25.3 min
+  [grid23 g0.0 seed4] step   8000  task 0.0053  order 2.500  gamma_eff 0.0000  27.0 min
+  [grid23 g0.0 seed4]   quick-eval E 0.768  order 2.500
+  [grid23 g0.0 seed4] step   8500  task 0.0052  order 2.500  gamma_eff 0.0000  28.7 min
+  [grid23 g0.0 seed4] step   9000  task 0.0045  order 2.500  gamma_eff 0.0000  30.4 min
+  [grid23 g0.0 seed4] step   9500  task 0.0042  order 2.500  gamma_eff 0.0000  32.0 min
+  [grid23 g0.0 seed4] step  10000  task 0.0044  order 2.500  gamma_eff 0.0000  33.7 min
+  [grid23 g0.0 seed4]   quick-eval E 0.819  order 2.500  dev E 0.827
+  [grid23 g0.0 seed4] step  10500  task 0.0040  order 2.500  gamma_eff 0.0000  35.5 min
+  [grid23 g0.0 seed4] step  11000  task 0.0034  order 2.500  gamma_eff 0.0000  37.1 min
+  [grid23 g0.0 seed4] step  11500  task 0.0034  order 2.500  gamma_eff 0.0000  38.8 min
+  [grid23 g0.0 seed4] step  12000  task 0.0034  order 2.500  gamma_eff 0.0000  40.5 min
+  [grid23 g0.0 seed4]   quick-eval E 0.875  order 2.500  dev E 0.857
+  [grid23 g0.0 seed4] step  12500  task 0.0030  order 2.500  gamma_eff 0.0000  42.2 min
+  [grid23 g0.0 seed4] step  13000  task 0.0032  order 2.500  gamma_eff 0.0000  43.9 min
+  [grid23 g0.0 seed4] step  13500  task 0.0028  order 2.500  gamma_eff 0.0000  45.6 min
+  [grid23 g0.0 seed4] step  14000  task 0.0027  order 2.500  gamma_eff 0.0000  47.3 min
+  [grid23 g0.0 seed4]   quick-eval E 0.739  order 2.500  dev E 0.742
+  [grid23 g0.0 seed4] step  14500  task 0.0031  order 2.500  gamma_eff 0.0000  49.0 min
+  [grid23 g0.0 seed4] step  15000  task 0.0028  order 2.500  gamma_eff 0.0000  50.7 min
+  [grid23 g0.0 seed4] step  15500  task 0.0025  order 2.500  gamma_eff 0.0000  52.4 min
+  [grid23 g0.0 seed4] step  16000  task 0.0025  order 2.500  gamma_eff 0.0000  54.1 min
+  [grid23 g0.0 seed4]   quick-eval E 0.899  order 2.500  dev E 0.902
+<<< boxes_grid|23|dff388|seed4  late E 0.833  final E 0.901  (54.3 min)
+
+>>> boxes_grid|31|dff455|seed4  (01:14)
+  [grid31 g0.0 seed4] step    500  task 1.5344  order 2.000  gamma_eff 0.0000  1.4 min
+  [grid31 g0.0 seed4] step   1000  task 1.0078  order 2.000  gamma_eff 0.0000  2.8 min
+  [grid31 g0.0 seed4] step   1500  task 0.3281  order 2.000  gamma_eff 0.0000  4.3 min
+  [grid31 g0.0 seed4] step   2000  task 0.0595  order 2.000  gamma_eff 0.0000  5.7 min
+  [grid31 g0.0 seed4]   quick-eval E 0.680  order 2.000
+  [grid31 g0.0 seed4] step   2500  task 0.0272  order 2.000  gamma_eff 0.0000  7.2 min
+  [grid31 g0.0 seed4] step   3000  task 0.0189  order 2.000  gamma_eff 0.0000  8.6 min
+  [grid31 g0.0 seed4] step   3500  task 0.0137  order 2.000  gamma_eff 0.0000  10.0 min
+  [grid31 g0.0 seed4] step   4000  task 0.0114  order 2.000  gamma_eff 0.0000  11.4 min
+  [grid31 g0.0 seed4]   quick-eval E 0.842  order 2.000
+  [grid31 g0.0 seed4] step   4500  task 0.0094  order 2.000  gamma_eff 0.0000  12.9 min
+  [grid31 g0.0 seed4] step   5000  task 0.0085  order 2.000  gamma_eff 0.0000  14.3 min
+  [grid31 g0.0 seed4] step   5500  task 0.0063  order 2.000  gamma_eff 0.0000  15.7 min
+  [grid31 g0.0 seed4] step   6000  task 0.0061  order 2.000  gamma_eff 0.0000  17.1 min
+  [grid31 g0.0 seed4]   quick-eval E 0.842  order 2.000
+  [grid31 g0.0 seed4] step   6500  task 0.0055  order 2.000  gamma_eff 0.0000  18.6 min
+  [grid31 g0.0 seed4] step   7000  task 0.0042  order 2.000  gamma_eff 0.0000  20.0 min
+  [grid31 g0.0 seed4] step   7500  task 0.0047  order 2.000  gamma_eff 0.0000  21.4 min
+  [grid31 g0.0 seed4] step   8000  task 0.0039  order 2.000  gamma_eff 0.0000  22.8 min
+  [grid31 g0.0 seed4]   quick-eval E 0.879  order 2.000
+  [grid31 g0.0 seed4] step   8500  task 0.0039  order 2.000  gamma_eff 0.0000  24.3 min
+  [grid31 g0.0 seed4] step   9000  task 0.0037  order 2.000  gamma_eff 0.0000  25.7 min
+  [grid31 g0.0 seed4] step   9500  task 0.0035  order 2.000  gamma_eff 0.0000  27.1 min
+  [grid31 g0.0 seed4] step  10000  task 0.0030  order 2.000  gamma_eff 0.0000  28.6 min
+  [grid31 g0.0 seed4]   quick-eval E 0.901  order 2.000  dev E 0.912
+  [grid31 g0.0 seed4] step  10500  task 0.0028  order 2.000  gamma_eff 0.0000  30.1 min
+  [grid31 g0.0 seed4] step  11000  task 0.0032  order 2.000  gamma_eff 0.0000  31.5 min
+  [grid31 g0.0 seed4] step  11500  task 0.0028  order 2.000  gamma_eff 0.0000  32.9 min
+  [grid31 g0.0 seed4] step  12000  task 0.0028  order 2.000  gamma_eff 0.0000  34.3 min
+  [grid31 g0.0 seed4]   quick-eval E 0.897  order 2.000  dev E 0.913
+  [grid31 g0.0 seed4] step  12500  task 0.0026  order 2.000  gamma_eff 0.0000  35.8 min
+  [grid31 g0.0 seed4] step  13000  task 0.0019  order 2.000  gamma_eff 0.0000  37.2 min
+  [grid31 g0.0 seed4] step  13500  task 0.0021  order 2.000  gamma_eff 0.0000  38.6 min
+  [grid31 g0.0 seed4] step  14000  task 0.0022  order 2.000  gamma_eff 0.0000  40.0 min
+  [grid31 g0.0 seed4]   quick-eval E 0.903  order 2.000  dev E 0.900
+  [grid31 g0.0 seed4] step  14500  task 0.0024  order 2.000  gamma_eff 0.0000  41.5 min
+  [grid31 g0.0 seed4] step  15000  task 0.0022  order 2.000  gamma_eff 0.0000  42.9 min
+  [grid31 g0.0 seed4] step  15500  task 0.0018  order 2.000  gamma_eff 0.0000  44.3 min
+  [grid31 g0.0 seed4] step  16000  task 0.0018  order 2.000  gamma_eff 0.0000  45.7 min
+  [grid31 g0.0 seed4]   quick-eval E 0.921  order 2.000  dev E 0.901
+<<< boxes_grid|31|dff455|seed4  late E 0.906  final E 0.917  (45.9 min)
+
+>>> boxes_grid|32|dff388|seed4  (02:00)
+  [grid32 g0.0 seed4] step    500  task 1.5451  order 2.500  gamma_eff 0.0000  1.7 min
+  [grid32 g0.0 seed4] step   1000  task 0.7108  order 2.500  gamma_eff 0.0000  3.4 min
+  [grid32 g0.0 seed4] step   1500  task 0.0653  order 2.500  gamma_eff 0.0000  5.1 min
+  [grid32 g0.0 seed4] step   2000  task 0.0306  order 2.500  gamma_eff 0.0000  6.8 min
+  [grid32 g0.0 seed4]   quick-eval E 0.642  order 2.500
+  [grid32 g0.0 seed4] step   2500  task 0.0185  order 2.500  gamma_eff 0.0000  8.6 min
+  [grid32 g0.0 seed4] step   3000  task 0.0148  order 2.500  gamma_eff 0.0000  10.2 min
+  [grid32 g0.0 seed4] step   3500  task 0.0114  order 2.500  gamma_eff 0.0000  11.9 min
+  [grid32 g0.0 seed4] step   4000  task 0.0104  order 2.500  gamma_eff 0.0000  13.6 min
+  [grid32 g0.0 seed4]   quick-eval E 0.835  order 2.500
+  [grid32 g0.0 seed4] step   4500  task 0.0079  order 2.500  gamma_eff 0.0000  15.4 min
+  [grid32 g0.0 seed4] step   5000  task 0.0072  order 2.500  gamma_eff 0.0000  17.0 min
+  [grid32 g0.0 seed4] step   5500  task 0.0062  order 2.500  gamma_eff 0.0000  18.7 min
+  [grid32 g0.0 seed4] step   6000  task 0.0057  order 2.500  gamma_eff 0.0000  20.4 min
+  [grid32 g0.0 seed4]   quick-eval E 0.820  order 2.500
+  [grid32 g0.0 seed4] step   6500  task 0.0049  order 2.500  gamma_eff 0.0000  22.1 min
+  [grid32 g0.0 seed4] step   7000  task 0.0049  order 2.500  gamma_eff 0.0000  23.8 min
+  [grid32 g0.0 seed4] step   7500  task 0.0041  order 2.500  gamma_eff 0.0000  25.5 min
+  [grid32 g0.0 seed4] step   8000  task 0.0037  order 2.500  gamma_eff 0.0000  27.2 min
+  [grid32 g0.0 seed4]   quick-eval E 0.866  order 2.500
+  [grid32 g0.0 seed4] step   8500  task 0.0035  order 2.500  gamma_eff 0.0000  29.0 min
+  [grid32 g0.0 seed4] step   9000  task 0.0034  order 2.500  gamma_eff 0.0000  30.7 min
+  [grid32 g0.0 seed4] step   9500  task 0.0032  order 2.500  gamma_eff 0.0000  32.4 min
+  [grid32 g0.0 seed4] step  10000  task 0.0032  order 2.500  gamma_eff 0.0000  34.1 min
+  [grid32 g0.0 seed4]   quick-eval E 0.856  order 2.500  dev E 0.815
+  [grid32 g0.0 seed4] step  10500  task 0.0027  order 2.500  gamma_eff 0.0000  35.8 min
+  [grid32 g0.0 seed4] step  11000  task 0.0025  order 2.500  gamma_eff 0.0000  37.5 min
+  [grid32 g0.0 seed4] step  11500  task 0.0024  order 2.500  gamma_eff 0.0000  39.2 min
+  [grid32 g0.0 seed4] step  12000  task 0.0025  order 2.500  gamma_eff 0.0000  40.9 min
+  [grid32 g0.0 seed4]   quick-eval E 0.887  order 2.500  dev E 0.881
+  [grid32 g0.0 seed4] step  12500  task 0.0024  order 2.500  gamma_eff 0.0000  42.7 min
+  [grid32 g0.0 seed4] step  13000  task 0.0021  order 2.500  gamma_eff 0.0000  44.4 min
+  [grid32 g0.0 seed4] step  13500  task 0.0022  order 2.500  gamma_eff 0.0000  46.0 min
+  [grid32 g0.0 seed4] step  14000  task 0.0018  order 2.500  gamma_eff 0.0000  47.7 min
+  [grid32 g0.0 seed4]   quick-eval E 0.922  order 2.500  dev E 0.904
+  [grid32 g0.0 seed4] step  14500  task 0.0020  order 2.500  gamma_eff 0.0000  49.5 min
+  [grid32 g0.0 seed4] step  15000  task 0.0016  order 2.500  gamma_eff 0.0000  51.2 min
+  [grid32 g0.0 seed4] step  15500  task 0.0019  order 2.500  gamma_eff 0.0000  52.9 min
+  [grid32 g0.0 seed4] step  16000  task 0.0015  order 2.500  gamma_eff 0.0000  54.6 min
+  [grid32 g0.0 seed4]   quick-eval E 0.867  order 2.500  dev E 0.853
+<<< boxes_grid|32|dff388|seed4  late E 0.883  final E 0.874  (54.8 min)
+
+>>> boxes_grid|21|dff455|seed4  (02:55)
+  [grid21 g0.0 seed4] step    500  task 1.5235  order 1.500  gamma_eff 0.0000  0.7 min
+  [grid21 g0.0 seed4] step   1000  task 0.9701  order 1.500  gamma_eff 0.0000  1.5 min
+  [grid21 g0.0 seed4] step   1500  task 0.3674  order 1.500  gamma_eff 0.0000  2.2 min
+  [grid21 g0.0 seed4] step   2000  task 0.1028  order 1.500  gamma_eff 0.0000  2.9 min
+  [grid21 g0.0 seed4]   quick-eval E 0.572  order 1.500
+  [grid21 g0.0 seed4] step   2500  task 0.0513  order 1.500  gamma_eff 0.0000  3.7 min
+  [grid21 g0.0 seed4] step   3000  task 0.0320  order 1.500  gamma_eff 0.0000  4.4 min
+  [grid21 g0.0 seed4] step   3500  task 0.0212  order 1.500  gamma_eff 0.0000  5.1 min
+  [grid21 g0.0 seed4] step   4000  task 0.0156  order 1.500  gamma_eff 0.0000  5.9 min
+  [grid21 g0.0 seed4]   quick-eval E 0.758  order 1.500
+  [grid21 g0.0 seed4] step   4500  task 0.0130  order 1.500  gamma_eff 0.0000  6.6 min
+  [grid21 g0.0 seed4] step   5000  task 0.0102  order 1.500  gamma_eff 0.0000  7.3 min
+  [grid21 g0.0 seed4] step   5500  task 0.0093  order 1.500  gamma_eff 0.0000  8.1 min
+  [grid21 g0.0 seed4] step   6000  task 0.0077  order 1.500  gamma_eff 0.0000  8.8 min
+  [grid21 g0.0 seed4]   quick-eval E 0.814  order 1.500
+  [grid21 g0.0 seed4] step   6500  task 0.0073  order 1.500  gamma_eff 0.0000  9.6 min
+  [grid21 g0.0 seed4] step   7000  task 0.0070  order 1.500  gamma_eff 0.0000  10.3 min
+  [grid21 g0.0 seed4] step   7500  task 0.0059  order 1.500  gamma_eff 0.0000  11.1 min
+  [grid21 g0.0 seed4] step   8000  task 0.0056  order 1.500  gamma_eff 0.0000  11.8 min
+  [grid21 g0.0 seed4]   quick-eval E 0.829  order 1.500
+  [grid21 g0.0 seed4] step   8500  task 0.0052  order 1.500  gamma_eff 0.0000  12.6 min
+  [grid21 g0.0 seed4] step   9000  task 0.0048  order 1.500  gamma_eff 0.0000  13.3 min
+  [grid21 g0.0 seed4] step   9500  task 0.0045  order 1.500  gamma_eff 0.0000  14.0 min
+  [grid21 g0.0 seed4] step  10000  task 0.0041  order 1.500  gamma_eff 0.0000  14.8 min
+  [grid21 g0.0 seed4]   quick-eval E 0.821  order 1.500  dev E 0.816
+  [grid21 g0.0 seed4] step  10500  task 0.0043  order 1.500  gamma_eff 0.0000  15.5 min
+  [grid21 g0.0 seed4] step  11000  task 0.0040  order 1.500  gamma_eff 0.0000  16.3 min
+  [grid21 g0.0 seed4] step  11500  task 0.0038  order 1.500  gamma_eff 0.0000  17.0 min
+  [grid21 g0.0 seed4] step  12000  task 0.0036  order 1.500  gamma_eff 0.0000  17.8 min
+  [grid21 g0.0 seed4]   quick-eval E 0.874  order 1.500  dev E 0.883
+  [grid21 g0.0 seed4] step  12500  task 0.0032  order 1.500  gamma_eff 0.0000  18.5 min
+  [grid21 g0.0 seed4] step  13000  task 0.0030  order 1.500  gamma_eff 0.0000  19.3 min
+  [grid21 g0.0 seed4] step  13500  task 0.0028  order 1.500  gamma_eff 0.0000  20.0 min
+  [grid21 g0.0 seed4] step  14000  task 0.0028  order 1.500  gamma_eff 0.0000  20.8 min
+  [grid21 g0.0 seed4]   quick-eval E 0.895  order 1.500  dev E 0.894
+  [grid21 g0.0 seed4] step  14500  task 0.0028  order 1.500  gamma_eff 0.0000  21.6 min
+  [grid21 g0.0 seed4] step  15000  task 0.0029  order 1.500  gamma_eff 0.0000  22.3 min
+  [grid21 g0.0 seed4] step  15500  task 0.0024  order 1.500  gamma_eff 0.0000  23.0 min
+  [grid21 g0.0 seed4] step  16000  task 0.0027  order 1.500  gamma_eff 0.0000  23.8 min
+  [grid21 g0.0 seed4]   quick-eval E 0.878  order 1.500  dev E 0.881
+<<< boxes_grid|21|dff455|seed4  late E 0.867  final E 0.881  (23.9 min)
+
+trained 30 run(s)
+
+Boxes, fixed orders per layer [layer 1, layer 2], equal parameters; late averages; seeds 0-4
+  shape    factors  n  median  sorted late E
+  [1, 1]         2  5   0.799  [0.614, 0.713, 0.799, 0.833, 0.881]  (reused)
+  [1, 2]         3  5   0.805  [0.618, 0.731, 0.805, 0.834, 0.863]  (24 min/run)
+  [1, 3]         4  5   0.744  [0.681, 0.681, 0.744, 0.745, 0.75]  (46 min/run)
+  [2, 1]         3  5   0.877  [0.851, 0.877, 0.877, 0.881, 0.908]  (reused)
+  [2, 2]         4  5   0.872  [0.853, 0.856, 0.872, 0.895, 0.902]  (reused)
+  [2, 3]         5  5   0.889  [0.833, 0.87, 0.889, 0.896, 0.897]  (54 min/run)
+  [3, 1]         4  5   0.863  [0.806, 0.848, 0.863, 0.889, 0.906]  (46 min/run)
+  [3, 2]         5  5   0.892  [0.875, 0.883, 0.892, 0.901, 0.922]  (55 min/run)
+  [3, 3]         6  5   0.897  [0.825, 0.882, 0.897, 0.905, 0.911]  (reused)
+
+Q1  factor in the first layer or the second?  FIRST LAYER
+      [2, 1] 0.877  against  [1, 2] 0.805   (difference +0.072; p second lower 0.008)
+      [3, 1] 0.863  against  [1, 3] 0.744   (difference +0.119; p second lower 0.004)
+      [3, 2] 0.892  against  [2, 3] 0.889   (difference +0.003; p second lower 0.210)
+      pooled 15 v 15: p(second-heavy lower) 0.001; p(first-heavy lower) 0.999
+Q2  best median [3, 3] 0.897; cheapest within 0.03 of it: [2, 1] (3 factors, 0.877) -> THE GATE SHAPE
+      not beaten on cost and accuracy: [[1, 1], [2, 1], [3, 2], [3, 3]]; the gate's [2, 1] is among them
+Q3  [2, 1] at MLP width 455: median 0.854 [0.727, 0.836, 0.854, 0.867, 0.93] against 0.877 at the matched width -> KEEPS ACCURACY (difference +0.023)

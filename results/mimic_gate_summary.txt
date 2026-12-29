@@ -1,0 +1,35 @@
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+==============================================================================
+THE GATE ON THE MIMIC-IV MEDICATION TASK  (K = 3; pre-registered 7 November)
+==============================================================================
+  fixed n_h = 1 late E: [0.372, 0.801, 0.827, 0.84, 0.856]  median 0.827
+  fixed n_h = 2 late E: [0.823, 0.846, 0.854, 0.873, 0.895]  median 0.854
+  fixed n_h = 3 late E: [0.812, 0.866, 0.869, 0.879, 0.892]  median 0.869
+  accuracy bar (fixed-3 median - 0.03): 0.839;  UNINFORMATIVE below 0.10728269793400474
+
+  stage 1 (probe), seeds 0, 1
+    gamma 0.001  seed 0: late E 0.842  order 2.094 (layers [2.74, 1.45]; late 2.066)  213 min
+    gamma 0.001  seed 1: late E 0.873  order 2.260 (layers [2.73, 1.79]; late 2.298)  210 min
+    gamma 0.003  seed 0: late E 0.843  order 1.707 (layers [2.2, 1.21]; late 1.729)  209 min
+    gamma 0.003  seed 1: late E 0.845  order 1.645 (layers [2.03, 1.26]; late 1.641)  205 min
+    gamma 0.01   seed 0: late E 0.795  order 1.206 (layers [1.35, 1.07]; late 1.215)  207 min
+    gamma 0.01   seed 1: late E 0.836  order 1.160 (layers [1.28, 1.04]; late 1.156)  207 min
+    gamma 0.001  mean late E 0.858  qualifies
+    gamma 0.003  mean late E 0.844  qualifies
+    gamma 0.01   mean late E 0.815  -
+  CHOSEN GAMMA: 0.003
+
+  stage 2 at gamma 0.003, seeds 0-4:
+    seed 0: late E 0.843  order 1.707  layers [2.199, 1.214]  by kind {'description': 1.86, 'visits': 1.6, 'query': 1.38, 'answer': 1.89}
+    seed 1: late E 0.845  order 1.645  layers [2.033, 1.257]  by kind {'description': 1.82, 'visits': 1.56, 'query': 1.94, 'answer': 1.74}
+    seed 2: late E 0.877  order 1.614  layers [2.038, 1.191]  by kind {'description': 1.8, 'visits': 1.49, 'query': 1.56, 'answer': 1.84}
+    seed 3: late E 0.840  order 1.654  layers [2.011, 1.297]  by kind {'description': 1.87, 'visits': 1.57, 'query': 1.98, 'answer': 1.73}
+    seed 4: late E 0.770  order 1.730  layers [2.144, 1.316]  by kind {'description': 1.92, 'visits': 1.55, 'query': 1.62, 'answer': 2.08}
+  late E [0.77, 0.84, 0.843, 0.845, 0.877]  median 0.843
+  order  [1.614, 1.645, 1.654, 1.707, 1.73]  median 1.654;  runs <= 2.0: 5/5 (0.57, 1.0)
+  DECISION: ACCURACY WITH SAVING   {'median_E': 0.843, 'median_E_fixed3': 0.8685, 'bar': 0.8385, 'p_below_fixed3': 0.1111, 'median_order': 1.6541}
+  check, the 3 runs not used to choose gamma: late E [0.77, 0.84, 0.877]  median 0.840
+  reported: gate below fixed 1? one-sided exact Mann-Whitney p 0.857
+  reported: gate below fixed 2? one-sided exact Mann-Whitney p 0.155
+  reported: gate below fixed 3? one-sided exact Mann-Whitney p 0.111
+  convergence (reported, not acted on): median quick-eval E rise over the last quarter -0.014

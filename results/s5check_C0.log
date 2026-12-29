@@ -1,0 +1,650 @@
+==============================================================================
+OBJECTIVE O4 — the halting gate, trained end-to-end
+==============================================================================
+  data        S5_limit_to_het_p100=128.csv   p = 0.1
+  demand      E[D] = 1.300 by transposition length   fixed order must provision 4
+  scoring     --demand ell: alphabet of 34 tokens generates a group of order 120; per-token demand over the alphabet [1, 4] (mean over alphabet tokens 3.12)
+  budget      20000 steps x batch 128, lr 0.001
+  gammas      0.113   (0 = gate present, never penalised)
+  schedule    penalty off for 0 steps, then ramped over 4000
+  gate        init repaired, bias 4 (lambda = 0.9820 at init)   lr = model lr
+  min order   first 1 factor(s) always on
+  hard gates  from step {1}  (straight-through; soft before)
+  seeds       11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+
+  Gates are soft while training and hard at evaluation, so the
+  reported cost is an integer factor count.
+
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 11
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8698  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.873e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6849  gamma_eff 0.0071  mean n_t 1.210  gate |W| 1.345e+01  zmax 3.99  sat 0.000
+      step    500  task 3.8712  gamma_eff 0.0141  mean n_t 1.274  gate |W| 1.597e+01  zmax 4.21  sat 0.000
+      step    750  task 0.0229  gamma_eff 0.0212  mean n_t 1.305  gate |W| 2.801e+01  zmax 11.76  sat 0.000
+      step   1000  task 0.0122  gamma_eff 0.0283  mean n_t 1.298  gate |W| 2.808e+01  zmax 11.92  sat 0.000
+      step   1250  task 0.0078  gamma_eff 0.0353  mean n_t 1.296  gate |W| 2.811e+01  zmax 12.01  sat 0.000
+      step   1500  task 0.0065  gamma_eff 0.0424  mean n_t 1.298  gate |W| 2.812e+01  zmax 12.08  sat 0.000
+      step   1750  task 0.0066  gamma_eff 0.0494  mean n_t 1.294  gate |W| 2.812e+01  zmax 12.12  sat 0.000
+      step   2000  task 0.0056  gamma_eff 0.0565  mean n_t 1.299  gate |W| 2.812e+01  zmax 12.15  sat 0.000
+      step   2250  task 0.0053  gamma_eff 0.0636  mean n_t 1.304  gate |W| 2.811e+01  zmax 12.19  sat 0.000
+      step   2500  task 0.0048  gamma_eff 0.0706  mean n_t 1.304  gate |W| 2.810e+01  zmax 12.20  sat 0.000
+      step   2750  task 0.0047  gamma_eff 0.0777  mean n_t 1.299  gate |W| 2.809e+01  zmax 12.26  sat 0.000
+      step   3000  task 0.0048  gamma_eff 0.0848  mean n_t 1.308  gate |W| 2.808e+01  zmax 12.28  sat 0.000
+      step   3250  task 0.0045  gamma_eff 0.0918  mean n_t 1.309  gate |W| 2.808e+01  zmax 12.31  sat 0.000
+      step   3500  task 0.0056  gamma_eff 0.0989  mean n_t 1.302  gate |W| 2.807e+01  zmax 12.32  sat 0.000
+      step   3750  task 0.0051  gamma_eff 0.1059  mean n_t 1.296  gate |W| 2.806e+01  zmax 12.33  sat 0.000
+      step   4000  task 0.0041  gamma_eff 0.1130  mean n_t 1.305  gate |W| 2.806e+01  zmax 12.37  sat 0.000
+      step   6000  task 0.0038  gamma_eff 0.1130  mean n_t 1.291  gate |W| 2.802e+01  zmax 12.66  sat 0.000
+      step   8000  task 0.0038  gamma_eff 0.1130  mean n_t 1.306  gate |W| 2.809e+01  zmax 13.17  sat 0.000
+      step  10000  task 0.0034  gamma_eff 0.1130  mean n_t 1.291  gate |W| 2.814e+01  zmax 13.72  sat 0.000
+      step  12000  task 0.0036  gamma_eff 0.1130  mean n_t 1.300  gate |W| 2.819e+01  zmax 14.33  sat 0.000
+      step  14000  task 0.0037  gamma_eff 0.1130  mean n_t 1.300  gate |W| 2.828e+01  zmax 15.09  sat 0.000
+      step  16000  task 0.0038  gamma_eff 0.1130  mean n_t 1.300  gate |W| 2.837e+01  zmax 15.91  sat 0.000
+      step  18000  task 0.0038  gamma_eff 0.1130  mean n_t 1.307  gate |W| 2.839e+01  zmax 16.58  sat 0.000
+      step  20000  task 0.0039  gamma_eff 0.1130  mean n_t 1.297  gate |W| 2.842e+01  zmax 17.37  sat 0.028
+      eval   hard gates: token 0.9999   |   soft gates: token 0.9999, seq 0.9960, mean n_t 1.298
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 12
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8731  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.891e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6695  gamma_eff 0.0071  mean n_t 1.177  gate |W| 1.445e+01  zmax 3.99  sat 0.000
+      step    500  task 3.9525  gamma_eff 0.0141  mean n_t 1.287  gate |W| 1.863e+01  zmax 4.78  sat 0.000
+      step    750  task 0.6669  gamma_eff 0.0212  mean n_t 1.300  gate |W| 4.739e+01  zmax 7.19  sat 0.000
+      step   1000  task 0.0239  gamma_eff 0.0283  mean n_t 1.302  gate |W| 5.678e+01  zmax 7.82  sat 0.000
+      step   1250  task 0.0150  gamma_eff 0.0353  mean n_t 1.292  gate |W| 5.843e+01  zmax 7.91  sat 0.000
+      step   1500  task 0.0100  gamma_eff 0.0424  mean n_t 1.304  gate |W| 5.938e+01  zmax 7.97  sat 0.000
+      step   1750  task 0.0094  gamma_eff 0.0494  mean n_t 1.298  gate |W| 6.012e+01  zmax 8.00  sat 0.000
+      step   2000  task 0.0066  gamma_eff 0.0565  mean n_t 1.295  gate |W| 6.072e+01  zmax 8.03  sat 0.000
+      step   2250  task 0.0087  gamma_eff 0.0636  mean n_t 1.299  gate |W| 6.128e+01  zmax 8.05  sat 0.000
+      step   2500  task 0.0074  gamma_eff 0.0706  mean n_t 1.289  gate |W| 6.187e+01  zmax 8.08  sat 0.000
+      step   2750  task 0.0068  gamma_eff 0.0777  mean n_t 1.299  gate |W| 6.239e+01  zmax 8.10  sat 0.000
+      step   3000  task 0.0058  gamma_eff 0.0848  mean n_t 1.313  gate |W| 6.291e+01  zmax 8.12  sat 0.000
+      step   3250  task 0.0066  gamma_eff 0.0918  mean n_t 1.300  gate |W| 6.346e+01  zmax 8.15  sat 0.000
+      step   3500  task 0.0051  gamma_eff 0.0989  mean n_t 1.300  gate |W| 6.403e+01  zmax 8.17  sat 0.000
+      step   3750  task 0.0062  gamma_eff 0.1059  mean n_t 1.296  gate |W| 6.460e+01  zmax 8.20  sat 0.000
+      step   4000  task 0.0067  gamma_eff 0.1130  mean n_t 1.290  gate |W| 6.516e+01  zmax 8.22  sat 0.000
+      step   6000  task 0.0052  gamma_eff 0.1130  mean n_t 1.300  gate |W| 7.049e+01  zmax 8.46  sat 0.000
+      step   8000  task 0.0042  gamma_eff 0.1130  mean n_t 1.290  gate |W| 7.756e+01  zmax 8.80  sat 0.000
+      step  10000  task 0.0038  gamma_eff 0.1130  mean n_t 1.300  gate |W| 8.753e+01  zmax 9.39  sat 0.000
+      step  12000  task 0.0047  gamma_eff 0.1130  mean n_t 1.304  gate |W| 9.978e+01  zmax 10.11  sat 0.000
+      step  14000  task 0.0037  gamma_eff 0.1130  mean n_t 1.295  gate |W| 1.122e+02  zmax 10.80  sat 0.000
+      step  16000  task 0.0037  gamma_eff 0.1130  mean n_t 1.301  gate |W| 1.251e+02  zmax 11.54  sat 0.000
+      step  18000  task 0.0034  gamma_eff 0.1130  mean n_t 1.306  gate |W| 1.375e+02  zmax 12.22  sat 0.000
+      step  20000  task 0.0033  gamma_eff 0.1130  mean n_t 1.305  gate |W| 1.512e+02  zmax 13.04  sat 0.000
+      eval   hard gates: token 0.9999   |   soft gates: token 0.9999, seq 0.9910, mean n_t 1.298
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 13
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8676  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.835e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6824  gamma_eff 0.0071  mean n_t 1.207  gate |W| 1.447e+01  zmax 3.99  sat 0.000
+      step    500  task 3.9573  gamma_eff 0.0141  mean n_t 1.303  gate |W| 1.908e+01  zmax 4.61  sat 0.000
+      step    750  task 3.5724  gamma_eff 0.0212  mean n_t 1.303  gate |W| 2.099e+01  zmax 4.90  sat 0.000
+      step   1000  task 3.0880  gamma_eff 0.0283  mean n_t 1.279  gate |W| 3.384e+01  zmax 6.85  sat 0.000
+      step   1250  task 1.4738  gamma_eff 0.0353  mean n_t 1.293  gate |W| 5.752e+01  zmax 8.08  sat 0.000
+      step   1500  task 0.1741  gamma_eff 0.0424  mean n_t 1.310  gate |W| 7.372e+01  zmax 9.13  sat 0.000
+      step   1750  task 0.0601  gamma_eff 0.0494  mean n_t 1.285  gate |W| 7.768e+01  zmax 9.40  sat 0.000
+      step   2000  task 0.0358  gamma_eff 0.0565  mean n_t 1.321  gate |W| 7.991e+01  zmax 9.54  sat 0.000
+      step   2250  task 0.0410  gamma_eff 0.0636  mean n_t 1.294  gate |W| 8.170e+01  zmax 9.65  sat 0.000
+      step   2500  task 0.0275  gamma_eff 0.0706  mean n_t 1.294  gate |W| 8.329e+01  zmax 9.75  sat 0.000
+      step   2750  task 0.0259  gamma_eff 0.0777  mean n_t 1.301  gate |W| 8.475e+01  zmax 9.85  sat 0.000
+      step   3000  task 0.0210  gamma_eff 0.0848  mean n_t 1.302  gate |W| 8.609e+01  zmax 9.93  sat 0.000
+      step   3250  task 0.0152  gamma_eff 0.0918  mean n_t 1.283  gate |W| 8.734e+01  zmax 10.01  sat 0.000
+      step   3500  task 0.0124  gamma_eff 0.0989  mean n_t 1.299  gate |W| 8.840e+01  zmax 10.07  sat 0.000
+      step   3750  task 0.0134  gamma_eff 0.1059  mean n_t 1.297  gate |W| 8.956e+01  zmax 10.14  sat 0.000
+      step   4000  task 0.0097  gamma_eff 0.1130  mean n_t 1.291  gate |W| 9.071e+01  zmax 10.21  sat 0.000
+      step   6000  task 0.0175  gamma_eff 0.1130  mean n_t 1.319  gate |W| 9.995e+01  zmax 10.78  sat 0.000
+      step   8000  task 0.0082  gamma_eff 0.1130  mean n_t 1.292  gate |W| 1.112e+02  zmax 11.49  sat 0.000
+      step  10000  task 0.0054  gamma_eff 0.1130  mean n_t 1.293  gate |W| 1.237e+02  zmax 12.28  sat 0.000
+      step  12000  task 0.0049  gamma_eff 0.1130  mean n_t 1.299  gate |W| 1.367e+02  zmax 13.12  sat 0.000
+      step  14000  task 0.0074  gamma_eff 0.1130  mean n_t 1.297  gate |W| 1.500e+02  zmax 13.96  sat 0.000
+      step  16000  task 0.0066  gamma_eff 0.1130  mean n_t 1.307  gate |W| 1.634e+02  zmax 14.82  sat 0.000
+      step  18000  task 0.0074  gamma_eff 0.1130  mean n_t 1.308  gate |W| 1.755e+02  zmax 15.61  sat 0.000
+      step  20000  task 0.0074  gamma_eff 0.1130  mean n_t 1.299  gate |W| 1.870e+02  zmax 16.44  sat 0.000
+      eval   hard gates: token 0.9992   |   soft gates: token 0.9992, seq 0.9520, mean n_t 1.298
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 14
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8697  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.891e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6890  gamma_eff 0.0071  mean n_t 1.218  gate |W| 1.511e+01  zmax 3.99  sat 0.000
+      step    500  task 3.8263  gamma_eff 0.0141  mean n_t 1.307  gate |W| 1.450e+01  zmax 3.98  sat 0.000
+      step    750  task 0.0199  gamma_eff 0.0212  mean n_t 1.298  gate |W| 4.202e+01  zmax 6.32  sat 0.000
+      step   1000  task 0.0092  gamma_eff 0.0283  mean n_t 1.304  gate |W| 4.333e+01  zmax 6.40  sat 0.000
+      step   1250  task 0.0065  gamma_eff 0.0353  mean n_t 1.292  gate |W| 4.411e+01  zmax 6.45  sat 0.000
+      step   1500  task 0.0061  gamma_eff 0.0424  mean n_t 1.310  gate |W| 4.479e+01  zmax 6.49  sat 0.000
+      step   1750  task 0.0061  gamma_eff 0.0494  mean n_t 1.298  gate |W| 4.544e+01  zmax 6.52  sat 0.000
+      step   2000  task 0.0063  gamma_eff 0.0565  mean n_t 1.297  gate |W| 4.600e+01  zmax 6.55  sat 0.000
+      step   2250  task 0.0050  gamma_eff 0.0636  mean n_t 1.300  gate |W| 4.655e+01  zmax 6.58  sat 0.000
+      step   2500  task 0.0043  gamma_eff 0.0706  mean n_t 1.287  gate |W| 4.710e+01  zmax 6.61  sat 0.000
+      step   2750  task 0.0046  gamma_eff 0.0777  mean n_t 1.304  gate |W| 4.765e+01  zmax 6.64  sat 0.000
+      step   3000  task 0.0043  gamma_eff 0.0848  mean n_t 1.306  gate |W| 4.807e+01  zmax 6.66  sat 0.000
+      step   3250  task 0.0040  gamma_eff 0.0918  mean n_t 1.308  gate |W| 4.846e+01  zmax 6.68  sat 0.000
+      step   3500  task 0.0040  gamma_eff 0.0989  mean n_t 1.297  gate |W| 4.885e+01  zmax 6.70  sat 0.000
+      step   3750  task 0.0040  gamma_eff 0.1059  mean n_t 1.299  gate |W| 4.919e+01  zmax 6.71  sat 0.000
+      step   4000  task 0.0035  gamma_eff 0.1130  mean n_t 1.294  gate |W| 4.958e+01  zmax 6.73  sat 0.000
+      step   6000  task 0.0040  gamma_eff 0.1130  mean n_t 1.302  gate |W| 5.328e+01  zmax 6.92  sat 0.000
+      step   8000  task 0.0032  gamma_eff 0.1130  mean n_t 1.297  gate |W| 5.876e+01  zmax 7.22  sat 0.000
+      step  10000  task 0.0034  gamma_eff 0.1130  mean n_t 1.299  gate |W| 6.656e+01  zmax 7.68  sat 0.000
+      step  12000  task 0.0032  gamma_eff 0.1130  mean n_t 1.302  gate |W| 7.611e+01  zmax 7.13  sat 0.000
+      step  14000  task 0.0063  gamma_eff 0.1130  mean n_t 1.304  gate |W| 9.271e+01  zmax 9.27  sat 0.000
+      step  16000  task 0.0067  gamma_eff 0.1130  mean n_t 1.307  gate |W| 9.936e+01  zmax 9.71  sat 0.000
+      step  18000  task 0.0064  gamma_eff 0.1130  mean n_t 1.305  gate |W| 1.083e+02  zmax 10.25  sat 0.000
+      step  20000  task 0.0052  gamma_eff 0.1130  mean n_t 1.301  gate |W| 1.192e+02  zmax 10.89  sat 0.000
+      eval   hard gates: token 0.9998   |   soft gates: token 0.9998, seq 0.9845, mean n_t 1.298
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 15
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8712  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.864e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6939  gamma_eff 0.0071  mean n_t 1.162  gate |W| 1.518e+01  zmax 3.99  sat 0.000
+      step    500  task 3.9842  gamma_eff 0.0141  mean n_t 1.000  gate |W| 1.762e+01  zmax 3.98  sat 0.000
+      step    750  task 3.7346  gamma_eff 0.0212  mean n_t 1.000  gate |W| 1.775e+01  zmax 3.97  sat 0.000
+      step   1000  task 3.6961  gamma_eff 0.0283  mean n_t 1.000  gate |W| 1.781e+01  zmax 3.96  sat 0.000
+      step   1250  task 3.5954  gamma_eff 0.0353  mean n_t 1.000  gate |W| 1.786e+01  zmax 3.95  sat 0.000
+      step   1500  task 3.5464  gamma_eff 0.0424  mean n_t 1.000  gate |W| 1.792e+01  zmax 3.94  sat 0.000
+      step   1750  task 3.5813  gamma_eff 0.0494  mean n_t 1.000  gate |W| 1.798e+01  zmax 3.93  sat 0.000
+      step   2000  task 3.5006  gamma_eff 0.0565  mean n_t 1.000  gate |W| 1.804e+01  zmax 3.92  sat 0.000
+      step   2250  task 3.5423  gamma_eff 0.0636  mean n_t 1.000  gate |W| 1.808e+01  zmax 3.91  sat 0.000
+      step   2500  task 3.5184  gamma_eff 0.0706  mean n_t 1.000  gate |W| 1.812e+01  zmax 3.90  sat 0.000
+      step   2750  task 3.4704  gamma_eff 0.0777  mean n_t 1.000  gate |W| 1.815e+01  zmax 3.89  sat 0.000
+      step   3000  task 3.4670  gamma_eff 0.0848  mean n_t 1.000  gate |W| 1.818e+01  zmax 3.88  sat 0.000
+      step   3250  task 3.5030  gamma_eff 0.0918  mean n_t 1.000  gate |W| 1.821e+01  zmax 3.87  sat 0.000
+      step   3500  task 3.4777  gamma_eff 0.0989  mean n_t 1.000  gate |W| 1.822e+01  zmax 3.86  sat 0.000
+      step   3750  task 3.4819  gamma_eff 0.1059  mean n_t 1.000  gate |W| 1.824e+01  zmax 3.85  sat 0.000
+      step   4000  task 3.4994  gamma_eff 0.1130  mean n_t 1.000  gate |W| 1.825e+01  zmax 3.84  sat 0.000
+      step   6000  task 3.4313  gamma_eff 0.1130  mean n_t 1.000  gate |W| 1.826e+01  zmax 3.77  sat 0.000
+      step   8000  task 3.3747  gamma_eff 0.1130  mean n_t 1.000  gate |W| 1.821e+01  zmax 3.69  sat 0.000
+      step  10000  task 3.4056  gamma_eff 0.1130  mean n_t 1.000  gate |W| 1.814e+01  zmax 3.62  sat 0.000
+      step  12000  task 3.4536  gamma_eff 0.1130  mean n_t 1.000  gate |W| 1.806e+01  zmax 3.55  sat 0.000
+      step  14000  task 3.4452  gamma_eff 0.1130  mean n_t 1.000  gate |W| 1.798e+01  zmax 3.48  sat 0.000
+      step  16000  task 3.4462  gamma_eff 0.1130  mean n_t 1.000  gate |W| 1.791e+01  zmax 3.41  sat 0.000
+      step  18000  task 3.4703  gamma_eff 0.1130  mean n_t 1.000  gate |W| 1.788e+01  zmax 3.34  sat 0.000
+      step  20000  task 3.3912  gamma_eff 0.1130  mean n_t 1.000  gate |W| 1.785e+01  zmax 3.27  sat 0.000
+      eval   hard gates: token 0.1759   |   soft gates: token 0.1759, seq 0.0000, mean n_t 1.000
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 16
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8695  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.868e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6944  gamma_eff 0.0071  mean n_t 1.163  gate |W| 1.423e+01  zmax 3.99  sat 0.000
+      step    500  task 4.2142  gamma_eff 0.0141  mean n_t 1.004  gate |W| 1.857e+01  zmax 3.98  sat 0.000
+      step    750  task 3.7570  gamma_eff 0.0212  mean n_t 1.000  gate |W| 1.851e+01  zmax 3.97  sat 0.000
+      step   1000  task 3.7311  gamma_eff 0.0283  mean n_t 1.000  gate |W| 1.870e+01  zmax 3.96  sat 0.000
+      step   1250  task 3.6655  gamma_eff 0.0353  mean n_t 1.000  gate |W| 1.882e+01  zmax 3.95  sat 0.000
+      step   1500  task 3.6921  gamma_eff 0.0424  mean n_t 1.000  gate |W| 1.894e+01  zmax 3.94  sat 0.000
+      step   1750  task 3.6120  gamma_eff 0.0494  mean n_t 1.000  gate |W| 1.902e+01  zmax 3.93  sat 0.000
+      step   2000  task 3.6101  gamma_eff 0.0565  mean n_t 1.000  gate |W| 1.909e+01  zmax 3.92  sat 0.000
+      step   2250  task 3.6052  gamma_eff 0.0636  mean n_t 1.000  gate |W| 1.916e+01  zmax 3.91  sat 0.000
+      step   2500  task 3.5743  gamma_eff 0.0706  mean n_t 1.000  gate |W| 1.925e+01  zmax 3.90  sat 0.000
+      step   2750  task 3.5500  gamma_eff 0.0777  mean n_t 1.000  gate |W| 1.934e+01  zmax 3.89  sat 0.000
+      step   3000  task 3.5160  gamma_eff 0.0848  mean n_t 1.000  gate |W| 1.942e+01  zmax 3.88  sat 0.000
+      step   3250  task 3.5536  gamma_eff 0.0918  mean n_t 1.000  gate |W| 1.945e+01  zmax 3.87  sat 0.000
+      step   3500  task 3.6022  gamma_eff 0.0989  mean n_t 1.000  gate |W| 1.949e+01  zmax 3.86  sat 0.000
+      step   3750  task 3.4930  gamma_eff 0.1059  mean n_t 1.000  gate |W| 1.950e+01  zmax 3.85  sat 0.000
+      step   4000  task 3.5441  gamma_eff 0.1130  mean n_t 1.000  gate |W| 1.953e+01  zmax 3.84  sat 0.000
+      step   6000  task 3.4854  gamma_eff 0.1130  mean n_t 1.000  gate |W| 1.953e+01  zmax 3.77  sat 0.000
+      step   8000  task 3.5025  gamma_eff 0.1130  mean n_t 1.000  gate |W| 1.944e+01  zmax 3.69  sat 0.000
+      step  10000  task 3.5331  gamma_eff 0.1130  mean n_t 1.000  gate |W| 1.929e+01  zmax 3.62  sat 0.000
+      step  12000  task 3.4526  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.092e+01  zmax 3.55  sat 0.000
+      step  14000  task 3.4153  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.106e+01  zmax 3.48  sat 0.000
+      step  16000  task 3.4810  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.127e+01  zmax 3.41  sat 0.000
+      step  18000  task 3.4984  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.145e+01  zmax 3.34  sat 0.000
+      step  20000  task 3.4713  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.165e+01  zmax 3.27  sat 0.000
+      eval   hard gates: token 0.1739   |   soft gates: token 0.1739, seq 0.0000, mean n_t 1.000
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 17
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8709  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.858e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6837  gamma_eff 0.0071  mean n_t 1.217  gate |W| 1.389e+01  zmax 3.99  sat 0.000
+      step    500  task 3.9817  gamma_eff 0.0141  mean n_t 3.992  gate |W| 9.936e+00  zmax 3.98  sat 0.000
+      step    750  task 3.8018  gamma_eff 0.0212  mean n_t 3.061  gate |W| 1.116e+01  zmax 3.97  sat 0.000
+      step   1000  task 3.7709  gamma_eff 0.0283  mean n_t 2.785  gate |W| 1.404e+01  zmax 3.96  sat 0.000
+      step   1250  task 3.0580  gamma_eff 0.0353  mean n_t 1.297  gate |W| 1.588e+01  zmax 16.47  sat 0.000
+      step   1500  task 3.0015  gamma_eff 0.0424  mean n_t 1.296  gate |W| 1.663e+01  zmax 17.13  sat 0.002
+      step   1750  task 2.9549  gamma_eff 0.0494  mean n_t 1.287  gate |W| 1.694e+01  zmax 17.51  sat 0.003
+      step   2000  task 2.9825  gamma_eff 0.0565  mean n_t 1.297  gate |W| 1.717e+01  zmax 17.83  sat 0.006
+      step   2250  task 2.8945  gamma_eff 0.0636  mean n_t 1.303  gate |W| 1.732e+01  zmax 18.15  sat 0.006
+      step   2500  task 2.8262  gamma_eff 0.0706  mean n_t 1.294  gate |W| 1.742e+01  zmax 18.37  sat 0.007
+      step   2750  task 3.0175  gamma_eff 0.0777  mean n_t 1.302  gate |W| 1.752e+01  zmax 18.76  sat 0.008
+      step   3000  task 2.9467  gamma_eff 0.0848  mean n_t 1.303  gate |W| 1.762e+01  zmax 19.17  sat 0.011
+      step   3250  task 2.8892  gamma_eff 0.0918  mean n_t 1.302  gate |W| 1.778e+01  zmax 19.33  sat 0.012
+      step   3500  task 2.8711  gamma_eff 0.0989  mean n_t 1.296  gate |W| 1.798e+01  zmax 20.17  sat 0.013
+      step   3750  task 1.4625  gamma_eff 0.1059  mean n_t 1.301  gate |W| 1.905e+01  zmax 21.38  sat 0.019
+      step   4000  task 0.0239  gamma_eff 0.1130  mean n_t 1.288  gate |W| 1.959e+01  zmax 21.75  sat 0.027
+      step   6000  task 0.0058  gamma_eff 0.1130  mean n_t 1.301  gate |W| 1.962e+01  zmax 21.38  sat 0.029
+      step   8000  task 0.0048  gamma_eff 0.1130  mean n_t 1.309  gate |W| 1.969e+01  zmax 21.26  sat 0.030
+      step  10000  task 0.0046  gamma_eff 0.1130  mean n_t 1.305  gate |W| 1.982e+01  zmax 21.41  sat 0.042
+      step  12000  task 0.0045  gamma_eff 0.1130  mean n_t 1.296  gate |W| 1.996e+01  zmax 21.62  sat 0.059
+      step  14000  task 0.0049  gamma_eff 0.1130  mean n_t 1.310  gate |W| 2.004e+01  zmax 21.97  sat 0.074
+      step  16000  task 0.0042  gamma_eff 0.1130  mean n_t 1.297  gate |W| 2.007e+01  zmax 21.97  sat 0.072
+      step  18000  task 0.0040  gamma_eff 0.1130  mean n_t 1.288  gate |W| 2.010e+01  zmax 22.02  sat 0.072
+      step  20000  task 0.0042  gamma_eff 0.1130  mean n_t 1.287  gate |W| 2.010e+01  zmax 21.93  sat 0.072
+      eval   hard gates: token 0.9999   |   soft gates: token 0.9999, seq 0.9910, mean n_t 1.298
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 18
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8644  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.883e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6895  gamma_eff 0.0071  mean n_t 1.137  gate |W| 1.672e+01  zmax 3.99  sat 0.000
+      step    500  task 4.4921  gamma_eff 0.0141  mean n_t 1.204  gate |W| 2.219e+01  zmax 4.32  sat 0.000
+      step    750  task 3.6612  gamma_eff 0.0212  mean n_t 1.290  gate |W| 2.594e+01  zmax 4.70  sat 0.000
+      step   1000  task 2.6703  gamma_eff 0.0283  mean n_t 1.301  gate |W| 4.487e+01  zmax 6.85  sat 0.000
+      step   1250  task 2.2449  gamma_eff 0.0353  mean n_t 1.307  gate |W| 5.340e+01  zmax 7.52  sat 0.000
+      step   1500  task 1.8174  gamma_eff 0.0424  mean n_t 1.294  gate |W| 6.057e+01  zmax 7.97  sat 0.000
+      step   1750  task 1.6796  gamma_eff 0.0494  mean n_t 1.287  gate |W| 6.640e+01  zmax 8.37  sat 0.000
+      step   2000  task 1.5042  gamma_eff 0.0565  mean n_t 1.287  gate |W| 7.088e+01  zmax 8.68  sat 0.000
+      step   2250  task 1.6590  gamma_eff 0.0636  mean n_t 1.292  gate |W| 7.447e+01  zmax 8.93  sat 0.000
+      step   2500  task 1.4319  gamma_eff 0.0706  mean n_t 1.302  gate |W| 7.777e+01  zmax 9.16  sat 0.000
+      step   2750  task 1.5182  gamma_eff 0.0777  mean n_t 1.299  gate |W| 8.070e+01  zmax 9.36  sat 0.000
+      step   3000  task 1.2690  gamma_eff 0.0848  mean n_t 1.286  gate |W| 8.379e+01  zmax 9.58  sat 0.000
+      step   3250  task 1.2033  gamma_eff 0.0918  mean n_t 1.306  gate |W| 8.685e+01  zmax 9.79  sat 0.000
+      step   3500  task 1.3250  gamma_eff 0.0989  mean n_t 1.311  gate |W| 8.962e+01  zmax 9.99  sat 0.000
+      step   3750  task 1.1656  gamma_eff 0.1059  mean n_t 1.296  gate |W| 9.227e+01  zmax 10.18  sat 0.000
+      step   4000  task 1.0191  gamma_eff 0.1130  mean n_t 1.302  gate |W| 9.515e+01  zmax 10.38  sat 0.000
+      step   6000  task 0.0993  gamma_eff 0.1130  mean n_t 1.311  gate |W| 1.151e+02  zmax 11.81  sat 0.000
+      step   8000  task 0.0279  gamma_eff 0.1130  mean n_t 1.296  gate |W| 1.227e+02  zmax 12.31  sat 0.000
+      step  10000  task 0.0264  gamma_eff 0.1130  mean n_t 1.303  gate |W| 1.321e+02  zmax 12.94  sat 0.000
+      step  12000  task 0.0278  gamma_eff 0.1130  mean n_t 1.310  gate |W| 1.433e+02  zmax 13.70  sat 0.000
+      step  14000  task 0.0204  gamma_eff 0.1130  mean n_t 1.304  gate |W| 1.556e+02  zmax 14.55  sat 0.000
+      step  16000  task 0.0158  gamma_eff 0.1130  mean n_t 1.290  gate |W| 1.684e+02  zmax 15.44  sat 0.000
+      step  18000  task 0.0133  gamma_eff 0.1130  mean n_t 1.284  gate |W| 1.808e+02  zmax 16.34  sat 0.000
+      step  20000  task 0.0173  gamma_eff 0.1130  mean n_t 1.301  gate |W| 1.892e+02  zmax 16.64  sat 0.046
+      eval   hard gates: token 0.9976   |   soft gates: token 0.9976, seq 0.8710, mean n_t 1.298
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 19
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8696  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.866e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6890  gamma_eff 0.0071  mean n_t 1.154  gate |W| 1.540e+01  zmax 3.99  sat 0.000
+      step    500  task 3.7860  gamma_eff 0.0141  mean n_t 1.229  gate |W| 1.442e+01  zmax 3.98  sat 0.000
+      step    750  task 0.0366  gamma_eff 0.0212  mean n_t 1.304  gate |W| 2.870e+01  zmax 6.04  sat 0.000
+      step   1000  task 0.0118  gamma_eff 0.0283  mean n_t 1.286  gate |W| 3.044e+01  zmax 6.18  sat 0.000
+      step   1250  task 0.0083  gamma_eff 0.0353  mean n_t 1.301  gate |W| 3.144e+01  zmax 6.26  sat 0.000
+      step   1500  task 0.0072  gamma_eff 0.0424  mean n_t 1.289  gate |W| 3.226e+01  zmax 6.32  sat 0.000
+      step   1750  task 0.0065  gamma_eff 0.0494  mean n_t 1.305  gate |W| 3.297e+01  zmax 6.37  sat 0.000
+      step   2000  task 0.0053  gamma_eff 0.0565  mean n_t 1.294  gate |W| 3.365e+01  zmax 6.41  sat 0.000
+      step   2250  task 0.0062  gamma_eff 0.0636  mean n_t 1.305  gate |W| 3.431e+01  zmax 6.46  sat 0.000
+      step   2500  task 0.0057  gamma_eff 0.0706  mean n_t 1.300  gate |W| 3.496e+01  zmax 6.50  sat 0.000
+      step   2750  task 0.0055  gamma_eff 0.0777  mean n_t 1.291  gate |W| 3.561e+01  zmax 6.55  sat 0.000
+      step   3000  task 0.0048  gamma_eff 0.0848  mean n_t 1.303  gate |W| 3.631e+01  zmax 6.60  sat 0.000
+      step   3250  task 0.0049  gamma_eff 0.0918  mean n_t 1.308  gate |W| 3.695e+01  zmax 6.64  sat 0.000
+      step   3500  task 0.0046  gamma_eff 0.0989  mean n_t 1.306  gate |W| 3.760e+01  zmax 6.68  sat 0.000
+      step   3750  task 0.0043  gamma_eff 0.1059  mean n_t 1.303  gate |W| 3.824e+01  zmax 6.72  sat 0.000
+      step   4000  task 0.0044  gamma_eff 0.1130  mean n_t 1.299  gate |W| 3.885e+01  zmax 6.76  sat 0.000
+      step   6000  task 0.0038  gamma_eff 0.1130  mean n_t 1.299  gate |W| 4.440e+01  zmax 7.12  sat 0.000
+      step   8000  task 0.0033  gamma_eff 0.1130  mean n_t 1.296  gate |W| 5.178e+01  zmax 7.62  sat 0.000
+      step  10000  task 0.0040  gamma_eff 0.1130  mean n_t 1.303  gate |W| 5.907e+01  zmax 8.09  sat 0.000
+      step  12000  task 0.0031  gamma_eff 0.1130  mean n_t 1.283  gate |W| 6.975e+01  zmax 8.83  sat 0.000
+      step  14000  task 0.0034  gamma_eff 0.1130  mean n_t 1.307  gate |W| 8.082e+01  zmax 9.55  sat 0.000
+      step  16000  task 0.0030  gamma_eff 0.1130  mean n_t 1.296  gate |W| 9.296e+01  zmax 10.38  sat 0.000
+      step  18000  task 0.0032  gamma_eff 0.1130  mean n_t 1.306  gate |W| 1.053e+02  zmax 11.19  sat 0.000
+      step  20000  task 0.0028  gamma_eff 0.1130  mean n_t 1.295  gate |W| 1.167e+02  zmax 11.91  sat 0.000
+      eval   hard gates: token 0.9999   |   soft gates: token 0.9999, seq 0.9950, mean n_t 1.298
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 20
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8704  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.881e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6890  gamma_eff 0.0071  mean n_t 1.235  gate |W| 1.544e+01  zmax 3.99  sat 0.000
+      step    500  task 2.9967  gamma_eff 0.0141  mean n_t 1.300  gate |W| 2.414e+01  zmax 5.35  sat 0.000
+      step    750  task 0.2121  gamma_eff 0.0212  mean n_t 1.305  gate |W| 5.116e+01  zmax 7.43  sat 0.000
+      step   1000  task 0.3131  gamma_eff 0.0283  mean n_t 1.292  gate |W| 5.857e+01  zmax 7.94  sat 0.000
+      step   1250  task 0.1176  gamma_eff 0.0353  mean n_t 1.311  gate |W| 6.315e+01  zmax 8.25  sat 0.000
+      step   1500  task 0.0437  gamma_eff 0.0424  mean n_t 1.309  gate |W| 6.594e+01  zmax 8.43  sat 0.000
+      step   1750  task 0.0430  gamma_eff 0.0494  mean n_t 1.300  gate |W| 6.814e+01  zmax 8.57  sat 0.000
+      step   2000  task 0.0497  gamma_eff 0.0565  mean n_t 1.299  gate |W| 7.153e+01  zmax 8.79  sat 0.000
+      step   2250  task 0.0215  gamma_eff 0.0636  mean n_t 1.297  gate |W| 7.296e+01  zmax 8.88  sat 0.000
+      step   2500  task 0.0193  gamma_eff 0.0706  mean n_t 1.309  gate |W| 7.422e+01  zmax 8.96  sat 0.000
+      step   2750  task 0.0269  gamma_eff 0.0777  mean n_t 1.302  gate |W| 7.557e+01  zmax 9.04  sat 0.000
+      step   3000  task 0.0170  gamma_eff 0.0848  mean n_t 1.292  gate |W| 7.688e+01  zmax 9.12  sat 0.000
+      step   3250  task 0.0288  gamma_eff 0.0918  mean n_t 1.289  gate |W| 7.824e+01  zmax 9.21  sat 0.000
+      step   3500  task 0.0159  gamma_eff 0.0989  mean n_t 1.294  gate |W| 7.966e+01  zmax 9.29  sat 0.000
+      step   3750  task 0.0190  gamma_eff 0.1059  mean n_t 1.298  gate |W| 8.108e+01  zmax 9.38  sat 0.000
+      step   4000  task 0.0118  gamma_eff 0.1130  mean n_t 1.294  gate |W| 8.264e+01  zmax 9.48  sat 0.000
+      step   6000  task 0.0120  gamma_eff 0.1130  mean n_t 1.304  gate |W| 8.801e+01  zmax 9.67  sat 0.000
+      step   8000  task 0.0129  gamma_eff 0.1130  mean n_t 1.298  gate |W| 9.373e+01  zmax 9.90  sat 0.000
+      step  10000  task 0.0109  gamma_eff 0.1130  mean n_t 1.307  gate |W| 1.010e+02  zmax 10.17  sat 0.000
+      step  12000  task 0.0085  gamma_eff 0.1130  mean n_t 1.300  gate |W| 1.100e+02  zmax 10.73  sat 0.000
+      step  14000  task 0.0104  gamma_eff 0.1130  mean n_t 1.315  gate |W| 1.220e+02  zmax 11.54  sat 0.000
+      step  16000  task 0.0126  gamma_eff 0.1130  mean n_t 1.312  gate |W| 1.359e+02  zmax 12.42  sat 0.000
+      step  18000  task 0.0072  gamma_eff 0.1130  mean n_t 1.296  gate |W| 1.496e+02  zmax 13.29  sat 0.000
+      step  20000  task 0.0081  gamma_eff 0.1130  mean n_t 1.296  gate |W| 1.650e+02  zmax 14.25  sat 0.000
+      eval   hard gates: token 0.9984   |   soft gates: token 0.9984, seq 0.8840, mean n_t 1.298
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 21
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8690  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.872e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6910  gamma_eff 0.0071  mean n_t 1.260  gate |W| 1.333e+01  zmax 3.99  sat 0.000
+      step    500  task 3.9766  gamma_eff 0.0141  mean n_t 1.284  gate |W| 1.182e+01  zmax 3.98  sat 0.000
+      step    750  task 0.9333  gamma_eff 0.0212  mean n_t 1.301  gate |W| 3.231e+01  zmax 5.90  sat 0.000
+      step   1000  task 0.0176  gamma_eff 0.0283  mean n_t 1.299  gate |W| 4.114e+01  zmax 6.52  sat 0.000
+      step   1250  task 0.0117  gamma_eff 0.0353  mean n_t 1.287  gate |W| 4.204e+01  zmax 6.57  sat 0.000
+      step   1500  task 0.0103  gamma_eff 0.0424  mean n_t 1.311  gate |W| 4.275e+01  zmax 6.61  sat 0.000
+      step   1750  task 0.0098  gamma_eff 0.0494  mean n_t 1.303  gate |W| 4.339e+01  zmax 6.65  sat 0.000
+      step   2000  task 0.0084  gamma_eff 0.0565  mean n_t 1.304  gate |W| 4.402e+01  zmax 6.68  sat 0.000
+      step   2250  task 0.0083  gamma_eff 0.0636  mean n_t 1.296  gate |W| 4.463e+01  zmax 6.72  sat 0.000
+      step   2500  task 0.0077  gamma_eff 0.0706  mean n_t 1.306  gate |W| 4.526e+01  zmax 6.75  sat 0.000
+      step   2750  task 0.0067  gamma_eff 0.0777  mean n_t 1.295  gate |W| 4.590e+01  zmax 6.79  sat 0.000
+      step   3000  task 0.0071  gamma_eff 0.0848  mean n_t 1.313  gate |W| 4.654e+01  zmax 6.82  sat 0.000
+      step   3250  task 0.0054  gamma_eff 0.0918  mean n_t 1.298  gate |W| 4.714e+01  zmax 6.86  sat 0.000
+      step   3500  task 0.0060  gamma_eff 0.0989  mean n_t 1.307  gate |W| 4.770e+01  zmax 6.89  sat 0.000
+      step   3750  task 0.0056  gamma_eff 0.1059  mean n_t 1.308  gate |W| 4.825e+01  zmax 6.91  sat 0.000
+      step   4000  task 0.0053  gamma_eff 0.1130  mean n_t 1.286  gate |W| 4.885e+01  zmax 6.95  sat 0.000
+      step   6000  task 0.0045  gamma_eff 0.1130  mean n_t 1.309  gate |W| 5.405e+01  zmax 7.23  sat 0.000
+      step   8000  task 0.0042  gamma_eff 0.1130  mean n_t 1.302  gate |W| 6.136e+01  zmax 7.67  sat 0.000
+      step  10000  task 0.0039  gamma_eff 0.1130  mean n_t 1.303  gate |W| 7.076e+01  zmax 8.25  sat 0.000
+      step  12000  task 0.0034  gamma_eff 0.1130  mean n_t 1.292  gate |W| 8.041e+01  zmax 8.88  sat 0.000
+      step  14000  task 0.0042  gamma_eff 0.1130  mean n_t 1.300  gate |W| 9.259e+01  zmax 9.69  sat 0.000
+      step  16000  task 0.0036  gamma_eff 0.1130  mean n_t 1.303  gate |W| 1.053e+02  zmax 10.50  sat 0.000
+      step  18000  task 0.0030  gamma_eff 0.1130  mean n_t 1.303  gate |W| 1.183e+02  zmax 11.34  sat 0.000
+      step  20000  task 0.0028  gamma_eff 0.1130  mean n_t 1.305  gate |W| 1.293e+02  zmax 12.09  sat 0.000
+      eval   hard gates: token 1.0000   |   soft gates: token 1.0000, seq 0.9960, mean n_t 1.298
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 22
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8699  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.876e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6879  gamma_eff 0.0071  mean n_t 1.288  gate |W| 1.359e+01  zmax 4.03  sat 0.000
+      step    500  task 4.5445  gamma_eff 0.0141  mean n_t 1.151  gate |W| 1.452e+01  zmax 3.98  sat 0.000
+      step    750  task 4.3144  gamma_eff 0.0212  mean n_t 1.000  gate |W| 1.967e+01  zmax 3.97  sat 0.000
+      step   1000  task 3.7369  gamma_eff 0.0283  mean n_t 1.000  gate |W| 2.022e+01  zmax 3.96  sat 0.000
+      step   1250  task 3.6532  gamma_eff 0.0353  mean n_t 1.000  gate |W| 2.019e+01  zmax 3.95  sat 0.000
+      step   1500  task 3.5525  gamma_eff 0.0424  mean n_t 1.000  gate |W| 2.016e+01  zmax 3.94  sat 0.000
+      step   1750  task 3.5617  gamma_eff 0.0494  mean n_t 1.000  gate |W| 2.013e+01  zmax 3.93  sat 0.000
+      step   2000  task 3.5455  gamma_eff 0.0565  mean n_t 1.000  gate |W| 2.013e+01  zmax 3.92  sat 0.000
+      step   2250  task 3.5915  gamma_eff 0.0636  mean n_t 1.000  gate |W| 2.012e+01  zmax 3.91  sat 0.000
+      step   2500  task 3.5274  gamma_eff 0.0706  mean n_t 1.000  gate |W| 2.015e+01  zmax 3.90  sat 0.000
+      step   2750  task 3.5383  gamma_eff 0.0777  mean n_t 1.000  gate |W| 2.017e+01  zmax 3.89  sat 0.000
+      step   3000  task 3.5404  gamma_eff 0.0848  mean n_t 1.000  gate |W| 2.018e+01  zmax 3.88  sat 0.000
+      step   3250  task 3.5074  gamma_eff 0.0918  mean n_t 1.000  gate |W| 2.018e+01  zmax 3.87  sat 0.000
+      step   3500  task 3.5560  gamma_eff 0.0989  mean n_t 1.000  gate |W| 2.018e+01  zmax 3.86  sat 0.000
+      step   3750  task 3.5413  gamma_eff 0.1059  mean n_t 1.000  gate |W| 2.019e+01  zmax 3.85  sat 0.000
+      step   4000  task 3.4874  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.019e+01  zmax 3.84  sat 0.000
+      step   6000  task 3.4971  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.018e+01  zmax 3.77  sat 0.000
+      step   8000  task 3.4948  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.012e+01  zmax 3.69  sat 0.000
+      step  10000  task 3.4321  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.006e+01  zmax 3.62  sat 0.000
+      step  12000  task 3.4731  gamma_eff 0.1130  mean n_t 1.000  gate |W| 1.998e+01  zmax 3.55  sat 0.000
+      step  14000  task 3.4173  gamma_eff 0.1130  mean n_t 1.000  gate |W| 1.990e+01  zmax 3.48  sat 0.000
+      step  16000  task 3.4516  gamma_eff 0.1130  mean n_t 1.000  gate |W| 1.982e+01  zmax 3.41  sat 0.000
+      step  18000  task 3.4604  gamma_eff 0.1130  mean n_t 1.000  gate |W| 1.974e+01  zmax 3.34  sat 0.000
+      step  20000  task 3.4247  gamma_eff 0.1130  mean n_t 1.000  gate |W| 1.967e+01  zmax 3.27  sat 0.000
+      eval   hard gates: token 0.1684   |   soft gates: token 0.1684, seq 0.0000, mean n_t 1.000
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 23
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8696  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.864e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6900  gamma_eff 0.0071  mean n_t 1.364  gate |W| 1.406e+01  zmax 4.16  sat 0.000
+      step    500  task 3.8476  gamma_eff 0.0141  mean n_t 1.293  gate |W| 1.626e+01  zmax 4.73  sat 0.000
+      step    750  task 0.5985  gamma_eff 0.0212  mean n_t 1.304  gate |W| 4.605e+01  zmax 7.19  sat 0.000
+      step   1000  task 0.0664  gamma_eff 0.0283  mean n_t 1.292  gate |W| 5.638e+01  zmax 7.89  sat 0.000
+      step   1250  task 0.0379  gamma_eff 0.0353  mean n_t 1.299  gate |W| 5.983e+01  zmax 8.11  sat 0.000
+      step   1500  task 0.0296  gamma_eff 0.0424  mean n_t 1.297  gate |W| 6.229e+01  zmax 8.27  sat 0.000
+      step   1750  task 0.0188  gamma_eff 0.0494  mean n_t 1.307  gate |W| 6.410e+01  zmax 8.38  sat 0.000
+      step   2000  task 0.0201  gamma_eff 0.0565  mean n_t 1.302  gate |W| 6.571e+01  zmax 8.48  sat 0.000
+      step   2250  task 0.0142  gamma_eff 0.0636  mean n_t 1.302  gate |W| 6.711e+01  zmax 8.56  sat 0.000
+      step   2500  task 0.0155  gamma_eff 0.0706  mean n_t 1.307  gate |W| 6.848e+01  zmax 8.64  sat 0.000
+      step   2750  task 0.0116  gamma_eff 0.0777  mean n_t 1.300  gate |W| 6.986e+01  zmax 8.73  sat 0.000
+      step   3000  task 0.0120  gamma_eff 0.0848  mean n_t 1.304  gate |W| 7.120e+01  zmax 8.81  sat 0.000
+      step   3250  task 0.0165  gamma_eff 0.0918  mean n_t 1.288  gate |W| 7.248e+01  zmax 8.88  sat 0.000
+      step   3500  task 0.0131  gamma_eff 0.0989  mean n_t 1.298  gate |W| 7.372e+01  zmax 8.95  sat 0.000
+      step   3750  task 0.0109  gamma_eff 0.1059  mean n_t 1.302  gate |W| 7.492e+01  zmax 9.02  sat 0.000
+      step   4000  task 0.0116  gamma_eff 0.1130  mean n_t 1.303  gate |W| 7.615e+01  zmax 9.10  sat 0.000
+      step   6000  task 0.0101  gamma_eff 0.1130  mean n_t 1.299  gate |W| 8.646e+01  zmax 9.71  sat 0.000
+      step   8000  task 0.0065  gamma_eff 0.1130  mean n_t 1.301  gate |W| 9.805e+01  zmax 10.41  sat 0.000
+      step  10000  task 0.0059  gamma_eff 0.1130  mean n_t 1.298  gate |W| 1.109e+02  zmax 11.20  sat 0.000
+      step  12000  task 0.0064  gamma_eff 0.1130  mean n_t 1.305  gate |W| 1.241e+02  zmax 12.00  sat 0.000
+      step  14000  task 0.0051  gamma_eff 0.1130  mean n_t 1.299  gate |W| 1.378e+02  zmax 12.85  sat 0.000
+      step  16000  task 0.0052  gamma_eff 0.1130  mean n_t 1.304  gate |W| 1.520e+02  zmax 13.72  sat 0.000
+      step  18000  task 0.0042  gamma_eff 0.1130  mean n_t 1.297  gate |W| 1.663e+02  zmax 14.58  sat 0.000
+      step  20000  task 0.0045  gamma_eff 0.1130  mean n_t 1.289  gate |W| 1.805e+02  zmax 15.40  sat 0.000
+      eval   hard gates: token 0.9997   |   soft gates: token 0.9997, seq 0.9765, mean n_t 1.298
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 24
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8649  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.876e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6970  gamma_eff 0.0071  mean n_t 1.197  gate |W| 1.302e+01  zmax 3.99  sat 0.000
+      step    500  task 4.4025  gamma_eff 0.0141  mean n_t 1.275  gate |W| 1.710e+01  zmax 4.20  sat 0.000
+      step    750  task 0.1440  gamma_eff 0.0212  mean n_t 1.306  gate |W| 4.787e+01  zmax 6.92  sat 0.000
+      step   1000  task 0.0252  gamma_eff 0.0283  mean n_t 1.313  gate |W| 5.299e+01  zmax 7.26  sat 0.000
+      step   1250  task 0.0157  gamma_eff 0.0353  mean n_t 1.294  gate |W| 5.533e+01  zmax 7.41  sat 0.000
+      step   1500  task 0.0113  gamma_eff 0.0424  mean n_t 1.300  gate |W| 5.719e+01  zmax 7.53  sat 0.000
+      step   1750  task 0.0116  gamma_eff 0.0494  mean n_t 1.307  gate |W| 5.890e+01  zmax 7.64  sat 0.000
+      step   2000  task 0.0100  gamma_eff 0.0565  mean n_t 1.303  gate |W| 6.053e+01  zmax 7.74  sat 0.000
+      step   2250  task 0.0101  gamma_eff 0.0636  mean n_t 1.311  gate |W| 6.192e+01  zmax 7.83  sat 0.000
+      step   2500  task 0.0074  gamma_eff 0.0706  mean n_t 1.313  gate |W| 6.325e+01  zmax 7.91  sat 0.000
+      step   2750  task 0.0053  gamma_eff 0.0777  mean n_t 1.308  gate |W| 6.455e+01  zmax 7.99  sat 0.000
+      step   3000  task 0.0069  gamma_eff 0.0848  mean n_t 1.296  gate |W| 6.587e+01  zmax 8.07  sat 0.000
+      step   3250  task 0.0059  gamma_eff 0.0918  mean n_t 1.300  gate |W| 6.722e+01  zmax 8.15  sat 0.000
+      step   3500  task 0.0071  gamma_eff 0.0989  mean n_t 1.307  gate |W| 6.846e+01  zmax 8.22  sat 0.000
+      step   3750  task 0.0053  gamma_eff 0.1059  mean n_t 1.301  gate |W| 6.982e+01  zmax 8.30  sat 0.000
+      step   4000  task 0.0062  gamma_eff 0.1130  mean n_t 1.298  gate |W| 7.112e+01  zmax 8.38  sat 0.000
+      step   6000  task 0.0062  gamma_eff 0.1130  mean n_t 1.316  gate |W| 8.144e+01  zmax 8.99  sat 0.000
+      step   8000  task 0.0041  gamma_eff 0.1130  mean n_t 1.291  gate |W| 9.217e+01  zmax 9.63  sat 0.000
+      step  10000  task 0.0036  gamma_eff 0.1130  mean n_t 1.304  gate |W| 1.031e+02  zmax 10.29  sat 0.000
+      step  12000  task 0.0033  gamma_eff 0.1130  mean n_t 1.305  gate |W| 1.153e+02  zmax 11.04  sat 0.000
+      step  14000  task 0.0031  gamma_eff 0.1130  mean n_t 1.300  gate |W| 1.295e+02  zmax 11.90  sat 0.000
+      step  16000  task 0.0031  gamma_eff 0.1130  mean n_t 1.305  gate |W| 1.446e+02  zmax 12.84  sat 0.000
+      step  18000  task 0.0040  gamma_eff 0.1130  mean n_t 1.303  gate |W| 1.586e+02  zmax 13.69  sat 0.000
+      step  20000  task 0.0029  gamma_eff 0.1130  mean n_t 1.302  gate |W| 1.717e+02  zmax 14.46  sat 0.000
+      eval   hard gates: token 0.9998   |   soft gates: token 0.9998, seq 0.9875, mean n_t 1.298
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 25
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8675  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.878e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6911  gamma_eff 0.0071  mean n_t 1.144  gate |W| 1.593e+01  zmax 3.99  sat 0.000
+      step    500  task 4.5585  gamma_eff 0.0141  mean n_t 1.013  gate |W| 2.039e+01  zmax 3.98  sat 0.000
+      step    750  task 4.2160  gamma_eff 0.0212  mean n_t 1.000  gate |W| 2.106e+01  zmax 3.97  sat 0.000
+      step   1000  task 4.1125  gamma_eff 0.0283  mean n_t 1.000  gate |W| 2.127e+01  zmax 3.96  sat 0.000
+      step   1250  task 4.1616  gamma_eff 0.0353  mean n_t 1.000  gate |W| 2.140e+01  zmax 3.95  sat 0.000
+      step   1500  task 3.9647  gamma_eff 0.0424  mean n_t 1.000  gate |W| 2.151e+01  zmax 3.94  sat 0.000
+      step   1750  task 4.1335  gamma_eff 0.0494  mean n_t 1.000  gate |W| 2.155e+01  zmax 3.93  sat 0.000
+      step   2000  task 3.9400  gamma_eff 0.0565  mean n_t 1.000  gate |W| 2.159e+01  zmax 3.92  sat 0.000
+      step   2250  task 4.0548  gamma_eff 0.0636  mean n_t 1.000  gate |W| 2.166e+01  zmax 3.91  sat 0.000
+      step   2500  task 4.0377  gamma_eff 0.0706  mean n_t 1.000  gate |W| 2.171e+01  zmax 3.90  sat 0.000
+      step   2750  task 3.9554  gamma_eff 0.0777  mean n_t 1.000  gate |W| 2.175e+01  zmax 3.89  sat 0.000
+      step   3000  task 3.9368  gamma_eff 0.0848  mean n_t 1.000  gate |W| 2.176e+01  zmax 3.88  sat 0.000
+      step   3250  task 3.9224  gamma_eff 0.0918  mean n_t 1.000  gate |W| 2.176e+01  zmax 3.87  sat 0.000
+      step   3500  task 4.4045  gamma_eff 0.0989  mean n_t 1.000  gate |W| 2.174e+01  zmax 3.86  sat 0.000
+      step   3750  task 4.0446  gamma_eff 0.1059  mean n_t 1.000  gate |W| 2.178e+01  zmax 3.85  sat 0.000
+      step   4000  task 3.9008  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.180e+01  zmax 3.84  sat 0.000
+      step   6000  task 3.8100  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.168e+01  zmax 3.77  sat 0.000
+      step   8000  task 3.7623  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.158e+01  zmax 3.69  sat 0.000
+      step  10000  task 4.0203  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.158e+01  zmax 3.62  sat 0.000
+      step  12000  task 3.7430  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.138e+01  zmax 3.55  sat 0.000
+      step  14000  task 4.0051  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.229e+01  zmax 3.48  sat 0.000
+      step  16000  task 3.7797  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.194e+01  zmax 3.41  sat 0.000
+      step  18000  task 3.8689  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.174e+01  zmax 3.34  sat 0.000
+      step  20000  task 3.7427  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.162e+01  zmax 3.27  sat 0.000
+      eval   hard gates: token 0.1526   |   soft gates: token 0.1526, seq 0.0000, mean n_t 1.000
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 26
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8644  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.898e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6795  gamma_eff 0.0071  mean n_t 1.164  gate |W| 1.475e+01  zmax 4.02  sat 0.000
+      step    500  task 3.9104  gamma_eff 0.0141  mean n_t 1.293  gate |W| 1.893e+01  zmax 4.61  sat 0.000
+      step    750  task 1.6690  gamma_eff 0.0212  mean n_t 1.298  gate |W| 4.111e+01  zmax 13.33  sat 0.000
+      step   1000  task 0.6357  gamma_eff 0.0283  mean n_t 1.308  gate |W| 5.693e+01  zmax 15.61  sat 0.000
+      step   1250  task 0.6869  gamma_eff 0.0353  mean n_t 1.299  gate |W| 6.178e+01  zmax 18.17  sat 0.001
+      step   1500  task 0.7805  gamma_eff 0.0424  mean n_t 1.308  gate |W| 6.553e+01  zmax 19.03  sat 0.001
+      step   1750  task 0.4322  gamma_eff 0.0494  mean n_t 1.309  gate |W| 6.952e+01  zmax 19.08  sat 0.001
+      step   2000  task 0.4240  gamma_eff 0.0565  mean n_t 1.287  gate |W| 7.355e+01  zmax 18.77  sat 0.001
+      step   2250  task 0.3425  gamma_eff 0.0636  mean n_t 1.306  gate |W| 7.687e+01  zmax 18.53  sat 0.001
+      step   2500  task 0.2845  gamma_eff 0.0706  mean n_t 1.292  gate |W| 7.966e+01  zmax 18.70  sat 0.001
+      step   2750  task 0.3132  gamma_eff 0.0777  mean n_t 1.307  gate |W| 8.202e+01  zmax 18.63  sat 0.001
+      step   3000  task 0.2591  gamma_eff 0.0848  mean n_t 1.300  gate |W| 8.454e+01  zmax 18.70  sat 0.001
+      step   3250  task 0.1880  gamma_eff 0.0918  mean n_t 1.299  gate |W| 8.663e+01  zmax 18.59  sat 0.001
+      step   3500  task 0.3021  gamma_eff 0.0989  mean n_t 1.307  gate |W| 8.859e+01  zmax 18.99  sat 0.003
+      step   3750  task 0.3192  gamma_eff 0.1059  mean n_t 1.310  gate |W| 9.058e+01  zmax 19.04  sat 0.003
+      step   4000  task 0.2248  gamma_eff 0.1130  mean n_t 1.287  gate |W| 9.247e+01  zmax 19.05  sat 0.002
+      step   6000  task 0.1815  gamma_eff 0.1130  mean n_t 1.308  gate |W| 1.058e+02  zmax 19.34  sat 0.002
+      step   8000  task 0.0182  gamma_eff 0.1130  mean n_t 1.312  gate |W| 1.153e+02  zmax 20.46  sat 0.002
+      step  10000  task 0.0070  gamma_eff 0.1130  mean n_t 1.299  gate |W| 1.225e+02  zmax 21.27  sat 0.002
+      step  12000  task 0.0079  gamma_eff 0.1130  mean n_t 1.299  gate |W| 1.283e+02  zmax 21.01  sat 0.003
+      step  14000  task 0.0042  gamma_eff 0.1130  mean n_t 1.298  gate |W| 1.369e+02  zmax 20.76  sat 0.003
+      step  16000  task 0.0038  gamma_eff 0.1130  mean n_t 1.303  gate |W| 1.461e+02  zmax 20.69  sat 0.003
+      step  18000  task 0.0038  gamma_eff 0.1130  mean n_t 1.297  gate |W| 1.561e+02  zmax 20.74  sat 0.003
+      step  20000  task 0.0043  gamma_eff 0.1130  mean n_t 1.302  gate |W| 1.664e+02  zmax 20.91  sat 0.003
+      eval   hard gates: token 0.9996   |   soft gates: token 0.9996, seq 0.9720, mean n_t 1.298
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 27
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8713  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.874e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6945  gamma_eff 0.0071  mean n_t 1.140  gate |W| 1.571e+01  zmax 4.19  sat 0.000
+      step    500  task 4.4545  gamma_eff 0.0141  mean n_t 1.300  gate |W| 1.620e+01  zmax 4.43  sat 0.000
+      step    750  task 4.3501  gamma_eff 0.0212  mean n_t 1.303  gate |W| 2.141e+01  zmax 4.99  sat 0.000
+      step   1000  task 0.0369  gamma_eff 0.0283  mean n_t 1.314  gate |W| 5.640e+01  zmax 7.73  sat 0.000
+      step   1250  task 0.0237  gamma_eff 0.0353  mean n_t 1.315  gate |W| 5.733e+01  zmax 7.78  sat 0.000
+      step   1500  task 0.0162  gamma_eff 0.0424  mean n_t 1.310  gate |W| 5.793e+01  zmax 7.81  sat 0.000
+      step   1750  task 0.0133  gamma_eff 0.0494  mean n_t 1.291  gate |W| 5.844e+01  zmax 7.84  sat 0.000
+      step   2000  task 0.0126  gamma_eff 0.0565  mean n_t 1.307  gate |W| 5.890e+01  zmax 7.86  sat 0.000
+      step   2250  task 0.0112  gamma_eff 0.0636  mean n_t 1.293  gate |W| 5.936e+01  zmax 7.88  sat 0.000
+      step   2500  task 0.0107  gamma_eff 0.0706  mean n_t 1.297  gate |W| 5.980e+01  zmax 7.90  sat 0.000
+      step   2750  task 0.0103  gamma_eff 0.0777  mean n_t 1.282  gate |W| 6.021e+01  zmax 7.92  sat 0.000
+      step   3000  task 0.0104  gamma_eff 0.0848  mean n_t 1.296  gate |W| 6.066e+01  zmax 7.94  sat 0.000
+      step   3250  task 0.0098  gamma_eff 0.0918  mean n_t 1.292  gate |W| 6.113e+01  zmax 7.97  sat 0.000
+      step   3500  task 0.0095  gamma_eff 0.0989  mean n_t 1.295  gate |W| 6.156e+01  zmax 7.99  sat 0.000
+      step   3750  task 0.0101  gamma_eff 0.1059  mean n_t 1.302  gate |W| 6.206e+01  zmax 8.01  sat 0.000
+      step   4000  task 0.0100  gamma_eff 0.1130  mean n_t 1.307  gate |W| 6.251e+01  zmax 8.03  sat 0.000
+      step   6000  task 0.0087  gamma_eff 0.1130  mean n_t 1.299  gate |W| 6.766e+01  zmax 8.31  sat 0.000
+      step   8000  task 0.0082  gamma_eff 0.1130  mean n_t 1.288  gate |W| 7.588e+01  zmax 8.79  sat 0.000
+      step  10000  task 0.0089  gamma_eff 0.1130  mean n_t 1.296  gate |W| 8.723e+01  zmax 9.48  sat 0.000
+      step  12000  task 0.0081  gamma_eff 0.1130  mean n_t 1.292  gate |W| 9.960e+01  zmax 10.24  sat 0.000
+      step  14000  task 0.0083  gamma_eff 0.1130  mean n_t 1.294  gate |W| 1.127e+02  zmax 11.05  sat 0.000
+      step  16000  task 0.0083  gamma_eff 0.1130  mean n_t 1.294  gate |W| 1.276e+02  zmax 11.98  sat 0.000
+      step  18000  task 0.0085  gamma_eff 0.1130  mean n_t 1.305  gate |W| 1.414e+02  zmax 12.84  sat 0.000
+      step  20000  task 0.0078  gamma_eff 0.1130  mean n_t 1.300  gate |W| 1.553e+02  zmax 13.71  sat 0.000
+      eval   hard gates: token 1.0000   |   soft gates: token 1.0000, seq 0.9980, mean n_t 1.298
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 28
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8668  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.863e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6932  gamma_eff 0.0071  mean n_t 1.095  gate |W| 1.549e+01  zmax 3.99  sat 0.000
+      step    500  task 4.6268  gamma_eff 0.0141  mean n_t 1.025  gate |W| 1.983e+01  zmax 3.98  sat 0.000
+      step    750  task 3.7297  gamma_eff 0.0212  mean n_t 1.132  gate |W| 1.831e+01  zmax 3.97  sat 0.000
+      step   1000  task 0.7619  gamma_eff 0.0283  mean n_t 1.283  gate |W| 4.782e+01  zmax 9.27  sat 0.000
+      step   1250  task 0.6907  gamma_eff 0.0353  mean n_t 1.292  gate |W| 5.079e+01  zmax 10.86  sat 0.000
+      step   1500  task 0.4458  gamma_eff 0.0424  mean n_t 1.293  gate |W| 5.158e+01  zmax 11.49  sat 0.000
+      step   1750  task 0.3869  gamma_eff 0.0494  mean n_t 1.292  gate |W| 5.192e+01  zmax 12.03  sat 0.000
+      step   2000  task 0.3314  gamma_eff 0.0565  mean n_t 1.275  gate |W| 5.205e+01  zmax 12.39  sat 0.000
+      step   2250  task 0.3716  gamma_eff 0.0636  mean n_t 1.288  gate |W| 5.214e+01  zmax 12.66  sat 0.000
+      step   2500  task 0.3915  gamma_eff 0.0706  mean n_t 1.283  gate |W| 5.222e+01  zmax 12.97  sat 0.000
+      step   2750  task 0.3092  gamma_eff 0.0777  mean n_t 1.297  gate |W| 5.226e+01  zmax 13.18  sat 0.000
+      step   3000  task 0.2118  gamma_eff 0.0848  mean n_t 1.293  gate |W| 5.229e+01  zmax 13.43  sat 0.000
+      step   3250  task 0.2892  gamma_eff 0.0918  mean n_t 1.284  gate |W| 5.233e+01  zmax 13.72  sat 0.000
+      step   3500  task 0.3379  gamma_eff 0.0989  mean n_t 1.285  gate |W| 5.237e+01  zmax 13.94  sat 0.000
+      step   3750  task 0.2575  gamma_eff 0.1059  mean n_t 1.282  gate |W| 5.240e+01  zmax 14.16  sat 0.000
+      step   4000  task 0.3837  gamma_eff 0.1130  mean n_t 1.287  gate |W| 5.242e+01  zmax 14.40  sat 0.000
+      step   6000  task 0.2205  gamma_eff 0.1130  mean n_t 1.283  gate |W| 5.248e+01  zmax 15.97  sat 0.000
+      step   8000  task 0.2468  gamma_eff 0.1130  mean n_t 1.283  gate |W| 5.238e+01  zmax 17.28  sat 0.009
+      step  10000  task 0.2085  gamma_eff 0.1130  mean n_t 1.284  gate |W| 5.219e+01  zmax 18.33  sat 0.038
+      step  12000  task 0.1879  gamma_eff 0.1130  mean n_t 1.289  gate |W| 5.189e+01  zmax 19.22  sat 0.047
+      step  14000  task 0.2244  gamma_eff 0.1130  mean n_t 1.287  gate |W| 5.160e+01  zmax 20.06  sat 0.056
+      step  16000  task 0.2742  gamma_eff 0.1130  mean n_t 1.293  gate |W| 5.115e+01  zmax 20.35  sat 0.072
+      step  18000  task 0.1785  gamma_eff 0.1130  mean n_t 1.285  gate |W| 5.058e+01  zmax 20.24  sat 0.070
+      step  20000  task 0.1503  gamma_eff 0.1130  mean n_t 1.283  gate |W| 5.008e+01  zmax 20.03  sat 0.071
+      eval   hard gates: token 0.9362   |   soft gates: token 0.9362, seq 0.6555, mean n_t 1.282
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 29
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8703  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.858e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6877  gamma_eff 0.0071  mean n_t 1.215  gate |W| 1.473e+01  zmax 4.07  sat 0.000
+      step    500  task 4.4556  gamma_eff 0.0141  mean n_t 1.076  gate |W| 1.914e+01  zmax 3.98  sat 0.000
+      step    750  task 4.0564  gamma_eff 0.0212  mean n_t 1.116  gate |W| 1.910e+01  zmax 4.46  sat 0.000
+      step   1000  task 3.8165  gamma_eff 0.0283  mean n_t 1.117  gate |W| 2.269e+01  zmax 6.57  sat 0.000
+      step   1250  task 3.6069  gamma_eff 0.0353  mean n_t 1.111  gate |W| 2.365e+01  zmax 7.74  sat 0.000
+      step   1500  task 3.6875  gamma_eff 0.0424  mean n_t 1.118  gate |W| 2.455e+01  zmax 8.38  sat 0.000
+      step   1750  task 3.5092  gamma_eff 0.0494  mean n_t 1.117  gate |W| 2.546e+01  zmax 8.87  sat 0.000
+      step   2000  task 3.4421  gamma_eff 0.0565  mean n_t 1.121  gate |W| 2.639e+01  zmax 9.29  sat 0.000
+      step   2250  task 3.3677  gamma_eff 0.0636  mean n_t 1.117  gate |W| 2.775e+01  zmax 9.67  sat 0.000
+      step   2500  task 3.2522  gamma_eff 0.0706  mean n_t 1.113  gate |W| 2.917e+01  zmax 10.13  sat 0.000
+      step   2750  task 3.2482  gamma_eff 0.0777  mean n_t 1.120  gate |W| 3.040e+01  zmax 10.57  sat 0.000
+      step   3000  task 3.2016  gamma_eff 0.0848  mean n_t 1.117  gate |W| 3.166e+01  zmax 10.94  sat 0.000
+      step   3250  task 3.1956  gamma_eff 0.0918  mean n_t 1.118  gate |W| 3.263e+01  zmax 11.43  sat 0.000
+      step   3500  task 3.0834  gamma_eff 0.0989  mean n_t 1.115  gate |W| 3.332e+01  zmax 11.82  sat 0.000
+      step   3750  task 3.1732  gamma_eff 0.1059  mean n_t 1.113  gate |W| 3.377e+01  zmax 12.23  sat 0.000
+      step   4000  task 3.2639  gamma_eff 0.1130  mean n_t 1.118  gate |W| 3.411e+01  zmax 12.62  sat 0.000
+      step   6000  task 3.0973  gamma_eff 0.1130  mean n_t 1.112  gate |W| 3.471e+01  zmax 13.87  sat 0.000
+      step   8000  task 3.1281  gamma_eff 0.1130  mean n_t 1.116  gate |W| 3.503e+01  zmax 14.68  sat 0.000
+      step  10000  task 3.1244  gamma_eff 0.1130  mean n_t 1.120  gate |W| 3.502e+01  zmax 15.61  sat 0.000
+      step  12000  task 3.0385  gamma_eff 0.1130  mean n_t 1.119  gate |W| 3.503e+01  zmax 16.64  sat 0.001
+      step  14000  task 3.0821  gamma_eff 0.1130  mean n_t 1.117  gate |W| 3.478e+01  zmax 17.71  sat 0.009
+      step  16000  task 3.0336  gamma_eff 0.1130  mean n_t 1.114  gate |W| 3.469e+01  zmax 18.32  sat 0.020
+      step  18000  task 3.0304  gamma_eff 0.1130  mean n_t 1.116  gate |W| 3.461e+01  zmax 18.64  sat 0.024
+      step  20000  task 3.0632  gamma_eff 0.1130  mean n_t 1.115  gate |W| 3.461e+01  zmax 19.30  sat 0.025
+      eval   hard gates: token 0.2673   |   soft gates: token 0.2673, seq 0.0000, mean n_t 1.116
+------------------------------------------------------------------------------
+learned  gamma 0.113  wall 0  hard from 1  seed 30
+------------------------------------------------------------------------------
+      step      1  gates now HARD (straight-through) for the rest of training
+      step      1  task 4.8695  gamma_eff 0.0000  mean n_t 4.000  gate |W| 1.858e-01  zmax 4.00  sat 0.000
+      step    250  task 4.6936  gamma_eff 0.0071  mean n_t 1.069  gate |W| 1.750e+01  zmax 3.99  sat 0.000
+      step    500  task 3.9673  gamma_eff 0.0141  mean n_t 1.000  gate |W| 2.030e+01  zmax 3.98  sat 0.000
+      step    750  task 3.7515  gamma_eff 0.0212  mean n_t 1.000  gate |W| 2.042e+01  zmax 3.97  sat 0.000
+      step   1000  task 3.6715  gamma_eff 0.0283  mean n_t 1.000  gate |W| 2.048e+01  zmax 3.96  sat 0.000
+      step   1250  task 3.6420  gamma_eff 0.0353  mean n_t 1.000  gate |W| 2.057e+01  zmax 3.95  sat 0.000
+      step   1500  task 3.5716  gamma_eff 0.0424  mean n_t 1.000  gate |W| 2.064e+01  zmax 3.94  sat 0.000
+      step   1750  task 3.5248  gamma_eff 0.0494  mean n_t 1.000  gate |W| 2.071e+01  zmax 3.93  sat 0.000
+      step   2000  task 3.5428  gamma_eff 0.0565  mean n_t 1.000  gate |W| 2.076e+01  zmax 3.92  sat 0.000
+      step   2250  task 3.5616  gamma_eff 0.0636  mean n_t 1.000  gate |W| 2.081e+01  zmax 3.91  sat 0.000
+      step   2500  task 3.5276  gamma_eff 0.0706  mean n_t 1.000  gate |W| 2.083e+01  zmax 3.90  sat 0.000
+      step   2750  task 3.4979  gamma_eff 0.0777  mean n_t 1.000  gate |W| 2.086e+01  zmax 3.89  sat 0.000
+      step   3000  task 3.5685  gamma_eff 0.0848  mean n_t 1.000  gate |W| 2.088e+01  zmax 3.88  sat 0.000
+      step   3250  task 3.5414  gamma_eff 0.0918  mean n_t 1.000  gate |W| 2.090e+01  zmax 3.87  sat 0.000
+      step   3500  task 3.5704  gamma_eff 0.0989  mean n_t 1.000  gate |W| 2.092e+01  zmax 3.86  sat 0.000
+      step   3750  task 3.5178  gamma_eff 0.1059  mean n_t 1.000  gate |W| 2.093e+01  zmax 3.85  sat 0.000
+      step   4000  task 3.5012  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.094e+01  zmax 3.84  sat 0.000
+      step   6000  task 3.3905  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.091e+01  zmax 3.77  sat 0.000
+      step   8000  task 3.5268  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.079e+01  zmax 3.69  sat 0.000
+      step  10000  task 3.5389  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.066e+01  zmax 3.62  sat 0.000
+      step  12000  task 3.3941  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.054e+01  zmax 3.55  sat 0.000
+      step  14000  task 3.4631  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.041e+01  zmax 3.48  sat 0.000
+      step  16000  task 3.4945  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.030e+01  zmax 3.41  sat 0.000
+      step  18000  task 3.4512  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.020e+01  zmax 3.34  sat 0.000
+      step  20000  task 3.4760  gamma_eff 0.1130  mean n_t 1.000  gate |W| 2.011e+01  zmax 3.27  sat 0.000
+      eval   hard gates: token 0.1688   |   soft gates: token 0.1688, seq 0.0000, mean n_t 1.000
+==============================================================================
+arm                            seed   token    soft    seq    cost   mae  under  corr
+------------------------------------------------------------------------------
+learned(g=0.113,hard@1)          11  0.9999  0.9999  0.996   1.298  0.00   0.00  1.00
+learned(g=0.113,hard@1)          12  0.9999  0.9999  0.991   1.298  0.00   0.00  1.00
+learned(g=0.113,hard@1)          13  0.9992  0.9992  0.952   1.298  0.00   0.00  1.00
+learned(g=0.113,hard@1)          14  0.9998  0.9998  0.985   1.298  0.00   0.00  1.00
+learned(g=0.113,hard@1)          15  0.1759  0.1759  0.000   1.000  0.30   0.10  0.00
+learned(g=0.113,hard@1)          16  0.1739  0.1739  0.000   1.000  0.30   0.10  0.00
+learned(g=0.113,hard@1)          17  0.9999  0.9999  0.991   1.298  0.00   0.00  1.00
+learned(g=0.113,hard@1)          18  0.9976  0.9976  0.871   1.298  0.00   0.00  1.00
+learned(g=0.113,hard@1)          19  0.9999  0.9999  0.995   1.298  0.00   0.00  1.00
+learned(g=0.113,hard@1)          20  0.9984  0.9984  0.884   1.298  0.00   0.00  1.00
+learned(g=0.113,hard@1)          21  1.0000  1.0000  0.996   1.298  0.00   0.00  1.00
+learned(g=0.113,hard@1)          22  0.1684  0.1684  0.000   1.000  0.30   0.10  0.00
+learned(g=0.113,hard@1)          23  0.9997  0.9997  0.977   1.298  0.00   0.00  1.00
+learned(g=0.113,hard@1)          24  0.9998  0.9998  0.988   1.298  0.00   0.00  1.00
+learned(g=0.113,hard@1)          25  0.1526  0.1526  0.000   1.000  0.30   0.10  0.00
+learned(g=0.113,hard@1)          26  0.9996  0.9996  0.972   1.298  0.00   0.00  1.00
+learned(g=0.113,hard@1)          27  1.0000  1.0000  0.998   1.298  0.00   0.00  1.00
+learned(g=0.113,hard@1)          28  0.9362  0.9362  0.655   1.282  0.02   0.01  0.98
+learned(g=0.113,hard@1)          29  0.2673  0.2673  0.000   1.116  0.18   0.09  0.90
+learned(g=0.113,hard@1)          30  0.1688  0.1688  0.000   1.000  0.30   0.10  0.00
+==============================================================================
+  LEARNED-GATE ARMS  (separated = corr >= 0.99 and token >= 0.99;
+                      exact = every class gets min(D, K), token >= 0.99)
+  gamma 0.113  wall 0  hard from 1   separated 13/20 [0.43, 0.82]   exact 13/20 [0.43, 0.82]
+      separated if judged by SOFT-gate accuracy: 13/20 [0.43, 0.82]
+      costs, sorted: 1.0000 1.0000 1.0000 1.0000 1.0000 1.1160 1.2816 1.2985 1.2985 1.2985 1.2985 1.2985 1.2985 1.2985 1.2985 1.2985 1.2985 1.2985 1.2985 1.2985
+
+  NO VERDICT: no oracle arm in this run to compare against.
+
+written: results/s5check_C0.json

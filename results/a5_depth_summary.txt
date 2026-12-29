@@ -1,0 +1,8 @@
+A5: SOLVED = late average (mean of the last 4 quick evaluations) of 0.99 or more on the trained length (positions 0-127)
+  [1, 1, 1, 1]  solved 0/5   late average, sorted [0.032, 0.032, 0.032, 0.033, 0.034]   final, sorted [0.031, 0.032, 0.032, 0.032, 0.035]   beyond the trained length (final), sorted [0.016, 0.017, 0.017, 0.017, 0.017]   (d_ff 589, 890,496 parameters, 25 min/run)
+  [2, 2, 2, 2]  solved 0/5   late average, sorted [0.032, 0.032, 0.032, 0.032, 0.032]   final, sorted [0.031, 0.032, 0.032, 0.032, 0.032]   beyond the trained length (final), sorted [0.016, 0.017, 0.017, 0.017, 0.017]   (d_ff 455, 890,496 parameters, 47 min/run)
+  [1]           solved 0/3   late average, sorted [0.032, 0.033, 0.033]   final, sorted [0.032, 0.032, 0.033]   beyond the trained length (final), sorted [0.016, 0.017, 0.017]   (d_ff 723, 268,544 parameters, 8 min/run)
+  [2]           solved 0/3   late average, sorted [0.04, 0.047, 0.964]   final, sorted [0.04, 0.047, 0.977]   beyond the trained length (final), sorted [0.017, 0.017, 0.684]   (d_ff 589, 268,544 parameters, 14 min/run)
+  [3]           solved 1/3   late average, sorted [0.051, 0.171, 0.998]   final, sorted [0.055, 0.23, 0.999]   beyond the trained length (final), sorted [0.017, 0.017, 0.82]   (d_ff 455, 268,544 parameters, 24 min/run)
+A5 STAGE A: BASELINE FAILS   ([2]x4 solved 0/5, [1]x4 solved 0/5)
+A5 CONTROLS (one layer): ONE LAYER NOT LEARNED   ([1] solved 0/3, [3] solved 1/3, [2] solved 0/3 (reported, not read))

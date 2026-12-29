@@ -1,0 +1,10 @@
+Sat Oct 31 14:26:33 UTC 2026 smoke: n_h 1,2,3, seed 0, 500 steps
+Sat Oct 31 14:36:27 UTC 2026 smoke OK:
+    torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+    n_h=1: OK   steps 500  0.72 min  diverged False  E final 0.456
+    n_h=2: OK   steps 500  1.22 min  diverged False  E final 0.449
+    n_h=3: OK   steps 500  2.52 min  diverged False  E final 0.499
+    SMOKE OK
+Sat Oct 31 14:36:27 UTC 2026 sweep: n_h 1,2,3 x seeds 0-4, 16 000 steps
+Sun Nov  1 00:15:27 UTC 2026 sweep: exit 0
+Sun Nov  1 00:17:16 UTC 2026 read-out in results/med_order_summary.txt

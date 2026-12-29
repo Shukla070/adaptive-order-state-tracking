@@ -1,0 +1,133 @@
+  ok   drug names: 10 known descriptions
+  ok   toy patient: the whole prompt, worked by hand
+  ok   toy patient: answer 'lisinopril .' (ibuprofen's STOP equals the visit end: exclusive)
+  ok   toy patient: numops 5 (renewal and given not counted), 1 renewal, 1 given
+  ok   toy patient: 2 transient rows (amoxicillin, never mentioned; tropicamide, 'given')
+  ok   windows: 4 windows of 2; the third starts 'takes aspirin and lisinopril' and ends 'ibuprofen and lisinopril .'
+  ok   cap: 4 windows capped to 2; same seed -> same windows; other seeds vary
+  ok   replay: applying the visit sentences to the description gives the answer
+  ok   layout: sentence_masked = prompt + ' <extra_id_0> .', masked_content has no final '.'
+  ok   splits: by patient, about 80/10/10 (2000 ids)
+  caught  stop_inclusive       (4 checks fail: toy patient: the whole prompt, worked by hand)
+  caught  state_at_start       (4 checks fail: toy patient: the whole prompt, worked by hand)
+  caught  renewal_as_change    (3 checks fail: toy patient: the whole prompt, worked by hand)
+  caught  split_by_window      (1 checks fail: splits: by patient, about 80/10/10 (2000 ids))
+  caught  given_as_start       (5 checks fail: toy patient: the whole prompt, worked by hand)
+  caught  given_in_numops      (1 checks fail: toy patient: numops 5 (renewal and given not counted), 1 renewal, 1 given)
+  caught  no_cap               (1 checks fail: cap: 4 windows capped to 2; same seed -> same windows; other seeds vary)
+
+10 checks: ALL PASS; mutants caught 7/7
+844545 medication rows, 999076 encounters, 17176 patients
+  1000/17176 patients
+  2000/17176 patients
+  3000/17176 patients
+  4000/17176 patients
+  5000/17176 patients
+  6000/17176 patients
+  7000/17176 patients
+  8000/17176 patients
+  9000/17176 patients
+  10000/17176 patients
+  11000/17176 patients
+  12000/17176 patients
+  13000/17176 patients
+  14000/17176 patients
+  15000/17176 patients
+  16000/17176 patients
+  17000/17176 patients
+{
+ "transient_rows": 302676,
+ "given_events": 243640,
+ "dropped_empty": 14098,
+ "windows_capped": 66750,
+ "patients_capped": 1681,
+ "med_rows": 844545,
+ "train": {
+  "n": 116633,
+  "patients": 13306,
+  "numops": {
+   "0": 47794,
+   "1": 18687,
+   "2": 21417,
+   "3": 9845,
+   "4": 9467,
+   "5": 9423
+  },
+  "prompt_words_max": 191,
+  "final_size_median": 2,
+  "final_size": {
+   "0": 17219,
+   "1": 22009,
+   "2": 20040,
+   "3": 13818,
+   "4": 12861,
+   "5": 8620,
+   "6": 6502,
+   "7": 5016,
+   "8": 3688,
+   "9": 2609,
+   "10": 4251
+  }
+ },
+ "dev": {
+  "n": 13683,
+  "patients": 1588,
+  "numops": {
+   "0": 5586,
+   "1": 2173,
+   "2": 2525,
+   "3": 1212,
+   "4": 1098,
+   "5": 1089
+  },
+  "prompt_words_max": 174,
+  "final_size_median": 2,
+  "final_size": {
+   "0": 2018,
+   "1": 2556,
+   "2": 2374,
+   "3": 1583,
+   "4": 1410,
+   "5": 1061,
+   "6": 756,
+   "7": 586,
+   "8": 298,
+   "9": 399,
+   "10": 642
+  }
+ },
+ "test": {
+  "n": 15069,
+  "patients": 1716,
+  "numops": {
+   "0": 6132,
+   "1": 2428,
+   "2": 2856,
+   "3": 1265,
+   "4": 1198,
+   "5": 1190
+  },
+  "prompt_words_max": 178,
+  "final_size_median": 2,
+  "final_size": {
+   "0": 2120,
+   "1": 2931,
+   "2": 3001,
+   "3": 1729,
+   "4": 1551,
+   "5": 1031,
+   "6": 712,
+   "7": 593,
+   "8": 493,
+   "9": 335,
+   "10": 573
+  }
+ },
+ "distinct_drugs": 229,
+ "settings": {
+  "window": 8,
+  "stride": 4,
+  "max_windows": 20,
+  "seed": 20261030
+ }
+}

@@ -1,0 +1,1 @@
+{"model": "GRU", "trial": 0, "settings": {"GRUNet.hidden_dim": 139, "GRUNet.layer_dim": 3, "Adam.lr": 0.000282}, "loss": [0.37003424763679504, 0.37355706095695496], "best_epoch": [18, 17], "epochs": [28, 27], "limit": 1000, "minutes": 45.7}

@@ -1,0 +1,48 @@
+  ok   collate right-pads with PAD and points at each example's QUERY
+  ok   the logits read at QUERY equal those of each example run alone (padding after QUERY changes nothing)
+  ok   answers are read from the class outputs only
+  ok   learning rate: warm-up over the first 10% to 0.0005, cosine down to 1e-06 (start 0.010, step 100 1.000, end 1.00e-06)
+  ok   gradient clipping for modular arithmetic only
+  ok   each data worker draws its own stream, and the same seed repeats the same batches
+  ok   test examples have the test lengths (40-256) and differ from validation
+  ok   aggregation: best as published, plus median and runs solved
+  ok   end to end on CPU with a stand-in model (learning rate 1e-2): even pairs learned in 400 steps (in-distribution scaled 1.00), one evaluation logged, test scored on 8,192 examples
+  caught  gather_wrong       (2 fail: collate right-pads with PAD and points at each example's QUERY)
+  caught  argmax_full        (1 fail: answers are read from the class outputs only)
+  caught  no_warmup          (1 fail: learning rate: warm-up over the first 10% to 0.0005, cosine down to 1e)
+  caught  clip_all           (1 fail: gradient clipping for modular arithmetic only)
+  caught  same_worker_seed   (1 fail: each data worker draws its own stream, and the same seed repeats the s)
+  caught  eval_short         (1 fail: test examples have the test lengths (3-40) and differ from validation)
+
+exp_chomsky self-test: ALL PASS (9 checks, 6/6 broken versions caught)
+torch 2.6.0+cu126 | NVIDIA GeForce RTX 4050 Laptop GPU
+In file included from /home/hp/.pyenv/versions/3.12.7/include/python3.12/Python.h:12,
+                 from /home/hp/tmp/tmpwg4ev6l_/main.c:4:
+/home/hp/.pyenv/versions/3.12.7/include/python3.12/pyconfig.h:1875:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1875 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /mnt/c/D/B.Tech/Major Project/adaptive-order-state-tracking/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /home/hp/tmp/tmpwg4ev6l_/main.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+  parity              dp1    842,883 params    65.9 ms/step (data 4.4)  peak 1.24 GB  ->  2.02 h per run of 20,000 steps
+  parity              dp2    946,182 params    96.1 ms/step (data 5.6)  peak 1.46 GB  ->  0.66 h per run of 20,000 steps
+  parity              dp3  1,049,481 params   123.3 ms/step (data 7.1)  peak 1.83 GB  ->  0.81 h per run of 20,000 steps
+  parity              dp4  1,152,780 params   155.1 ms/step (data 9.0)  peak 2.30 GB  ->  1.10 h per run of 20,000 steps
+  mod_arith           dp1    844,675 params    61.4 ms/step (data 3.6)  peak 1.09 GB  ->  1.72 h per run of 100,000 steps
+  mod_arith           dp2    947,974 params    92.1 ms/step (data 4.6)  peak 1.45 GB  ->  2.57 h per run of 100,000 steps
+  mod_arith           dp3  1,051,273 params   120.9 ms/step (data 7.6)  peak 1.82 GB  ->  3.37 h per run of 100,000 steps
+  mod_arith           dp4  1,154,572 params   151.1 ms/step (data 8.3)  peak 2.28 GB  ->  4.21 h per run of 100,000 steps
+  mod_arith_brackets  dp1  5,791,236 params   209.3 ms/step (data 9.8)  peak 3.04 GB  -> 28.06 h per run of 100,000 steps
+  mod_arith_brackets  dp2  6,703,656 params   299.1 ms/step (data 8.5)  peak 4.17 GB  ->  8.91 h per run of 100,000 steps
+  mod_arith_brackets  dp3  7,616,076 params   743.7 ms/step (data 8.9)  peak 5.52 GB  -> 21.44 h per run of 100,000 steps
+  mod_arith_brackets  dp4  8,528,496 params  2522.4 ms/step (data 8.7)  peak 6.92 GB  -> 71.22 h per run of 100,000 steps
+  cycle_nav           dp1    843,139 params    92.9 ms/step (data 4.8)  peak 1.10 GB  ->  0.52 h per run of 20,000 steps
+  cycle_nav           dp2    946,438 params    97.0 ms/step (data 5.3)  peak 1.44 GB  ->  0.54 h per run of 20,000 steps
+  cycle_nav           dp3  1,049,737 params   126.9 ms/step (data 6.9)  peak 1.83 GB  ->  0.71 h per run of 20,000 steps
+  cycle_nav           dp4  1,153,036 params   158.4 ms/step (data 8.8)  peak 2.30 GB  ->  0.88 h per run of 20,000 steps
+
+hours for 3 runs of every model listed: parity 13.8, mod_arith 35.6, mod_arith_brackets 388.9, cycle_nav 8.0; all 446.2

@@ -1,0 +1,32 @@
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+  ok   switching off layer j's second factor = a model built with one factor in layer j (weights copied), for j = 1..4; switching back on restores the full model
+  ok   strength: with all strengths at beta 1 every layer reads 1.0 ([1.0, 1.0, 1.0, 1.0])
+  ok   strength reads the SECOND factor of each layer: layer 3 moves, layer 2's first factor does not count ([1.0, 1.0, 0.833, 1.0])
+  ok   ablation readings: clean -> POINTS TO LAYER 1 (4 of 5); another layer also needed -> OTHERS ALSO USED; elsewhere -> DOES NOT POINT; layer 1 largest but under 0.03 -> DOES NOT POINT
+  ok   strength reading: largest in layer 1 in 4 of 5 -> POINTS; otherwise NOT
+  ok   timing ratio is time([2,1,1,1]) / time([2,2,2,2])
+  ok   a checkpoint whose layer orders differ from its name is refused
+  caught  ablate_next_layer      (1 fail: switching off layer j's second factor = a model built with one factor )
+  caught  ablate_first_factor    (1 fail: switching off layer j's second factor = a model built with one factor )
+  caught  strength_first_factor  (1 fail: strength reads the SECOND factor of each layer: layer 3 moves, layer 2)
+  caught  no_size_check          (1 fail: ablation readings: clean -> POINTS TO LAYER 1 (4 of 5); another layer )
+  caught  ratio_inverted         (1 fail: timing ratio is time([2,1,1,1]) / time([2,2,2,2]))
+
+depth_ablate_time self-test: ALL PASS (7 checks, 5/5 broken versions caught)
+boxes: vocab 123, train 78402, eval [2000, 2000, 2000, 2000, 2000, 1020], UNK tokens in eval: 0
+  [2,2,2,2] seed 0: E 0.919; second factor off in layer 1..4 -> [0.004, 0.918, 0.916, 0.919] (drops [0.915, 0.0, 0.003, 0.0]); mean beta of factor 2 [0.754, 0.601, 0.814, 0.595]
+  [2,2,2,2] seed 1: E 0.795; second factor off in layer 1..4 -> [0.129, 0.784, 0.79, 0.787] (drops [0.666, 0.011, 0.005, 0.008]); mean beta of factor 2 [0.817, 0.397, 0.614, 0.54]
+  [2,2,2,2] seed 2: E 0.875; second factor off in layer 1..4 -> [0.084, 0.862, 0.885, 0.879] (drops [0.791, 0.013, -0.01, -0.004]); mean beta of factor 2 [0.799, 0.391, 0.569, 0.678]
+  [2,2,2,2] seed 3: E 0.926; second factor off in layer 1..4 -> [0.077, 0.93, 0.925, 0.925] (drops [0.849, -0.004, 0.001, 0.001]); mean beta of factor 2 [0.791, 0.419, 0.597, 0.259]
+  [2,2,2,2] seed 4: E 0.925; second factor off in layer 1..4 -> [0.004, 0.924, 0.924, 0.925] (drops [0.92, 0.001, 0.001, 0.0]); mean beta of factor 2 [0.588, 0.62, 0.623, 0.669]
+  2222: d_ff 455, 906,624 parameters, exact match on the timed batches 0.949
+  2111: d_ff 556, 907,136 parameters, exact match on the timed batches 0.922
+  1111: d_ff 589, 906,624 parameters, exact match on the timed batches 0.827
+  gated: d_ff 422, 906,376 parameters, exact match on the timed batches 0.940
+
+PART A: POINTS TO LAYER 1   (median drop by layer [0.849, 0.001, 0.001, 0.0]; layer 1 largest in 5/5; other layers with median drop >= 0.03: none)
+        validation split: POINTS TO LAYER 1 (median drops [0.835, -0.0, 0.002, -0.0])
+        STRENGTH DOES NOT POINT TO LAYER 1 (layer 1's second factor strongest in 3/5)
+PART B infer64: ms per batch 2222 44.54  2111 30.69  1111 26.17  gated 46.77;  [2,1,1,1]/[2,2,2,2] median 0.688 (95% 0.686-0.690) -> MEASURED SAVING;  1111/2222 0.586  gated/2222 1.048
+PART B infer1: ms per example 2222 15.49  2111 13.14  1111 12.29  gated 16.71;  [2,1,1,1]/[2,2,2,2] median 0.841 (95% 0.812-0.856) -> MEASURED SAVING;  1111/2222 0.773  gated/2222 1.101
+PART B train64: ms per batch 2222 226.85  2111 126.37  1111 94.09  gated 233.44;  [2,1,1,1]/[2,2,2,2] median 0.557 (95% 0.554-0.562) -> MEASURED SAVING;  1111/2222 0.413  gated/2222 1.030

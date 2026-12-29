@@ -1,0 +1,33 @@
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+  ok   decay recurrence: chunked equals the step-by-step reference (max error 3.8e-15)
+  ok   every model is causal and right padding changes nothing ({'transformer': True, 'lstm': True, 'decay': True, 'deltanet': True, 'dp22': True, 'dp21': True}, {'transformer': True, 'lstm': True, 'decay': True, 'deltanet': True, 'dp22': True, 'dp21': True})
+  ok   attention gets q, k, v with last-dimension stride 1, as the GPU's memory-efficient kernel requires ([(1, 1, 1), (1, 1, 1)])
+  ok   layer orders [1,1] / [2,2] / [2,1] ({'deltanet': [1, 1], 'dp22': [2, 2], 'dp21': [2, 1]}); every model's size matched to [2,2] within half an MLP step ({'transformer': 49376, 'lstm': 49376, 'decay': 49380, 'deltanet': 49376, 'dp22': 49376, 'dp21': 49312} against 49376)
+  ok   data: 0 unknown tokens; every label sits on its query token; T2 weighted 10.0; 59 batches within the token budget, every stream exactly once
+  ok   dev subsets match the floors' per-kind counts (icu problems [], med problems []; 163 judged T3 queries; T3 verdict SHORTCUT, report only)
+  ok   state accuracy by hand: full (0.5 + 0) / 2 = 0.25, judged (1 + 0) / 2 = 0.5
+  ok   predictions are read at the query token (gathered position holds '?ALERT' or a queried drug)
+  ok   every model trains end to end, is scored, saved and reloads identically (last losses {'transformer': 0.759, 'lstm': 0.689, 'decay': 0.791, 'deltanet': 0.739, 'dp22': 0.87, 'dp21': 0.674})
+  ok   decisions: ORDER MATTERS when [2,2] leads by 0.06 in 5/5 (ORDER MATTERS); [2,1] KEEPS; against the transformer NO CLEAR DIFFERENCE, the LSTM BETTER; a still-rising [1,1] gives NOT CONVERGED; late average of the last 4 (0.45)
+  ok   the results hold no identifier or date
+  caught  decay_future      (2 fail: decay recurrence: chunked equals the step-by-step reference (max error)
+  caught  decay_no_decay    (1 fail: decay recurrence: chunked equals the step-by-step reference (max error)
+  caught  attn_noncausal    (1 fail: every model is causal and right padding changes nothing ({'transformer)
+  caught  params_unmatched  (1 fail: layer orders [1,1] / [2,2] / [2,1] ({'deltanet': [1, 1], 'dp22': [2, 2)
+  caught  label_off_by_one  (2 fail: data: 0 unknown tokens; every label sits on its query token; T2 weight)
+  caught  t2_unweighted     (1 fail: data: 0 unknown tokens; every label sits on its query token; T2 weight)
+  caught  subset_shift      (1 fail: dev subsets match the floors' per-kind counts (icu problems ['T3 ON: 8)
+  caught  late_last3        (1 fail: decisions: ORDER MATTERS when [2,2] leads by 0.06 in 5/5 (ORDER MATTER)
+  caught  attn_strided      (1 fail: attention gets q, k, v with last-dimension stride 1, as the GPU's memo)
+
+state_bench_train self-test: ALL PASS (11 checks, 9/9 broken versions caught)
+med: 127,340 training streams, unknown tokens 0; dev check against the floors: OK
+  [med transformer run0] step     50  loss 0.6940  0.1 min
+  [med transformer run0] step    100  loss 0.6543  0.1 min
+SMOKE med transformer  OK   params 652,928 (target 652,928)  d_ff 392  1.3 min / 1,000 steps  eval 0.04 min  worst batch 0.46 GB  -> 0.23 h per run at 10000 steps
+icu: 44,802 training streams, unknown tokens 0; dev check against the floors: OK
+  [icu transformer run0] step     50  loss 1.4454  0.0 min
+  [icu transformer run0] step    100  loss 1.2167  0.1 min
+SMOKE icu transformer  OK   params 652,928 (target 652,928)  d_ff 392  0.9 min / 1,000 steps  eval 0.02 min  worst batch 0.47 GB  -> 0.08 h per run at 5000 steps
+
+SMOKE OK; the full sweep at the provisional steps would take about 2 h (5 runs per model and setting)
