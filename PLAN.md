@@ -3,6 +3,13 @@
 **Version 9** · 27 October 2026 · supersedes v1–v8 entirely (9: architecture finish lines and the medical application — Part 7, "Plan, 26–27 October"; 8: stopping rule applied, main deliverable redefined)
 Utkarsh Shukla · B.Tech AI, NITK Surathkal · Guide: Anand Kumar M
 
+> **12 December 2026 — read `STATUS.md` first.** This file is now the append-only research record: every
+> registration, result, amendment and correction, dated. The current state of the project is in `STATUS.md` and
+> the live queue in `OPEN_WORK.md`; where they differ from anything below, they are current. The status board in
+> Part 1 and the plans in Part 7 are as of 27 October and stay as history. New entries are added, dated, before
+> "### Revised plan, 8 October" in Part 7, and each new result updates STATUS.md in the same step. Nothing here is
+> deleted; corrections are added.
+
 This is the single living document for the project. It carries the full record
 from the first day, the current scientific position with evidence, what is
 proved versus measured versus open, and the plan forward. Where an earlier
@@ -2495,6 +2502,2974 @@ pipeline and Synthea generation, in parallel; (iv) medical fixed-order sweep;
 (v) the gate on the medical task only after (i) and (ii) pass or their fallbacks
 are recorded. Postponed: revising the mid-semester report; the faster path's
 small-batch overhead; A₅.
+
+### Penalty strength without a search (finish line 1) — amendment and screen, pre-registered 27 October, before any analysis
+
+*Recorded before anything was computed from the logs. While the log formats were
+being checked, the S₅ sweep log's late fixed-3 and fixed-4 losses were seen
+(`results/sweep_p0.1.log`); predictions below that use them are marked.*
+
+**Amendment to finish line 1(a), three changes.**
+
+1. **A₅ leaves the screen for size rules.** Finish line 1(a) asked that a rule
+   "would not have chosen a setting that collapsed A₅". On present evidence a rule
+   that sets only the size of γ cannot be relied on to meet this. Under the current
+   recipe (penalty from step 1, 4 000-step ramp) A₅ fell to 1 factor by step 250,
+   when the effective γ was about 0.006 (3/3 runs at γ 0.1), and a gate 10× slower
+   only moved the collapse to step 500 (Part 3e, "The A₅ experiment, first
+   attempt"): the outcome is decided by when the penalty acts relative to the task
+   starting to learn, not by its final size. Not proven: no A₅ run under this
+   recipe used a final γ below 0.1. Size rules are therefore judged on Boxes and S₅
+   only. **Penalty timing becomes a separate architecture item (1b)** and is not
+   part of this round (one change at a time). The A₅ timing measurement under R2
+   below is reported as information only.
+2. **S₅ range narrowed.** A rule's S₅ value is a PASS only within a factor of 2 of
+   the recipe's γ 0.1, i.e. **[0.05, 0.2)**. Anything else is UNTESTED and leads to
+   a separate pre-registered S₅ check run, not to a verdict.
+3. **Boxes labels: one rule for every γ, fixed now — and defined after the fact,**
+   since every Boxes result at these γ is already known. The 24 October rule alone
+   (median late E ≥ 0.825 and order ≤ 1.6) would label γ 0.1 WORKS (final stage:
+   late median 0.842, order 1.03), which would remove the Boxes test. Label used:
+   **WORKS** = median late E ≥ 0.825 **and** not significantly below fixed 2
+   (one-sided exact Mann–Whitney p ≥ 0.05 against all 8 fixed-2 runs: 5 sweep +
+   3 follow-up); otherwise **LOSES**. A γ with ≤ 3 runs is marked probe-only. All
+   runs of the 22 October gate recipe at a γ are pooled (probe and final: 0.001 → 3
+   runs, 0.003 → 8, 0.01 → 2, 0.03 → 2, 0.1 → 7); the final-stage-only label and the
+   plain 24 October label are reported beside it. The label has no order condition;
+   every tested γ ended at ≤ 1.52 factors per token, so this changes no label.
+
+**How a rule's γ is scored** (late E = mean E over the last 4 quick evaluations on
+the test split).
+- **Boxes ranges:** each tested γ covers up to the geometric midpoint with its
+  neighbours, and half a decade beyond the end values: 0.001 → [0.00032, 0.0017),
+  0.003 → [0.0017, 0.0055), 0.01 → [0.0055, 0.017), 0.03 → [0.017, 0.055),
+  0.1 → [0.055, 0.32). A rule landing in a WORKS range passes Boxes, in a LOSES
+  range fails it; outside all ranges, UNTESTED.
+- **S₅:** [0.05, 0.2) PASS; elsewhere UNTESTED.
+- **Verdict per rule:** PASS = Boxes passes and S₅ PASS. FAIL = Boxes fails.
+  INCONCLUSIVE otherwise (an S₅ UNTESTED goes to the S₅ check run).
+- If no rule passes and none is INCONCLUSIVE, the fallback of finish line 1 is
+  recorded (γ from a development split over a fixed grid, stated as a limitation).
+
+**Candidate rules.** "Reference" = the full-order model on the same task (fixed 4
+on S₅, fixed 2 on Boxes); "late" = logged points after 75% of training; task loss
+only, penalty excluded.
+- **R1, loss scale:** γ = κ × the reference's late training loss. κ is fitted once on
+  Boxes (Boxes gets exactly 0.003) and frozen, so Boxes is not a test of R1. S₅ PASS
+  iff L_ref(S₅) / L_ref(Boxes) ∈ [16.7, 66.7).
+- **R2, tolerance controller (no fitted constant):** γ rises while the gated run's
+  late task loss ≤ (1 + τ) × the reference's, and falls otherwise; **τ = 0.5**.
+  Scored open-loop: r(γ) = median late task loss of the gated runs at γ / median
+  late loss of the reference. Boxes: R2 lands in the range of the largest tested γ
+  with r ≤ 1.5, provided every smaller tested γ also has r ≤ 1.5 (else
+  INCONCLUSIVE); if no γ has r ≤ 1.5, UNTESTED (below 0.001). Robust only if the
+  Boxes result is the same at τ = 0.25 and τ = 1.0. **S₅ cannot reach PASS from
+  existing logs** (only γ 0.1 has been run, so whether the controller would stay
+  below 0.2 is unknown): reported as consistent (r ≤ 1.5 for the exact runs) or
+  not, and in either case S₅ is UNTESTED. Information only: r for the exact and the
+  failed runs separately, and, for each failed S₅ run and each collapsed A₅ run, the
+  first logged step with r > 1.5 against the step at which the order fell to its
+  final value (A₅ reference: the two γ-0 runs of `gate_a5_smoke_gamma`; S₅
+  reference: the fixed-4 sweep run, logged every 1 000 steps, too coarse to resolve
+  a collapse by step 500 — stated with the result).
+- **C0, loss gap (control, not adoptable — it rests on the 23 October explanation):**
+  γ = late L(fixed max − 1) − late L(fixed max), κ = 1 as hypothesised. If C0
+  passes, the screen cannot tell a rule whose explanation failed from a sound one,
+  and the medical run carries the weight. No robustness check (a multiplier on γ
+  cannot stay inside a range only 4× wide unless it is centred on it).
+
+**Data.** Boxes: fixed 2 = 8 runs (`boxes_order.json` n_h 2, seeds 0–4;
+`boxes_gate.json` fixed22, seeds 5–7); fixed 1 = 5 sweep runs; gated runs from
+`boxes_gate.json`; losses are 500-step averages. S₅: fixed 3 and fixed 4 from
+`sweep_p0.1.log` (one run each, single-batch losses every 1 000 steps); gated runs at
+γ 0.1 = `gate_early_probe_B` (3), `gate_early_B20` (20), `gate_B_saved` (3),
+`gate_restart` (20 final attempts), single-batch losses every 2 000 steps late in
+training; exact = corr ≥ 0.99 and token ≥ 0.99. S₅ late losses are therefore
+noisier than Boxes'; stated with every S₅ number.
+
+**Predictions (weakly held).** R1 fails on S₅ (the two references' late losses are
+of similar size, not 17–67× apart; informed by the S₅ log lines seen). R2 lands in a
+WORKS range on Boxes; S₅ UNTESTED by construction. C0 lands in the 0.003 range on
+Boxes and inside [0.05, 0.2) on S₅ (S₅ part informed by the log lines seen), i.e.
+the control passes — which would make a pass by any rule weak evidence.
+
+**Code.** `work/analyse_penalty_rules.py` (CPU only), `--selftest` with known-answer
+checks for the ranges, labels, the one-sided exact Mann–Whitney p, late averages,
+r(γ) and the controller's landing range, R1's ratio test, C0, and the timing
+read-out — each confirmed to fail against a deliberately broken version. Results to
+`results/penalty_rules.{json,log}`. Self-test results are shown before the analysis
+is run.
+
+*Self-test, 27 October (`results/penalty_rules_selftest.log`):* 32 synthetic checks
+and 14 anchors (earlier recorded numbers reproduced from the real files) pass; 14 of
+14 deliberately broken versions caught. **Correction found by an anchor:** the
+23 October entry's "one-sided Mann–Whitney p = 0.014" (γ 0.1 final stage against the
+5 sweep fixed-2 runs) was the normal approximation without continuity correction,
+not the exact value. Exact: **4/252 = 0.016** (U = 2 of 25 pairs; scipy's exact
+method agrees). The conclusion (below fixed 2) is unchanged. The two-sided 0.69
+against fixed 1 reproduces exactly.
+
+*Second amendment, 27 October (20:30), after the self-test and before the analysis.*
+Two changes; nothing has been computed from the screen yet.
+
+**1. Predictions restated in the verdict categories** (they replace the predictions
+above, which said "fails" where the rule's own categories say UNTESTED):
+- **R1:** Boxes PASS by construction (κ is fitted there), provided γ 0.003 is labelled
+  WORKS; S₅ value ≈ 0.003 × 1.4 ≈ 0.004 (the loss ratio informed by the S₅ log lines
+  already seen) → **UNTESTED → INCONCLUSIVE**. Wrong if the S₅ value lands in
+  [0.05, 0.2), or if γ 0.003 is labelled LOSES (then R1 is FAIL).
+- **R2:** lands in the 0.001 or 0.003 range on Boxes, labelled WORKS, the same at
+  τ 0.25 and 1.0 → Boxes PASS; S₅ UNTESTED by construction → **INCONCLUSIVE**. Wrong if
+  it lands in a LOSES range, is not monotone, or is not robust.
+- **C0 (control):** Boxes ≈ 0.002 → 0.003 range → PASS; S₅ ≈ 0.11 (informed) → PASS →
+  **PASS**, i.e. the control passes the screen.
+- **Labels (weakly):** 0.001 WORKS (probe-only), 0.003 WORKS, 0.01 LOSES (probe-only),
+  0.03 LOSES (probe-only), 0.1 LOSES.
+
+**2. What follows each outcome — S₅ check runs, pre-registered now.**
+
+*Who enters.* A rule enters the S₅ check if its Boxes status is PASS (for R2: PASS
+and robust) and its S₅ status in the screen is UNTESTED. **C0** enters if its Boxes
+status is PASS, whatever its S₅ screen status, as a candidate labelled *an empirical
+rule whose original explanation (23 October) failed*; in the screen itself it stays
+a control. A rule with Boxes FAIL or INCONCLUSIVE does not enter, and is not
+adopted.
+
+*Arms.* Each arm: the S₅ recipe of `gate_early_B20` unchanged except for the
+penalty — p = 0.1, 20 000 steps, batch 128, lr 1e-3, 1 layer 12 × 32, maximum order
+4, open start (bias 4), hard straight-through gates from step 1, first factor always
+on, `--arms learned` — **20 runs, seeds 11–30** (the seeds of the 13/20 reference).
+Before any arm, the step-1 fingerprint must MATCH `gate_early_B20` for all 20 seeds.
+**No restarts:** the restart threshold (order 1.20 at step 500) was calibrated on
+γ 0.1's ramp and means nothing at another penalty.
+- **R1 arm:** γ fixed at R1's S₅ value as computed by the analysis (rounded to 3
+  significant figures), ramped over 4 000 steps from step 1 as in the recipe.
+- **C0 arm:** γ fixed at C0's S₅ value, same ramp. (It will be close to 0.1, so this
+  arm is largely a replication of the 13/20; that is accepted.)
+- **R2 arm — a real controller, replacing the ramp.** γ starts at 1e-4. Every 250
+  steps, L̄ = mean training task loss over those 250 steps is compared with the
+  reference loss at that step, interpolated log-linearly in step between the
+  reference's logged points; if L̄ ≤ (1 + τ) × reference, γ ← γ × √2, otherwise
+  γ ← γ / √2; γ kept within [1e-5, 1]. τ = 0.5. The doubling time (500 steps)
+  takes γ from 1e-4 to 0.1 in about 5 000 steps, comparable to the recipe's ramp.
+  These constants are fixed now, for every task. S₅ reference: the fixed-4 sweep
+  run (`sweep_p0.1.log`, single-batch losses at steps 1 and every 1 000; one run),
+  stated as a limitation. γ is logged at every update. Because a controller moves γ
+  over time, the R2 arm is not a pure size rule: its result cannot separate size
+  from timing (item 1b), and is stated so. Code (`exp_gate_train.py
+  --gamma_controller`) gets its own self-tests, each confirmed to fail on a broken
+  version, and a smoke run before the arm.
+- **R2 on Boxes, closed loop** (recommended, since the screen scored R2 open-loop
+  from fixed-γ runs): the same controller in `exp_boxes_gate.py`, reference = the
+  median curve of the 8 fixed-2 runs, 5 runs (seeds 10–14), 16 000 steps; passes if
+  labelled WORKS by the Boxes label and median order ≤ 1.6.
+
+*Pass rule per S₅ arm.* A run is **exact** if, under hard gates on the test set,
+transpositions (D = 1) receive a mean order in [0.99, 1.01], 5-cycles (D = 4) a mean
+order in [3.99, 4.01], and token accuracy ≥ 0.99. (Stricter than the corr ≥ 0.99
+used before, which a run at 2.199 also satisfies.) Reported: k/20 with a Wilson 95%
+interval, the sorted mean orders, and failures by kind (5-cycles under-allocated;
+transpositions over-allocated; task not learned). **PASS:** k ≥ 13 (at least the
+recipe's own rate at γ 0.1). **FAIL:** k ≤ 6 (one-sided Fisher exact p < 0.05 against
+13/20). **INCONCLUSIVE:** 7–12, treated as not passing; no further runs.
+
+*Decision after the check runs.* A rule is **adopted** for the medical gate run if
+its Boxes status is PASS and its S₅ check (or its S₅ screen status, for a rule that
+did not need the check) is PASS; R2 additionally needs its Boxes closed-loop check.
+If several qualify: R2 (no fitted constant) before R1 (one constant fitted on Boxes)
+before C0 (explanation failed). If none qualifies: the finish-line fallback (γ on a
+development split from a fixed grid), stated as a limitation. Penalty timing (item
+1b) is not affected by this decision.
+
+*Predictions (weakly held).* R1 arm (γ ≈ 0.004): k < 13, mostly transpositions
+over-allocated; wrong if k ≥ 13. C0 arm: k in 7–17, consistent with 13/20. R2 arms:
+no prediction.
+
+*Cost.* ~5.8 h per S₅ arm (B20: ~17.5 min per run); R2 adds code, self-test and a
+~20-min smoke; R2 on Boxes ~3 h. Two to three GPU nights, after the cut-and-fine-tune
+night.
+
+### Penalty strength without a search — screen result, 27 October (applied as pre-registered)
+
+`results/penalty_rules.{json,log}`, `work/analyse_penalty_rules.py --run` (it re-runs the
+self-test first and refuses to continue if it fails). CPU only, existing files only.
+
+**Boxes labels** (all runs of the 22 October recipe pooled; late E = mean of the last 4
+quick evaluations; one-sided exact Mann–Whitney against the 8 fixed-2 runs, median 0.855):
+
+| γ | runs | late E, sorted | median | p (below fixed 2) | label | 24 Oct rule | order |
+|---|---|---|---|---|---|---|---|
+| 0.001 | 3 | 0.784 0.871 0.890 | 0.871 | 0.54 | WORKS (probe-only) | WORKS | 1.41–1.52 |
+| 0.003 | 8 | 0.697 0.767 0.850 0.851 0.858 0.862 0.876 0.876 | 0.854 | 0.44 | WORKS | WORKS | 1.31–1.46 |
+| 0.01 | 2 | 0.753 0.842 | 0.797 | 0.20 | LOSES (probe-only) | not met | 1.31–1.32 |
+| 0.03 | 2 | 0.719 0.883 | 0.801 | 0.44 | LOSES (probe-only) | not met | 1.09–1.13 |
+| 0.1 | 7 | 0.683 0.788 0.842 0.852 0.855 0.856 0.889 | 0.852 | 0.31 | **WORKS** | WORKS | 1.03–1.09 |
+
+(Final-stage runs only: 0.003 WORKS, 0.1 WORKS. Fixed 1 for comparison: median 0.799,
+p = 0.11 — LOSES by the bar only.)
+
+- **The label did not do what it was added for.** γ 0.1 is labelled WORKS: against all
+  8 fixed-2 runs it is not significantly below (p = 0.31); against the 5 sweep runs alone
+  it was (exact p = 0.016). The three later fixed-2 runs (0.675, 0.792, 0.836) widen the
+  reference. Prediction "0.1 LOSES" — **failed**.
+- **The labels are not monotone in γ** (WORKS, WORKS, LOSES, LOSES, WORKS). The two LOSES
+  rest on 2 runs each, and on the bar, not on significance (p 0.20 and 0.44). At these run
+  counts Boxes accuracy does not rank γ between 0.001 and 0.1; what does separate them is
+  the order (1.4 at 0.003, 1.03 at 0.1) and the training loss (below). So the Boxes half
+  of this screen is weak: it can fail a rule only in the 0.01 and 0.03 ranges.
+- Not re-litigated: the 23 October decision (LOSES ACCURACY at γ 0.1) was made under the
+  rule then registered and stands as the record of that decision.
+
+**Rules.**
+- **R1 — INCONCLUSIVE** (as predicted). Late training loss of the references: Boxes fixed 2
+  0.00293 (8 runs), S₅ fixed 4 0.00288 (1 run, single-batch values); ratio 0.98 → S₅ γ
+  0.00295 → UNTESTED. (The predicted 0.004 used Boxes' final rather than late losses.)
+- **R2 — INCONCLUSIVE; prediction failed.** r = 1.14 / 1.18 / 1.61 / 1.37 / 3.07 at γ
+  0.001 / 0.003 / 0.01 / 0.03 / 0.1: not monotone at τ 0.5 (0.01 above 1.5, 0.03 below);
+  τ 0.25 → 0.003 range, τ 1.0 → 0.03 range — not robust. The break is at the two 2-run
+  cells. On S₅, R2 is consistent (exact runs at γ 0.1: median r 1.22; failed runs
+  r 165–1 212).
+- **C0 (control) — PASS** (as predicted). Boxes 0.00178 (0.003 range, just above the
+  0.0017 edge; the 0.001 range is also WORKS); S₅ 0.113 → PASS. The control passes, so a
+  pass in this screen is weak evidence for any rule.
+
+**Timing read-out (information only).**
+- S₅, 10 failed runs at γ 0.1: the order settled by step 500–750 in 8 (1 250 and 2 000 in
+  the others); r first exceeds 1.5 at step 1 000 — the first step after step 1 at which
+  the fixed-4 reference was logged. The reference is too coarse to say whether a
+  controller would have acted in time.
+- A₅, 3 collapsed runs: settled at 1 factor by step 250; r first exceeds 1.5 at step
+  2 000, when the γ-0 references learn the task — about 1 750 steps after the collapse.
+  A controller that watches the task loss sees an A₅ collapse only after the factors have
+  closed; recovering would need closed factors to reopen (item 3) or a different start
+  (item 1b).
+
+**What follows, as pre-registered (second amendment).** R1 (Boxes PASS, S₅ UNTESTED) and
+C0 (Boxes PASS; labelled *an empirical rule whose original explanation failed*) enter the
+S₅ check: 20 runs each, seeds 11–30, γ fixed at **0.00295** (R1) and **0.113** (C0), no
+restarts, PASS k ≥ 13 / FAIL k ≤ 6 exact. R2 does not enter (Boxes INCONCLUSIVE, not
+robust), and its Boxes closed-loop check does not run. Item 3 is not started on this
+evidence alone: the timing read-out bears on controllers, and the controller rule is out
+of this round.
+
+*Clarifications before the S₅ check runs (27 October, 21:10).* (i) The step-1 fingerprint
+is judged on the step-1 task loss and order, which the initial weights and first batch fix;
+the gate's |W| is logged after the first update, which includes the penalty, so a
+difference in |W| alone is reported, not counted as a mismatch. (ii) The stricter "exact"
+criterion reproduces the references: 13/20 (`gate_early_B20`) and 18/20 (`gate_restart`),
+the same counts as before. (iii) Commands, as `gate_early_B20` (arm B of
+`work/run_gate_early_penalty.sh`) with only γ changed: `--arms learned --gammas <γ>
+--budget_warmup 0 --budget_ramp 4000 --min_order 1 --gate_init repaired --hard_froms 1
+--log_dense_until 4000 --seeds 11..30`, preceded by the same command with `--steps 1
+--fingerprint results/gate_early_B20.json`.
+
+### Cut-and-fine-tune on Boxes (finish line 2) — pre-registered 27 October, before any run
+
+*Question.* The gate at γ 0.003 points to [2, 1] (second layer's second factor open on
+0.04–6.6% of tokens). Can a gated model be turned into [2, 1] by cutting it and
+fine-tuning briefly — at [2, 1]-level accuracy and clearly lower total cost than a gate
+run (34.7 min) plus [2, 1] from scratch (23.6 min)?
+
+*Setup.* `work/exp_boxes_cut.py` (imports `exp_boxes_gate.py`; Boxes label and exact
+Mann–Whitney from `analyse_penalty_rules.py`). Parents: the 8 saved γ-0.003 gated models
+(`checkpoints/boxes_gate/learned_g0.003_seed{0,1,2,10..14}.pt`), each refused unless it
+is a γ-0.003 gated model of this build.
+- **Cut.** First layer: gate removed, both factors always on. Second layer: gate
+  removed and the branch rebuilt with one factor — factor 0's rows of the k, v and β
+  projections and its channels of the k and v short convolutions kept, factor 1's
+  dropped (the layout is factor-major: `reshape(B, T, n_h, H, dh)`). Everything else
+  copied. MLP width stays the parents' (422), so the cut model has fewer parameters
+  than [2, 1] from scratch (width 522) — stated with the result.
+- **Fine-tune.** The settings of every Boxes run (batch 64, AdamW lr 1e-3 constant,
+  betas 0.9/0.95, weight decay 0.01, warm-up 200, clipping 1.0), a fresh optimiser
+  (none was saved), and a data order different from the parent's
+  (generator seed (seed + 500 009) × 7 919 + 1).
+- **Arms, 8 runs each:** **cut0** — no fine-tune, scored by one quick evaluation;
+  **cut2000** — 2 000 steps, quick evaluation every 250; **cut4000** — 4 000 steps, every
+  500; **scratch4000** (control) — the same cut architecture from random weights, seeds
+  0–7, 4 000 steps, every 500. Late E = mean of the last 4 quick evaluations (the same
+  500 examples per bucket as every Boxes run); for cut0, the single evaluation.
+- **Reported beside the decision:** each parent's own quick-evaluation E (learned
+  gates) next to its cut0 E (the size of the cut's shock); full-test E; Mann–Whitney
+  against the 8 [2, 1] runs from scratch (median 0.877); training and evaluation
+  minutes separately; sorted paired differences. Cut models are saved
+  (`checkpoints/boxes_cut/`) for timing later.
+
+*Decision, per arm.* **Passes** = the Boxes label is WORKS (median late E ≥ 0.825 and
+one-sided exact Mann–Whitney p ≥ 0.05 against the 8 fixed-2 runs) **and** it keeps the
+parent's accuracy: the median over the 8 pairs of (arm late E − parent late E) is at least
+−0.03. (The label alone is weak — the screen showed it cannot reject γ 0.1 — so the
+paired condition is the real test.) For scratch4000, which has no parents: median late
+E − median parent late E ≥ −0.03.
+- **CUT WORKS** at L* = the shortest of 0 / 2 000 / 4 000 steps that passes, provided
+  scratch4000 does not pass. The standard procedure becomes gate run → cut → L*
+  fine-tune; total cost reported against gate run + [2, 1] from scratch.
+- **NOT ATTRIBUTABLE** if scratch4000 also passes: 4 000 steps from scratch would be
+  enough, and the gate run's weights are not shown to matter.
+- **CUT LOSES** if no cut arm passes: our setup first (fresh-optimiser shock, learning
+  rate), then [2, 1] from scratch stays the procedure.
+- *Cost criterion* is met by construction (≤ 4 000 steps = 25% of a from-scratch run);
+  measured minutes are reported.
+
+*Prediction (weakly held).* cut0 fails the paired test (the first layer is forced
+open on the 0–33% of tokens where its gate was closed); cut2000 passes → CUT WORKS at
+2 000; scratch4000 well below the bar.
+
+*Self-tests* (`--selftest`, CPU; the script runs them before any training and refuses
+on failure). C1: the cut model equals its parent with the first layer's gates forced
+open and the second layer's factor 2 forced closed, in float64 (< 1e-9); C1b/C1c:
+controls that differ (factor 2 open; the wrong layer closed). C2: layer orders [2, 1],
+no gate modules; C2b: parameters = parent − gates − the cut layer's factor 1; C2c: a
+parent missing a tensor is refused. C3: a γ-0.003 checkpoint reloads exactly; another γ
+or build is refused. C4: the fine-tune's late E is the mean of the last 4 evaluations
+(known values); C4b: its data order differs from the parent's; C4c/C4d: cut0 trains
+nothing and evaluation changes no weight. C5: every decision branch on known answers.
+Deliberately broken versions, each must be caught: the cut applied to the first layer,
+factor 1 kept instead of factor 0, interleaved rows, the convolution's other half, the
+parent's data order, late E from the first evaluations, a zero paired tolerance, the
+longest passing length chosen, the control ignored. Smoke: `--smoke` (parent seed 10,
+100 steps per arm, evaluation every 25).
+
+*Cost.* About 2.5 h of GPU time (8 × [~0.5 + ~3.5 + ~7 + ~7] min).
+
+*Order of GPU work (decided 27 October).* Tonight: cut-and-fine-tune if its self-test
+and smoke pass, then the S₅ check for R1 (`work/run_s5_check.sh`, `ARMS=R1`, ~5.8 h);
+otherwise the S₅ checks alone. The C0 arm follows on the next free night.
+
+*Amendment, 27 October (22:20), after a CPU smoke and before any GPU run.* Smoke in
+Claude's workspace (CPU PyTorch from conda-forge; real Boxes data; parent seed 10; 100
+steps per arm; `results/boxes_cut_smoke_cpu.log`): self-test 18 checks pass, 10 of 10
+broken versions caught; the real checkpoint reloads and passes the build check; the cut
+model equals its parent with the gates forced, to float32 rounding (relative 1.4e-7);
+**417 920 parameters** against 469 120 for [2, 1] from scratch; every arm ran, saved and
+was summarised. One fix: the control read its MLP width from parent seed 0's checkpoint,
+which the smoke copy lacked; it now reads it from the first parent the run loads (same
+value, 422). **Change to the decision:** cut0's paired baseline is now the parent's own
+quick-evaluation E under its learned gates — the same weights and the same examples —
+instead of its late average. Reason: cut0 is one evaluation of the parent's final
+weights, while the late average mixes four earlier states; on the smoke seed they differ
+(final weights 0.895, late average 0.862), so the registered comparison would have read a
+change of −0.023 as +0.010. Like-for-like, and stricter here. The fine-tuned arms keep the
+late-average pairing. Smoke numbers are not evidence (one seed, 100 steps); the
+prediction is unchanged.
+
+### S₅ check for R1 — result, 28 October (applied as pre-registered)
+
+`results/s5check_R1.{json,log}`, read-out `results/s5check_R1_readout.txt`
+(`analyse_penalty_rules.py --s5check`, self-test passed first). Driver
+`work/run_s5_check.sh`; step-1 fingerprint against `gate_early_B20`: **MATCH on all 20
+seeds** (task loss and order identical; |W| within 0.8%, as expected from the penalty in
+the first update). γ 0.00295, the `gate_early_B20` recipe otherwise, seeds 11–30, 20 000
+steps, 17.7 min per run (B20: 16.2).
+
+- **0 of 20 exact** [0.00, 0.16] (Wilson 95%); one-sided Fisher p = 6.4e-6 against 13/20.
+  **Decision: FAIL** (k ≤ 6). R1 is not adopted.
+- Every run learned the task (token accuracy 0.9972–0.99997, sequence 0.908–0.998) and
+  every failure is the same kind: **transpositions over-allocated**. Final mean order 4.000
+  in 18 runs, 3.82 and 3.73 in two (seeds 12, 24: transpositions at 3.80 and 3.70);
+  5-cycles at 4.000 in all 20.
+- **Why — measured, and ours.** Largest halting logit and saturated fraction (λ exactly 1),
+  medians over the 20 runs, against `gate_early_B20` (γ 0.1, same seeds):
+
+  | step | γ 0.1: zmax | γ 0.1: saturated | γ 0.00295: zmax | γ 0.00295: saturated |
+  |---|---|---|---|---|
+  | 250 | 4.0 | 0 | 6.7 | 0 |
+  | 500 | 4.1 | 0 | 20.2 | 0.47 |
+  | 1 000 | 7.0 | 0 | 22.0 | 0.72 |
+  | 4 000 | 7.6 | 0 (max 0.02) | 21.8 | 0.74 |
+
+  With the weak penalty the task gradient drives the logits past the float32 saturation
+  point (17.33) within 500 steps; about three of the four factors are then pinned open with
+  zero gradient for the rest of training (0.75 = every optional factor). At γ 0.1 the
+  penalty holds the logits near 4–8 while the allocation forms. The same lock as the
+  September warm-up (bf16) and the A₅ γ-0 runs (float32): a property of our unbounded gate
+  under Adam, not of DeltaProduct.
+- **What it says about the rules.** On S₅ the penalty's size matters mainly early, to keep
+  the gate out of saturation while the task is learned; a rule that sets a small γ needs the
+  gate bounded (the logit wall, Part 3e) or a different start (item 1b). Not tested here;
+  one change at a time.
+- **Prediction** (k < 13, mostly transpositions over-allocated): held — more strongly than
+  predicted (0/20, all over-allocated).
+
+### Cut-and-fine-tune on Boxes — result, 28–29 October (applied as pre-registered; one deviation, ours)
+
+`results/boxes_cut.{json,log}`; `work/exp_boxes_cut.py`. Recomputed independently from the
+JSON on 29 October; it matches the run's own summary.
+
+| arm | late E (sorted) | median | p (below fixed 2) | label | paired change, sorted | median | within −0.03 |
+|---|---|---|---|---|---|---|---|
+| cut0 | 0.551 0.615 0.778 0.853 0.872 0.878 0.889 0.920 | 0.863 | 0.48 | WORKS | −0.250 −0.169 −0.044 −0.023 −0.019 −0.004 −0.001 +0.010 | **−0.021** | 5/8 |
+| cut2000 | 0.674 0.750 0.853 0.879 0.889 0.891 0.898 0.915 | 0.884 | 0.71 | WORKS | −0.023 −0.017 −0.009 +0.014 +0.015 +0.029 +0.047 +0.057 | +0.014 | 8/8 |
+| cut4000 | 0.676 0.784 0.860 0.867 0.870 0.886 0.906 0.921 | 0.869 | 0.78 | WORKS | −0.021 −0.005 −0.002 +0.009 +0.017 +0.017 +0.056 +0.064 | +0.013 | 8/8 |
+| scratch4000 | 0.593 0.653 0.675 0.695 0.716 0.716 0.727 0.806 | 0.705 | 0.003 | LOSES | (unpaired) | −0.149 | 0/8 |
+
+(cut0 paired with the parent's own quick-evaluation E under its learned gates, as amended
+27 Oct before the run; the fine-tuned arms with the parent's late average. Against the 8
+[2, 1] runs from scratch, median 0.877, reported only: p = 0.25 / 0.75 / 0.40 / 0.001.)
+
+- **Decision: CUT WORKS at 0 fine-tune steps** — cut0 is the shortest arm that passes, and
+  the scratch control does not pass. Attribution holds: the same architecture trained from
+  random weights for 4 000 steps reaches only 0.705, so the accuracy is carried by the gate
+  run's weights. Cost of the chosen procedure: one evaluation (the gate run already exists).
+- **Prediction** (cut0 fails the paired test; CUT WORKS at 2 000): **failed** — cut0 passes.
+- **But narrowly, and not uniformly.** cut0's median paired change (−0.021) clears the −0.03
+  bar by 0.009, and two of eight parents lose heavily: seed 12 0.865 → 0.615, seed 13
+  0.721 → 0.551. A 2 000-step fine-tune repairs both (all 8 within −0.03, worst −0.023).
+  The verdict stands as registered; the spread is reported with it.
+- **Deviation, ours: the run trained and evaluated in float64.** The self-test sets torch's
+  default dtype to float64 for its exactness check and restored it only if nothing raised;
+  one deliberately broken version raises inside that block, so the default stayed float64
+  for the whole run (confirmed: the leak reproduces; every saved cut model is float64, the
+  parents float32; the CPU and GPU smokes gave bit-identical scores). Every other Boxes run
+  is float32. Consequences:
+  - *Decision unaffected.* cut0 is evaluation only; re-scored in float32 on 29 Oct
+    (`work/diagnose_boxes_cut.py`, CPU, `results/boxes_cut_diagnostic.{json,log}`), each
+    parent's score and each cut0 score is identical to 4 decimals in float32 and float64,
+    and to the run's record.
+  - *Minutes are not the method's cost.* float64 made the training 5× slower (0.42 s per
+    step against ~0.085 for [2, 1] in float32): 9 h 54 min instead of ~2.5 h. The measured
+    fine-tune minutes (13.9 / 27.7 per run) are not reported as cost.
+  - *The fine-tuned arms and the control are float64 records.* To be re-run in float32 with
+    the fixed code; the decision rule is re-applied to the float32 run unchanged, and that run
+    becomes the record of those arms. cut0's float32 scores are already known (above).
+  - *Fix* (`work/exp_boxes_cut.py`, 29 Oct): the float64 block restores the default in a
+    `finally`; the self-test checks the default after every broken version (C7, and a new
+    broken version `dtype_leak` that must be caught); training refuses unless the default is
+    float32; each run records its dtype. Self-test: 19 checks pass, 11/11 broken versions
+    caught (`results/boxes_cut_selftest_fixed.log`).
+- **Where cut0's loss comes from** (diagnostic, the same re-score; 3 000 test examples per
+  model): the two halves of the cut scored separately.
+  - Removing the second layer's second factor alone leaves the score unchanged in 7 of 8
+    parents (the gate opened it on 0–1.6% of tokens); seed 1 is the exception (0.822 →
+    0.783, at 0.5% use).
+  - Forcing the first layer open alone accounts for the large drops: seed 12 0.865 → 0.615,
+    seed 13 0.721 → 0.553. These parents relied on the gate closing the first layer's second
+    factor on 22–38% of tokens (first-layer use 62–91% across the 8; seed 12 lowest).
+  - So the gate's "[2, 1]" is right about the second layer, but the first layer is an
+    adaptive layer in these models, not "always 2". Recorded as an observation, not a claim.
+
+### Cut-and-fine-tune on Boxes — float32 record, 29–30 October (decision re-applied as stated beforehand)
+
+`results/boxes_cut_f32.{json,log}`, `work/run_boxes_cut_f32.sh` then `work/run_control_then_c0.sh`;
+the fixed `exp_boxes_cut.py` (self-test 19 checks, 11/11 broken versions caught, before each
+start). All 32 runs record dtype float32.
+
+| arm | median late E | label (p below fixed 2) | paired change, median | within −0.03 |
+|---|---|---|---|---|
+| cut0 | 0.863 | WORKS (0.48) | −0.021 | 5/8 |
+| cut2000 | 0.882 | WORKS (0.78) | +0.017 | 7/8 |
+| cut4000 | 0.875 | WORKS (0.81) | +0.015 | 8/8 |
+| scratch4000 | 0.714 (0.655–0.796) | LOSES (0.005) | −0.140 (unpaired) | — |
+
+- **Decision on the float32 record: CUT WORKS at 0 fine-tune steps** — the same as on the
+  float64 run. cut0 is identical to 3 decimals in both precisions; the fine-tuned arms moved
+  by at most 0.033 per run, inside Boxes' run-to-run noise.
+- **Cost, now measured correctly:** 2 000 fine-tune steps take 3.1 min, 4 000 take 6.1 min
+  (0.09 s per step, as every float32 Boxes run), against 23.6 min for [2, 1] from scratch.
+  The float64 run's 13.9 / 27.7 min were the precision bug, not the method.
+- **Incidents, ours.** (i) The first float32 attempt stopped at the start of the control with
+  `CUDA error: unknown error` (29 Oct, 09:26 UTC; the same error as 9 Oct, most likely a
+  WSL/driver fault); the control was re-run alone on 29 Oct, completed runs skipped. (ii) The
+  drivers printed `exit $?` inside an `echo` that also ran `$(date)`, so they reported
+  `exit 0` even after the crash; fixed 29 Oct in all four drivers (the code is saved before
+  the echo; checked: the old pattern prints 0 after a failure, the fix prints 1).
+
+### S₅ check for C0 — result, 29–30 October (applied as pre-registered)
+
+`results/s5check_C0.{json,log}`, read-out `results/s5check_C0_readout.txt`. Step-1 fingerprint:
+MATCH on all 20 seeds. γ 0.113, the `gate_early_B20` recipe otherwise, seeds 11–30,
+18.6 min per run.
+
+- **13 of 20 exact** [0.43, 0.82]; one-sided Fisher p = 0.63 against 13/20. **Decision: PASS**
+  (k ≥ 13) — exactly at the bar, and the same count as the γ 0.1 recipe.
+- Exact runs: token accuracy ≥ 0.9976. All 7 failures are the known failure of this recipe:
+  the 5-cycles get too few factors and the task is not learned (five end at order 1.000, one
+  at 1.116, one at 1.282 with token accuracy 0.936). 10 of the 13 exact seeds are exact in
+  `gate_early_B20` as well; seed is again not decisive.
+- **Prediction** (k in 7–17, consistent with 13/20; largely a replication of γ 0.1): held.
+
+### Architecture finish lines 1 and 2 — closed, 30 October
+
+- **Finish line 1 (penalty strength without a search), part (a): met by C0.** R1 FAIL (0/20),
+  R2 out of the screen (Boxes INCONCLUSIVE), C0 Boxes PASS and S₅ check PASS. C0 is adopted
+  for the medical gate run, labelled *an empirical rule whose original explanation (23 October)
+  failed*: γ = late training loss of the fixed (K − 1)-factor model minus that of the fixed
+  K-factor model, both from the task's own fixed-order sweep. Part (b), the real test: the
+  medical gate run, once, with no search; K and its pre-registered rule are fixed in that
+  run's pre-registration. Caveat carried forward: on S₅, C0's value (0.113) sits next to the
+  recipe's 0.1, so the S₅ check says little about C0 at other scales; and R1 showed that a
+  small γ lets the gate lock open (next item).
+- **Finish line 2 (cut-and-fine-tune on Boxes): met.** CUT WORKS at 0 fine-tune steps, on the
+  float32 record; narrow, with 2 of 8 parents needing a short fine-tune.
+- By the 26 October decision, the learned gate may now go on the medical task.
+- **Item 3 (bounding the gate) is implicated** by R1's failure (the gate saturating open at
+  small γ), which is the condition the plan set for working on it; pre-registered below.
+
+### Bounding the gate under the current recipe (item 3) — pre-registered 30 October, before any run
+
+**Why now.** R1 failed (0/20, transpositions over-allocated), and the cause is measured: at
+γ 0.00295 the task gradient drives the halting logits past the float32 saturation point
+(17.33) by step 500, pinning about three of the four factors open with zero gradient
+(saturated fraction 0.74 at step 4 000; 0 at γ 0.1). That meets the condition set for item
+3. The logit wall (Part 3e) is symmetric: it bounds the ceiling R1 hit and the floor item 3
+named (closed logits at −6 to −70). One change only: the wall.
+
+**The question.** Is R1's failure the saturation lock, or is γ 0.00295 too small to close a
+gate that has already learned the task on all four factors? This decides whether a wall can
+be insurance for the medical gate run, in case C0 sets a small γ there.
+
+**What is already known.** On 2 October, under the older recipe (pre-repair start, soft
+gates, 4 000 penalty-free steps, γ 0.1), the wall removed saturation (20/20 → 0/20), did
+not improve closure (10/20 → 8/20 closed with the class structure), and slowed task learning
+(5/20 vs 1/20 slow; one seed never learned); 11 of 20 unsaturated runs kept every factor
+open. The γ-0 control closed 0/3. The current recipe has no penalty-free warmup, but its γ
+here is about 1/34 of the working value.
+
+**Arms.** Driver `work/run_wall_check.sh`: the `gate_early_B20` recipe plus `--logit_walls 5`
+(weight 1, from step 1), only γ changed, 20 000 steps, no restarts. Read-outs from
+`work/analyse_penalty_rules.py` (self-test before the start: 48 checks, 17 anchors, 24/24
+broken versions caught).
+- **Smoke** — γ 0.00295, seed 11, 600 steps. Passes if the largest halting logit is ≤ 7
+  with no saturated probability at step 500 (2 October wall runs: ≤ 6.00; this seed without
+  the wall: 21.04). If it fails, the driver stops and nothing else runs.
+- **Step-1 fingerprint** per arm against `gate_early_B20` (task loss and order). The wall
+  is inactive at step 1, since every logit starts at 4.0.
+- **W0, control** — γ 0, seeds 11–15. **WALL CLOSES ON ITS OWN** if ≥ 3 of 5 runs end at
+  mean order ≤ 3.5; otherwise it does not.
+- **WS** — γ 0.00295, seeds 11–30. The S₅ check's criterion: exact allocation, **PASS k ≥
+  13, FAIL k ≤ 6**, otherwise INCONCLUSIVE; saturation reported at steps 500 / 4 000 / end.
+- **W-C0** — γ 0.113 + wall, seeds 11–30, a later night, only if WS passes and W0 does not
+  close.
+
+**What follows.**
+- WS PASS and W0 does not close → run W-C0. If W-C0 also passes (k ≥ 13), the wall joins
+  the medical gate recipe. If W-C0 is below 13, the wall stays out (it would cost the
+  working recipe).
+- WS PASS and W0 closes → the closure cannot be credited to the penalty; the wall stays out.
+- WS INCONCLUSIVE → the wall stays out; recorded as unresolved.
+- WS FAIL, read by the saturation summary and the failure kinds:
+  (a) median saturation 0 at the end and transpositions over-allocated → the lock was
+  removed and the gate still does not close: R1's failure is not only the lock, and a small
+  γ is too weak under this recipe; the wall stays out;
+  (b) failures mostly "task not learned" → the wall harms learning under this recipe; stays out;
+  (c) saturation still present → the wall did not act in full training — our fault, to be
+  fixed before anything is concluded.
+- In every outcome except the full pass, the medical gate run uses C0 as registered, without
+  the wall, and its pre-registration states the risk: if C0 sets a small γ, the gate may keep
+  every factor open (R1's failure). The recorded fallback stands (γ from a development-split
+  grid).
+
+**Prediction** (stated before the run, weakly held). Smoke passes; W0 does not close (0–1 of
+5); WS is **FAIL (k ≤ 6), case (a)**: saturation removed, transpositions still
+over-allocated, because the 2 October record shows unsaturated gates staying open and the
+penalty here is about 1/34 of the working value. The prediction fails if k ≥ 7, or if
+saturation remains. A FAIL in case (a) is still worth the night (~8 h, GPU otherwise idle):
+it attributes R1's failure and settles whether the wall can serve as insurance.
+
+### Medical fixed-order sweep on Synthea — pre-registered 30 October, before any data is generated
+
+**Question.** Does the number of factors per token matter on the medication task? The same
+question and the same rule as the Boxes sweep (14 October). The sweep also fixes the gate
+run's K and supplies C0's γ (finish line 1(b)).
+
+**Task design, decided 30 October** (`work/med_synthea.py`; self-test 10 checks, 7/7 broken
+versions caught). Per patient, a window of 8 consecutive visits, written as sentences after a
+description of the starting list; the query asks for the list after the last visit:
+
+> At the start the patient takes vitamin_b12. Visit 1 (wellness): started hydrochlorothiazide,
+> started lisinopril. Visit 2 (ambulatory): no medication changes. … Medications now: →
+> *hydrochlorothiazide and lisinopril and vitamin_b12*
+
+- The list after a visit = drugs with a medication row active at the visit's end (STOP
+  exclusive). Each visit sentence is generated from the change of that list, so every answer
+  follows from the text; the generator refuses to write data unless an independent replay of
+  the text reproduces every answer.
+- Drugs by ingredient (strength, form and brand dropped): a dose change is not a change.
+- "renewed X" (a new row for a drug already on the list) and "given X" (given and finished
+  within the visit: 17% of medication rows in the sample, 47% in our Synthea version) are
+  written but do not change the list.
+- numops = starts + stops in the window, as Boxes' operations. Answers in alphabetical
+  order, as Boxes. Long lists kept; accuracy also reported by final list length.
+- At most 20 windows per patient (random, fixed seed); split by patient 80/10/10.
+- Loader `work/med_lib.py` (subclass of Shashwat's Boxes task, `boxes_lib.py` unedited; each
+  drug name one token; self-test 8 checks, 3/3 broken versions caught).
+
+**Data, generated once.** Synthea `synthea-with-dependencies.jar` (sha256 recorded with the
+data), `-p 15000 -s 20261030 -cs 20261030`, CSV export of patients, encounters and
+medications only, other settings default. Then `work/med_synthea.py --window 8 --stride 4
+--max_windows 20 --seed 20261030` → `med_data/v1/` (git-ignored); its `summary.json` is kept
+as `results/med_data_v1_summary.json`. Train on numops ≤ 2. **Decisions use the dev split;
+the test split is not evaluated until the medical gate run's final result.**
+
+**Runs.** `work/exp_med_order.py` (self-test before training: the loader's checks plus 5, 4/4
+broken versions caught). Exactly the Boxes sweep: Shashwat's model (pure PyTorch, float32,
+d 128, 2 layers, 4 heads × 32), 16 000 steps, batch 64, learning rate 1e-3 constant after 200
+warm-up steps, quick evaluation (500 per group) every 2 000 steps; every order matched to the
+parameter count of the Boxes n_h = 2 reference model at this vocabulary. n_h ∈ {1, 2, 3}, 5
+runs each (seeds 0–4), interleaved by seed. About 6.5 h. A 500-step GPU smoke, seed 0, per
+order before the sweep (time per step and memory).
+
+**Decision** — the Boxes sweep rule, on late averages (standing rule since 23 October):
+- E(run) = mean over the run's last 4 quick evaluations (steps 10 000–16 000) of the mean
+  exact match on ops=3, ops=4, ops≥5. The final full evaluation and the list-length groups
+  are reported, not decided on.
+- m1 = median E at n_h = 1. **ORDER MATTERS:** some k ∈ {2, 3} has median gain ≥ 0.05 over m1
+  and ≥ 4 of 5 runs above m1. **NO GAIN:** every gain < 0.03. **UNINFORMATIVE:** no run
+  reaches E 0.10. **NOT CONVERGED** (checked first after UNINFORMATIVE): the median quick-eval E
+  of some order rose by more than 0.03 over the last quarter. **INCONCLUSIVE:** anything else
+  → seeds 5–9 once, the same rule on all 10; still INCONCLUSIVE counts as NO GAIN.
+
+**What follows.**
+- ORDER MATTERS → the gate goes on this task. **K** = the order in {2, 3} with the higher
+  median E (tie → 2). **γ by C0**: median late training loss (logged points after step
+  12 000) of the fixed (K − 1) runs minus that of the fixed K runs, from this sweep. If that
+  γ ≤ 0, C0 gives no penalty and the recorded fallback applies (γ from a dev-split grid, a
+  stated limitation). The gate run is pre-registered separately before it runs.
+- NO GAIN → one factor is enough on this task as built; the gate has nothing to save here
+  and is not run on it. Next, one change, pre-registered then: events that change two entries
+  at once (Boxes' "move"), e.g. a written switch from one drug to another where the record
+  supports it.
+- UNINFORMATIVE → fix the setup; decide nothing. NOT CONVERGED → rerun at twice the steps.
+
+**Prediction** (before the data exists; weakly held): **NO GAIN, or a gain below 0.05.** Every
+event adds or removes one drug — the update one factor makes — while Boxes also has moves,
+which change two boxes at once, and Boxes' gain was itself modest (fixed 1 → 2: 0.81 → 0.92).
+The prediction fails if the sweep gives ORDER MATTERS. Run as designed regardless: it is the
+test of the task as agreed, and a NO GAIN costs one night and says what the task lacks.
+
+### Bounding the gate (item 3) — result, 31 October (applied as pre-registered)
+
+`results/wallcheck_{smoke,W0,WS}.{json,log}`, read-outs `results/wallcheck_{W0,WS}_readout.txt`;
+driver `work/run_wall_check.sh` (analysis self-test passed first). Smoke: largest halting logit
+5.19 at step 500, nothing saturated. Step-1 fingerprints MATCH for both arms. 19.6 min per
+run in WS, 21.4 in W0 (17.7–18.6 without the wall).
+
+- **W0 (γ 0 + wall, seeds 11–15): WALL DOES NOT CLOSE ON ITS OWN.** 0 of 5 closed; all at
+  order 4.000, token accuracy ≥ 0.9994.
+- **WS (γ 0.00295 + wall, seeds 11–30): FAIL, 0 of 20 exact** [0.00, 0.16]; one-sided Fisher
+  p = 6.4e-6 against 13/20.
+- **The wall worked as built:** no probability saturated in any run at any logged step; median
+  largest logit 5.02 at step 500 and 5.01 at the end (R1 without the wall: 20.2 and 21.7).
+- Failures: 19 transpositions over-allocated (17 at order 4.000; seeds 12 and 18 at 3.910);
+  1 task not learned (seed 11: token accuracy 0.681, task loss 1.26 at the end; the same seed
+  learned without the wall, 0.9998). R1 without the wall: 20 over-allocated, all learned.
+- **Reading, as pre-registered: case (a).** The lock was removed and the gate still did not
+  close. R1's failure is not only the saturation lock: at γ 0.00295 the penalty is too weak to
+  close factors in a model that learns the task on all four, bounded or not. The wall stays out
+  of the medical recipe; W-C0 does not run.
+- Cost, as on 2 October: with the wall, 1 run of 20 never learned the task.
+- **Prediction** (FAIL in case (a); W0 0–1 of 5 closing): held.
+- **Consequence, as registered:** the medical gate run uses C0 without the wall; its
+  pre-registration states the risk that a small C0 γ leaves the gate open, with the recorded
+  fallback (γ from a development-split grid).
+- Untested, not proposed now: a wall nearer zero. Open logits held near 5 sit where the
+  sigmoid's slope is 0.0066, so the penalty's push through it is small there.
+
+**Extended analysis, after the read-out (31 October; per-run traces, nothing decided on it).**
+Medians over runs of the hard order and the largest halting logit at logged steps:
+
+| step | 250 | 500 | 1 000 | 4 000 | 20 000 |
+|---|---|---|---|---|---|
+| R1, γ 0.00295: order / zmax | 4.000 / 6.7 | 4.000 / 20.2 | 4.000 / 22.0 | 4.000 / 21.8 | 4.000 / 21.7 |
+| WS, γ 0.00295 + wall | 4.000 / 4.9 | 4.000 / 5.0 | 4.000 / 5.1 | 4.000 / 5.0 | 4.000 / 5.0 |
+| W0, γ 0 + wall | 4.000 / 4.9 | 4.000 / 5.0 | 4.000 / 5.1 | 4.000 / 5.0 | 4.000 / 5.0 |
+| C0, γ 0.113 | 1.187 / 4.0 | 1.275 / 4.0 | 1.292 / 6.7 | 1.289 / 8.3 | 1.296 / 14.0 |
+| task loss, median (R1 / WS / C0) | 4.68 / 4.68 / 4.69 | 3.93 / 3.93 / 3.98 | 0.059 / 0.050 / 0.70 | 0.005 / 0.005 / 0.018 | 0.003 / 0.003 / 0.008 |
+
+1. **Where the allocation is decided.** (For γ 0.1 this was recorded on 7 October: the outcome
+   is visible by step 500, before the task is learned.) In C0, every one of the 20 runs had closed most
+   factors by step 250 (order 1.07–1.36), while the task loss was still at chance (4.67–4.70;
+   ln 120 = 4.79) and the ramped penalty was at 1/16 of full strength (effective γ ≈ 0.007). The 7
+   C0 failures closed the 5-cycles' factors too by step 500–1 000 and never learned the task. At
+   γ 0.00295 the effective penalty at step 250 is 0.0002; nothing closed in any run, the task was
+   learned on all four factors by step ~1 000–1 500, and from then on the order stayed at 4.000 at
+   every logged step for the remaining 16 000 steps at full penalty — with the wall, unsaturated,
+   as without it. New here: at small γ nothing closes in that window, and nothing closes later. Consistent with the timing question of item 1b (the penalty's strength in the
+   first few hundred steps, before the task is learned); not tested here, since γ and its early
+   strength were scaled together.
+2. **With the wall the largest logit sits on it** (5.0–5.1 from step 500 to the end, every
+   run): the task gradient pushes the open logits up for the whole run and the wall holds them.
+   The lock is gone, but the push still favours keeping the factors open.
+3. **Learning speed:** no systematic cost of the wall in this recipe — task loss at step 1 000
+   higher than the same seed without the wall in 9 of 20, at step 4 000 in 10 of 20 (2 October,
+   older recipe: 5/20 slow).
+4. **Seed 11 (wall):** task loss fell to ~1.5 by step 1 500 and stayed between 1.0 and 1.6 for
+   the remaining 18 500 steps — stuck, not slow; the same seed learned without the wall (by step
+   1 250) and with the wall at γ 0 (W0). Across both wall experiments, 2 of 45 walled runs never
+   learned the task (2 October seed 17, this seed 11) against 1 of 40 unwalled (2 October seed
+   16): no evidence of a difference.
+
+### Medical sweep — data generated, and amendment (31 October, before any run)
+
+**Data, as registered.** Synthea jar sha256 `20098ec7…a644`, `-p 15000 -s 20261030 -cs 20261030`,
+Massachusetts: **17 176 records** (Synthea's `-p` counts living patients and also keeps the 2 176
+who died during the simulation; their histories are used like any other). 844 545 medication
+rows, 999 076 encounters. `work/med_synthea.py` (self-test passed; every example passed the
+replay check): `med_data/v1/`, train 116 633 windows (87 898 with ≤ 2 changes are used), dev
+13 683, test 15 069; 13 306 / 1 588 / 1 716 patients, none in two splits; 229 drugs. Records:
+`results/med_data_v1_synthea.txt`, `results/med_data_v1_summary.json`, `results/med_data_v1.log`.
+
+**Checks of the data** (`work/med_baselines.py --analyse`, self-test 7 checks, 4/4 broken
+versions caught; `results/med_data_v1_analysis.json`; the test split was not read):
+- Unseen tokens: 21 of 13 683 dev examples (5 of 3 399 with ≥ 3 changes). Tokens per training
+  example: median 73, max 288. Dev prompts found verbatim in train: 7 / 38 / 4 in the buckets
+  3 / 4 / ≥ 5 (917 of 5 586 with no change).
+- Events per training example: 4.7 no-change visits, 3.8 renewals, 1.3 "given", 0.44 starts,
+  0.26 stops.
+- **Shortcuts** (no tracking across visits), E over ops=3, 4, ≥ 5 on dev: copy the starting
+  list 0.186; the drugs renewed or started at the last visit with any event 0.388; "none"
+  0.178; **any of the three (an oracle's pick) 0.451**. 1 876 of the 3 399 extrapolation
+  examples are answered by none of them. On Boxes, copying the box's initial contents gives
+  0.039. Causes: renewals name drugs that are on the list; acute courses start and stop inside
+  one window, so copying is right for 42% of the 4-change examples.
+- **Order-blind answer** (start + started − stopped, order ignored): 0.949 on dev — and 0.951 on
+  the Boxes test set, where order did matter (fixed 1: 0.81, fixed 2: 0.92). So order-blindness
+  says nothing about whether factors help; the first reading of it (that NO GAIN was nearly
+  certain) was withdrawn before it reached this file. (The first Boxes figure, 0.327, was a
+  parsing error — operations can name several items; the module's test now guards it.)
+
+**Amendment (dated 31 October, before any run; reason: the shortcuts above).**
+1. **UNINFORMATIVE** when no run's E reaches the eval split's shortcut floor plus 0.10:
+   0.451 + 0.10 = **0.551** on dev (computed by the loader from the data; it reproduces the
+   analysis exactly). The registered "no run reaches 0.10" was a margin of 0.10 above a Boxes
+   copy baseline of 0.04; here every order would pass it with shortcuts alone, and a sweep in
+   which no order learns to track could have been read as NO GAIN.
+2. A report-only evaluation group **hard>=3**: the 1 876 dev examples with ≥ 3 changes that no
+   shortcut answers. It does not enter E or the decision.
+3. The prediction stands (NO GAIN, or a gain below 0.05; weakly held). Its reason is the event
+   rank argument only — each event adds or removes one drug, while Boxes also has moves; the
+   order-blindness argument is dropped (Boxes is equally order-blind).
+4. Unchanged: data, model, runs, E, the late average, the other thresholds, K and γ rules, test
+   held back.
+5. Smoke gate (written into the driver): `work/run_med_order.sh` runs 500 steps of each order
+   first and starts the sweep only if all finish without divergence in ≤ 4 min each (a RAM
+   spill in WSL is ~8× slower).
+
+Code: `work/med_lib.py` (hard group and floor; self-test 9 checks, 4/4), `work/exp_med_order.py`
+(floor in the decision, smoke gate; 7 checks, 7/7, plus the loader's), `work/run_med_order.sh`
+(dry-run with a stand-in trainer: proceeds on a good smoke, stops on a slow one, refuses to
+overwrite). CPU smoke on the real train and dev files: loads 87 898 training examples,
+vocabulary 258, every order at 503 680 parameters, floor 0.451 → 0.551, hard>=3 1 876.
+
+### Medical fixed-order sweep — result, 1 November (applied as pre-registered)
+
+`results/med_order.{json,log}`, read-out `results/med_order_summary.txt`, driver log
+`results/med_order_driver.log`, smoke `results/med_order_smoke*`. Self-test passed before
+training; smoke gate OK (0.72 / 1.22 / 2.52 min per 500 steps). 15 runs, none diverged or
+truncated; 503 680 parameters at every order; 14.9 / 31.9 / 68.2 min per run for n_h 1 / 2 / 3
+(pure PyTorch, so the cost grows with the order); 9.7 h in all.
+
+| n_h | E late (decides), median [range] | E final | hard>=3 late / final | ops=3 / 4 / ≥5 final | late training loss |
+|---|---|---|---|---|---|
+| 1 | 0.825 [0.782–0.846] | 0.823 | 0.743 / 0.743 | 0.926 / 0.890 / 0.667 | 0.00211 |
+| 2 | 0.803 [0.746–0.840] | 0.820 | 0.739 / 0.781 | 0.942 / 0.896 / 0.662 | 0.00189 |
+| 3 | 0.807 [0.788–0.846] | 0.849 | 0.760 / 0.819 | 0.950 / 0.897 / 0.680 | 0.00162 |
+
+- **Decision: NOT CONVERGED.** The median quick-eval E of n_h = 3 rose by 0.067 over the last
+  quarter (0.785 at step 12 000 → 0.851 at 16 000). As registered: no decision; rerun at twice
+  the steps. For reference only: the rest of the rule on these late averages would give NO GAIN
+  (gains −0.022 and −0.018; 1 of 5 runs above m1 at each order).
+- **Not UNINFORMATIVE:** every run's E (0.746–0.846) is far above the shortcut floor 0.551, and
+  on hard>=3 — examples no shortcut answers — every order reaches 0.70–0.81 (late averages):
+  the models track the medication list. In distribution (≤ 2 changes) exact match is
+  0.98–0.99; it falls with more changes (ops ≥ 5 ≈ 0.67 at every order).
+
+**Extended analysis (report only; nothing decided on it).**
+1. **Checkpoint swings.** Per run, E moves by 0.03–0.15 between consecutive quick evaluations
+   after step 8 000, far above the sampling noise of 500 examples per bucket (~0.01): the
+   model's extrapolation itself fluctuates under the constant learning rate. The median curve
+   of n_h = 1 rose 0.070 between steps 12 000 and 14 000 and then fell 0.051; the trigger for
+   n_h = 3 (+0.067) is the size of these swings. The rule fired as written; whether n_h = 3 is
+   still improving is what the rerun answers.
+2. **Single checkpoints mislead.** On hard>=3 at the final checkpoint, n_h = 3 > n_h = 1 with
+   exact one-sided Mann–Whitney p = 0.048 (21/25 pairs); on late averages the same comparison
+   gives p = 0.50 (13/25). At step 14 000 the medians were in the reverse order (n_h = 1 0.810,
+   n_h = 3 0.744). No order effect is claimed.
+3. **More factors fit the training data better.** Late training loss is lower than n_h = 1 in
+   25/25 pairs for n_h = 3 (p = 0.004) and 23/25 for n_h = 2 (p = 0.016); at 16 000 steps this
+   does not carry over to extrapolation.
+4. **C0 preview (not a decision).** γ = 0.00022 (K = 2) or 0.00027 (K = 3), about 7× below
+   C0's Boxes value (0.00178). In the light of 31 October (the allocation is settled in the
+   first few hundred steps, and a small γ closes nothing), a gate run on this task would need
+   its early check and its fallback written down before it runs.
+
+### Medical sweep at 32 000 steps — pre-registered 1 November, before the rerun
+
+The 16 000-step sweep gave **NOT CONVERGED**; as registered, it is rerun at twice the steps.
+Driver `work/run_med_order_32k.sh` → `results/med_order_32k.{json,log}`, read-out
+`results/med_order_32k_summary.txt` (the 16 000-step record stays as it is). Everything else
+unchanged: data `med_data/v1`, dev split, n_h 1, 2, 3 × seeds 0–4 interleaved by seed, the
+model and parameter matching, quick evaluation every 2 000 steps, E as the late average of the
+last 4 quick evaluations (steps 26 000–32 000), the Boxes rule with the 31 October floor
+(UNINFORMATIVE below 0.551). About 19 h (30 / 64 / 136 min per run); resumable.
+
+**Added now:** if the rerun is NOT CONVERGED again, there is **no third rerun**. The rest of the
+rule decides on the 32 000-step late averages (the read-out prints it), and the non-convergence
+is stated with the result. Reason: per-run E swings by 0.03–0.15 between checkpoints at 16 000
+steps (constant learning rate), so the convergence check can fire on a swing; doubling the
+steps again would not remove that.
+
+**What follows:** as registered on 30 October — ORDER MATTERS → the gate on this task (K and γ
+by the C0 rule from this rerun's late training losses; the gate run's pre-registration must
+include an early check of the order at steps 250–500 and the fallback, since C0's value here is
+~0.0002–0.0003); NO GAIN → the two-drug-event version of the data (designed on CPU meanwhile,
+checked with `work/med_baselines.py` before any GPU time); INCONCLUSIVE → seeds 5–9 once.
+
+**Prediction** (weakly held): **NO GAIN.** At 16 000 steps the late averages put n_h = 1 first
+(0.825 against 0.803 and 0.807); ORDER MATTERS would need a gain of ≥ 0.05 with 4 of 5 runs
+above m1. More factors do fit the training data better (lower late training loss), which could
+carry over with more steps. The prediction fails if the rerun gives ORDER MATTERS.
+
+*Incident, 1–2 November (environment, not code).* The rerun stopped at 10:38 UTC on 1 November
+with `CUDA error: unknown error` during n_h = 2, seed 1, after 4 of 15 runs (the third time:
+9 October, 29 October, 1 November). Finished runs are saved; the partial read-out of 1 November
+decides nothing. The driver now resumes by itself after a CUDA fault (up to 3 retries, 2 min
+apart, judged only on the current attempt's log lines; never after any other failure), tested
+on a stand-in trainer: transient fault, code error, persistent fault, and a code error with an
+old CUDA error left in the log. Relaunched 2 November, resuming. Design and rule unchanged.
+
+### Screen of medical tracking tasks — 1 November (exploratory; decides nothing)
+
+**Why.** The 16 000-step sweep and our rank theory both point to the medication list being a
+one-factor task: every event adds or removes one *named* drug, a single-entry change. Before any
+design work, the registered NO GAIN follow-up ("events that change two entries at once, e.g. a
+written switch where the record supports it") and other candidates were checked against the data.
+`work/screen_medical_tasks.py` (self-test 6 checks, 4/4 broken versions caught) on the Synthea
+export `synthea_out/v1` (synthetic) → `results/medical_task_screen.json`. MIMIC-IV from its public
+documentation only.
+
+| candidate | what one event does | factors per event (rank theory) | in our Synthea data | in MIMIC-IV |
+|---|---|---|---|---|
+| medication list (built) | adds or removes one named drug | 1 | the task; 93 135 new starts | prescriptions: same structure |
+| switch, A → B for one condition | still names both drugs | 1 per named drug | 311 = 0.3% of new starts | — |
+| group start (regimen) | ≥ 2 drugs for one condition start | 1 per named drug | 3 869 events | order sets: common |
+| condition-level stop ("Y resolved; its drugs stopped") | removes every drug for Y without naming them | up to the number removed if the state is kept per drug; not settled (depends on the representation) | 287 (≥ 2 drugs, none left for Y) | discharge ends inpatient orders: plausible, not measured |
+| facility or ward census with transfers | a transfer changes two units (Boxes' "move") | ≥ 2 for transfers (the Boxes analogue, where order mattered) | 310 transfers among 26 256 stays; at the busiest organisation median 2, max 7 patients present | `transfers` table exists, but dates are shifted independently per patient, so real co-occurrence across patients cannot be recovered |
+| step therapy or relative titration ("stepped up", "+2 units") | a counter: a rotation | 2 for step events (cyclic group, n ≥ 3: D = 2) | not simulated: respiratory regimens change a median of 0 times (p90 0, max 4; 1 391 patients) | doses recorded as absolute values (an overwrite) |
+
+**Conclusions.**
+1. The registered NO GAIN follow-up is **not viable on Synthea**: switches are 0.3% of new starts,
+   and a written switch names both drugs anyway.
+2. **No candidate has both** a structure predicted to need more than one factor on some events
+   **and** frequent natural occurrence in data available to us. The structurally closest (a census
+   with transfers) is nearly absent from Synthea, and MIMIC's per-patient date shifting rules out a
+   real multi-patient census.
+3. **Proposal for discussion with the guide (not adopted):** keep the medication task as the
+   realistic demonstration. If the 32 000-step rerun gives NO GAIN, run the gate on it anyway as
+   the test of whether it settles at about one factor with equal accuracy — which would also be C0's
+   prospective test (finish line 1(b)); this changes the NO GAIN branch and needs its own
+   pre-registration. Revisit a second medical task when MIMIC-IV access arrives.
+4. **Defect found (ours).** `med_synthea.drug_name` names "Breath-Actuated … beclomethasone …" as
+   `breath-actuated` (487 rows), keeps "(usp)" in two names (protamine sulfate, vasopressin), and
+   keeps `oral_tablet` in one description without doses (9 rows). Names are only labels to the
+   model, so `med_data/v1` and both sweeps are unaffected; to be fixed, with tests, before any new
+   data version.
+
+### Medical sweep at 32 000 steps — result, 3 November (applied as pre-registered)
+
+`results/med_order_32k.{json,log}`, read-out `results/med_order_32k_summary.txt`, driver log
+`results/med_order_32k_driver.log`. 15 runs (4 before the 1 November CUDA fault, 11 after the
+resume), none diverged; 503 680 parameters at every order; 32 / 67 / 138 min per run for n_h 1 / 2 / 3.
+
+| n_h | E late (decides), median [range] | hard>=3 late | ops=3 / ops≥5 late | late training loss |
+|---|---|---|---|---|
+| 1 | 0.852 [0.822–0.884] | 0.806 | 0.940 / 0.715 | 0.00104 |
+| 2 | 0.843 [0.816–0.890] | 0.817 | 0.951 / 0.662 | 0.00089 |
+| 3 | 0.856 [0.825–0.882] | 0.788 | 0.961 / 0.718 | 0.00077 |
+
+- **Decision: NO GAIN.** Gains −0.009 (2 of 5 runs above m1) and +0.005 (3 of 5); every order
+  converged (rise over the last quarter −0.007 / +0.025 / +0.009). The convergence check passed,
+  so the "no third rerun" clause was not needed. Not UNINFORMATIVE (every run ≥ 0.816 against the
+  floor 0.551).
+- **Prediction** (NO GAIN): held. It is also what the rank theory predicts for this task: every
+  event adds or removes one named drug.
+
+**Extended analysis (report only; nothing decided on it).**
+1. No order effect on late averages: E (one-sided exact Mann–Whitney against n_h = 1: p 0.66 and
+   0.58), hard>=3 (0.58 and 0.73), ops ≥ 5 (0.81 and 0.66). On ops = 3 alone, n_h = 3 > n_h = 1
+   with p = 0.048 (21/25) — one of eight such comparisons, opposite in direction to ops ≥ 5; not
+   claimed (at 16 000 steps a single-group p = 0.048 on hard>=3 also vanished on inspection).
+2. More factors fit the training data better: late training loss lower than n_h = 1 in 25/25
+   pairs at n_h = 3 (p = 0.004) and 21/25 at n_h = 2 (p = 0.048), without better generalisation.
+3. Training length mattered more than order: late E rose from 16 000 to 32 000 steps at every
+   order (median +0.027 / +0.040 / +0.049; n_h = 1: 22/25 pairs, p = 0.028). The 16 000-step
+   NOT CONVERGED flag was borne out.
+4. Checkpoint-to-checkpoint swings remain after step 16 000 (0.03–0.12 per run, constant learning
+   rate), so late averages remain necessary on this task.
+5. Cost, measured, pure PyTorch: n_h = 2 and 3 take 2.1× and 4.3× the training time of n_h = 1
+   for no gain.
+6. C0's value on this task (not used for any decision): 0.00015 (K = 2), 0.00013 (K = 3).
+
+**What follows.** As registered, NO GAIN means the gate is not run on this task and the next step
+was the two-drug-event version of the data. The 1 November screen found that version not viable
+on Synthea (switches 0.3% of new starts; a written switch names both drugs). A new decision is
+needed; the options are set out in the screen (above) and for the guide in
+`claude/MEDICAL_TASK_SCREEN.md`.
+
+### The gate on the medication task — pre-registered 3 November, before any run
+
+**Decided 3 November** (replacing the registered NO GAIN branch, which the 1 November screen
+found not viable): on a task where one factor is enough, does the gate find that by itself at
+equal accuracy, with the penalty strength set by C0? This is also C0's prospective test
+(finish line 1(b): "run once, with no search, on the medical task").
+
+**Setup.** `work/exp_med_gate.py`, driver `work/run_med_gate.sh`. Everything as the 32 000-step
+fixed sweep (data `med_data/v1`, dev split, Shashwat's model in pure PyTorch, optimiser, constant
+learning rate, seed scheme, 32 000 steps, quick evaluation every 2 000 steps). The gate is the
+Boxes one, unchanged (`work/exp_boxes_gate.py`): open start (bias 4), hard straight-through gates
+from step 1, first factor always on, penalty γ × mean order over non-padding tokens (averaged
+over the 2 layers), ramped over 4 000 steps; its parameters come out of the MLP width.
+- **K = 3**, by the sweep's rule (the order in {2, 3} with the higher median late E: 0.856 > 0.843).
+- **γ = 0.000126** (0.000125819): C0, the median late training loss of fixed 2 minus that of
+  fixed 3 in `results/med_order_32k.json`, computed by the script (not typed in).
+- Seeds 0–4; 503 686 parameters (target 503 680, within one MLP unit); models saved to
+  `checkpoints/med_gate/`. Order and largest halting logit logged every 250 steps to step 4 000.
+- Self-test before training: 9 checks (including the 32 000-step anchors: γ, fixed-1 median
+  0.852), 6/6 broken versions caught; with every gate open the wrapped model's output equals the
+  plain 3-factor model's, bit for bit. CPU smoke on the real data (300 steps): γ computed as
+  0.000125819, every evaluation group scored, order 2.967 at step 300 (decides nothing), read-out
+  works; only the time limit failed, as expected on CPU (11.6 min). GPU smoke gate in the driver
+  (300 steps, ≤ 6 min). Driver dry-run with a stand-in trainer: fresh launch, relaunch (smoke not
+  repeated, runs resumed), failed smoke (stops), CUDA fault (resumes and completes).
+
+**Decision** (5 runs; reference: the 5 fixed n_h = 1 runs at 32 000 steps, median late E 0.852).
+- **UNINFORMATIVE:** no run reaches the shortcut floor + 0.10 (0.551).
+- **LOSES ACCURACY:** median late E < 0.852 − 0.03 = 0.822, or the gate's runs lie below fixed 1
+  at one-sided exact Mann–Whitney p < 0.05.
+- Otherwise by the median order (mean factors per non-padding token, hard gates, full dev
+  evaluation): **GATE FINDS THE ORDER** ≤ 1.25 · **PARTIAL SAVING** between · **ACCURACY, NO SAVING**
+  ≥ 2.75. Runs at order ≤ 1.25 reported as k/5 with a Wilson interval.
+- **C0 passes its prospective test only with GATE FINDS THE ORDER.**
+- Convergence is reported, not acted on: no rerun.
+
+**What follows.**
+- GATE FINDS THE ORDER → finish line 1(b) met: C0 set the penalty on a new task with no search,
+  and the gate found the order the 9.7 h + 19 h of fixed sweeps found. Timing on this task is a
+  separate, pre-registered step.
+- PARTIAL SAVING, ACCURACY NO SAVING, or LOSES ACCURACY → C0 does not pass. As recorded, the γ
+  claim falls back to γ chosen on a development split, stated as a limitation. The next attempt
+  to fix it is the penalty timing (item 1b), which the 31 October analysis points to; it is
+  pre-registered separately before it runs.
+- UNINFORMATIVE → a setup fault; fixed before anything is concluded.
+
+**Test split.** Still held back: the fixed baselines saved no models, so a fair test comparison
+needs retraining. The test split is evaluated once, at the end of the medical work. (Amends the
+30 October clause "not evaluated until the medical gate run's final result"; dated 3 November;
+reason: no saved fixed baselines.)
+
+**Prediction** (stated before the run): **ACCURACY, NO SAVING** — median order ≥ 2.75, accuracy
+kept. Reason: γ is 0.000126, so during the 4 000-step ramp its strength at step 250 is about
+8 × 10⁻⁶; on 31 October nothing closed at a small γ in the first few hundred steps, and once the
+task was learned on all factors the order did not move. Extra factors also lower the training
+loss here (25/25 pairs), which pushes the gate to keep them. The prediction fails if the median
+order is below 2.75.
+
+**Cost.** About 12–13 h (≈ 140 min per run).
+
+### The gate on the medication task — result, 3 November (applied as pre-registered)
+
+`results/med_gate.{json,log}`, read-out `results/med_gate_summary.txt`, driver log
+`results/med_gate_driver.log` (COMPLETE, exit 0, no CUDA fault), models `checkpoints/med_gate/`.
+Self-test passed before training; smoke gate OK (2.05 min for 300 steps). 5 runs, none diverged;
+157–160 min each.
+
+| seed | late E | factors per token | hard>=3 (final) | order at step 250 / 4 000 |
+|---|---|---|---|---|
+| 0 | 0.883 | 1.867 | 0.844 | 2.91 / 2.34 |
+| 1 | 0.893 | 1.834 | 0.822 | 2.91 / 2.66 |
+| 2 | 0.884 | 1.628 | 0.893 | 2.86 / 2.38 |
+| 3 | 0.873 | 1.699 | 0.866 | 2.81 / 2.15 |
+| 4 | 0.858 | 1.761 | 0.847 | 2.85 / 2.67 |
+
+- **Decision: PARTIAL SAVING.** Median late E 0.883 (bar 0.822; fixed 1 median 0.852; the gate's
+  runs are not below fixed 1, one-sided exact Mann–Whitney p = 0.95). Median order **1.761**, between
+  1.25 and 2.75; runs at order ≤ 1.25: **0/5** [0.00, 0.43].
+- **C0 does not pass its prospective test** (it needed GATE FINDS THE ORDER). As registered, the
+  γ claim falls back to γ chosen on a development split from a fixed grid, stated as a limitation;
+  finish line 1(b) is not met. C0 stays what it was: a rule that passed on S₅ (13/20) and here set a
+  γ that kept accuracy with no search, without finding the order the fixed sweeps found.
+- **Prediction (ACCURACY, NO SAVING; median order ≥ 2.75): failed.** Every run ended at 1.63–1.87.
+- Convergence (reported, not acted on): median quick-eval E rose +0.020 over the last quarter.
+
+**Extended analysis (report only; nothing decided on it).**
+1. **The order fell late, unlike S₅.** At step 250 the order was 2.81–2.91 in every run (nothing
+   closed while the task was being learned, as the prediction assumed), but it kept falling for
+   tens of thousands of steps after the task was learned (seed 0: 2.99 at the 2 000-step evaluation,
+   2.38 at 4 000, ~2.1 at 8 000, 1.85–1.97 from 20 000). On S₅ (31 October) a learned model at a
+   small γ never moved. So "the allocation is decided in the first few hundred steps" is a property
+   of the S₅ runs, not of the gate; the reason for the difference is not tested. The prediction's
+   reasoning carried the S₅ finding over without checking it.
+2. **Where the factors go** (final evaluation, mean factors per token by kind): visit sentences get
+   the fewest in 5/5 runs (1.42–1.72), against 2.01–2.23 for the starting list, 2.17–2.59 for the
+   query and 2.39–2.64 for the answer. The visit sentences are where the list changes; the gate
+   gives them fewer factors, not more. Per layer not logged; readable from the saved models.
+3. **Accuracy is at the top of the fixed range.** Post hoc, not registered: the gate's late E is
+   above fixed 1 at one-sided exact p = 0.052, above fixed 2 at 0.075 and above fixed 3 at 0.028
+   (5 runs against 5). Not claimed as a gain: three post-hoc comparisons, and the fixed runs also
+   spread 0.816–0.890.
+4. **No time is saved yet.** In this pure-PyTorch implementation a closed factor is multiplied by
+   zero; each gate run took 157–160 min against 138 for fixed 3. A saving needs the layer built at
+   the gate's order (Boxes route) or per-token skipping; neither is run on this task.
+
+**What follows.** As registered: the next attempt on the γ question is penalty timing (item 1b),
+pre-registered separately before it runs; finding 1 above bears on its design (on this task the
+early window is not where the allocation was set). Per-medicine scores of the five models: below.
+
+**Per layer (4 November; `work/med_gate_layers.py`, 3 checks, 1/1 broken version caught;
+`results/med_gate_layers.json`; dev quick-evaluation set, hard gates).** First layer 1.94–2.45
+factors per token (share using all 3: 0.43–0.73); second layer 1.22–1.43 (share using 2 or more:
+0.13–0.22). The Boxes pattern (second layer near one factor), less sharp. A layer built at the
+gate's order would be about [2, 1] or [3, 1]; on this task fixed 1 is as accurate and cheaper, so
+timing such a layer against fixed 3 would only show a saving over an order nobody needs.
+
+**Scorer defect found and fixed (4 November, ours).** On run 0's full dev set the cross-check
+between greedy and teacher-forced exact match reported 56 disagreements (0 on the first 400). All
+were answers with the right medicines in the wrong order or one repeated: greedy exact was a set
+comparison, teacher-forced a token comparison. Fixed: exact match is now reported both ways
+(sequence, as training scores it, and right set), the cross-check compares sequence with sequence,
+and a repeated medicine makes an answer malformed. Self-test 7 checks, 7/7 broken versions caught
+(new: a set-based cross-check; repeats allowed). Precision, recall and F1 were unaffected.
+
+**Per-medicine scores of the five models (4 November; GPU; `results/med_gate_drugs_seed{0..4}.{json,log}`;
+all 13 683 dev examples; greedy decoding; cross-check 0 disagreements in 5/5).**
+
+| seed | exact (sequence) | precision | recall | F1 | hard>=3 exact | 5+ changes exact / F1 |
+|---|---|---|---|---|---|---|
+| 0 | 0.961 | 0.988 | 0.993 | 0.991 | 0.844 | 0.711 / 0.936 |
+| 1 | 0.961 | 0.987 | 0.993 | 0.990 | 0.822 | 0.746 / 0.935 |
+| 2 | 0.975 | 0.995 | 0.992 | 0.994 | 0.893 | 0.846 / 0.959 |
+| 3 | 0.968 | 0.994 | 0.987 | 0.990 | 0.866 | 0.767 / 0.931 |
+| 4 | 0.965 | 0.992 | 0.993 | 0.993 | 0.847 | 0.781 / 0.949 |
+
+- Consistency check: the mean of the decoded exact match over ops = 3, 4, 5+ reproduces each run's
+  final training-time E (0.868 / 0.876 / 0.928 / 0.897 vs 0.868 / 0.876 / 0.928 / 0.896).
+- 0.2–0.4% of answers name the right medicines in the wrong order or with one repeated; malformed
+  0.4–1.0%. With 5+ changes, a quarter of lists are not exactly right but the F1 stays 0.93–0.96:
+  errors are mostly one medicine.
+- Post hoc, 5 runs, not claimed: the runs with fewer factors scored higher on the hard group and on
+  5+ changes (Spearman −0.9 for both; exact permutation p = 0.083). At least, closing factors did
+  not cost accuracy here.
+
+### MIMIC-IV 3.1 screen — built 4 November (exploratory; decides nothing)
+
+Access granted; `hosp/admissions, patients, prescriptions, pharmacy, emar` (1.8 GB) downloaded by
+Utkarsh to `~/mimic/3.1` (WSL home: outside the repository and outside any synced folder), SHA-256
+checked against PhysioNet's SHA256SUMS (all OK). `work/mimic_screen.py` (standard library only)
+reads them locally and prints aggregates only: no rows, identifiers, timestamps or free text other
+than medicine names and coded category values with their counts; counts below 10 shown as "<10";
+distributions as p10/p50/p90/p99, never maxima; the report is scanned for anything shaped like an
+identifier or a date before it is printed or written, and the script stops if it finds one; it
+refuses to run if the data directory is inside the repository. Column names from the public
+MIMIC-IV documentation. Measures: length of stay; prescription rows per admission, drug_type mix,
+missing or reversed times, distinct medicines raw and normalised, the 30 most common, prescribed
+duration, renewals and overlaps; on a fixed 5% sample of admissions (hadm_id % 20 == 0), the list
+of MAIN medicines at the end of each full day, changes per day, 8-day windows (stride 4) with their
+changes, list length, and the no-tracking shortcuts' score on windows with 3+ changes; pharmacy
+status and order types; emar event types and administrations per admission. Self-test: 9 checks
+on stand-in tables with MIMIC's column names and known answers, 6/6 broken versions caught (no
+suppression; stop time counted as active; BASE rows listed; days counted from the first
+prescription; renewals across admissions; an identifier in the report). Timed on a made-up
+1.7-million-row table: 5 s, so a few minutes on the real files. Its output decides nothing by
+itself; the MIMIC task design is written and pre-registered after it.
+
+**Result, 4 November** (run locally by Utkarsh; self-test passed first; `results/mimic_screen.json`,
+aggregates only). 546,028 admissions; 463,328 with prescriptions; 20.3 M prescription rows (MAIN
+16.8 M, BASE 3.5 M), 6,229 distinct normalised MAIN medicines. Day-timeline sample: 27,354 admissions.
+- **Stays are short and busy.** Length of stay median 2.8 days (p90 10.1); only 14.6% have 8 full
+  days. Changes per day median 3 (p90 13); 71% of days with a start have 2 or more starts (order
+  sets). Of 10,804 eight-day windows in the sample, **93% have 5 or more changes and 4% have 2 or
+  fewer** (Synthea: training used the windows with ≤ 2 changes).
+- **Lists are long.** Medicines active at a window's end: median 20 (p10 11, p90 30); Synthea's
+  answers were a few drugs. 1,235 distinct medicines appear in the sample's answers.
+- **Shortcuts are weak**, unlike Synthea: on windows with 3+ changes, copying the starting list is
+  right 4.7% of the time and "none" never (Synthea: 0.451 for the best shortcut).
+- **Background orders dominate the most common names**: insulin, potassium chloride, sodium chloride,
+  heparin (and heparin flush), magnesium sulfate, dextrose — fluids, flushes, electrolyte
+  replacement and sliding scales, which a medication-list task would likely filter.
+- Data quirks: 4.0% of rows stop before they start; among MAIN rows with an earlier row of the same
+  medicine in the admission, 24% are renewals and 45% overlap it (concurrent orders of one medicine).
+- pharmacy: 44% of orders end "Discontinued via patient discharge", 10.5% "Inactive (due to a change
+  order)". emar: 42.8 M events (Administered 66%, Not Given 7%).
+
+**Reading (not a decision).** The Synthea design does not transfer as it stands: day-level 8-day
+windows almost never have ≤ 2 changes, and full-list answers would be ~20 medicines long. A MIMIC
+version needs a finer unit than a day, a smaller tracked set of medicines, or a narrower question;
+the options are to be decided and pre-registered before any data is built. Each event still adds
+or removes one named medicine, so the rank argument predicts one factor is enough here too.
+
+### MIMIC-IV screen 2 — result, 4 November (exploratory; decides nothing)
+
+`work/mimic_screen2.py` (5 checks, 5/5 broken versions caught), run locally; `results/mimic_screen2.json`.
+One update per order time; MAIN and ADDITIVE rows kept (BASE = IV carrier left out); 5% sample of
+admissions (27,345; 23,213 with updates). Updates per admission median 13 (p10 3, p90 51). Changes per
+update: none 17%, one 53%, two or more 30% (order sets). 6,232 normalised names; 661 cover 99% of rows;
+names with < 100 rows hold 0.28% of rows. Four-update windows: 30,078 with 0–2 changes in the sample
+(~600 k overall), 56% with 5+; list at the end median 17 (p90 28); ~70–190 tokens. Shortcuts on 3+
+changes: copy the starting list 2.5–5%, "none" ~0. Set aside in the sample: 34,853 rows stopping before
+they start, 3,618 after discharge, 1,145 without a start; 19,955 moved to the admission time.
+
+### MIMIC-IV medication task — data design, agreed 4 November (before any data is built)
+
+Agreed with Utkarsh after both screens. Generator `work/mimic_task.py` (self-test 11 checks, 5/5
+broken versions caught: renewals written as starts, the answer taken one update early, an identifier in
+the text, reversed orders kept, a split by admission instead of patient). Runs locally; writes to
+`~/mimic_task/v1` (WSL home: outside the repository, not synced; it refuses the repository and Windows
+drives). The examples are credentialed data and never leave that machine; only the aggregate summary
+(`results/mimic_task_v1_summary.json`) is shared.
+- **Every medicine kept** (MAIN and ADDITIVE; BASE, the IV carrier, left out); names by ingredient, one
+  token each; no frequency cut (rare names are counted as unknown tokens at evaluation, not removed).
+- **One update per order time**, written as "Visit i (day d): started X, stopped Y, renewed Z, adjusted
+  W." — renewed (a new order of a medicine already on the list) and adjusted (one order stops while
+  another continues) change nothing; times whose orders change nothing are written too.
+- **Examples:** a window of W updates after the list before it; answer = the list after the last update,
+  alphabetical. **Train: all four-update windows** (at most 2 per admission), whatever their number of
+  changes — changed from the Synthea design (train on 0–2 changes) because quiet windows are a small and
+  unrepresentative part of real stays. **Dev and test: W = 4, 8 and 12** (at most 1 per admission per W),
+  so the test is longer histories than training, reported by changes (0–2, 3–4, 5–9, 10–19, 20+).
+- Split by patient 80 / 10 / 10, fixed seed; test held back.
+- Every example is replayed from its text before it is written and scanned for identifiers and dates;
+  any failure stops the build.
+- Timed on a made-up 1.7-million-row table: 42 s, 81 MB; the real build is expected to take ~10–15 min
+  and produce ~0.6 M training examples.
+- **Metrics on MIMIC: all of them** (exact match, per-medicine precision, recall and F1, by group); the
+  per-medicine scorer gets an option to write its example answers to a private file in the data folder
+  instead of the results file. Built before the first MIMIC run.
+- **The fixed-order sweep and its decision rule are pre-registered separately, before any run** (factors
+  1, 2, 3 at equal parameter count; extended to 4 only if accuracy still rises at 3 by the rule written
+  then). Prediction for that sweep, stated now: each change names one medicine, so one factor is enough.
+
+### MIMIC-IV medication task — data built, and smoke test, 4–5 November
+
+**Data** (`work/mimic_task.py`, run locally; aggregate summary `results/mimic_task_v1_summary.json`;
+the examples stay in `~/mimic_task/v1` on the laptop). Every example was replayed from its text.
+- Train: 627 423 four-update windows (at most 2 per admission). Dev: W4 41 382, W8 31 949, W12 24 789
+  (at most 1 per admission per W). Test: 41 358 / 32 014 / 24 761, held back.
+- Patients 143 048 / 17 851 / 17 950; 0 in two splits. 462 960 admissions with updates.
+- Changes per window: most W8 and W12 windows have 10 or more (dev W12: 22 794 of 24 789); W4 training
+  windows are spread 0–2 8%, 3–4 25%, 5–9 42%, 10–19 22%, 20+ 3%.
+- Set aside: 690 815 orders that stop before they start, 3 470 253 BASE (IV carrier) rows, 75 570 after
+  discharge, 21 885 without a start time.
+- Defect found in the summary, ours: the settings `train_per_adm` (2) and `eval_per_adm` (1) were
+  suppressed as small counts ("<10"); fixed in `mimic_screen._exempt` for later builds. Data unaffected.
+
+**Smoke** (`work/exp_mimic_order.py --steps 500 --seeds 0`, `results/mimic_order_smoke.{json,log}`).
+Vocabulary 5 043; 331 unknown tokens in the dev evaluation; shortcut floor 0.007, so UNINFORMATIVE below
+0.107; 1 728 640 parameters at n_h 1, 2, 3 (d_ff 589 / 455 / 321).
+- First attempt, 4 November: training ran (500 steps of n_h = 1 in 1.0 min), then **CUDA out of memory in
+  the final evaluation**. Our setup: the MIMIC task inherited the Boxes evaluation batch of 128; with
+  histories up to ~280 tokens and a 5 043-word output layer one batch's logits alone are ~0.7 GB. Fixed
+  5 November: MIMIC evaluation batches of 32 (`mimic_lib.EVAL_BS`; new check, caught against a copy that
+  keeps 128; self-test 6 checks, 3/3), and the same cap for MIMIC decoding in `score_med_drugs.py`.
+- Second attempt, 5 November: **SMOKE OK.** n_h 1 / 2 / 3: 1.5 / 1.8 / 3.0 min per run (training
+  1.0 / 1.4 / 2.7 min for 500 steps), none diverged. E 0.002 / 0.008 / 0.003 after 500 steps
+  (meaningless this early; loss 2.06 / 2.08 / 2.12).
+
+### MIMIC-IV fixed-order sweep — pre-registered 5 November, before any run
+
+**Question.** On real medication histories, does a fixed order above 1 track the list better?
+
+**Design.** `work/run_mimic_order.sh` (driver; refuses to start unless the smoke passed and the data is
+present; resumes after a CUDA fault, up to 3 times, and never after any other failure; tested against a
+stub trainer, 6 checks, 4/4 broken versions caught) → `work/exp_mimic_order.py`, output
+`results/mimic_order.{json,log}`, read-out `results/mimic_order_summary.txt`.
+- n_h 1, 2, 3 at equal parameter count (1 728 640) × seeds 0–4 = 15 runs, interleaved by seed.
+- 32 000 steps (about 3.3 passes over the training windows), batch 64, constant learning rate 1e-3,
+  2 layers, d 128, 4 heads × 32: the Synthea configuration, unchanged except for the data.
+- Quick evaluation every 2 000 steps on 500 examples per group; final evaluation on 2 000 per group; dev
+  split only. Models saved to `~/mimic_task/v1/models` (outside the repository).
+- Cost, estimated from the smoke: ~65 / 90 / 175 min per run, ~5.5 h per seed, **~28 h in all**.
+
+**Decides: late E** = mean over the last 4 quick evaluations of the mean exact match on W8 and W12
+(histories two and three times as long as training). The rule is the Synthea one (`decide` in
+`exp_mimic_order.py`), on 5 runs per order:
+- m1 = median late E at n_h = 1. For each K in {2, 3}: gain = median late E at K − m1, and the number of
+  its runs above m1.
+- **UNINFORMATIVE** if no run's late E reaches 0.107 (shortcut floor + 0.10).
+- **ORDER MATTERS** if some K has gain ≥ 0.05 with ≥ 4 of 5 runs above m1.
+- **NO GAIN** if every gain < 0.03.
+- **INCONCLUSIVE** otherwise.
+- **NOT CONVERGED** replaces any verdict but UNINFORMATIVE if some order's median quick-evaluation E rose
+  by more than 0.03 over the last quarter of training.
+- The read-out after 9 runs (3 per order) prints a decision line; **it is not the decision.** The sweep
+  runs to 5 per order whatever it shows.
+
+**Extension to n_h = 4** (the 4 November design): only if the verdict is ORDER MATTERS **and** n_h = 3's
+median late E exceeds n_h = 2's by ≥ 0.03 with ≥ 4 of 5 n_h = 3 runs above n_h = 2's median. Then
+n_h = 4 at the same parameter count, smoke first, 5 runs, the same rule over n_h 1–4. Otherwise no K = 4
+runs: if 3 adds nothing over 2, 4 is not expected to.
+
+**What follows.**
+- ORDER MATTERS → (the K = 4 check above), then the gate on MIMIC with K = the highest order that helped;
+  penalty strength and schedule pre-registered separately, before any gate run.
+- NO GAIN → the gate on MIMIC with K = 3 as the prospective test of whether it finds the cheap order on
+  real data (on Synthea it stopped at 1.76 factors per token: PARTIAL SAVING); pre-registered separately.
+- INCONCLUSIVE → 3 more runs per order (seeds 5–7, ~17 h), the same rule applied once on 8 per order; if
+  still INCONCLUSIVE, recorded as such, and the next step is planned as for NO GAIN, with that stated.
+- NOT CONVERGED → one rerun at 64 000 steps, 5 runs per order (~56 h). If NOT CONVERGED again, no third
+  rerun: the rest of the rule decides on the 64 000-step late averages, with the non-convergence stated.
+- UNINFORMATIVE → nothing is concluded about order. Attribution first: exact match and per-medicine F1 on
+  a sample of training windows (does the model fit what it was trained on?), the scorer on a few checked
+  examples, then model size and training length. Fix, smoke, and rerun; not written up as a finding.
+
+**Reported, deciding nothing.**
+- Every group (W4, W8, W12; changes 0–2 … 20+; list length 0–9 … 30+), late training loss, minutes per
+  run, as for Synthea.
+- Per-medicine precision, recall and F1 and sequence exact match on dev for all 15 saved models
+  (`score_med_drugs.py --task mimic`; example answers go only to the private data folder).
+- The test split is scored once, for all 15 models, after the verdict above is final.
+
+**Prediction: NO GAIN** (moderately held). Each medicine is one token, and each change adds or removes
+one medicine from the list: a rank-1 change per token, so one factor is enough. Updates that change
+several medicines at once (30% in screen 2) are written as several tokens, one medicine each, so the
+argument still holds per token. **Fails if** the verdict is ORDER MATTERS.
+Second prediction (weakly held): the task is learnable at this size, so the verdict is **not**
+UNINFORMATIVE; late E will be well below Synthea's 0.85, because most W8 and W12 windows have 10 or more
+changes. **Fails if** UNINFORMATIVE.
+
+### MIMIC-IV fixed-order sweep — result, 7 November (applied as pre-registered)
+
+`results/mimic_order.{json,log}`, read-out `results/mimic_order_summary.txt`, driver log
+`results/mimic_order_driver.log`. 15 runs, none diverged; 1 728 640 parameters at every order;
+65 / 104 / 189 min per run for n_h 1 / 2 / 3 (1.6× and 2.9× the time of n_h = 1, pure PyTorch).
+- GPU faults: five "CUDA error: unknown error", all during the last run (n_h = 3, seed 4): four on
+  6 November (after step 4 000, after 1 000, twice before 500; the driver stopped after 3 retries),
+  one more on relaunch. Different steps each time, so not reproducible: the WSL fault seen before
+  (9 Oct, 29 Oct, 1 Nov). Each attempt restarted that run from step 0; only the completed attempt is
+  recorded. Finished 7 November 00:27 UTC.
+
+Late averages (mean of the last 4 quick evaluations), median over 5 runs:
+
+| n_h | E late (decides): sorted runs | W4 | W8 | W12 | 20+ changes | 30+ medicines | late training loss |
+|---|---|---|---|---|---|---|---|
+| 1 | **0.827**: 0.372, 0.801, 0.827, 0.840, 0.856 | 0.921 | 0.864 | 0.791 | 0.785 | 0.582 | 0.01487 |
+| 2 | **0.854**: 0.823, 0.846, 0.854, 0.873, 0.895 | 0.931 | 0.891 | 0.810 | 0.825 | 0.647 | 0.01367 |
+| 3 | **0.869**: 0.812, 0.866, 0.869, 0.879, 0.892 | 0.934 | 0.904 | 0.834 | 0.825 | 0.669 | 0.01327 |
+
+- **Decision: NOT CONVERGED.** Rise over the last quarter (median E at the last evaluation minus at
+  step 24 000): −0.010 / **+0.035** / +0.009; n_h = 2 is above 0.03. For reference only, the rest of
+  the rule: gains +0.027 (4 of 5 runs above m1 = 0.827) and +0.041 (4 of 5) → INCONCLUSIVE (the n_h = 3
+  gain lies between 0.03 and 0.05). Not UNINFORMATIVE: every run ≥ 0.372 against 0.107; 14 of 15 ≥ 0.80.
+- **Prediction NO GAIN: not decided** (the verdict is NOT CONVERGED). It has not failed by its stated
+  condition (ORDER MATTERS), but the evidence leans against it (items 1–3 below).
+- **Second prediction (not UNINFORMATIVE): held.** The level I gave with it ("well below Synthea's
+  0.85") was wrong: the medians, 0.83–0.87, are Synthea's level, on lists of median ~17 medicines.
+- Against the shortcut (copy the starting list): 0.007.
+
+**Extended analysis (report only; post hoc; nothing decided on it).**
+1. Late E, exact one-sided Mann–Whitney against n_h = 1: n_h = 2 20/25 (p 0.075); n_h = 3 22/25
+   (p 0.028); n_h = 3 against n_h = 2 14/25 (p 0.42). By group, n_h = 3 above n_h = 1 with p ≤ 0.05 in
+   9 of 12 groups (W4, W8, changes 3–4, 5–9, 10–19, 20+, lists 0–9, 20–29, 30+); the groups overlap and
+   twelve comparisons were made, so not claimed.
+2. More factors fit the training data better: late training loss below n_h = 1 in 25/25 pairs at both
+   n_h = 2 and 3 (p 0.004 each); n_h = 3 below n_h = 2 in 23/25 (p 0.016). On Synthea the better fit did
+   not carry over to the longer histories; here it seems to, most on the hardest groups (20+ changes
+   +0.040, 30+ medicines +0.065 to +0.087).
+3. One n_h = 1 run (seed 4) failed to extrapolate: W4 0.91–0.94 throughout and the lowest training loss
+   of its order (0.01474), but its W8/W12 mean swung between 0.17 and 0.70 (late 0.372). 1 of 5 runs at
+   n_h = 1, 0 of 10 at n_h ≥ 2 (chance of that split for one failure: 5/15 = 0.33). The medians hardly
+   depend on it: without it m1 = 0.834 and the gains are +0.020 and +0.035. Cause not yet examined
+   (first question: is it our setup?).
+4. Smoothed convergence (median over runs of the mean E at 26–32 k minus the mean at 18–24 k):
+   +0.018 / +0.020 / +0.009, all under 0.03; single checkpoints swing by 0.02–0.14 in the last quarter.
+   This suggests the runs are near convergence; it does not replace the registered check.
+
+**What follows.** As registered, NOT CONVERGED → one rerun at 64 000 steps, 5 runs per order (measured
+cost ~60 h); if NOT CONVERGED again, no third rerun. **Deferred, decided 7 November with Utkarsh, before
+any further run:** the end-semester review comes first; the rerun remains the registered next step for
+this question and runs after the review. Until then nothing is claimed about order on MIMIC beyond the
+numbers above. Before the review: per-medicine scores of the 15 models.
+
+**Amendment, 7 November, before any scoring:** per-medicine scores on one fixed random sample of 2 000
+dev examples per history length (6 000 in all; the same rows for every model; seed 1234) instead of the
+whole dev split (98 120), which is expected to take hours per model with the uncached greedy decoder.
+`score_med_drugs.py --per_w` (self-test 9 checks, 10/10 broken versions caught; new: a sampler that takes
+the first rows of the file, one without a fixed seed). An end-to-end test on made-up data found that the
+made-up MIMIC rows lacked the `prompt` field the real rows have; the made-up rows were fixed
+(`mimic_lib._toy_dir`), the scorer and the real data needed no change. Driver `work/run_mimic_scores.sh`
+(resumable; a failed model leaves no partial file; 5 checks, 4/4 broken versions caught). Aggregates in
+`results/mimic_scores/`; example answers only in `~/mimic_task/v1/scores/`.
+
+### MIMIC-IV fixed-order sweep — per-medicine scores, 7 November
+
+`work/run_mimic_scores.sh` → `results/mimic_scores/fixed_nh{1,2,3}_seed{0-4}.{json,log}`. All 15 models
+(final checkpoints, 32 000 steps), on the fixed sample of 2 000 dev examples per history length
+(amendment of 7 November); 5–8 min per model, COMPLETE, no failures. Greedy and teacher-forced exact
+match agree on every example of every model (0 disagreements in 15/15). Example answers only in
+`~/mimic_task/v1/scores/`. Reported, deciding nothing; p values are exact one-sided Mann–Whitney,
+post hoc, over many overlapping comparisons, and are not claimed.
+
+Medians over 5 models (n_h 1 / 2 / 3):
+
+| | exact (sequence) | exact (set) | precision | recall | F1 | wrong medicines per answer |
+|---|---|---|---|---|---|---|
+| all 6 000 | 0.855 / 0.890 / 0.896 | 0.879 / 0.914 / 0.922 | 0.988 / 0.987 / 0.991 | 0.986 / 0.989 / 0.989 | 0.987 / 0.989 / 0.989 | 0.40 / 0.36 / 0.35 |
+| 4 updates | 0.929 / 0.938 / 0.939 | | | | 0.991 / 0.991 / 0.992 | 0.27 / 0.27 / 0.23 |
+| 8 updates | 0.864 / 0.900 / 0.902 | | | | 0.986 / 0.989 / 0.990 | 0.43 / 0.35 / 0.32 |
+| 12 updates | 0.785 / 0.834 / 0.843 | | | | 0.983 / 0.987 / 0.987 | 0.58 / 0.42 / 0.44 |
+| 20+ changes (n 1 450) | 0.756 / 0.845 / 0.847 | | | | 0.983 / 0.989 / 0.988 | 0.57 / 0.38 / 0.40 |
+| 30+ medicines (n 157) | 0.541 / 0.650 / 0.631 | | | | 0.975 / 0.980 / 0.982 | 1.61 / 1.30 / 1.17 |
+
+- Per medicine the models are right about 99% of the time; whole-list errors are one or two medicines in
+  a long list. The set-versus-sequence gap (right medicines, wrong order or repeated) is 2.2–2.4%.
+- More factors help where histories are long or change a lot (8 and 12 updates, 20+ changes, 20+
+  medicines: n_h ≥ 2 above n_h = 1 with p 0.004–0.048 on most of these), and not on short or
+  quiet histories (4 updates, 0–4 changes: p 0.09–0.7). **Almost all of it is bought by the second
+  factor:** n_h = 2 and 3 are within ±0.02 of each other in exact match and F1 in every group.
+- The 1-factor run that failed to extrapolate (seed 4): exact 0.939 at 4 updates, 0.166 at 8, 0.461 at
+  12; at 12 updates precision 0.947 (others 0.978–0.993) and recall 0.960, 1.58 wrong medicines per
+  answer, 5% malformed: it mostly lists medicines that are no longer given.
+
+### The gate on the MIMIC-IV medication task — pre-registered 7 November, before any run
+
+**Question.** On MIMIC, more fixed factors seem to help (late E 0.827 / 0.854 / 0.869 for n_h 1 / 2 / 3
+at 32 000 steps; not decided, the sweep is NOT CONVERGED). Given up to K = 3 factors, does the gate
+keep the 3-factor accuracy while using fewer factors per token?
+
+**Order of work, decided 7 November with Utkarsh:** per-medicine scores of the 15 fixed models (running),
+then this gate experiment, then the end-semester review, then the 64 000-step rerun of the fixed sweep.
+
+**Setup.** `work/exp_mimic_gate.py`, driver `work/run_mimic_gate.sh`. Everything as the MIMIC fixed sweep at
+32 000 steps (data `~/mimic_task/v1`, dev split, Shashwat's model in pure PyTorch, optimiser, constant
+learning rate, seed scheme, batch 64, quick evaluation every 2 000 steps on 500 per group, 1 728 640
+parameters; the gate's parameters come out of the MLP width). The gate is the Synthea one, unchanged
+(open start, bias 4; hard straight-through gates from step 1; first factor always on; penalty γ × mean
+order over non-padding tokens, averaged over the 2 layers, ramped over 4 000 steps). K = 3. Models saved
+to `~/mimic_task/v1/models` (outside the repository).
+
+**Penalty strength: chosen on the dev split** — the fallback recorded when C0 failed its prospective
+test on Synthea (3 November). For reference, C0 would give γ = 0.0004 here (late training loss of fixed 2
+minus fixed 3: 0.01367 − 0.01327); it is not used.
+- **Stage 1 (probe):** γ ∈ {0.001, 0.003, 0.01} × seeds 0, 1 (6 runs, interleaved by seed).
+- **Choice:** the **largest** γ whose mean late E over its 2 runs is ≥ the fixed-3 median late E − 0.03
+  (0.869 − 0.03 = **0.839**). Computed by the script once all 6 runs are finished. If no γ qualifies,
+  stage 2 is not run (the script exits with code 3).
+- **Stage 2 (final):** the chosen γ × seeds 2, 3, 4. The decision uses all 5 runs at that γ (seeds 0–4).
+  Two of them were used to choose γ, so the 3 new runs are also reported on their own.
+
+**Measured.** Late E as in the sweep (mean of the last 4 quick evaluations of the W8/W12 mean). **Order** =
+mean factors per non-padding token, hard gates, final evaluation, pooled over the W4, W8 and W12 groups
+(2 000 examples each, each example once); also per layer, by token kind and by group, and the late order
+(mean over the last 4 quick evaluations).
+
+**Decision** (5 runs at the chosen γ; reference: the 5 fixed n_h = 3 runs at 32 000 steps):
+- **UNINFORMATIVE** if no run reaches 0.107 (shortcut floor + 0.10).
+- **LOSES ACCURACY** if the median late E < 0.839, or the gate's runs lie below fixed 3 at one-sided exact
+  Mann–Whitney p < 0.05.
+- Otherwise by the median order: **ACCURACY WITH SAVING** ≤ 2.0 (at least half of the two optional
+  factors closed) · **ACCURACY, SMALL SAVING** between · **ACCURACY, NO SAVING** ≥ 2.75.
+- Runs at order ≤ 2.0 reported as k/5 with a Wilson interval. One-sided Mann–Whitney p against fixed 1, 2
+  and 3 reported. Convergence reported, not acted on: no rerun.
+- The comparison is at the same training length as the fixed references (32 000 steps), which were not
+  converged; both may change with longer training.
+- The order is a factor count, not a speedup. Timing (for example the layer built at the gate's per-layer
+  order, as on Boxes) is a separate step, pre-registered before it runs.
+
+**What follows.**
+- ACCURACY WITH SAVING → after the review: the layer built at the gate's per-layer order (rounded up),
+  trained and timed against fixed 3, pre-registered separately.
+- ACCURACY, SMALL SAVING or NO SAVING → reported as such; the next attempt on the penalty is its timing
+  (item 1b), pre-registered separately.
+- LOSES ACCURACY → reported; first question: is it the 3 new seeds alone (seed variation) or the γ?
+- No γ qualifies → stage 2 not run; the probe is reported; what follows is decided and pre-registered then.
+- UNINFORMATIVE → a setup fault; fixed before anything is concluded.
+
+**Test split.** Still held back. At the end of the medical work, every saved model (fixed and gated) is
+evaluated once on it.
+
+**Prediction** (weakly held): γ 0.01 does not qualify, 0.001 does; the chosen γ is 0.001 or 0.003, and
+the verdict is **ACCURACY WITH SAVING** with a median order between 1.2 and 2.0. Reason: the loss bought by
+the two optional factors in the fixed sweep (0.01487 − 0.01327 = 0.0016) is of the order of the penalty for
+keeping them at γ 0.001 (2γ = 0.002) and well below it at 0.01; on Synthea, a γ 8× smaller than 0.001
+already took the order to 1.76. Why weakly: the bar (0.839) is only 0.012 above the fixed-1 median, so a
+gate that settles near one factor with fixed-1 accuracy fails it. **Fails if** the verdict is anything
+other than ACCURACY WITH SAVING, or no γ qualifies.
+
+**Tests.** `exp_mimic_gate.py --selftest`: 7 checks, 7/7 broken versions caught. They cover the γ choice
+(a version that takes the smallest qualifying γ) and the reference (one that compares with fixed 1).
+They also cover a decision that ignores the Mann–Whitney test, a strict ≤ 2.0, a choice made before all
+6 probe runs finish, order pooled over every group instead of W only, and a checkpoint without its
+vocabulary. The evaluation equals `exp_boxes_gate.evaluate` exactly. The W-pooled, per-layer order matches
+a one-example-at-a-time recount (the first version of the recount fed whole examples rather than the
+model's input and failed: the recount was wrong, not the code). A short run's checkpoint loads in the
+per-medicine scorer. End to end on made-up data: a probe run, a saved model, stage 2 refused while the
+probe was incomplete, exit 3 when no γ qualifies, γ 0.003 chosen when only it qualifies, the read-out.
+Driver: 6 checks, 4/4 broken versions caught (fresh launch, relaunch without a second smoke, no γ, CUDA
+faults, code error, failed smoke). The GPU smoke runs inside the driver.
+
+**Cost.** About 3.6 h per run (Synthea: a gate run took 1.15× fixed 3; fixed 3 takes 189 min here):
+stage 1 ≈ 22 h, stage 2 ≈ 11 h, **≈ 33 h** in all.
+
+### The gate on the MIMIC-IV medication task — result, 8 November (applied as pre-registered)
+
+`results/mimic_gate.json`, `results/mimic_gate.log`, `results/mimic_gate_summary.txt`; COMPLETE 8 November,
+no CUDA faults, 9 trained runs (6 probe + 3 final; the 2 probe runs at the chosen γ are reused in the five), 205–223 min per run, 31.5 h in all. (Corrected 11 November: this line first said "11 runs" and "205–213 min"; both were wrong.)
+
+**Probe (seeds 0, 1).** Mean late E: γ 0.001 → 0.858 (order 2.09, 2.26), γ 0.003 → 0.844 (1.71, 1.65),
+γ 0.01 → 0.815 (1.21, 1.16). Bar 0.839: 0.001 and 0.003 qualify, 0.01 does not. **Chosen γ = 0.003**
+(largest qualifying), by the script.
+
+**Final, γ 0.003, seeds 0–4.**
+
+| seed | late E | order | layer 1 | layer 2 |
+|---|---|---|---|---|
+| 0 | 0.843 | 1.707 | 2.20 | 1.21 |
+| 1 | 0.845 | 1.645 | 2.03 | 1.26 |
+| 2 | 0.877 | 1.614 | 2.04 | 1.19 |
+| 3 | 0.840 | 1.654 | 2.01 | 1.30 |
+| 4 | 0.770 | 1.730 | 2.14 | 1.32 |
+
+Late E sorted [0.770, 0.840, 0.843, 0.845, 0.877], **median 0.843** (bar 0.8385; fixed-3 median 0.8685).
+Order sorted [1.614, 1.645, 1.654, 1.707, 1.730], **median 1.654**; runs ≤ 2.0: **5/5** (Wilson 95%
+[0.57, 1.00]). One-sided exact Mann–Whitney, gate below fixed 3: p = 0.111 (below fixed 2: 0.155; below
+fixed 1: 0.857). Convergence (reported, not acted on): median quick-eval E changed −0.014 over the last
+quarter.
+
+**Decision: ACCURACY WITH SAVING.** **Prediction held** (0.01 did not qualify, 0.001 did; chosen γ 0.003;
+verdict ACCURACY WITH SAVING with median order 1.65, inside the predicted 1.2–2.0).
+
+**Qualifications — what this result does not say.**
+- **The margin is thin.** The median clears the bar by 0.005. The 3 runs not used to choose γ have a
+  median of 0.840 on their own ([0.770, 0.840, 0.877]), at the bar. With 5 runs against 5, p = 0.111 is
+  not evidence that the gate matches fixed 3 — only that the rule's loss test did not fire.
+- **Seed 4 (0.770) is weak on long histories** (W12 0.708 at the end; at training length it matches the
+  others, 0.932). The fixed n_h = 1 run at seed 4 also failed to extrapolate (0.372); fixed 2 and 3 at
+  seed 4 did not. Not diagnosed; not claimed as a gate effect or ruled out as one.
+- **Accuracy per factor is not better than choosing a fixed order.** The straight line between the fixed-1
+  and fixed-2 medians (0.827 at 1, 0.854 at 2) gives 0.845 at 1.65 factors; the gate's median is 0.843.
+  The gate reaches about the fixed-2 accuracy at fewer notional factors, but no more than a fixed model
+  of that size would be expected to. Post hoc, not part of the rule.
+- **The order is a factor count, not a speedup.** Nothing has been timed on MIMIC.
+- Same training length as the fixed references (32 000 steps), which were NOT CONVERGED; both may change.
+- The gate's late training loss (0.0145–0.0161) is near the fixed-1 level (0.01487), above fixed 3
+  (0.01327): the penalty is buying factors with loss, as designed.
+
+**Per-layer pattern.** Layer 1 keeps 2.01–2.20 factors, layer 2 1.19–1.32, in every run — the same shape
+as Boxes and Synthea. By token kind the visit tokens get the fewest (1.49–1.60).
+
+**What follows (as pre-registered).** After the review: the layer built at the gate's per-layer order,
+trained and timed against fixed 3, pre-registered separately. **The rounding needs settling first:**
+"rounded up" as written gives **[3, 2]** (layer 1 at 2.01–2.20, layer 2 at 1.19–1.32), barely smaller than
+fixed 3 ([3, 3]); rounding to nearest gives **[2, 1]**, the shape built on Boxes. Decided, with the reason,
+in that pre-registration before any run; the honest candidate comparison is probably both against fixed 3. Then the 64 000-step fixed rerun and the test-split
+evaluation of every saved model.
+
+**Reported in the end-semester report and presentation (v3, 8 November)** with the five runs, these
+qualifications and the factor count stated as notional.
+
+### Re-scoring the saved MIMIC models on unused validation examples — registered 11 November, before it is run
+
+**Why.** Audit of 11 November (`claude/AUDIT_2026-11-11.md`, item 2): every MIMIC decision so far —
+the fixed sweep's verdict, the choice of γ, the gate's verdict — rests on the same 1 000 validation
+examples (the first 500 of the W8 and of the W12 evaluation set, scored at the last four quick
+evaluations). One example is 0.001 of E; the gate cleared its bar by 0.005. The late average smooths
+checkpoints, not examples. All 15 fixed and 9 gated models are saved.
+
+**What.** `work/rescore_mimic_full.py` (self-test 7 checks, 8/8 broken versions caught; end-to-end run
+on made-up data with saved toy models, including resume). For each saved model: (1) VERIFY — rebuild
+the training run's own W4/W8/W12 evaluation sets and reproduce the stored final scores within 0.002;
+(2) FRESH — teacher-forced exact match on a fixed random sample of 20 000 validation examples per
+history length taken from rows in none of the training-time evaluation sets (any group). E = mean of
+W8 and W12. Gated models: factors per token per layer on the same examples. No training. Aggregates only.
+
+**Status: report only.** The verdicts of 4 and 8 November stand as registered. This states how far they
+depend on the 1 000 examples; it is not a second attempt at the decision. Note the fresh score is of
+the final checkpoint, not a late average, so it carries the last step's swing (on MIMIC the quick-eval
+E moves by up to a few hundredths between evaluations); it is compared between configurations, all
+scored the same way.
+
+**Reading, fixed now.**
+- Any model whose VERIFY is a MISMATCH is listed and left out of every statement until explained.
+- "Gate within 0.03 of fixed 3": **supported on fresh examples** if the median E of the five γ 0.003
+  runs is at or above the fixed-3 median − 0.03; otherwise **not supported on fresh examples**, and the
+  report and slides say "close to two-factor accuracy" without the 0.03 claim.
+- "Extra factors help": reported as the three medians, the sorted runs, and the exact one-sided
+  Mann–Whitney p values; no threshold.
+- Per-layer orders: reported; expected to reproduce 2.0–2.2 / 1.2–1.3.
+
+**Prediction.** The 0.03 claim holds, narrowly: fixed-3 median minus gate median between 0.015 and
+0.03. Weakly held (the three runs not used to choose γ sat at the bar). It fails if the gap exceeds
+0.03. Second prediction: the order of the three fixed medians (1 < 2 < 3) is reproduced; fails if not.
+
+**Cost.** Forward passes only: 66 000 examples per model, 24 models; estimated 2–3 h in all on the
+laptop. A one-model smoke run (`--limit_models 1 --per_w 500`) first.
+
+**Also corrected on 11 November (report and slides v7, no new runs):** the first Boxes figure and its
+text used final-evaluation scores (0.810 / 0.915 / 0.889); they now use late averages like everything
+else: 0.799 [0.614–0.881] / 0.872 [0.853–0.902] / 0.897 [0.825–0.911]; one below two p = 0.028 (5 v 5),
+0.111 with all eight two-factor runs (median 0.855); three against two p = 0.21 (5 v 5), 0.064 against
+the eight. With 5+ operations 0.764 / 0.807 / 0.858. **"A third factor adds nothing" was a statement of
+the final-step scores and is withdrawn**: on late averages three is at least as good as two and the gain
+is not established. Consequence to carry forward: the Boxes gate was capped at two factors on the
+strength of that statement. Training settings in the report now state the 200-step warm-up, weight
+decay 0.01, betas (0.9, 0.95) and gradient clipping at 1.0.
+
+### Re-scoring on unused validation examples — result, 11 November (read as registered)
+
+`results/mimic_rescore.json`, `.log`, `_summary.txt`; 24 models, about 16 minutes in all. **Correction to
+the registration above:** the validation split has 98 120 examples in total (not "about 98 000 per
+length"); 22 093 are in a training-time evaluation set; the fresh sample is 59 235 (W4 20 000, W8 20 000,
+W12 19 235 — all there were). One model's E is known to ± 0.003–0.004 (95%) from the examples.
+
+**VERIFY: 24/24 MATCH**, every stored W4/W8/W12 score reproduced to four decimals. The saved models are
+the models the runs scored.
+
+**Fresh E (final checkpoint, mean of W8 and W12), sorted, median:**
+
+| configuration | runs | median |
+|---|---|---|
+| fixed 1 | [0.324, 0.818, 0.824, 0.835, 0.868] | 0.824 |
+| fixed 2 | [0.801, 0.871, 0.879, 0.893, 0.908] | 0.879 |
+| fixed 3 | [0.786, 0.881, 0.885, 0.887, 0.898] | 0.885 |
+| gate γ 0.001 | [0.829, 0.878] | 0.854 |
+| gate γ 0.003 | [0.795, 0.851, 0.859, 0.875, 0.888] | 0.859 |
+| gate γ 0.01 | [0.760, 0.818] | 0.789 |
+
+Gate γ 0.003, factors per token [1.608, 1.639, 1.646, 1.701, 1.723]; layer 1 2.00–2.19, layer 2 1.19–1.31.
+
+**Registered readings.**
+- "Gate within 0.03 of fixed 3": **supported on fresh examples** — gate median 0.8587, bar 0.8850 − 0.03 =
+  0.8550, above by 0.0037. **Prediction held** (gap 0.026, inside 0.015–0.03).
+- Order of the fixed medians 1 < 2 < 3: **reproduced** (second prediction held) — but see below.
+- Per-layer orders: reproduced.
+
+**What the fresh examples change (not registered readings; stated so they are not lost).**
+- **Two and three factors are indistinguishable**: 0.879 against 0.885, p = 0.50. One below two p = 0.048,
+  one below three p = 0.048 (exact, one-sided, 5 v 5). The earlier "three above two" (0.869 against 0.854)
+  was the late average of two-factor runs that were still rising plus 1 000 examples. **On MIMIC the
+  second factor helps and the third is not shown to.**
+- **The gate is below fixed 2**: 0.859 at 1.65 factors against 0.879 at 2 (p = 0.155). The straight line
+  between the fixed-1 and fixed-2 medians gives 0.860 at 1.65: the gate sits on it, as on the 1 000
+  examples. No efficiency gain over choosing a fixed order.
+- **The choice of γ is a knife edge.** On fresh examples the two probe runs average 0.85354 (γ 0.001),
+  0.85501 (γ 0.003), 0.78926 (γ 0.01) against a bar of 0.85502: by the selection rule as written, no γ
+  qualifies (0.003 misses by 0.00001). The selection of 8 November is not robust to the examples used.
+- **Variation between runs is the limit, not the number of examples.** Every configuration has one run
+  0.06–0.5 below its median (fixed 1 seed 4: 0.324; fixed 2 seed 1: 0.801; fixed 3 seed 0: 0.786; gate
+  seed 4: 0.795), against ± 0.004 from the examples. Five runs cannot separate differences of 0.02.
+- By list length and number of changes the same picture: 30+ medicines 0.54 / 0.67 / 0.62 / gate 0.61;
+  20+ changes 0.76 / 0.85 / 0.85 / gate 0.82.
+
+**Caveat.** Final checkpoints, not late averages; all configurations scored alike.
+
+**Consequences.** (1) Report wording — done 12 November (v8), on Utkarsh's decision; it was to read: MIMIC — "the second
+factor helps; a third is not shown to"; the gate "reaches accuracy between one and two factors at 1.65
+factors per token", with the 0.03 statement kept as it passed. (2) The 64 000-step rerun matters less for
+"2 v 3" than more seeds do. (3) Any future MIMIC decision is scored on the fresh sample, not on 1 000
+examples.
+
+### Plan change, 12 November: the audit's Phase 1 is adopted
+
+Utkarsh, 12 November: go with the recommendation. So (a) the MIMIC wording in the report and slides now
+includes the re-scoring (v8: a paragraph and table in Chapter 4, one sentence each in the abstract and
+conclusion, one limitation, one slide); (b) Phase 1 of `claude/AUDIT_2026-11-11.md` replaces the open
+items of Part 7 as the working plan, one experiment at a time, each registered here before it runs.
+This sets aside, with reasons recorded in the audit, "penalty strength without a search" and the layer
+at the gate's order on MIMIC as the next steps: neither can change the finding that at two layers the
+gate does not improve on a fixed order. The 64 000-step rerun stays registered and deferred.
+Order: 1 per-layer grid on Boxes (below) → 2 pruning baseline → 3 gate with context → 4 depth →
+5 A₅ at two factors. Later items may be re-ordered by what 1 shows; any re-ordering is recorded here.
+
+### Boxes: every fixed order per layer — registered 12 November, before any run
+
+**Why.** The gate's Boxes result is a per-layer shape, [2, 1]. There are nine such shapes for two
+layers and up to three factors; only [1,1], [2,2], [3,3] and [2,1] have been trained, and no model with
+more factors in the second layer than in the first, on any task. Two questions that do not need the gate:
+is a factor worth more in the first layer, and would training the nine shapes have found [2, 1]?
+
+**What.** `work/exp_boxes_grid.py` (self-test 9 checks, 9/9 broken versions caught; three
+configurations trained 150 steps on the real Boxes data on CPU). New runs: [1,2], [1,3], [2,3], [3,1],
+[3,2] and the width check ([2,1] at MLP width 455 instead of the matched 522), seeds 0–4: **30 runs**,
+16 000 steps, the settings and the training loop of the fixed sweep and of [2,1] (`exp_boxes_gate.run`,
+unchanged). Matched MLP widths 522 / 455 / 388 / 455 / 388, all exactly 469 120 parameters.
+**Reused, not re-run:** [1,1], [2,2], [3,3] seeds 0–4 (`results/boxes_order.json`) and [2,1] seeds 0–4
+(`results/boxes_gate.json`); the builder used here gives the same network (same output from the same
+weights; the initial draw differs, as between seeds). Score: late average of E, seeds 0–4, every shape.
+
+**Readings, fixed now (coded in the script; none before all 30 runs are in).**
+- **Q1, first layer or second.** Three swaps at equal total: [2,1] v [1,2], [3,1] v [1,3], [3,2] v [2,3].
+  FIRST LAYER if the first-heavy median is higher in all three and the pooled exact one-sided
+  Mann–Whitney (15 v 15 runs) gives p < 0.05; SECOND LAYER for the mirror image; otherwise NO
+  DIFFERENCE SHOWN. FIRST LAYER → "more factors early" is stated for Boxes and becomes the hypothesis
+  tested at depth (item 4). Otherwise it is not claimed, and the gate's [2, 1] is "one of several
+  equivalent shapes".
+- **Q2, would a grid have found it.** The cheapest shape (fewest total factors; ties to the higher
+  median) whose median is within 0.03 of the best median. THE GATE SHAPE if it is [2, 1]: then on two
+  layers a nine-shape grid finds the gate's answer, and the report says so, with both costs. NOT THE
+  GATE SHAPE: the shape is named, and whether [2, 1] is among the shapes not beaten on cost and
+  accuracy is reported.
+- **Q3, the wider MLP.** KEEPS ACCURACY if [2,1] at width 455 has a median no more than 0.03 below
+  [2,1] at 522; otherwise NEEDS THE WIDER MLP, and "equal accuracy with fewer factors" on Boxes is
+  restated as "with fewer factors and a wider MLP".
+
+**Predictions.** Q1: FIRST LAYER (moderately held; the gate chose it on three tasks). Fails on any other
+verdict. Q2: THE GATE SHAPE (weakly held: it needs the best median to be at most 0.907; [3,3] is at
+0.897). Fails if another shape is named. Q3: KEEPS ACCURACY. Fails otherwise.
+
+**Known weakness, stated in advance.** Runs of one shape differ by 0.05–0.25 and about one in five to
+eight is far below the rest (audit item 15). Five runs per shape cannot separate differences of 0.02;
+Q1 pools 15 against 15 for that reason, and Q2's 0.03 tolerance is the project's standing one.
+
+**Cost.** From the earlier runs' times (14 / 33 / 75 min for [1,1] / [2,2] / [3,3]; [2,1] 24 min):
+about 244 min per seed, **about 20 h** in all. Resumable; seeds are the outer loop, so a stopped run
+leaves the shapes balanced. Checkpoints kept (`checkpoints/boxes_grid/`) for the pruning baseline.
+
+### Boxes: every fixed order per layer — result, 13 November (read as registered)
+
+`results/boxes_grid.json`, `.log`, `_summary.txt`; 30 runs, 20.8 h, none diverged, no faults. Minutes per
+run 24 / 46 / 54 / 46 / 55 for [1,2] / [1,3] / [2,3] / [3,1] / [3,2] (the cost adds up layer by layer).
+
+Late averages, seeds 0–4, sorted; median (rows: layer 1; columns: layer 2):
+
+| layer 1 \ layer 2 | 1 | 2 | 3 |
+|---|---|---|---|
+| **1** | 0.799 [0.614, 0.713, 0.799, 0.833, 0.881] | 0.805 [0.618, 0.731, 0.805, 0.834, 0.863] | 0.744 [0.681, 0.681, 0.744, 0.745, 0.750] |
+| **2** | 0.877 [0.851, 0.877, 0.877, 0.881, 0.908] | 0.872 [0.853, 0.856, 0.872, 0.895, 0.902] | 0.889 [0.833, 0.870, 0.889, 0.896, 0.897] |
+| **3** | 0.863 [0.806, 0.848, 0.863, 0.889, 0.906] | 0.892 [0.875, 0.883, 0.892, 0.901, 0.922] | 0.897 [0.825, 0.882, 0.897, 0.905, 0.911] |
+
+**Q1: FIRST LAYER. Prediction held.** [2,1] 0.877 v [1,2] 0.805 (p 0.008); [3,1] 0.863 v [1,3] 0.744
+(p 0.004); [3,2] 0.892 v [2,3] 0.889 (p 0.21); pooled 15 v 15 p = 0.001. Note the third swap shows
+nothing: once the first layer has two factors, where the rest go does not matter.
+
+**Q2: THE GATE SHAPE. Prediction held.** Best median [3,3] 0.897; cheapest within 0.03: [2,1] (three
+factors, 0.877). Not beaten on cost and accuracy: [1,1], [2,1], [3,2], [3,3]. So on two layers,
+training the nine shapes finds the gate's answer.
+
+**Q3: KEEPS ACCURACY. Prediction held.** [2,1] at MLP width 455: 0.854 [0.727, 0.836, 0.854, 0.867,
+0.930] against 0.877 at 522 (difference 0.023, inside the 0.03 tolerance, with a wider spread).
+
+**Beyond the registered readings (post hoc, labelled as such).**
+- **What decides accuracy is whether the first layer has at least two factors.** Pooling the 15 runs of
+  each row: first layer 1 → 0.745, 2 → 0.877, 3 → 0.889 (1 below 2: p < 0.001; 2 below 3: p 0.22).
+  Pooling columns: second layer 1 → 0.863, 2 → 0.872, 3 → 0.870 (no difference, p 0.28–0.64).
+- Extra factors in the second layer with one in the first do not help and may hurt: [1,3] 0.744 is below
+  [1,1] 0.799 (p 0.21), at a narrower MLP (455 against 589).
+- A possible further gain from five or more factors ([3,2], [3,3], [2,3] at 0.889–0.897 against [2,1]
+  0.877) is not separable: p 0.16–0.21.
+- **The gate's allocation was right.** Without any of these runs it put the second factor in the first
+  layer (67–100% of tokens) and not in the second (0.04–6.6%). This is the first independent
+  confirmation that what the gate reports is a property of the task and layer, not of the gate.
+
+**Correction to the audit (item 9), 13 November.** It said the gate "costs more than the search it
+replaces". That compared the gate search with the three uniform models. Against the nine-shape grid
+this experiment shows is the real alternative, one seed costs: Boxes, grid 6.2 h (371 min) against one
+gated run of about 0.6 h per penalty value at a maximum of two factors; MIMIC, grid about 18 h
+(estimated from the per-layer additivity seen here) against 10.5 h for three penalty values plus 3.2 h
+for the reference. **The gate is cheaper than the grid, by a small factor at two layers; the grid grows
+as 3^layers and the gate does not.** What the grid result does show is that at two layers the gate
+finds nothing a short grid would not.
+
+**Consequence.** The claim to test next is no longer "the gate saves factors" but **"in DeltaProduct the
+higher order is needed only in the first layer"**, which the gate pointed to on three tasks and the grid
+confirms on one. If it holds in deeper models it is a design rule that needs no gate at inference and
+gives a measured saving (a 4-layer model at [2,1,1,1] does 5 micro-steps per token against 8).
+Proposed order, each to be registered before running: (a) depth screen on Boxes — 4 layers, uniform one
+against uniform two, 5 runs each, about 8 h: does order matter at all once there is depth? (b) if yes,
+placement at depth (second factor in layer 1, 2, 3 or 4) with the gate run alongside as the predictor;
+(c) the swap on MIMIC, [2,1] against [1,2], 5 runs each, about 14 h, which also builds and can time the
+[2,1] layer on clinical records. Items 2 (pruning) and 3 (gate with context) wait on (a) and (b).
+
+### Boxes at four layers, stage A: does order still matter with depth? — registered 13 November, before any run
+
+**Why.** The grid (above) says the second factor is needed in the first layer only. The value of that
+rule is in deeper models, where a per-layer grid is no longer cheap. First the cheap question: at four
+layers, does a second factor help at all? Each layer edits its memory once per token and factor, so
+four one-factor layers make as many edits as two two-factor layers; depth may replace order.
+
+**What.** `work/exp_boxes_depth.py` (self-test 7 checks, 6/6 broken versions caught). Two models, seeds
+0–4: **[1,1,1,1]** at MLP width 589 and **[2,2,2,2]** at width 455 — each layer exactly a layer of the
+two-layer models, both 906 624 parameters; 16 000 steps, all settings and the training loop as the
+grid. 10 runs. Score: late average of E. The two-layer [1,1] (0.799) and [2,2] (0.872) are quoted
+beside them, not re-run.
+
+**Readings, fixed now (coded; none before all 10 runs).**
+- **DEPTH SETUP SUSPECT** if both four-layer medians are more than 0.03 below the two-layer [1,1]
+  median (0.799): a deeper model doing worse than the shallow one-factor model is a training problem
+  of ours until shown otherwise (learning rate, warm-up, steps); it is investigated and nothing else is
+  read.
+- **ORDER MATTERS AT DEPTH** if the [2,2,2,2] median exceeds the [1,1,1,1] median by at least 0.03 and
+  the exact one-sided Mann–Whitney p (one-factor runs lower, 5 v 5) is below 0.10. → stage B on Boxes:
+  where the second factor has to sit ([2,1,1,1], [1,2,1,1], [1,1,2,1], [1,1,1,2]), with the gate run
+  alongside as the predictor; registered separately.
+- **NOT SHOWN AT DEPTH** otherwise. → no stage B on Boxes; Boxes at four layers cannot test the
+  first-layer rule. Next is the swap on MIMIC ([2,1] v [1,2]) and the choice of a task where order
+  survives depth.
+- Reported with either: whether four one-factor layers reach the two-layer two-factor model (within
+  0.03 of 0.872), i.e. whether depth replaces the second factor.
+
+**Prediction.** NOT SHOWN AT DEPTH, with the four-layer one-factor median at 0.85 or above (depth
+replaces the second factor on this task). Weakly held. Fails on ORDER MATTERS AT DEPTH — which would be
+the better outcome for the first-layer rule.
+
+**Cost.** From the two-layer times: about 28 and 66 min per run, **about 8 h**. Resumable; checkpoints
+kept in `checkpoints/boxes_depth/`.
+
+### Boxes at four layers, stage A — result, 14 November (read as registered)
+
+`results/boxes_depth.json`, `.log`, `_summary.txt`; 10 runs, 7.8 h, none diverged, no faults; 29 and 65
+min per run.
+
+| model | late E, sorted | median |
+|---|---|---|
+| [1,1,1,1] | [0.670, 0.738, 0.753, 0.791, 0.887] | 0.753 |
+| [2,2,2,2] | [0.728, 0.872, 0.890, 0.898, 0.901] | 0.890 |
+| two layers [1,1] (reference) | [0.614, 0.713, 0.799, 0.833, 0.881] | 0.799 |
+| two layers [2,2] (reference) | [0.853, 0.856, 0.872, 0.895, 0.902] | 0.872 |
+
+**ORDER MATTERS AT DEPTH**: two factors above one by 0.137, p (one-factor runs lower) = 0.075.
+**My prediction failed**: I predicted NOT SHOWN with the one-factor model at 0.85 or above. It is at
+0.753. Setup guard not triggered (the two-factor model is at 0.890).
+
+**What it shows.**
+- **Depth does not replace the second factor.** Four one-factor layers (0.753) are no better than two
+  (0.799); the note "depth replaces the second factor" did not fire. Doubling the depth of the
+  two-factor model adds little (0.890 against 0.872).
+- The gap is on every extrapolation bucket: 3 operations 0.824 / 0.928, 4 operations 0.752 / 0.896,
+  5+ operations 0.684 / 0.844 (medians of late averages, one / two factors).
+- Limits: five runs each; p = 0.075; one weak two-factor run (0.728) and one strong one-factor run
+  (0.887); by seed, two factors are ahead in 4 of 5.
+
+**Consequence (as registered): stage B on Boxes.** Where must the second factor sit at four layers —
+[2,1,1,1], [1,2,1,1], [1,1,2,1], [1,1,1,2] — with the gate (maximum two factors) run alongside as the
+predictor of that answer. To be registered separately before any run. Expected cost from the additive
+run times: about 38 min per placement run (≈ 13 h for 4 × 5) and about 70 min per gated run.
+
+### Boxes at four layers, stage B: where the second factor must sit, and whether the gate says so — registered 14 November, before any run
+
+**Why.** Stage A: at four layers the second factor matters (0.890 against 0.753) and depth does not
+replace it. On two layers it was needed in the first layer only, and the gate had said so. At four
+layers there are 16 ways to give layers a second factor: the first setting where a grid is not the
+obviously cheaper tool, so the first real test of the gate as a predictor.
+
+**What.** `work/exp_boxes_place.py` (self-test 8 checks, 7/7 broken versions caught).
+- **Part 1, placement:** [2,1,1,1], [1,2,1,1], [1,1,2,1], [1,1,1,2], seeds 0–4, MLP width 556 (906 624
+  parameters, as stage A). 20 runs.
+- **Part 2, the gate:** the gated four-layer model, maximum two factors per layer, MLP width 422
+  (906 624 parameters with the gates), seeds 0–4, **γ = 0.006, fixed in advance, no search.** Reason for
+  the value: the penalty is γ × the order averaged over layers, so one factor in one layer costs γ / layers
+  per token; 0.006 / 4 = 0.0015 is its price on two-layer Boxes (0.003 / 2). After training, the share of
+  tokens on which each layer keeps its second factor is measured on the validation split from the saved
+  model. 5 runs.
+- 16 000 steps, settings and training loop as stages A and the grid; late averages. [1,1,1,1] and
+  [2,2,2,2] are read from stage A.
+
+**Readings, fixed now (coded; part 1 when its 20 runs are in, part 2 when all 25 are).**
+- A placement **recovers** if its median is within 0.03 of [2,2,2,2]'s (0.890, so 0.860 or above).
+- **Part 1:** FIRST LAYER ONLY (layer 1 recovers, no other does) · FIRST LAYER, AND OTHERS · NOT THE
+  FIRST LAYER (another recovers, layer 1 does not: the two-layer rule does not carry to depth) · ONE
+  LAYER IS NOT ENOUGH (none recovers: more than one two-factor layer is needed; the follow-up builds
+  the shape the gate selects and the pairs).
+- **Part 2:** a layer is **selected** if the median share of tokens keeping its second factor, over the
+  five runs, is at least one half. GATE LOSES ACCURACY if the gated median is more than 0.03 below
+  [2,2,2,2] (then the allocation is not read; no second γ is tried under this registration) · GATE
+  PREDICTS (exactly one layer selected, and it recovers) · GATE PREDICTS, NOT THE CHEAPEST (a recovering
+  layer is selected together with others) · GATE MISSES (no selected layer recovers, or none selected)
+  · DEFERRED if part 1 is ONE LAYER IS NOT ENOUGH. Also reported: in how many of the five runs the
+  layer with the largest share is a recovering one.
+
+**What each outcome means for the project.** FIRST LAYER ONLY + GATE PREDICTS: the first-layer rule
+holds at depth and the gate finds it in one run where a grid needs sixteen shapes — the claim the
+paper would rest on, to be repeated on a second task. FIRST LAYER ONLY + GATE MISSES (or loses
+accuracy): the rule is the result; the gate is not a reliable guide and is reported as such.
+NOT THE FIRST LAYER: the two-layer finding does not generalise; the gate's reading decides whether it
+is still useful.
+
+**Predictions.** Part 1: FIRST LAYER ONLY (moderately held). Fails on any other verdict. Part 2: GATE
+PREDICTS with layer 1 selected (weakly held: γ was not searched, and at 0.0015 per factor the gate may
+keep more than one layer — GATE PREDICTS, NOT THE CHEAPEST is the likeliest way to fail).
+
+**Cost.** Placements about 38 min per run (≈ 13 h); gated runs about 70 min (≈ 6 h); **about 19 h**.
+Resumable; seeds are the outer loop, each seed's gated run after its four placements.
+
+### Boxes at four layers, stage B — result, 15 November (read as registered)
+
+`results/boxes_place.json`, `.log`, `_summary.txt`; 25 runs, about 18 h (37 min per placement run, 66 min per
+gated run), none diverged, no faults. Placement models 907 136 parameters, gated 906 376 (reference 906 624).
+
+| model | late E, sorted | median |
+|---|---|---|
+| [1,1,1,1] (stage A) | [0.670, 0.738, 0.753, 0.791, 0.887] | 0.753 |
+| **[2,1,1,1]** | [0.834, 0.869, 0.881, 0.901, 0.937] | **0.881** |
+| [1,2,1,1] | [0.733, 0.736, 0.785, 0.823, 0.835] | 0.785 |
+| [1,1,2,1] | [0.697, 0.755, 0.772, 0.811, 0.823] | 0.772 |
+| [1,1,1,2] | [0.615, 0.729, 0.764, 0.787, 0.828] | 0.764 |
+| [2,2,2,2] (stage A) | [0.728, 0.872, 0.890, 0.898, 0.901] | 0.890 |
+| **gate, γ 0.006** | [0.844, 0.877, 0.896, 0.912, 0.917] | **0.896** at 1.18 factors per token |
+
+Gate, share of tokens keeping the second factor per layer (validation), by seed: [0.596, 0.002, 0, 0],
+[0.936, 0, 0.001, 0], [0.926, 0.001, 0, 0], [0.680, 0, 0, 0], [0.703, 0, 0, 0].
+
+**Part 1: FIRST LAYER ONLY. Prediction held.** Only [2,1,1,1] recovers (0.881 ≥ 0.860); the other three
+placements are lower than it (pooled p < 0.001; [1,2,1,1] alone p 0.008).
+**Part 2: GATE PREDICTS. Prediction held.** Layer 1 selected (median share 0.70), layers 2–4 at 0.002 or
+less in every run; the most-used layer recovers in 5/5 runs; gate accuracy kept (0.896).
+
+**Post hoc (labelled).**
+- A second factor anywhere but layer 1 is worth nothing measurable: [1,2,1,1], [1,1,2,1], [1,1,1,2] pooled
+  against [1,1,1,1], p 0.47–0.57.
+- [2,1,1,1] cannot be told from [2,2,2,2] (0.881 against 0.890; p 0.42 and 0.66 either way), with 5 micro-
+  steps per token against 8. The gate cannot be told from either (p 0.66, 0.79).
+- On 5+ operations: [2,1,1,1] 0.834, gate 0.862, [1,2,1,1] 0.731.
+- **Inside layer 1 the gate's choice is not systematic per token**: it keeps the second factor on 60–94%
+  of tokens depending on the run, and by token kind (description / operation / query / answer) the shares
+  move between runs with no kind consistently near zero. The useful output is the per-layer answer,
+  as on two layers. The 1.18 factors per token is notional; the realisable saving is [2,1,1,1] at 1.25.
+- **γ was not searched.** 0.006 came from keeping the per-layer price of a factor equal to two-layer
+  Boxes (γ / layers = 0.0015). It transferred across depth on this task in 5/5 runs.
+
+**Where this leaves the project.** The strongest result so far, and the first where both the rule and the
+gate were predicted in advance and held. Limits: one task (Boxes), which is also where the first-layer
+pattern was first seen; d = 128; five runs; [2,1,1,1] not yet timed; no test of whether a trained
+[2,2,2,2] already reveals the same answer without the gate (an ablation baseline).
+
+**Proposed next (not yet registered).** (1) No training, about an hour: (a) ablation baseline — on the five
+saved [2,2,2,2] models, switch off the second factor in one layer at a time and score; if this alone
+points to layer 1, the gate's advantage over "train full, then ablate" must be stated as cost only;
+(b) time [2,1,1,1] against [2,2,2,2] and the gated model, as for [2,1] on two layers. (2) The first-layer
+rule on MIMIC: [2,1] against [1,2] at two layers, five runs each (~14 h); the MIMIC gate already chose
+layer 1, so this tests that choice and builds and times [2,1] on clinical records. (3) A structurally
+different task where the answer could differ (a group word problem at four layers), with the gate at a
+γ set by the same per-layer price: decides whether the paper is "a placement rule for DeltaProduct" or
+"a gate that finds task-dependent placements".
+
+### Boxes at four layers: ablation baseline and timing — registered 15 November, before running
+
+**Why.** Stage B: only layer 1 needs the second factor, and the gate found it in 5/5 runs with no search.
+Two things are missing before that is claimed. (A) A baseline the gate has not faced: train the full
+[2,2,2,2] once, then switch off the second factor in one layer at a time and see which layer the model
+relies on. One [2,2,2,2] run costs 65 min, one gated run 66 min; if ablation points to layer 1 as
+clearly, the gate has no advantage on Boxes beyond giving a usable model directly. (B) 5 micro-steps
+per token against 8 is a count, not a speedup.
+
+**What.** `work/depth_ablate_time.py`, no training (self-test 7 checks, 5/5 broken versions caught;
+end-to-end on the real Boxes data with stand-in checkpoints).
+- **A:** the five saved [2,2,2,2] models (seeds 0–4). E on the full test evaluation sets (final
+  checkpoint; the sets the late averages use) with every factor on and with the second factor of layer
+  j switched off (j = 1..4); the same on the validation sets; and the mean β of the second factor per
+  layer. Switching off sets the strength to zero, exactly the identity; the self-test shows it equals a
+  model built with one factor in that layer and the other weights copied.
+- **B:** [2,1,1,1] (seed 0) against [2,2,2,2] (seed 0), with [1,1,1,1] and the gated model as references;
+  the two-layer protocol of 24 October unchanged (`time_boxes_orders.py`: same batches, 3 warm-up
+  passes, 30 rounds in a seeded random order, per-round ratio, bootstrap 95% interval of the median).
+  Pure-PyTorch recurrence, float32, the laptop GPU.
+
+**Readings, fixed now (coded).**
+- **A, ablation (test sets; validation reported beside it):** POINTS TO LAYER 1 if layer 1's drop is the
+  largest in at least 4 of 5 models, its median drop is at least 0.03, and every other layer's median
+  drop is below 0.03 · LAYER 1, OTHERS ALSO USED if the first two hold but another layer's median drop
+  is 0.03 or more · DOES NOT POINT TO LAYER 1 otherwise.
+  **A, strength:** STRENGTH POINTS TO LAYER 1 if the second factor's mean β is largest in layer 1 in at
+  least 4 of 5 models; otherwise not.
+  **Consequence.** POINTS TO LAYER 1 → "train full, then ablate" finds the gate's answer at the same
+  cost; the gate is reported as one of two equally cheap ways, and its case rests on settings where
+  ablation fails. LAYER 1, OTHERS ALSO USED or DOES NOT POINT → ablation of a trained model is not a
+  reliable guide to what a model needs when trained without the factor, and the gate is the only one of
+  the two that found it here.
+- **B, per workload (batch-64 inference, batch-1 inference, training step):** MEASURED SAVING if the
+  95% interval of time([2,1,1,1]) / time([2,2,2,2]) lies entirely below 0.95; NO CLAIM otherwise.
+
+**Predictions.** A: LAYER 1, OTHERS ALSO USED (weakly held: a model trained with a second factor in every
+layer will lean on all of them; removing an untrained-for factor should hurt anywhere, most in layer 1).
+Fails on either other verdict. Strength: no prediction. B: MEASURED SAVING on batch-64 inference and on
+the training step with median ratio 0.80 or below (whole training runs took 37 against 65 min); batch 1
+MEASURED SAVING with ratio 0.95 or below, weakly held (on two layers it was 0.895). The gated model's
+ratio to [2,2,2,2] is 1.0 or above (it computes every factor).
+
+**Cost.** A few minutes for A; B about the length of the two-layer timing. The GPU must be idle.
+
+**Note, 15 November, after registration and before the full run.** While testing the script (CPU, the
+real seed-0 checkpoints, 40 examples per bucket, so 120 scored for E), one real reading was seen:
+[2,2,2,2] seed 0 scored 0.900; with the second factor off in layer 1, 0.017; off in layer 2, 3 or 4,
+0.900 each. This points against the registered prediction (LAYER 1, OTHERS ALSO USED). The readings,
+thresholds and predictions above are unchanged; the full run decides. Two checks made on that
+checkpoint: switching off a layer's second factor does change the model in every layer (mean absolute
+logit change 0.45–0.70 in layers 2–4, 3.6 in layer 1; the predicted token changes at 4–5% of positions
+in layers 2–4, 38% in layer 1), so a zero drop is not a switch that failed to act; and all four real
+checkpoints load with the expected parameter counts (906,624 / 906,624 / 907,136 / 906,376).
+**A limit on what A can show, stated before the result:** switching a factor off in a trained model
+measures what that model relies on, not what a model trained without the factor can do (layer 1 off
+gives 0.017, far below the 0.753 of [1,1,1,1] trained from scratch). A verdict of POINTS TO LAYER 1
+supports "ablation finds the placement"; the accuracy of the placement still rests on the trained
+[2,1,1,1] runs of stage B.
+
+### Boxes at four layers: ablation baseline and timing — result, 15 November
+
+`results/boxes_depth_ablate_time.json`, `.log`, `_summary.txt` (laptop GPU, RTX 4050, torch 2.6.0; run as registered).
+
+**A — POINTS TO LAYER 1** (test sets; validation sets give the same verdict). Drop in E when the second
+factor of one layer is switched off in a trained [2,2,2,2] model, 5 models (seeds 0–4), final checkpoint:
+- layer 1: 0.666, 0.791, 0.849, 0.915, 0.920 (sorted); largest in 5/5; median 0.849 (validation 0.835)
+- layers 2–4: every drop between −0.010 and +0.013; medians 0.001, 0.001, 0.000
+- full-model E of the five: 0.795, 0.875, 0.919, 0.925, 0.926 (sorted)
+- **strength: DOES NOT POINT** — the second factor's mean β is largest in layer 1 in only 3/5 models
+  (layers 2–4 carry mean β 0.26–0.81 and can be removed at no cost), so β is not a guide to need.
+**Prediction failed:** I predicted LAYER 1, OTHERS ALSO USED; the other layers are not used at all.
+**Consequence, as registered:** "train the full model, then switch off one layer at a time" finds the
+gate's answer at the same cost (one 65-min run against one 66-min gated run). The gate is one of two
+equally cheap ways to find the placement on Boxes; its case now rests on settings where ablation fails,
+and none has been shown. What stands more firmly is the finding itself: three methods agree that only
+layer 1 needs the second factor (trained placements, the gate, ablation).
+Limit, stated before the result: ablation measures reliance (layer 1 off gives 0.004–0.129, below the
+0.753 of [1,1,1,1] trained from scratch). Not tested: switching off layers 2–4 together.
+
+**B — MEASURED SAVING on all three workloads**, [2,1,1,1] against [2,2,2,2], seed 0 of each, 30 rounds,
+pure-PyTorch recurrence, float32. Median ratio of times (95% interval):
+- batch-64 inference 0.688 (0.686–0.690): 31% less time (44.5 → 30.7 ms per batch)
+- batch-1 inference 0.841 (0.812–0.856): 16% less (15.5 → 13.1 ms per example)
+- training step, batch 64: 0.557 (0.554–0.562): 44% less (227 → 126 ms)
+- references: [1,1,1,1] 0.586 / 0.773 / 0.413; gated model 1.048 / 1.101 / 1.030 (no faster, as it computes every factor)
+**Predictions held:** batch 64 and training ≤ 0.80; batch 1 ≤ 0.95; gated ≥ 1.0.
+Scope: one model per shape; inference and training step on this GPU; widths parameter-matched (455 against
+556). Exact match on the timed batches 0.949 against 0.922 is one model each on those batches; equal
+accuracy rests on stage B (0.881 against 0.890, 5 runs each, p 0.42).
+
+### Switching factors off together (Boxes) and on the saved MIMIC models — registered 15 November, before running
+
+**Why.** The ablation of 15 November switched off one layer at a time. Two things follow and neither is tested.
+(1) If layers 2–4 can be switched off *together* at no cost, a trained [2,2,2,2] already contains a working
+[2,1,1,1] and no second training run is needed to get it. (2) Whether "only the first layer needs the factors"
+holds on a second task is the open question; the 5 fixed-2 and 5 fixed-3 MIMIC models are saved, so the same
+switch-off can be read on them with no training, before the 14-hour trained comparison ([2,1] against [1,2]).
+
+**What.** `work/factor_ablation.py`, no training (self-test 11 checks, 8/8 broken versions caught; a mask is shown
+equal to a model built without the factor, for two and for three factors; run end to end on made-up records).
+- **Boxes** (`--task boxes`): the five saved [2,2,2,2] models, test and validation sets, final checkpoint. E in
+  full, and with the second factor off in layers 2, 3 and 4 together. Report only: the first factor off in
+  layers 2–4 instead; the first factor off in one layer at a time; the trained [2,1,1,1] models on the same sets.
+- **MIMIC** (`--task mimic`, run locally; only fractions and counts come back): the fixed-2 and fixed-3 models,
+  on the 59,235 fresh validation examples of the re-score (same sample), split once into two halves by history
+  length. For each layer and each smaller number of factors, every choice of which factors to keep is scored on
+  the first half; the best choice is scored on the second half; drop = E(full) − E(choice), second half. Choosing
+  and reporting on different examples keeps "best of several" from flattering the result. Check: each model's E
+  on the two halves together must equal the E the re-score stored (within 0.002).
+
+**Readings, fixed now (coded).**
+- **Boxes:** CUT KEEPS ACCURACY if the drop is below 0.03 in at least 4 of 5 models and its median is below 0.03
+  (test sets; validation beside it); CUT LOSES ACCURACY otherwise.
+- **MIMIC, fixed-2 models, a layer reduced to one factor:** FIRST LAYER if layer 1's median drop is 0.03 or more,
+  layer 2's is below 0.03, and layer 1's drop is the larger in at least 4 of 5 models · SECOND LAYER the mirror
+  image · BOTH LAYERS if both medians are 0.03 or more · NEITHER LAYER if both are below · UNCLEAR otherwise.
+  All five models count, including the weak one (E 0.80). The fixed-3 models are reported, not read.
+- **Consequences.** Boxes KEEPS → "train once at full order, switch off layer by layer, keep what is needed" gives
+  the smaller model with no search and no second run; the cut model (MLP width 455) is not timed here and no speed
+  is claimed for it. Boxes LOSES → one-at-a-time ablation overstates what can be removed; the trained [2,1,1,1]
+  stays the evidence. MIMIC FIRST LAYER → the first-layer pattern shows on a second task by ablation, as it does in
+  the gate's use (layer 1 2.0–2.2, layer 2 1.2–1.3 of 3 at γ 0.003); the trained comparison is then registered as
+  a test with the prediction [2,1] ≥ [1,2]. Any other verdict → the pattern is not shown on MIMIC by ablation; the
+  trained comparison is still what decides, and the Boxes claim is stated for Boxes only.
+- **Limit, as before:** switching off measures what a trained model relies on, not what a model trained without
+  the factor can do.
+
+**Predictions.** Boxes: CUT KEEPS ACCURACY (single-layer drops were at most 0.013; fails on LOSES). MIMIC:
+FIRST LAYER, weakly held (the gate still used 0.2–0.3 extra factors in layer 2, so BOTH LAYERS is the likeliest
+way to fail). My last ablation prediction failed, and this one is recorded with that in mind.
+
+**Cost.** Boxes about 5 min; MIMIC about 1 h (135 scorings of half the sample). The GPU must be idle.
+
+### Switching factors off together (Boxes) and on the saved MIMIC models — result, 15 November
+
+`results/boxes_cut_joint.json`, `.log`, `_summary.txt`; `results/mimic_ablation.json`, `.log`, `_summary.txt` (run as registered).
+
+**Boxes — CUT KEEPS ACCURACY (prediction held).** Second factor off in layers 2, 3 and 4 together, five trained
+[2,2,2,2] models, final checkpoint:
+- drop on the test sets, sorted: 0.002, 0.004, 0.012, 0.015, 0.029; median 0.012; below 0.03 in 5/5
+- validation sets: −0.006, 0.001, 0.008, 0.019, 0.037; median 0.008; below 0.03 in 4/5 (same verdict)
+- E sorted: full 0.795, 0.875, 0.919, 0.925, 0.926 · cut to [2,1,1,1] 0.766, 0.863, 0.909, 0.914, 0.924 ·
+  trained [2,1,1,1] (final checkpoint) 0.820, 0.833, 0.871, 0.897, 0.956
+- report only: the FIRST factor off in layers 2–4 instead costs as little (−0.004 to 0.014); the first factor off in
+  layer 1 alone collapses the model (median drop 0.908). Layer 1 needs both of its factors; layers 2–4 need one,
+  either one.
+So a trained [2,2,2,2] contains a working [2,1,1,1]. The cost is small but not zero (every test drop is positive).
+The cut model is not timed and no speed is claimed for it.
+
+**MIMIC — BOTH LAYERS (prediction FIRST LAYER failed; BOTH was named as the likeliest failure).** Every model's E
+on the two halves equals the E the re-score stored (10/10 MATCH). Drop on the report half (29,618 examples) when
+one layer is reduced, kept factors chosen on the other half:
+- fixed-2, layer 1 to one factor: 0.801, 0.869, 0.878, 0.894, 0.907 (median 0.878: the model's whole score)
+- fixed-2, layer 2 to one factor: 0.277, 0.283, 0.429, 0.478, 0.883 (median 0.429); layer 1's drop larger in 5/5
+- fixed-3, layer 1 to two factors: 0.772, 0.860, 0.879, 0.880, 0.900; layer 2 to two: 0.054, 0.142, 0.453, 0.554, 0.636
+- fixed-3, to one factor: layer 1 median 0.884, layer 2 median 0.760
+**What this does and does not show.** Layer 1 is relied on more than layer 2 in 10/10 models: the same ordering as
+on Boxes and as in the gate's use. But "only layer 1" is not shown on MIMIC. And the fixed-3 rows show that
+switch-off overstates need here: removing one of three factors from layer 1 destroys a fixed-3 model, yet fixed-2
+models trained from scratch score as well as fixed-3 (0.879 against 0.885). On MIMIC a trained model spreads its
+work over every factor it was given, and exact match on a long list collapses under any disturbance. So on this
+task "train full, then switch off" is not a guide to what a smaller model needs. Whether the gate's reading
+(about 2 in layer 1, about 1.25 in layer 2) is a better guide is untested: no [2,1] model has been trained.
+
+### MIMIC [2,1] against [1,2] — registered 15 November, before running
+
+**Why.** The two no-training readings disagree: the gate says [2,1] should match [2,2]; switch-off says [2,1]
+should lose (layer 2 median drop 0.43). Training the shapes tests both, and tests on a second task whether the
+first layer is where the second factor is needed.
+
+**What.** `work/exp_mimic_swap.py` (self-test 8 checks, 5/5 broken versions caught; run end to end on made-up
+records). [2,1] and [1,2], seeds 0–4, alternating; the task, training loop, 32,000 steps, batch 64 and parameter
+budget (1,728,640) of the fixed-order sweep; the one-factor layer is really built with one factor. Each model is
+scored at once on the 59,235 fresh validation examples of the re-score, so E is comparable with the stored
+fixed-1 (median 0.8235) and fixed-2 (median 0.8793) models. Models are saved under the data folder.
+
+**Readings, fixed now (coded).**
+- **PLACEMENT:** FIRST LAYER if median E of [2,1] exceeds [1,2]'s by 0.03 or more and at least 4 of 5 [2,1] runs are
+  above the [1,2] median · SECOND LAYER the mirror image · NO CLEAR DIFFERENCE otherwise.
+- **KEEPS, each shape:** KEEPS [2,2]'s ACCURACY if its median E is within 0.03 of the stored fixed-2 median
+  (0.8793, so 0.8493 or more) · LOSES otherwise. Exact Mann–Whitney p-values are reported, not used to decide.
+- All five runs of each shape count; a weak or diverged run is reported and not replaced.
+- **Consequences.** [2,1] KEEPS → the gate's reading was right where switch-off was wrong: a setting in which
+  "train full, then switch off" fails and the gate does not; with FIRST LAYER, the first-layer pattern holds on a
+  second task. [2,1] LOSES → switch-off was right that layer 2 needs its factor, the gate's allocation was too
+  lean, and the first-layer claim is stated for Boxes only. Both shapes KEEP with NO CLEAR DIFFERENCE → one extra
+  factor is enough on MIMIC but its layer does not matter; the placement claim is not supported there.
+
+**Predictions.** [2,1] KEEPS (moderately held). PLACEMENT: FIRST LAYER, weakly held; the likeliest failure is NO CLEAR
+DIFFERENCE, because the whole gain from one to two factors is about 0.055 and single runs differ by 0.03 or more
+(fixed-2 runs: 0.801–0.908). Two of my last three predictions about these models failed.
+
+**Cost.** 10 runs of about 85 min (fixed-1 took 65, fixed-2 104): about 14 h. Smoke first (500 steps, both shapes).
+
+### MIMIC [2,1] against [1,2] — result, 16 November
+
+`results/mimic_swap.json`, `.log`, `_summary.txt` (10 runs, as registered; none diverged or truncated; 53–57 min each).
+E on the 59,235 fresh validation examples, final checkpoint, sorted:
+- [2,1]: 0.8420, 0.8627, 0.8655, 0.8660, 0.8726 — median 0.8655
+- [1,2]: 0.6359, 0.7093, 0.8422, 0.8660, 0.8908 — median 0.8422
+- stored: fixed 1 0.3242, 0.8177, 0.8235, 0.8350, 0.8682 (0.8235) · fixed 2 0.8007, 0.8705, 0.8793, 0.8933, 0.9080 (0.8793)
+
+**Registered verdicts.**
+- **PLACEMENT: NO CLEAR DIFFERENCE.** [2,1] − [1,2] = +0.023, under the 0.03 margin (4/5 [2,1] runs above the [1,2]
+  median; p([1,2] below [2,1]) 0.345). **My FIRST LAYER prediction failed**, in the way named beforehand.
+- **[2,1]: KEEPS [2,2]'s ACCURACY** (−0.014; p(below fixed 2) 0.111). **Prediction held.** Stated with its limit: all
+  five [2,1] runs are below the fixed-2 median, so a small loss of about 0.01 is likely; it is inside the margin and
+  not shown.
+- **[1,2]: LOSES** (−0.037; p(below fixed 2) 0.075).
+
+**What it settles.** Of the two no-training readings, the gate's was the better guide on MIMIC: it used about 2
+factors in layer 1 and 1.25 in layer 2, and the [2,1] model built that way keeps accuracy within 0.014. Switch-off
+said layer 2 could not lose its factor (median drop 0.43); trained that way the loss is at most about 0.01. So
+MIMIC is a setting where "train full, then switch off" misleads and the gate's allocation does not. Limits: the
+gate's penalty on MIMIC was chosen on two seeds, not by rule; and [2,1] was not shown better than [1,2].
+
+**What it does not settle.** The first-layer claim is **not established on MIMIC**: the direction agrees (+0.023,
+4/5) but the registered rule says no clear difference. It stands for Boxes only.
+
+**Observed after the fact — not registered, not a finding.** [1,2] is not uniformly worse; it is two-sided: three
+runs at 0.842–0.891 (the best single run of all 25 is a [1,2]) and two that lost one history length (0.636: W8
+0.497; 0.709: W12 0.529; both also low on late averages, so not a last-step dip). Counting runs below 0.75 by what
+layer 1 has: one factor (fixed 1 and [1,2]) 3/10; two or more (fixed 2, fixed 3, [2,1]) 0/15; exact one-sided
+p 0.052, on a threshold chosen after seeing the data. If it were real it would say the second factor in layer 1
+buys reliable training more than a higher ceiling. It would need new seeds and a rule written first.
+
+**Not a timing.** [2,1] took 55 min per run against 104 for fixed 2 on 7 November; different nights and machine
+state, so no speed is claimed from it.
+
+### Timing [2,1] against [2,2] on MIMIC — registered 16 November, before running
+
+**Why.** [2,1] kept fixed-2's accuracy on MIMIC (0.8655 against 0.8793, inside the registered margin). Whether it
+is faster has not been measured: 55 against 104 minutes per run were different nights. No training is needed.
+
+**What.** `work/time_mimic_shapes.py` (self-test 8 checks, 3/3 broken versions caught; run end to end on made-up
+records). Seed 0 of [2,2], [2,1], [1,2] and [1,1], all at 1,728,640 parameters; the protocol and decision of the
+Boxes timing, imported unchanged (same batches for every model, warm-up, 30 rounds in seeded random order,
+bootstrap 95% interval of the per-round ratio). Workloads: inference at batch 32 (the batch the scoring used; 4
+batches from each of the 4-, 8- and 12-update histories), single-example latency (8 per history length), one
+training step at batch 64. Only times, parameter counts and one accuracy fraction per model are written.
+
+**Reading, fixed now.** Per workload, [2,1]/[2,2]: MEASURED SAVING if the whole 95% interval is below 0.95; NO CLAIM
+otherwise. [1,2] and [1,1] are reported beside it. Scope: pure-PyTorch recurrence, float32, this GPU, one model per
+shape. Any saving is stated with the accuracy it comes with: [2,1] is within the margin but likely about 0.01 below.
+
+**Predictions** (from the two-layer Boxes timing: 21% batch 64, 10% batch 1, 27% training step): MEASURED SAVING on
+batch-32 inference with ratio 0.85 or below, and on the training step with ratio 0.80 or below; batch 1 MEASURED
+SAVING, weakly held; [1,2] within 0.05 of [2,1] on every workload. The larger output layer here (5,043 words) could
+dilute the saving; that is the likeliest way to miss.
+
+**Cost.** A few minutes. The GPU must be idle.
+
+### Timing [2,1] against [2,2] on MIMIC — result, 16 November
+
+`results/mimic_timing.json`, `.log`, `_summary.txt` (RTX 4050, torch 2.6.0; run as registered; seed 0 of each shape;
+30 rounds). Ratio of times [2,1]/[2,2], median (95% interval):
+- **batch-32 inference: 0.836 (0.814–0.888) — MEASURED SAVING**, 16% less time (14.1 → 11.8 ms per batch)
+- **training step, batch 64: 0.759 (0.737–0.771) — MEASURED SAVING**, 24% less (123.6 → 92.8 ms)
+- **batch-1 inference: 0.888 (0.801–0.951) — NO CLAIM**: the interval's upper end is just above 0.95
+- references: [1,2] 0.830 / 0.859 / 0.739 (within 0.05 of [2,1] on every workload); [1,1] 0.662 / 0.776 / 0.502
+**Predictions:** batch 32 (≤ 0.85) held; training step (≤ 0.80) held; [1,2] ≈ [2,1] held; batch 1 MEASURED SAVING
+(weakly held) **failed**.
+**Statement that can be made.** On MIMIC, the [2,1] model built at the shape the gate pointed to keeps fixed-2's
+accuracy within the registered margin (median E 0.8655 against 0.8793, 5 runs each; likely about 0.01 lower) and
+costs 16% less time at batch-32 inference and 24% less per training step, measured on this GPU with the
+pure-PyTorch recurrence. No saving is claimed for single-example latency. Smaller than on Boxes (21% / 27% at two
+layers), as expected with a 5,043-word output layer.
+
+### A group task at four layers, stage A (S₃) — registered 16 November, before running
+
+**Why.** "Only the first layer needs the second factor" is established on Boxes and not on MIMIC; both are text.
+A group word problem is the structurally different third task: pure state tracking, nothing to copy, and where the
+factors were first shown to matter (at one layer). Before asking *which* layer needs the factors, this stage asks
+whether there is anything to place: at four layers one factor per layer may already be enough (S₃ is solvable, so
+depth could in principle stand in for order), or the full model may not train.
+
+**What.** `work/exp_group_depth.py` (self-test 7 checks, 4/4 broken versions caught; smoke run end to end on CPU).
+`boxes_lib.PermGroupTask("S3")` as in the shared notebook: input a sequence of group elements, target the running
+product; trained at length 128, evaluated at 512 (1,000 sequences), token accuracy by position block. The
+pure-PyTorch model of the Boxes and MIMIC runs (width 128, 4 heads × 32), 12,000 steps, batch 64, constant
+learning rate 1e-3. Shapes: four layers [1,1,1,1] and [2,2,2,2], seeds 0–4 (876,672 parameters each, MLP width
+589 / 455); one-layer controls [1] and [2], seeds 0–2 (220,416 each). Models saved to `checkpoints/group_depth/`.
+
+**Readings, fixed now (coded).** A run is SOLVED if its final token accuracy on the trained length (positions
+0–127, 128,000 tokens) is 0.99 or more; outcomes on group tasks are two-sided, so the reading is on counts.
+- BASELINE FAILS: fewer than 4 of 5 [2,2,2,2] runs solve → not a finding; the setup is fixed (more steps) and rerun.
+- ORDER MATTERS AT DEPTH: at least 4 of 5 [2,2,2,2] solve and at most 1 of 5 [1,1,1,1].
+- DEPTH SUFFICES: at least 4 of 5 of each solve.
+- UNCLEAR: otherwise → 5 more seeds of each, once, same rule on 10.
+- CONTROLS: AS PUBLISHED if [1] solves 0 of 3 and [2] at least 2 of 3; otherwise NOT AS PUBLISHED, and the stage-A
+  reading is void until the cause is found in our setup (the published one-layer pattern is one factor fails, two solve).
+- **What follows.** ORDER MATTERS AT DEPTH → stage B, registered separately: the four placements [2,1,1,1] …
+  [1,1,1,2] and the gate. On S₃ any single two-factor layer can represent the whole group, so placement cannot matter
+  for what the model can express; a first-layer effect there would be about what training finds. DEPTH SUFFICES →
+  S₃ has nothing to place; the test moves to a group that depth cannot break up (A₅ or S₅), at higher cost.
+
+**Seen before registering (CPU, not the run).** A 300-step smoke of all four shapes (nothing learned, as expected),
+and a one-layer [2] model, seed 0, which reached 0.998 on the trained length by step 1,500 and 1.000 after: the full
+order does train in this code. No one-factor result had been seen.
+
+**Predictions.** Controls AS PUBLISHED (moderately held). [2,2,2,2] solves at least 4 of 5 (moderately held).
+Stage A: ORDER MATTERS AT DEPTH, weakly held: a one-factor transition is symmetric with real eigenvalues, and
+counting modulo 3, which S₃ contains, is reported to need more (Grazzi et al., ICLR 2025; I have not checked the
+exact statement for stacked layers with MLPs between them). DEPTH SUFFICES is the likeliest way to fail.
+
+**Cost.** Unknown until the smoke on the GPU, which prints an estimate; expected 2–4 h.
+
+### A group task at four layers, stage A (S₃) — result, 17 November
+
+`results/group_depth.json`, `.log`, `_summary.txt` (16 runs, as registered; none diverged; 13 min per [1,1,1,1]
+run, 24 per [2,2,2,2]). Token accuracy on the trained length (positions 0–127), final checkpoint, sorted; solved
+counts with exact 95% intervals:
+- [1,1,1,1]: 0.997, 0.998, 1.000, 1.000, 1.000 — **solved 5/5** [0.48–1.00]
+- [2,2,2,2]: 0.983, 0.984, 1.000, 1.000, 1.000 — **solved 3/5** [0.15–0.95]
+- one layer [1]: 0.391, 0.403, 0.406 — solved 0/3 [0–0.71] · [2]: 0.451, 1.000, 1.000 — solved 2/3 [0.09–0.99]
+
+**Registered verdicts.** STAGE A: **BASELINE FAILS** (3/5 below the 4/5 needed). CONTROLS: **AS PUBLISHED** (prediction
+held): in this code one factor in one layer does not learn S₃ (all three stall at about 0.40) and two factors do.
+
+**The baseline failure is ours, and it is a last-step dip.** The two unsolved [2,2,2,2] runs (seeds 0 and 2) were at
+1.000 on the trained length at most quick evaluations from step 3,000 on and dipped at the end (seed 0: 1.0, 1.0,
+0.989, 0.986 over the last four; seed 2: 1.0, 1.0, 1.0, 0.984). Mean of the last four: 0.994 and 0.996. I registered
+the final checkpoint for this task although the project rule (Boxes, MIMIC) is late averages under a constant learning
+rate; that was my design error.
+
+**What is decided regardless of the baseline.** [1,1,1,1] solved 5/5 by the final checkpoint and by late average
+(0.999–1.000). With 5 one-factor runs solved, ORDER MATTERS AT DEPTH cannot be read whatever the baseline does: fixing
+it can only give DEPTH SUFFICES. **My prediction (ORDER MATTERS AT DEPTH) failed**, in the way named as likeliest, and
+its stated reason was weak: one factor gives each token a symmetric transition, but the product over tokens is not
+symmetric. Post hoc, not registered: deciding on late averages (mean of the last four quick evaluations, 200
+sequences each), both shapes solve 5/5 → DEPTH SUFFICES.
+
+**What it means.** On S₃, four stacked one-factor layers do what one layer needs two factors for: the order a layer
+needs depends on the depth around it. There is nothing to place on S₃ at four layers, so the first-layer pattern is
+not tested here. It also says the [K,…] shape a hand-tuner would choose at one layer is wrong at four, which bears
+on the project's motivation (n_h cannot be set by hand) and is not yet a claim: one group, one depth, five runs.
+Whether this is already published for DeltaNet with several layers is not checked.
+
+**Report only.** Beyond the trained length (positions 384–511), [1,1,1,1] ends at 0.60–0.98; [2,2,2,2] three runs at
+0.94–0.98 and the two dipped runs at 0.004–0.005 — far below chance (1/6). Across checkpoints those two swing between
+about 0.99 and 0.01 beyond the trained length (seed 2: 0.997, 0.326, 0.987, 0.055, 0.986, 0.193, 0.005). A systematic
+wrong answer, not noise; not investigated.
+
+**Rule for every later stage, recorded before any:** group-task readings use the mean of the last four quick
+evaluations on the trained length, not the final checkpoint.
+
+### A₅ at four layers, stage A — registered 17 November, before running
+
+**Why.** On S₃ four one-factor layers solved the task (5/5) although one layer needs two factors: depth replaced
+order, and there was nothing to place. S₃ is solvable: it breaks into a 2-element and a 3-element part, which stacked
+layers can take one each. A₅ is the smallest group that cannot be broken up that way: by the Krohn–Rhodes theorem any
+stack of layers that tracks A₅ must contain a layer that itself carries A₅. In one layer one factor per token cannot
+represent A₅ exactly (every non-identity element needs a transition that differs from the identity in rank 2 or more;
+one factor differs in rank 1). Whether a stack of one-factor layers finds a way round this is the question.
+
+**Correction to what I said on 17 November.** I wrote that the one-layer controls would "close" the open A₅ item (the
+gate stopped at 3 where 2 was predicted; our setup was never ruled out). They do not settle it: that item was in the
+Triton setting, with 12 heads and an alphabet of 5-cycles; this is the pure-PyTorch model, 4 heads, all 60 elements.
+The one-layer [2] count is evidence on whether A₅ at two factors in one layer is learnable at all in related code;
+it is reported, not read.
+
+**What.** `work/exp_a5_depth.py` (self-test 8 checks, 4/4 broken versions caught; smoke path run end to end on CPU).
+Running product in A₅ (the 60 even permutations of 5; every input drawn uniformly from all 60); otherwise as the S₃
+stage (`work/exp_group_depth.py`, imported unchanged): trained at length 128, evaluated at 512 (1,000 sequences),
+the pure-PyTorch model, width 128, 4 heads × 32, batch 64, constant learning rate 1e-3, **24,000 steps** (twice the
+S₃ budget; at one layer A₅ took 5–20 thousand steps to leave its plateau in October). Shapes: four layers [1,1,1,1]
+and [2,2,2,2], seeds 0–4 (890,496 parameters, MLP width 589 / 455); one-layer controls [1], [2], [3], seeds 0–2
+(268,544 parameters, width 723 / 589 / 455). Models saved to `checkpoints/a5_depth/`.
+
+**Readings, fixed now (coded).** A run is SOLVED if its **late average** on the trained length (mean of the last four
+quick evaluations, 200 sequences each, positions 0–127) is 0.99 or more (the rule recorded after the S₃ stage).
+- **DEPTH SUFFICES** if at least 4 of 5 [1,1,1,1] solve: a one-factor model that solves needs no baseline (the S₃
+  lesson; checked first).
+- **ORDER MATTERS AT DEPTH** otherwise, if at least 4 of 5 [2,2,2,2] solve and at most 1 of 5 [1,1,1,1].
+- **BASELINE FAILS** otherwise, if fewer than 4 of 5 [2,2,2,2] solve. **UNCLEAR** otherwise.
+- **CONTROLS:** TASK SUSPECT if any one-layer [1] run solves (impossible exactly; voids the stage until the fault in
+  task or scoring is found); AS EXPECTED if [1] solves 0 of 3 and [3] at least 2 of 3; ONE LAYER NOT LEARNED otherwise.
+- **What follows.** DEPTH SUFFICES → on group tasks at four layers one factor per layer is enough; the placement
+  question belongs to the text tasks only, and the claim is stated that way; no further group stage. ORDER MATTERS AT
+  DEPTH → stage B (the four placements [2,1,1,1] … [1,1,1,2] and the gate), registered separately. BASELINE FAILS →
+  [2,2,2,2] once more at 48,000 steps; if it still fails, the group line stops and is reported as such. UNCLEAR → 5
+  more seeds of each four-layer shape, once.
+
+**Predictions.** Controls AS EXPECTED (moderately held). [2,2,2,2] solves at least 4 of 5 in 24,000 steps (weakly
+held; BASELINE FAILS is plausible given A₅'s one-layer plateau). Stage A: **ORDER MATTERS AT DEPTH, weakly held**, by
+the Krohn–Rhodes argument above. The same per-token rank argument failed on S₃ (3-cycles also need rank 2, and four
+one-factor layers solved it anyway, by a mechanism not identified), so DEPTH SUFFICES is the likeliest way to fail;
+it would say that mechanism is not specific to solvable groups.
+
+**Cost.** Estimated from the S₃ times at twice the steps: about 8 h. The GPU smoke prints its own estimate.
+
+### Medical application, decided 17 November: drug-driven lab prediction — and its first screen, registered before running
+
+**Decision (17 November, with Utkarsh).** The application is predicting drug-driven lab values from the hospital event
+stream, with state tracking as the step in between (analysis: `claude/MEDICAL_APPLICATIONS.md`). Not a pipeline that
+hands a predicted medication list to another model: in MIMIC's structured tables the list is recorded exactly, so that
+step would add nothing. The group-task line is paused after the A₅ stage (run in the background); its follow-ups wait
+until the medical work has reached step 3 below.
+
+**Recommended steps** (each registered before it runs):
+1. **Lab-signal screen** (this entry; CPU, no neural model): is there signal, and does it need *state*?
+2. Build the event-stream task: medication starts and stops, lab values (binned), time tokens; labels at lab draws;
+   auxiliary labels "is drug X active now?" (exact by construction). Patient split as before; test split untouched.
+3. Sequence models on GPU at equal size: GRU, Transformer, DeltaNet, DeltaProduct [2,2] and [2,1]; each with and
+   without the auxiliary state head; compared with step 1's trees on the exact state.
+4. Analysis by history length (and by how long ago the relevant drug started); timing of [2,1].
+5. The test split, once; writing.
+
+**Step 1 — what.** `work/lab_signal_screen.py` (self-test 8 checks, 7/7 broken versions caught: label taken from the
+current instead of the next value; onset filter off; active computed as ever started; drugs from the next 24 h leaking
+in; split by admission; test split used; no size threshold. A made-up dataset with a planted delayed drug effect is
+found as GO, and the planted drug carries the largest weight; run end to end on made-up tables). At each measurement of
+a target lab whose next measurement follows within 72 h, and whose current value is not abnormal (onset points only),
+predict whether the next value is abnormal: potassium ≥ 5.5, glucose < 70, sodium < 130, platelets < 100, creatinine ≥
+(lowest in the last 48 h) + 0.3. Features: F1 = the target's current value and trend, time since admission, age, sex,
+the latest of 8 common labs; F2 = F1 + which of the 200 most frequent medicines are **active now** (the exact replayed
+state, the medication task's rules); F3 = F1 + which were **ever started** in the admission so far. Gradient-boosted
+trees decide; logistic regression is reported. Up to 50,000 train and 25,000 dev admissions (patient split, the task's
+seed), at most 4 points per admission and lab; AUROC on dev; differences with a 95% interval from 1,000 bootstrap
+resamples of dev patients. The test split is not read.
+
+**Readings, fixed now (coded; trees).** Per lab: SIGNAL if AUROC(F2) − AUROC(F1) ≥ 0.01 with the interval's lower end
+above 0; STATE MATTERS if AUROC(F2) − AUROC(F3) ≥ 0.005 with the lower end above 0. Overall: **GO** if SIGNAL in at
+least 2 of 5 labs and STATE MATTERS in at least 1 of them → step 2. **SIGNAL, NOT STATE** if SIGNAL in at least 2 and
+STATE MATTERS in none → medication *exposure* predicts labs but tracking its current state adds nothing; the application
+loses its link to our model; we reconsider (the care-unit / active-orders benchmark, or the EHR-backbone option) before
+building anything. **NO SIGNAL** if SIGNAL in fewer than 2 → this application is dropped.
+
+**Predictions.** SIGNAL in at least 2 labs (moderately held: insulin and glucose, potassium supplements and potassium).
+GO, weakly held. The likeliest failure is SIGNAL, NOT STATE: most orders started in an admission are still active
+later, so "active now" and "ever started" differ at few points, and a stopped drug's effect may already show in the
+current lab. Associations here are predictive, not causal (drugs are ordered in response to labs).
+
+**Cost.** CPU only, about 1 h; smoke first (`--limit_adm 2000`). It can run beside the A₅ run, which it will slow down
+somewhat (A₅'s batch generation also uses the CPU); A₅'s results are not timings, so that does not affect them.
+
+### A₅ at four layers, stage A — result, 18 November
+
+`results/a5_depth.json`, `.log`, `_summary.txt` (19 runs, as registered; none diverged; 25 min per [1,1,1,1] run, 47 per
+[2,2,2,2]). Late average on the trained length, sorted; chance is 1/60 ≈ 0.017, and about 0.032 is what knowing the
+first position alone gives:
+- [1,1,1,1]: 0.032, 0.032, 0.032, 0.033, 0.034 — solved 0/5 [0–0.52]
+- [2,2,2,2]: 0.032, 0.032, 0.032, 0.032, 0.032 — solved 0/5 [0–0.52]
+- one layer [1]: 0.032, 0.033, 0.033 — 0/3 · [2]: 0.040, 0.047, **0.964** — 0/3 · [3]: 0.051, 0.171, **0.998** — 1/3
+
+**Registered verdicts:** STAGE A **BASELINE FAILS**; CONTROLS **ONE LAYER NOT LEARNED** ([1] 0/3, [3] 1/3, below the 2
+needed). Predictions: [2,2,2,2] solving (weakly held) **failed**; controls AS EXPECTED **failed**; the stage-A prediction
+cannot be read. Every four-layer run stayed on the plateau for all 24,000 steps (training loss about 4.02 against 4.09
+for guessing).
+
+**Is this our setup?** Almost certainly a budget and optimisation problem in our setup, not a property of the
+architecture: A₅ is learnable here at one layer (one [3] run solved; one [2] run reached 0.964 and was still rising; a
+second [3] run was leaving the plateau at 0.171), so the task and scoring work and the one-layer [1] runs fail as they
+must. Nothing about depth against order can be read from this run.
+
+**Observed after the fact — not registered, not a finding.** Runs that left the plateau: one layer with 2 or 3 factors,
+3 of 6 (counting the [3] run at 0.171); four layers, 0 of 10. At equal parameters and steps the four-layer models were
+slower to start learning A₅, the opposite of S₃, where four layers learned easily. Not tested: more steps, a smaller
+learning rate for the deeper model, a length curriculum. For the old open A₅ item, the [2] run at 0.964 is weak
+evidence that this code can learn A₅ with two factors in one layer (a different setup from the October one: pure
+PyTorch, 4 heads, all 60 elements).
+
+**Amendment to the registered follow-up, recorded 18 November before any rerun.** The registration said BASELINE FAILS
+→ [2,2,2,2] once more at 48,000 steps. That retry is **deferred, not run**: on 17 November the group line was paused for
+the medical application (PLAN.md, "Medical application, decided 17 November"), and the run above suggests 48,000 steps
+alone may not be the right fix (one-layer runs escape at 13–24 thousand steps; four-layer runs show no movement at 24
+thousand). If the group line resumes, its first step is the deferred retry, redesigned only with a new dated entry.
+
+### Lab-signal screen — result, 18 November
+
+`results/lab_signal.json`, `.log`, `_summary.txt` (run as registered: 50,000 train / 25,000 dev admissions, 200 medicines,
+no patient in two splits, no test admission used; 9 min). Dev AUROC, trees; F1 labs, F2 + drugs active now, F3 + drugs
+ever started; differences with 95% patient-bootstrap intervals:
+
+| lab | dev points / positives | F1 | F2 | F3 | F2 − F1 | F2 − F3 |
+|---|---|---|---|---|---|---|
+| potassium ≥ 5.5 | 42,152 / 545 | 0.841 | 0.837 | 0.839 | −0.004 [−0.011, +0.004] | −0.002 [−0.009, +0.004] |
+| glucose < 70 | 41,000 / 708 | 0.747 | 0.762 | 0.771 | **+0.015 [+0.005, +0.027]** | −0.009 [−0.018, +0.000] |
+| sodium < 130 | 41,643 / 583 | 0.925 | 0.924 | 0.921 | −0.001 [−0.005, +0.002] | +0.003 [−0.001, +0.007] |
+| platelets < 100 | 39,073 / 752 | 0.956 | 0.957 | 0.957 | +0.001 [−0.002, +0.003] | +0.000 [−0.002, +0.002] |
+| creatinine +0.3 | 41,612 / 2,970 | 0.831 | 0.835 | 0.836 | +0.004 [+0.000, +0.007] | −0.001 [−0.004, +0.001] |
+
+**Registered verdict: NO SIGNAL** (SIGNAL in 1 of 5 labs, glucose; STATE MATTERS in 0 of 5). Predictions: SIGNAL in at
+least 2 labs **failed**; GO **failed**. The logistic regression agrees (F2 − F1 between −0.004 and +0.019 on every lab).
+
+**Is it our setup?** Checked as far as the numbers allow: the drug features are wired to the right labs — insulin has
+the largest weight for low glucose (+0.42), the clinically expected link, and it is also the one lab that shows signal;
+the splits are clean; the sample is large enough that the intervals are ±0.003–0.011. One design choice could hide
+signal and is recorded as such: the features say which drugs are active, not how recently they started or stopped, and
+a drug that has been running for days has already shown its effect in the current lab value. That is a limit of this
+screen, not a reason to reverse its verdict.
+
+**What it means.** For predicting the next value of these five labs in MIMIC-IV, the current lab values carry almost
+everything; the medication list adds little (glucose +0.015) and **knowing which drugs are active now adds nothing over
+knowing which were ever started** (0 of 5; for glucose, ever-started is slightly better). So this task does not need
+state tracking, and it is not an application for our model. As registered, **this application is dropped.**
+
+### Anticoagulation (INR) screen — registered 18 November, before running
+
+**Why, and why this is not fishing after a failure.** Utkarsh asked whether PT/INR can be used. It is the one common lab
+where pharmacology predicts that the current value does *not* already contain the drugs' effect: warfarin's "peak
+anticoagulant effect may be delayed 72 to 96 hours" and "the duration of action of a single dose … is 2 to 5 days"
+(Coumadin label, FDA); several common drugs raise the INR with it (trimethoprim-sulfamethoxazole, metronidazole,
+ciprofloxacin — StatPearls, *Warfarin Drug Interactions*); in hospital 7.4% of warfarin patients had a
+warfarin-associated adverse event, INR ≥ 4 is a standard trigger, and that study could not capture interacting drugs
+(Metersky et al., J Hosp Med 2016). The reason was stated before any INR number was seen. It is still a second
+hypothesis after a failed screen, so it gets a **stricter bar (0.02 instead of 0.01)** and is reported together with
+the first screen whatever it shows.
+
+**What.** `work/lab_inr_screen.py` (self-test 6 checks, 5/5 broken versions caught: label from the current INR; points
+before warfarin started; doses from the next 24 h leaking into the history; a verdict that ignores the signal bar; test
+split used. A made-up dataset whose INR follows the doses of 2–4 days earlier is found as GO, HISTORY; run end to end on
+made-up tables). Admissions with a warfarin order (MAIN/ADDITIVE prescriptions; warfarin, Coumadin, Jantoven); points at
+each INR (itemid 51237) from the first warfarin order on, current INR < 4.0, next INR within 72 h; label next INR ≥ 4.0
+(≥ 5.0 reported only). F1 labs (INR now and trend; PT, PTT, platelets, creatinine, urea nitrogen, bilirubin, albumin;
+age, sex, time since admission); F2 + 200 medicines active now; F3 + the same ever started; **F4 = F2 + medication
+history**: warfarin orders in the last 24 / 48 / 96 h and milligrams in the last 96 h, hours since the last and first
+warfarin order, INR-raising drugs active now and for how long, vitamin K in the last 48 h, enzyme inducers active now. Up
+to 40,000 train / 10,000 dev warfarin admissions (patient split, the task's seed; test not read), at most 6 points each;
+trees decide, logistic reported; dev AUROC, 95% interval from 1,000 patient bootstrap resamples. Item ids are checked
+against `d_labitems` before anything is read.
+
+**Readings, fixed now (coded; trees; INR ≥ 4.0).** SIGNAL: AUROC(F4) − AUROC(F1) ≥ 0.02, lower end > 0. HISTORY:
+AUROC(F4) − AUROC(F2) ≥ 0.005, lower end > 0. STATE MATTERS: AUROC(F2) − AUROC(F3) ≥ 0.005, lower end > 0 (reported
+beside). Verdict: **GO, HISTORY** (SIGNAL and HISTORY) · **GO, STATE ONLY** (SIGNAL without HISTORY) · **NO SIGNAL**.
+- **What follows.** Either GO → the next-INR risk becomes the clinical outcome of the application (an anticoagulation-
+  safety task built on the event stream, with state questions alongside). NO SIGNAL → INR is reported as a second
+  negative screen and the application is the state-tracking benchmark without a lab outcome.
+- **Limits stated now.** Prescriptions are orders, not administrations (eMAR would be closer to doses given); doses taken
+  at home before admission are invisible; predictive, not causal (warfarin is held when the INR rises). A HISTORY result
+  says a sequence model must integrate days of dose history; it does not by itself favour DeltaProduct over other
+  recurrent models.
+
+**Predictions.** SIGNAL, moderately held (the lag is large and well documented). HISTORY, moderately held. STATE MATTERS,
+weakly held. The likeliest way to fail: the INR trend in F1 (a one-day rise of 0.9 or more already had a likelihood ratio
+of 4.2 for INR ≥ 6 in Metersky et al.) carries most of what the doses would add.
+
+**Cost.** CPU, about 10–20 minutes; smoke first (`--limit_adm 1500`).
+
+### Anticoagulation (INR) screen — result, 19 November
+
+`results/lab_inr.json`, `.log`, `_summary.txt` (run as registered: 35,862 train / 4,712 dev warfarin admissions — all the
+dev split has — 90,277 / 11,741 points; no patient in two splits, test not used; 5 min). Next INR ≥ 4.0 from a current
+INR below 4, 333 dev positives (prevalence 0.028). Dev AUROC, trees / logistic:
+F1 labs 0.909 / 0.890 · F2 + active now 0.910 / 0.894 · F3 + ever started 0.911 / 0.892 · F4 + medication history 0.914 / 0.893.
+- F4 − F1 **+0.0045 [−0.0008, +0.0100] → no signal** (bar 0.02) · F4 − F2 +0.0041 [−0.0017, +0.0099] → history not shown ·
+  F2 − F3 −0.0012 [−0.0080, +0.0044] → state not shown. INR ≥ 5.0 (81 positives, report only): F1 0.906, F4 0.900.
+- **Registered verdict: NO SIGNAL.** Predictions SIGNAL and HISTORY (both moderately held) **failed**.
+- Report only, not registered: average precision 0.268 (F1) → 0.289 (F4).
+
+**Is it our setup?** Possible contributors, none able to close a 0.02 gap from a base of 0.909: prescriptions are orders,
+not doses given (eMAR would be closer); doses taken at home before admission are invisible. The main reason is visible in
+F1 itself: the labs alone already reach 0.909, because the INR's own recent rise carries the delayed effect of the doses
+already given, and doses are adjusted in response to the INR.
+
+**What the two screens together say (6 labs, 0 usable).** In hospital, labs are measured often and treatment is adjusted
+in response to them, so the recent lab trajectory already summarises what the medications have done; the medication
+state adds little to predicting the next value. Downstream lab prediction is therefore not where a state-tracking model is
+needed in MIMIC, and it is closed as an application. This is stated in the report as the reason for the application's
+design, not as a headline result.
+
+**Not run: the heparin–PTT screen proposed on 19 November.** It was proposed, not registered, and is dropped before any
+data was read, for two reasons found on review: the drip rate is changed *in response to* the last PTT by a nomogram, the
+same feedback loop that defeated the INR screen; and even a positive result would rest on the most recent rate change,
+which any sequence model sees without tracking state over a long history. It would not test our model.
+
+### Clinical state-tracking benchmark: census — registered 19 November, before running
+
+**Why.** The application is now the state-tracking benchmark (T1 "is drug X active now?", T2 "is warfarin active with an
+interacting drug?", T3 "what rate is ICU drip X running at now?"; `claude/MEDICAL_APPLICATIONS.md` section 8). Before
+building any of them, count whether each has enough *changing* state to be worth building. The ICU files (icustays,
+d_items, inputevents) were downloaded on 19 November and pass PhysioNet's checksums.
+
+**What.** `work/state_bench_census.py` (self-test 7 checks, 3/3 broken versions caught: "ever started" counted as active;
+rows counted as rate changes; test split included; run end to end on made-up tables). Train and dev splits only (patient
+split, the task's seed). T1 on a fixed random sample of 20,000 admissions: share of (medicine, hour) pairs after a medicine's
+first start at which it is stopped. T2 on all warfarin admissions: alert episodes (runs of hours with warfarin and an
+interacting drug both active — amiodarone, fluconazole, miconazole from the FDA CYP table; co-trimoxazole, metronidazole
+from the warfarin label; the inducer rifampin from the FDA table), episodes ending by a stop before discharge, false-alarm
+hours of a list that ignores stops. T3 on ICU stays: drips with a rate, rate changes (a new row of the same order), drips
+running at once, drugs, stay length; the 25 most frequent drips by name. Aggregates only; counts under 10 shown as <10.
+
+**Viability, fixed now (coded).** T1 VIABLE if at least 20% of (medicine, hour) pairs after first start are stopped ones.
+T2 VIABLE if at least 500 alert episodes end by a stop before discharge. T3 VIABLE if at least 2,000 stays have 2 or more
+drips at once and 20 or more rate changes. A task that is NOT VIABLE is dropped from the benchmark, not redesigned to pass.
+
+**Predictions.** T1 VIABLE (moderately held: many orders are short). T2 VIABLE, weakly held (amiodarone with warfarin is
+common in atrial fibrillation, but episodes may mostly run to discharge). T3 VIABLE, strongly held (vasopressor, sedative
+and insulin drips are titrated many times a day).
+
+**Cost.** CPU, about 5–15 min.
+
+### Clinical state-tracking benchmark: census — result, 19 November
+
+`results/state_bench_census.json`, `.log`, `_summary.txt` (run as registered; train and dev only; 4 min). Quantiles are
+10th / 50th / 90th / max.
+- **T1 VIABLE** (16,938 of the 20,000 sampled admissions have prescriptions): medicines per admission 9 / 18 / 35 / 108;
+  order starts 10 / 23 / 69 / 564; stops before discharge 0 / 7 / 47 / 518; **31.5%** of (medicine, hour) pairs after a
+  medicine's first start are stopped ones (bar 20%).
+- **T2 VIABLE**: 39,162 warfarin admissions, 13,651 (35%) with an interacting drug; 24,195 alert episodes, **16,300 ending by
+  a stop before discharge** (bar 500); 1,035,798 hours with both active and 1,024,796 false-alarm hours for a list that
+  ignores stops — such a list would be wrong about as often as right. Episode length 9.5 / 30 / 94 / 1,123 h.
+- **T3 VIABLE**: 71,983 ICU stays with a drip; rate changes per stay 0 / 10 / 123 / 3,780; drips at once 1 / 4 / 11 / 37;
+  **29,258 stays** with 2 or more at once and 20 or more rate changes (bar 2,000).
+- Predictions: T1 (moderately held), T2 (weakly held), T3 (strongly held) — **all held**.
+
+**Two corrections for the builder, found in these numbers (not changes to the census verdicts).**
+1. *T3 counted fluids.* The most frequent "drips" are carriers and fluids (NaCl 0.9%, dextrose 5%, "Solution",
+   piggybacks, sterile water). T3 is about medication drips (norepinephrine 14,288 stays, propofol 25,339, phenylephrine
+   12,939, insulin 12,010, fentanyl 12,474, dexmedetomidine 4,302, heparin 10,503, nitroglycerin 8,033). The builder keeps
+   medication drips only and reports the viable-stay count again on that basis; if it falls below 2,000, T3 is reconsidered.
+2. *T2 counted topical forms.* Miconazole and metronidazole are often topical or vaginal, with little systemic
+   interaction. The builder uses the prescriptions route and keeps systemic routes only. The margin (16,300 against 500)
+   makes it very unlikely this changes viability; the builder reports the count again.
+
+### Clinical state-tracking benchmark: the builder — registered 20 November, before running
+
+**What.** `work/state_bench_build.py` (self-test 11 checks, 6/6 broken versions caught: a stop that switches a drug off
+while another of its orders still runs; local routes counted as interacting; an OFF written between two rates of the same
+drip; the answer written into the stream; split by admission; rate bands from all splits. Medication labels are checked
+against an independent replay at every query, over 20 query placements; run end to end on made-up tables). Streams are
+written to `~/mimic_task/state_bench/v1/` (outside the repository); only aggregate counts come back.
+- **med streams** (one per admission; 150,000 train, 20,000 dev, 20,000 test admissions sampled, patient split with the
+  task's seed): events `+ drug` / `- drug` in time order with gap tokens (< 1 h, 1–4, 4–12, 12–24, 24–72, > 72 h). A drug
+  is active while any of its orders runs (a count per drug). Orders given by a local route carry the suffix `_local`.
+  Vocabulary: medicines seen in at least 20 training admissions, plus warfarin and the interacting drugs; others
+  `drug_other`. **T1** `? drug` → YES/NO, kinds ACTIVE / STOPPED / NEVER; **T2** `?ALERT` in warfarin admissions → YES if
+  warfarin and a *systemic* interacting drug are both active, kinds ON / ENDED / WARFARIN_ONLY.
+- **icu streams** (one per ICU stay; medication drips only: order category "drip", items whose `d_items` category is not
+  a fluid and whose name is not a carrier): one pair `drug value` per drug per time, value = rate band B1–B4 (quartiles of
+  that drug's rates in the *training* split, its most common unit) or OFF; a rate change of the same order overwrites.
+  **T3** `? drug` → B1–B4/OFF, kinds ON / OFF_AFTER / NEVER.
+- Queries never put their answer into the stream; the label sits on the query's last token; positions random, seeded
+  per stream. Up to 8 T1, 4 T2 and 8 T3 queries per stream.
+- **Score for every later model, fixed now: STATE ACCURACY** = mean accuracy over the two kinds a list that ignores stops
+  gets wrong and right (T1 ACTIVE and STOPPED; T2 ON and ENDED; T3 ON and OFF_AFTER). Such a list scores 0.5 by
+  construction; the builder checks it on dev. Also reported later by length and by updates since the queried drug last
+  changed. The test split is written but not scored until the end of the project.
+
+**Checks on the real build, fixed now.** (1) The dev "ignore stops" score must be 0.5 on each task, else the builder is
+wrong. (2) The census recounts with the builder's stricter rules: T2 is kept only if at least 500 alert episodes (systemic
+routes only, train + dev) end by a stop; T3 is kept only if at least 2,000 stays (medication drips only, train + dev) have
+2 or more drips at once and 20 or more rate changes. A task below its bar is dropped, not redesigned to pass. (3) The list
+of kept drips must contain no fluid or carrier names.
+
+**Predictions.** All three checks pass; T3's recount falls from 29,258 but stays far above 2,000 (strongly held); T2's
+stays above 10,000 (moderately held).
+
+**Cost.** CPU, about 15–30 min and a few GB of streams; smoke first (`--limit_adm 3000`, to a separate folder).
+
+### Clinical state-tracking benchmark: the builder — result, 22 November
+
+**Run.** Self-test ALL PASS (11 checks, 6/6 broken versions caught); smoke (3,000 admissions per split, 7 min); full
+build 10 min → `results/state_bench_build.json`, `_summary.txt`, `.log`; streams in `~/mimic_task/state_bench/v1/`,
+outside the repository. Patients in two splits: 0.
+
+**Checks, all pass.** (1) A list that ignores stops scores 0.5 / 0.5 / 0.5 on dev (T1 / T2 / T3). (2) T2 recount
+5,066 alert episodes ending by a stop (systemic routes, train + dev; bar 500) — **kept**; T3 recount 17,865 stays
+(bar 2,000) — **kept**. (3) The 30 most frequent kept drips hold no fluid or carrier. They do hold short infusions that
+nurses chart as drips (acetaminophen IV, levetiracetam) and electrolytes run through dialysis (calcium gluconate, KCl
+in CRRT). These are medications, so they stay, as registered; the filter is not changed after seeing the data.
+
+| split | med streams (warfarin) | T1 active / stopped / never | T2 on / ended / warfarin-only | icu streams | T3 on / off-after / never |
+|---|---|---|---|---|---|
+| train | 127,348 (12,329) | 514,662 / 229,836 / 131,817 | 4,475 / 2,320 / 5,443 | 44,806 | 168,972 / 96,125 / 46,985 |
+| dev | 16,827 (1,735) | 68,294 / 30,407 / 17,269 | 723 / 315 / 796 | 5,589 | 20,898 / 12,050 / 5,920 |
+| test | 16,947 (1,676) | 68,933 / 30,381 / 17,410 | 653 / 262 / 735 | 5,609 | 21,184 / 12,110 / 5,802 |
+
+Vocabularies: 1,178 medicines, 64 drips. Tokens per stream (10th / 50th / 90th / max): train med 33 / 87 / 296 /
+6,195, train icu 15 / 76 / 356 / 8,121; dev and test maxima are lower (2,968–2,988 med, 6,077–6,526 icu).
+
+**Predictions.** All checks pass — held. T3 far above 2,000 — held. **T2 above 10,000 — failed** (5,066). The cause is
+in the prediction, not the data: the census counted every warfarin admission in train + dev (39,162), the builder only
+the admissions it samples (14,064 warfarin streams, 36%). Scaled by that share, the systemic-route rule keeps about 87%
+of the census's 16,300 episodes; T3 likewise keeps about 87% after fluids are dropped (17,865 against 29,258 × 0.70).
+
+**What the numbers mean for the sweep.** (a) T2 is thin: 315 dev and 262 test ENDED queries, so its per-kind accuracy
+is known to about ±4–5 points; T2 is 1% of training queries and needs a higher weight in training. (b) No stream needs
+cutting: the longest is 8,121 tokens, so batches by token budget can carry every stream whole. (c) A model that does
+not track could still pass if the queries allow a shortcut (for example, "has `- drug` appeared at all"); the
+shortcut floors are measured on dev before the sweep is registered.
+
+### Builder correction and shortcut floors — registered 22 November, before running
+
+**Correction to the builder (ours, found reading the code, before any model).** A prescription that *stopped before
+the admission began* (for example an emergency-department order) had its start moved to the admission time and its
+stop never written, so the drug read as active for the whole stay. The labels agreed with the stream, so no check
+caught it; the clinical meaning was wrong. `work/state_bench_build.py` now sets such orders aside and counts them
+(self-test: a new test order and a broken version that keeps the bug; 11 checks, 7/7 caught). The data is rebuilt as
+**v2** (`~/mimic_task/state_bench/v2/`, `results/state_bench_build_v2.json`); v1's record above stays. v2 must pass the
+same four checks; T2 and T3 recounts must stay above their bars. Prediction: few orders are affected (< 2% of the kept
+orders; weakly held) and every check passes again (strongly held).
+
+**Shortcut floors** (`work/state_bench_floors.py`; self-test 7 checks, 7/7 broken versions caught: a query read as a
+start, the last-event rule using the first event, distance in events instead of tokens, a strict window edge, every
+drug counted as interacting, the 0.95 bar as strict, the hard subset taken from the wrong rule). On dev only, CPU,
+minutes; aggregates only; the hard subsets (stream and query numbers) are written next to the streams.
+- *Shortcuts:* `bag` (order-blind: on if started and the stop token never appeared; T1, T2), `first` and `mode` (T3),
+  `recent32` (only the last 32 tokens; otherwise the best fixed answer, chosen on dev itself, so generous).
+- *Descriptions:* `last` (the drug's last event decides; tracking without counting overlapping orders), `window128`,
+  `window512`, distances from the deciding event to the query, and the share beyond 32 / 128 / 512 / 2,048 tokens.
+- *Sanity:* the replay from the stream must give 1.000 on T1 and T3 and at least 0.99 on T2 (alerts hidden by
+  `drug_other` would fail it); a list that ignores stops must score 0.5.
+
+**Verdict rule, per task, fixed now.** STOP if a sanity check fails (fix the reader or the builder first). SHORTCUT if
+the best shortcut reaches 0.95 state accuracy: the sweep then judges that task on the dev state queries the best
+shortcut gets wrong, if there are at least 1,000 of them; otherwise the task is report-only. Otherwise NEEDS TRACKING
+(judged on all state queries). Separately, every model will also be reported on the queries more than 512 tokens from
+their deciding event, and on T1's counting subset (where `last` is wrong).
+
+**Predictions.** Sanity passes on T1 and T3 (strongly held) and on T2 (moderately held). T1: `bag` below 0.95, because a
+dose change is a stop and a start at the same time (moderately held); `recent32` below 0.95; verdict NEEDS TRACKING
+(moderately held). T2: NEEDS TRACKING (weakly held; thin). T3: `first` and `mode` below 0.95 (strongly held), verdict
+NEEDS TRACKING (weakly held: titrated drips are rewritten often, so the last value may often be recent). Fewer than 5%
+of T1 and fewer than 10% of T3 state queries lie beyond 512 tokens (moderately held).
+
+### Builder v2 and shortcut floors — results, 23 November; one amendment
+
+**Builder v2.** Self-test ALL PASS (11 checks, 7/7); 10 min. Orders set aside as ended before admission: 657 / 91 / 93
+(train / dev / test). Effect: 8 fewer training streams (127,340); training T1 ACTIVE 514,590 (−72), STOPPED 229,843 (+7),
+NEVER 131,837 (+20); dev T1 ACTIVE 68,289 (−5); T2 and T3 unchanged in every count that matters (T2 recount 5,066, T3
+17,865). Ignore-stops 0.5 / 0.5 / 0.5. All four checks pass again. **Prediction held** (few orders; checks pass).
+
+**Floors on dev (v2), as registered** (`results/state_bench_floors.json`, `_summary.txt`). Sanity passes on all three
+(replay 1.000 on T1, T2 and T3; ignore-stops 0.5).
+
+| task | bag / first | mode | recent32 | last | window128 | window512 | best shortcut | verdict (registered rule) |
+|---|---|---|---|---|---|---|---|---|
+| T1 | bag 0.9542 | – | 0.8292 | 0.9887 | 0.9672 | 0.9878 | bag 0.9542 | SHORTCUT, judged (6,260 wrong) |
+| T2 | bag 0.7386 | – | 0.8423 | 0.9046 | 0.9032 | 0.9046 | recent32 0.8423 | NEEDS TRACKING |
+| T3 | first 0.2594 | 0.3463 | 0.9846 | (exact) | 0.9997 | 1.000 | recent32 0.9846 | SHORTCUT, report only (644 wrong) |
+
+Distances (tokens, 10th / 50th / 90th / max): T1 ACTIVE 2 / 20 / 81 / 1,686, STOPPED 2 / 18 / 92 / 1,537; T2 ON 1 / 11 /
+39 / 298, ENDED 1 / 11 / 54 / 337; T3 ON 2 / 2 / 14 / 189, OFF_AFTER 2 / 13 / 110 / 2,492. Beyond 512 tokens: T1 0.24%
+(236 queries), T3 0.48% (157). T1: the last event is wrong (overlapping orders, counting needed) on 1.6% (1,550);
+order-blind `bag` is wrong on 6.3%. T2: counting needed on 13%, order on 36%. T3: an ON drip has changed band since it
+started on 48% of queries.
+
+**Predictions.** Sanity on T1 and T3 — held; on T2 — held (1.000; no alert hidden by `drug_other`). T1 `bag` below
+0.95 — **failed** (0.9542, just above the bar); T1 `recent32` below 0.95 — held; T1 NEEDS TRACKING — **failed**. T2 NEEDS
+TRACKING — held. T3 `first` and `mode` below 0.95 — held; T3 NEEDS TRACKING — **failed** (recent32 0.9846: a titrated
+drip is rewritten often, so its band is usually in the last few tokens). Beyond 512: fewer than 5% (T1) and 10% (T3) —
+held, by a wide margin.
+
+**Amendment, 23 November, after the floors ran and before any model (my error in the rule).** The registered hard
+subset — the state queries the best shortcut gets wrong — holds **one kind only**: `bag` never errs on a STOPPED query,
+so T1's 6,260 are all ACTIVE; `recent32` with the default OFF never errs on OFF_AFTER, so T3's 644 are all ON. A model
+that always answered YES would score 1.0 on T1's subset. **Amended rule:** a SHORTCUT task is judged by state accuracy
+on the queries its best shortcut *cannot see* — for `bag`, the drug (T1) or a warfarin / interacting drug (T2) was
+stopped at least once before the query; for `recentK` / `windowK`, the deciding event lies more than K tokens back;
+for `first` / `mode`, the drip changed value at least once. Both kinds are in such a subset and the shortcut scores at
+most 0.5 there (checked; else STOP). Judged if each kind has at least 500 dev queries, else report-only. This changes
+which queries T1 and T3 are judged on, and it changes T3 from report-only (a count that was one-kind) to judged.
+`work/state_bench_floors.py` amended: self-test 8 checks, 8/8 broken versions caught (new: the subset holds both kinds
+and the shortcut scores at most 0.5; broken version: the one-kind subset). Predictions for the re-run (arithmetic from
+the numbers above, strongly held): T1 judged on about 6,260 ACTIVE and 30,406 STOPPED queries, `bag` exactly 0.5 there;
+T3 judged on about 644 ON and 3,780 OFF_AFTER queries (more than 32 tokens back), `recent32` 0.5 there; T2 unchanged.
+
+**Considered, not taken:** rebuilding T3 with a pair only when the band changes, which would remove the recency
+shortcut. A rate change inside a band is a real titration, and changing the stream after seeing its floors would tune
+the benchmark to the result; the amended subset already makes T3 decidable.
+
+**What the benchmark tests, read from these floors.** Not long memory: 98.8% of T1 and 100% of T3 is answerable from the
+last 512 tokens. The hard parts are (i) restarts — a drug stopped and started again (T1's judged subset), where an
+order-blind store fails; (ii) counting overlapping orders (T1's 1.6%, T2's 13%), where an overwrite-only store fails;
+(iii) the conjunction in T2; (iv) the gaps after a drip settles (T3's judged subset). The sweep reports the long-memory
+subsets (> 512 tokens: 236 and 157 dev queries) as report-only.
+
+### Shortcut floors re-run with the amended rule — 23 November
+
+As predicted (arithmetic): T1 judged on 6,260 ACTIVE / 30,406 STOPPED queries (drug stopped before), `bag` 0.5 there;
+T3 judged on 644 ON / 3,783 OFF_AFTER (deciding event more than 32 tokens back), `recent32` 0.5 there; T2 NEEDS
+TRACKING, judged on all 1,038 state queries (723 ON / 315 ENDED). Subsets in `~/mimic_task/state_bench/v2/floors_dev_subsets.json`.
+
+### Model sweep on the clinical state-tracking benchmark — registered 23 November, before running
+
+**What.** `work/state_bench_train.py` (self-test 10 checks, 8/8 broken versions caught: a decay recurrence that sees
+the future, one that does not decay, non-causal attention, sizes not matched, the loss read one token early, T2 not
+weighted, the judged subset shifted by one query, a late average over 3 evaluations). Two settings, trained separately:
+**med** (T1 and T2, one model) and **icu** (T3). Six models, two layers, d 128, 4 heads × 32, each model's MLP width set
+so its size matches [2,2] at width 256 (the MIMIC recipe): **transformer** (causal attention, rotary positions),
+**lstm**, **decay** (decay-only linear recurrence, Mamba-2 style: one learned decay per head and token, additive update;
+plain PyTorch, chunked form checked against a step-by-step reference), **deltanet** ([1,1]), **dp22** ([2,2]), **dp21**
+([2,1]). Training as in every MIMIC run: AdamW (0.9, 0.95), lr 1e-3 constant after 200 warmup steps, weight decay 0.01,
+clip 1.0, float32. New here: batches filled to 16,384 tokens from streams of similar length, every stream whole; the loss
+only at query positions, cross-entropy over the task's answers; T2 queries weighted 10 (T2 is 1% of training queries).
+5 runs per model and setting (runs, not seeds), run-major order so a partial sweep stays balanced. Evaluation on the
+whole dev split 20 times per run. Models are saved next to the streams, outside the repository.
+
+**Scores, fixed now.** Primary score per task, late average (mean of the last 4 evaluations): **T1** state accuracy on
+the queries order-blind memory cannot see (6,260 ACTIVE / 30,406 STOPPED); **T2** state accuracy on all state queries
+(723 ON / 315 ENDED); **T3** state accuracy on the queries more than 32 tokens from their deciding event (644 ON / 3,783
+OFF_AFTER). The trainer refuses to run if its subsets do not match the floors' counts. Floors on the primary score: T1
+0.5, T3 0.5 (by construction), T2 0.8423 (recent32). Also reported, not decided: full state accuracy, NEVER, beyond 512
+tokens (T1 236, T3 157), T1 counting (1,550, one kind), by stream length and by distance.
+
+**Decision rules, per task (coded in `decide`).**
+- *Tracks:* median primary ≥ floor + 0.10.
+- *Convergence:* a model whose median primary rose by more than 0.03 over the last quarter of training is NOT
+  CONVERGED; no comparison involving it is decided. Remedy, registered now: one rerun of the affected models at twice the
+  steps; no third.
+- *ORDER* ([2,2] against [1,1]): ORDER MATTERS if the median is higher by 0.03 or more and at least 4 of 5 [2,2] runs
+  lie above the [1,1] median; ORDER HURTS the mirror; otherwise NO CLEAR DIFFERENCE. Exact Mann–Whitney p beside it, not
+  deciding.
+- *[2,1]:* KEEPS if its median is within 0.03 of [2,2]'s, else LOSES.
+- *[2,2] against each baseline* (transformer, lstm, decay): BETTER / WORSE / NO CLEAR DIFFERENCE by the ORDER rule.
+- Caveat stated now: T2's 315 ENDED queries make one run's T2 score uncertain by about ±0.05, so a 0.03 difference on T2
+  is weak evidence even when the rule calls it.
+
+**What follows.** The learned gate goes on this benchmark only if ORDER MATTERS on at least one task (then registered
+separately; γ from a dev grid, the recorded fallback). After the sweep, whatever its verdicts: a controlled timing of
+[2,1] against [2,2] and of every model on these streams (batch and single-stream inference, training step), as
+`work/time_mimic_shapes.py`. The test split stays unread until the end of the project.
+
+**Steps.** Provisional: med 10,000, icu 5,000 (about 8 and 10 passes over the training streams). Fixed after the smoke's
+timing, by this rule: the sweep (60 runs) must fit in about 45 h; if it does not, the steps shrink to fit, but not
+below med 6,000 / icu 3,000; if it still does not fit, the LSTM and decay baselines drop to 3 runs. The chosen steps are
+recorded here before the sweep starts.
+
+**Predictions.** (1) Every model except the LSTM tracks T1 and T3 (moderately held); the LSTM tracks T1 (weakly).
+(2) ORDER: NO CLEAR DIFFERENCE on T1, T2 and T3 (moderately held): the hard parts are restarts (an overwrite) and
+counting, which one factor per token can express; nothing here needs the rotations of S₅. Fails if ORDER MATTERS on any
+task. (3) [2,1] KEEPS on every task (moderately held). (4) Transformer against [2,2]: NO CLEAR DIFFERENCE, or [2,2]
+WORSE, on T1 and T3 (weakly held). (5) Report-only: on T1's counting queries the decay model beats [1,1] (weakly held:
+additive memory counts, an overwrite does not). (6) med converges at 10,000 steps (weakly held).
+
+**Smoke 1 (23 November): FAILED, ours.** Self-test passed on the laptop. The transformer trained its 100 smoke steps
+(0.1 min) and then ran out of memory on the worst batch (the two longest training streams, 6,195 tokens each): most likely
+PyTorch's attention fell back to the kernel that stores the full T × T table (about 1.2 GB per table per layer, kept for
+the backward pass). Fixed: on the GPU, attention is forced to the memory-efficient kernel (same maths, memory linear in
+length; an error if that kernel is unavailable); the smoke now reports each model's failure and carries on; a run that
+runs out of memory in the sweep stops, is flagged and is left out of every decision. No other model was reached. Smoke
+to be repeated; nothing else changes.
+
+**Smoke 2 (23 November): 10 of 12 OK; the transformer FAILED, cause found (ours).** PyTorch's warning names it: the value
+tensor reached attention with last-dimension stride T (the short convolution in `boxes_lib` returns a transposed view),
+and no fused kernel accepts that, so attention had fallen back to the full-table kernel; forcing the memory-efficient
+kernel then gave "No available kernel". Earlier Boxes and MIMIC attention runs used the same fallback silently on short
+windows: same maths, more memory, no effect on their results. Fixed in the trainer only (`boxes_lib` unchanged): q, k, v
+are made contiguous before attention; new self-test check (11 checks, 9/9 broken versions caught; the broken version
+without it fails on the CPU). Other models, worst batch: 0.43–1.01 GB. Minutes per 1,000 steps (med / icu): lstm 0.8 / 0.5,
+decay 1.1 / 1.3, deltanet 1.5 / 1.7, dp22 4.6 / 7.9, dp21 3.4 / 4.9. Projected sweep without the transformer about 17 h.
+**Steps fixed by the registered rule:** the sweep fits well inside 45 h, so the provisional steps stand — **med 10,000,
+icu 5,000**. The sweep starts once a transformer-only smoke passes in both settings.
+
+**Transformer smoke (23 November): OK** in both settings (worst batch 0.46 / 0.47 GB; 1.3 / 0.9 min per 1,000 steps; the
+losses at steps 50 and 100 equal smoke 1's to four decimals, so the fix changed memory only). Sweep started about 14:30.
+
+**Sweep interrupted (23 November, about 16:55).** Five runs done (round 1, med: transformer, lstm, decay, deltanet, dp22);
+dp21 stopped at step 8,000 with `CUDA error: unknown error` — not memory (about 1 GB in use); under WSL this is usually
+the GPU driver being reset underneath the process (sleep, lid, power mode, display or driver reset). Resumed with a
+bounded restart loop; a crashed run restarts from its beginning. **Summary fix (ours):** with one run per model the
+summary printed verdicts ("ORDER MATTERS" on T2 with 1 of 1 run above) — the registered rule needs 5 runs each. A
+comparison now reads INCOMPLETE until both models have all their registered runs; self-test 12 checks, 10/10 broken
+versions caught. Nothing is decided before the sweep ends.
+
+### Model sweep on the clinical state-tracking benchmark — result, 24 November
+
+**Run.** 60 of 60 runs (med 10,000 steps, icu 5,000); one interruption (laptop lid; resumed, the crashed run restarted);
+no run diverged, was truncated or ran out of memory. `results/state_bench_sweep.json`, `_summary.txt`, `.log`.
+
+**Primary scores, late averages, medians of 5 runs** (T1: queries order-blind memory cannot see; T2: all alert state
+queries; T3: deciding event more than 32 tokens back).
+
+| model | T1 | T2 | T3 |
+|---|---|---|---|
+| transformer | 0.980 | 0.922 | 0.977 |
+| lstm | 0.868 (NOT CONVERGED, +0.038) | **0.978** | 0.929 |
+| decay | 0.974 | 0.954 | 0.931 |
+| deltanet [1,1] | 0.925 | 0.933 | **0.9955** |
+| dp22 [2,2] | 0.951 | 0.937 | **0.9955** |
+| dp21 [2,1] | 0.960 | 0.950 | 0.994 |
+
+**Registered verdicts.** *Tracks:* every model on T1 and T3; on T2 (bar 0.942) lstm, decay and dp21 do, transformer,
+deltanet and dp22 do not (T2 is the thin task). *Convergence:* the LSTM is NOT CONVERGED on T1; every other model
+converged. *ORDER* ([2,2] v [1,1]): **NO CLEAR DIFFERENCE on all three** (T1 +0.026, below the 0.03 margin, p 0.028;
+T2 +0.004; T3 0.000). *[2,1]:* **KEEPS on all three** (T1 0.960 v 0.951; T2 0.950 v 0.937; T3 0.994 v 0.9955).
+*[2,2] against baselines:* T1 — transformer NO CLEAR DIFFERENCE (−0.029, one thousandth short of the margin; every
+transformer run lies above every [2,2] run), decay NO CLEAR DIFFERENCE (−0.023), lstm NOT CONVERGED; T2 — transformer NO
+CLEAR DIFFERENCE (+0.015), **lstm WORSE** (−0.041), decay NO CLEAR DIFFERENCE; T3 — transformer NO CLEAR DIFFERENCE
+(+0.019; every [2,2] run above every transformer run), **lstm BETTER** (+0.067), **decay BETTER** (+0.065).
+
+**Predictions.** (1) every model but the LSTM tracks T1 and T3, the LSTM tracks T1 — held. (2) ORDER NO CLEAR DIFFERENCE
+on all three — held by the rule; T1 leans to [2,2] (p 0.028) and the lean sits in the counting queries (below), which my
+reason for the prediction got wrong. (3) [2,1] KEEPS on every task — held, 3/3. (4) transformer v [2,2]: NO CLEAR
+DIFFERENCE or [2,2] WORSE on T1 and T3 — held (NO CLEAR DIFFERENCE on both, opposite leans). (5) decay beats [1,1] on T1's
+counting queries — held, strongly. (6) med converges at 10,000 steps — failed for the LSTM only.
+
+**What follows, by the registration.** The gate does not go on this benchmark (no ORDER MATTERS). The LSTM's T1
+comparisons wait for its registered remedy: one rerun of the LSTM (med) at 20,000 steps, 5 runs. The timing of [2,1]
+against [2,2] on these streams follows, whatever the verdicts.
+
+**Report-only (not decided).**
+- *Counting* (T1: 1,550 ACTIVE queries where one order of the medicine stopped while another still runs; one kind):
+  deltanet **0.495** (chance), lstm 0.674, dp22 0.707, dp21 0.783, transformer 0.940, decay 0.943. A memory that only
+  overwrites cannot count overlapping orders; the second factor recovers part of it; additive memory and attention
+  count. This accounts for T1's ORDER lean (about 0.027 of state accuracy). My reasoning for prediction (2) — that one
+  factor per token can express counting — was wrong in practice.
+- *Long gaps* (T1, deciding event > 512 tokens back, 236 queries, about ±0.04): dp21 0.891, dp22 0.882, decay 0.877,
+  deltanet 0.848, transformer 0.845, lstm 0.768. *Long stays* (T1, streams > 2,048 tokens): dp22 0.919, decay 0.888,
+  dp21 0.879, transformer 0.865, deltanet 0.861, lstm 0.811 — the transformer falls from 0.999 (≤ 128 tokens) to 0.865.
+- *T3, deciding event 129–512 tokens back:* deltanet 0.999, dp22 1.000, dp21 0.999 against transformer 0.818, lstm
+  0.858, decay 0.765. Drip rates are last-value-wins; the delta rule's overwrite is what they need.
+- *Post hoc:* [2,1] is the only model within 0.03 of the best median on all three tasks (T1 −0.020, T2 −0.028, T3
+  −0.001); every other model trails the best by more than 0.03 on at least one.
+- *Training wall time* (same code, evaluation included; not a timing study): [2,1] 34.2 / 24.6 min per run against
+  [2,2] 51.8 / 38.9 (0.66 / 0.63). DeltaProduct runs in plain PyTorch here and is the slowest model to train; no speed
+  comparison with the other architectures is claimed.
+
+### LSTM rerun at 20,000 steps (the registered remedy) — result, 25 November
+
+**Run.** LSTM, med setting, 5 runs at 20,000 steps (twice every other model's), separate files
+(`results/state_bench_sweep_lstm20k.json`, `.log`); about 9.4 min per run; no failure. **Converged:** median T1 rose
++0.008 over the last quarter (limit 0.03); the median by step flattens from 0.897 (15,000) to 0.908 (19,000).
+
+**T1, now decided.** LSTM median **0.907** (runs 0.892, 0.894, 0.907, 0.910, 0.920; was 0.868 at 10,000 steps).
+Registered comparison: **[2,2] against the LSTM: BETTER** (+0.044; 5/5 [2,2] runs above the LSTM median; p 0.004) — with
+the LSTM given twice the training, so the comparison leans in the baseline's favour. Report-only: [2,1] +0.053, transformer
++0.073, decay +0.067 (all every run above), deltanet +0.018 (no clear difference). LSTM counting 0.754 (was 0.674).
+
+**T2.** The LSTM was already converged at 10,000 steps, so the registered T2 verdict ([2,2] WORSE than the LSTM, −0.041)
+stands; at 20,000 steps the LSTM gives 0.982 and the same verdict (−0.045).
+
+### Clinical demonstration tool for the guide — built 24 November (local only)
+
+**What.** A local tool, "MedState", that shows the benchmark's models in use as a clinician would see them: a ward list,
+each stay's order and infusion events played over time, the medicines active now (with "restarted" and "check" flags),
+the warfarin bleeding-risk alert, an ICU infusion board with dose levels, a handover summary, and a reliability page.
+A verification switch shows the order and pump record beside every answer, with agreement counts.
+`work/clinic_export.py` (self-test 5 checks, 3/3 broken versions caught) selects about 12 stays from the *validation*
+patients only (never trained on), chosen to show a restart, overlapping orders, a warfarin interaction that ends and
+titrated infusions; writes them outside the repository with no identifiers or dates (hours from admission).
+`work/clinic_app.py` (self-test 6 checks, 4/4 broken versions caught: the model reads exactly the benchmark's stream;
+the record's state equals an independent replay; batched answers equal single answers at the query token; served on
+127.0.0.1 only) loads the [2,1] run with the median validation score for each setting — not the best run — and serves
+`work/clinic_ui.html` at http://127.0.0.1:8765. Shown only to the guide, who is a credentialed PhysioNet user, on this
+laptop.
+
+**What its numbers are.** The reliability page shows the chosen runs' own validation scores from the sweep (dev split;
+the test split stays unread), per kind, in plain words; "stopped and given again" is 2 × T1 primary − STOPPED accuracy
+(exact, because every STOPPED query is in T1's judged subset). The update time shown is measured live on this laptop;
+it is not the registered timing study and is not a claim of speed-up.
+
+**Updated 25 November.** (i) Warfarin wording corrected (ours): rifampin *reduces* warfarin's effect (clot risk); the
+other interacting medicines increase it (bleeding risk); the banner had said "bleeding risk" for all. (ii) Redesigned
+(white rounded cards, a violet patient header, status rings, Plus Jakarta Sans served locally) with convenience features:
+jump to the next warfarin-related order / infusion change / 08:00 and 20:00 handover; "New", "Just stopped", "Changed"
+tags; medicine history on click; search and event filters; alert acknowledgement; printable handover; a known-limitation
+card fed by the run's own counting score. (iii) **Adding to the record:** order a medicine, stop it (one order or all),
+start, change or stop an infusion, on a recorded stay or on a test patient created from scratch; undo, reset, remove.
+Each stay is its original record plus the actions, replayed through the benchmark's own stream builder, so the model
+reads added events exactly as it was trained; the actions are kept in `added.json` beside the patients file (outside the
+repository). Self-test 8 checks, 7/7 broken versions caught (new: stopping all overlapping orders, exact undo, saved and
+reloaded; streams of edited and created stays equal the builder's).
+
+### Guide meeting and the December plan — 28 November
+
+**Meeting (28 November, Anand Kumar M, Utkarsh, Shashwat).** The guide asked us to research four points: (1) whether
+tracking methods have been used on MIMIC; (2) where MIMIC is used and what the current dataset is; (3) a well-known,
+labelled benchmark (in standing like SQuAD) on which our method can be compared directly with published results;
+(4) published MIMIC work, its tasks, and whether our method applies to them. Minutes kept separately.
+
+**First answers (from a literature search the same day; the full review is Week 1 work).** (1) Yes, for a hidden
+physiological state (switching state-space models of vital signs, deep state-space models, KD-SSM 2025, patient
+"world models" 2026); we found no benchmark of *medication* state, so our clinical benchmark fills a gap ("found none",
+not "none exists"). (2) MIMIC-IV v3.1 (October 2024) with Note, ED and CXR; main uses: outcome prediction (MIMIC-III
+Benchmark, YAIB), EHR foundation models (EHRMamba), medication recommendation (SafeDrug and successors), questions over
+records (EHRSQL, EHRNoteQA). (3) SQuAD's answers rarely need tracking (one sentence holds the answer); benchmarks that do:
+group word problems (ours already), the Chomsky hierarchy, bAbI / catbAbI, MultiWOZ. (4) Best fits: YAIB, EHRMamba.
+
+**Decisions (taken by us, 28 November: no guide meeting in December).** The December plan is a shared document
+(https://claude.ai/artifact/8XnYVuK1kRYZZ8hMw5swzZ). Three levels, each beside published numbers:
+- *Mechanism:* group word problems (done) and the **Chomsky hierarchy** as in DeltaProduct's Appendix C.2 (which
+  extends Grazzi et al.): parity, modular arithmetic without and with brackets; 3 layers, one head of 128 (12 x 32 with
+  brackets); AdamW lr 5e-4, batch 1024; parity 20k steps, modular arithmetic 100k; train lengths 3-40, test 40-256;
+  scaled accuracy; best of 3 runs as published (DeltaNet [-1,1] 0.982 / 0.915 / 0.281; DeltaProduct_2 0.896 / 0.887 /
+  0.329). We add k/n and medians, and cycle navigation and even pairs as tests of our order predictions. About 40 GPU
+  hours by a first estimate. Grazzi et al.'s code is AGPL-licensed: we write our own generators and check our labels on
+  their samples. DeltaProduct's own repository has no Chomsky tasks (checked).
+- *Language:* **catbAbI** (Schlag et al., ICLR 2021: Fast Weight Memory 96.75%, Transformer-XL 87.66%, LSTM 80.88%) and
+  **MultiWOZ 2.1** (TRADE 45.6% joint goal accuracy; TRADE's GRU encoder replaced by our layer, everything else fixed;
+  a controlled comparison, not a competition with pretrained models).
+- *Clinical:* **YAIB** on MIMIC-IV (mortality at 24 h; acute kidney injury, hourly). EHRMamba dropped: its released code
+  has become a different, larger model (Odyssey, with a concept bottleneck), so its paper's numbers cannot be reproduced
+  from it.
+- The SQuAD-based update-chain benchmark goes ahead in January. December results enter the final report once their
+  verdicts are recorded; the report is edited only when asked. The guide gets the minutes and the plan by email, a
+  progress note mid-December and a one-page summary in January.
+- Rules for every new benchmark: reproduce one published baseline first (tolerance set at registration); register
+  before running; smoke and self-tests with broken versions; fixed orders before the gate (gamma from a fixed grid on
+  validation, a stated limitation); runs not seeds; our reruns labelled apart from numbers "as published"; official
+  test splits once per registered comparison; no speed claim that has not been timed.
+- Priority if time runs short: literature review > Chomsky hierarchy > MultiWOZ > clinical timing > catbAbI > YAIB.
+
+### Timing on the clinical state-tracking benchmark — registered 28 November, before running
+
+**Why.** [2,1] KEEPS [2,2]'s accuracy on all three tasks of the benchmark (sweep, 24 November). Whole training runs of
+[2,1] took 0.63-0.66 of [2,2]'s, but with evaluation included and on different nights. This times the models alone.
+
+**What.** `work/time_state_bench.py` (self-test 11 checks, 4/4 broken versions caught: single streams all of one
+length, the ratio inverted, no layer-order check on loading, a training pass without the optimiser step). For each
+setting (med, icu), run 0 of each saved sweep model: dp22 [2,2], dp21 [2,1], deltanet [1,1] (reference); transformer,
+lstm, decay report only. Same batches for every model, from the dev streams: **batch** (12 batches at the sweep's
+16,384-token budget, evenly spaced by length), **stream1** (12 whole streams at evenly spaced lengths, one at a time),
+**train** (8 training batches at the budget; forward, loss, backward, clipping, AdamW). Harness of
+`work/time_boxes_orders.py`, unchanged: 3 warm-up passes, 30 rounds in a seeded random model order, per-round ratio,
+median and bootstrap 95% interval. Float32, pure-PyTorch recurrence, RTX 4050.
+
+**Reading, fixed now.** Per setting and workload (6 verdicts), [2,1]/[2,2]: **MEASURED SAVING** if the whole 95% interval
+lies below 0.95; **NO CLAIM** otherwise. [1,1]/[2,2] is reported as reference. Report only, no comparison claimed: the
+transformer, LSTM and decay models over [2,2] (different kernels: fused memory-efficient attention, cuDNN LSTM, our
+pure-PyTorch chunked recurrences). The script refuses to run if the loaded models answer fewer than 60% of the timed
+queries correctly (trained weights not loaded).
+
+**Predictions.** (1) batch: MEASURED SAVING in both settings (moderately held; MIMIC batch-32 0.836, Boxes 0.79).
+(2) train: MEASURED SAVING in both, median ratio at most 0.80 (moderately held; MIMIC 0.759, Boxes 0.73). (3) stream1:
+MEASURED SAVING in both (weakly held): these streams run to thousands of tokens, so a single stream should be compute-bound,
+unlike MIMIC's short single examples, where my batch-1 prediction failed (0.888, 0.801-0.951). Failure of (3) = NO CLAIM
+in either setting.
+
+**Cost.** Under an hour with both settings (reading the med training file takes a few minutes). No training.
+
+    python work/time_state_bench.py --selftest
+    python -u work/time_state_bench.py > results/state_bench_timing.log 2>&1
+    → results/state_bench_timing.json, results/state_bench_timing_summary.txt
+
+### Timing on the clinical state-tracking benchmark — result, 28 November
+
+`results/state_bench_timing.json`, `.log`, `_summary.txt` (RTX 4050, torch 2.6.0, float32; 30 rounds after 3 warm-up
+passes, as registered; about 10 minutes; self-test 11 checks, 4/4 broken versions caught). The loaded models answered
+0.95-1.00 of the timed queries correctly. Workloads: med batch 12 batches (181,338 tokens), single streams 12 (4,116
+tokens), training 8 batches (129,028 tokens); icu 182,556 / 7,260 / 127,939 tokens.
+
+Ratio of times [2,1]/[2,2], median (95% interval):
+
+| Setting | Batch inference | Single stream | Training step |
+| --- | --- | --- | --- |
+| med | 0.782 (0.776-0.796) | 0.847 (0.825-0.862) | 0.646 (0.642-0.650) |
+| icu | 0.789 (0.779-0.792) | 0.813 (0.803-0.840) | 0.614 (0.611-0.617) |
+
+**Registered verdicts: MEASURED SAVING on all six.** Reference [1,1]/[2,2]: batch 0.573 / 0.560, single stream
+0.698 / 0.636, training 0.255 / 0.218.
+
+**Predictions.** (1) batch: held. (2) training step at most 0.80: held (0.646, 0.614). (3) single stream: held, but my
+stated reason was wrong: the timed single streams average 343 (med) and 605 (icu) tokens, not thousands. The saving
+appears at a few hundred tokens, unlike MIMIC's single examples (0.888, NO CLAIM). A possible reason, not tested: there
+the 5,043-word output layer dominated a single example's time; here the output is a handful of answer tokens.
+
+**Statement that can be made.** On the clinical state-tracking benchmark, [2,1] keeps [2,2]'s accuracy on all three
+tasks and costs 21-22% less time for batch inference, 15-19% less for a single stream and 35-39% less per training step
+(RTX 4050, float32, our pure-PyTorch recurrence).
+
+**Report only, not a comparison.** With these implementations the Transformer (fused memory-efficient attention), the
+LSTM (cuDNN) and the decay model are all faster than [2,2]: per training step 0.112 / 0.072 / 0.187 of [2,2] (med),
+per batch 0.290 / 0.251 / 0.472. Our DeltaProduct runs a pure-PyTorch chunked recurrence whose cost grows faster than
+its factor count ([1,1] trains at 0.22-0.26 of [2,2]'s time, not 0.5). No claim is made that our layer is faster than
+another architecture; that needs a fused kernel (flash-linear-attention's), a candidate follow-up. The demonstration
+tool quotes only [2,1] against [2,2].
+
+### Chomsky-hierarchy benchmark: generators, trainer and smoke — registered 12 December, before any GPU run
+
+**Status on 12 December.** Nothing ran between 28 November and 12 December; the December plan slipped by two weeks.
+About 19 days remain, and from January GPU time is mostly overnight (Utkarsh's internship). The plan document is redrawn
+to match.
+
+**Generators** (`work/chomsky_tasks.py`, written 28 November from the task definitions; Grazzi et al.'s code is
+AGPL-licensed and is only imported for checking). Parity, modular arithmetic without and with brackets, cycle navigation
+(cycle of 5) and even pairs. Self-test 7 checks, 6/6 broken versions caught. Our label functions agree with Grazzi et
+al.'s answers on 30,000 of their samples (6,000 per task, train and test lengths); the bracketed task's answer
+distribution matches theirs (answer 0 at 0.315 theirs, 0.318 ours; total variation 0.01).
+
+**Trainer** (`work/exp_chomsky.py`; self-test 9 checks, 6/6 broken versions caught: answer read one position early,
+answer read from all outputs, no warm-up, clipping on every task, identical data workers, test at training lengths).
+Protocol of DeltaProduct's Appendix C.2, quoted 12 December: 3 layers, 1 head of 128 (brackets: 12 of 32), convolution
+width 4, eigenvalues [-1, 1], no forget gate; AdamW 5e-4, 10% warm-up, cosine to 1e-6, batch 1024, weight decay 0.1,
+clipping 1.0 for modular arithmetic only; parity 20k steps, modular arithmetic 100k; train lengths 3-40, test 40-256;
+three runs per model, the best reported. Chosen where the appendix is silent: bfloat16 autocast over float32 weights;
+flash-linear-attention's default MLP and norms; 8,192 test examples; cycle navigation and even pairs at 20k steps
+without clipping. Models dp1 (= DeltaNet [-1,1]), dp2, dp3, dp4 on the flash-linear-attention DeltaProduct layer.
+Reported per model: best of three (as published), median, k/n solved (scaled accuracy >= 0.9), sorted list.
+
+**Smoke** (`python work/exp_chomsky.py --smoke`): 60 timed training steps (after 10 warm-up) for parity, modular
+arithmetic, brackets and cycle navigation x dp1-dp4, plus the time of one evaluation; projects hours per run.
+
+**Budget rule, fixed before the smoke.** Chomsky has the GPU from the smoke until 19 December (about 140 hours at most,
+less what the laptop is needed for); MultiWOZ then takes it. Parity runs in full (4 models x 3 runs). For the two
+modular-arithmetic tasks, if 3 runs x 4 models x 2 tasks exceed 100 hours, cut in this order until they fit: (1) drop
+dp3 from both; (2) on brackets keep only dp1 and dp4; (3) move what is left to January overnight runs. Never fewer than
+three runs for a reported row, never fewer steps than the protocol: a shortened run is not comparable with the published
+table and is not reported beside it. Cycle navigation and even pairs (20k steps) run after parity, for the order
+predictions only.
+
+**Prediction for the smoke, weakly held.** Parity under 1.5 h per run for every model; modular arithmetic between 3
+and 10 h per run, rising with the number of factors. Fails if any run of modular arithmetic exceeds 10 h.
+
+### Chomsky-hierarchy smoke — result, 12 December (budget rule applied as registered)
+`results/chomsky_smoke.json`, `.log` (self-test passed first; RTX 4050; batch 1024; 60 timed steps after 10 warm-up).
+Milliseconds per training step (peak memory):
+| task | dp1 | dp2 | dp3 | dp4 |
+|---|---|---|---|---|
+| parity | 65.9 (1.24 GB) | 96.1 | 123.3 | 155.1 (2.30 GB) |
+| modular arithmetic | 61.4 (1.09 GB) | 92.1 | 120.9 | 151.1 (2.28 GB) |
+| with brackets | 209.3 (3.04 GB) | 299.1 (4.17 GB) | 743.7 (5.52 GB) | **2 522.4 (6.92 GB)** |
+| cycle navigation | 92.9 | 97.0 | 126.9 | 158.4 |
+Training hours per run from these (steps × ms/step): parity 0.37 / 0.53 / 0.69 / 0.86; modular arithmetic 1.7 / 2.6 /
+3.4 / 4.2; brackets 5.8 / 8.3 / 20.7 / 70.1; cycle navigation 0.52 / 0.54 / 0.71 / 0.88. The script's own totals for
+3 runs of every model (parity 13.8 h, modular arithmetic 35.6, brackets 388.9, cycle navigation 8.0; all 446.2) add an
+evaluation estimate that includes Triton compilation and overstate short runs (parity dp1: 2.02 h printed, 0.37 h of
+training). Defect ours; it changes no rule, but the evaluation cost is not yet known.
+- **Brackets dp3 and dp4 do not fit the 6 GB card.** dp4 peaks at 6.92 GB and runs 2.5 s per step, about 5× what the
+  trend of dp1–dp2 predicts; dp3 (5.52 GB, 2.5× dp2) is probably spilling too. This is our hardware, not the model:
+  WSL moves the overflow into system memory silently.
+- **Budget rule, applied.** The two modular-arithmetic tasks need far more than 100 h (36 + 389 h by the script;
+  35 + 315 h of training alone). (1) dp3 dropped from both. (2) Brackets kept at dp1 and dp4 only. Still above
+  100 h (brackets dp4 alone is about 210 h of training for 3 runs). (3) What does not fit moves to January. *Reading of
+  step 3, recorded before any run:* the rule's steps are applied in order, and what fits in December runs in this
+  order: parity (all four models) → modular arithmetic dp1, dp2, dp4 → brackets dp1, if the corrected evaluation
+  estimate leaves it room by 19 December; brackets dp4 moves to January. Cycle navigation and even pairs run only if
+  the budget leaves room, as registered.
+- **Brackets dp4 cannot run as it stands** in January either (about 70 h per run, spilling). Any change that makes it fit
+  (for example batch 1024 as accumulated halves of 512, which keeps the protocol's batch) is an amendment, to be
+  registered with its reason and an equality check before any bracket run.
+- **Prediction** (parity under 1.5 h per run; modular arithmetic 3–10 h per run; fails if any modular run exceeds 10 h):
+  **failed.** Parity held (0.37–0.86 h of training); modular arithmetic without brackets came in below the range
+  (1.7–4.2 h) and with brackets far above it (dp3 20.7 h, dp4 70.1 h). I did not foresee the memory limit at 12 × 32
+  heads with three and four factors.
+
+### Documents reorganised — 12 December
+The record had outgrown its role as the place to read the current state. From today: `STATUS.md` holds the current
+state only (rewritten in place); `OPEN_WORK.md` was rewritten as the live queue only, and its history from 3 October
+to 12 December moved unchanged to `archive/OPEN_WORK_history_to_2026-12-12.md`; this file stays append-only, with a
+note at the top; `PROGRESS_REPORT.md` (15 Sept), `HANDOFF.md` (13 Sept), `AUDIT.md` (13 Sept) and the audit of
+11 November move to `archive/`. `GLOSSARY.md` was corrected where it still described the gate as untrained and the
+faster path as unbuilt, and extended with the terms used since October. No result, rule or registration changed.
+STATUS.md was checked against the result files: the headline numbers for Boxes (timing, grid, depth, placement, switch-off),
+Synthea, MIMIC (re-score, gate, swap, timing), the clinical benchmark (sweep, LSTM rerun, timing), the γ checks and the S₅
+kernel timing were found in their summary or JSON files; the S₅ gate counts (13/20, 18/20) and the A₅ statements were
+taken from this file's own entries.
 
 ### Revised plan, 8 October (supersedes the October list below)
 

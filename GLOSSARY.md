@@ -195,23 +195,29 @@ this is the model's real per-symbol cost.
 ### Oracle
 A **control condition**, not a model. Instead of *learning* how many pieces each
 symbol needs, we simply **tell it the correct number** from ground truth. This
-measures the best a perfect gate could possibly do. Every adaptive result in the
-project so far uses the oracle — **the gate has not yet been trained
-end-to-end**, and nothing should be described as if it has.
+measures the best a perfect gate could possibly do. Until early October every
+adaptive result came from the oracle. Since then the gate has been trained end to
+end (on S₅ it finds the exact allocation in 13 of 20 runs); a number that comes
+from the oracle is still labelled "oracle" every time.
 
 ### Budget loss
-A penalty term that pushes the gate toward using fewer pieces. Written and
-tested, **not yet connected to the training loop.**
+A penalty term that pushes the gate toward using fewer pieces: γ times the mean
+number of factors used. Part of every gated training run since late September;
+its strength γ is the penalty weight (Part 8).
 
 ### Path A vs Path B
-- **Path A** (what we have): all pieces are still computed, unused ones are
-  multiplied by zero. Correct results, **no actual speed saving**.
-- **Path B** (not yet built): genuinely skip the unused pieces. This is what
-  turns the measured saving into real wall-clock speed.
+- **Path A** (training, and every gated model on text): all pieces are still
+  computed, unused ones are multiplied by zero. Correct results, **no speed
+  saving**; the factor count is notional.
+- **Path B**, the "faster path" (built October, inference only): fused
+  projections, ragged packing of the open factors and a float32-state recurrent
+  kernel (`ragged_kernel="recurrent"`). Measured on S₅: 0.70–0.77 of the best
+  fixed-4 time at 16k or more tokens per batch; slower on small batches.
+- The saving used on real tasks is neither: the layer is **built at the shape the
+  gate chose** (for example [2, 1]) and timed against the full shape.
 
-> Every "cost" number in our results is **required work per symbol**, not
-> measured speed. At p = 0.1 the full-cost model took 761s and the adaptive one
-> 756s — essentially identical, because Path B does not exist yet.
+> A factor count is **required work per symbol**, not measured speed. Only a
+> timing with its baseline, batch size, hardware and implementation is a speed-up.
 
 ---
 
@@ -359,3 +365,84 @@ turned out to be bistable — see `AUDIT.md` §5.
 
 Every experiment file has a self-test that runs against data whose answer is
 known in advance. Run `python work/<file>.py --selftest` where available.
+This table lists the September files; the current file map is in `STATUS.md`,
+section 5.
+
+---
+
+## Part 8 — Terms used since October
+
+### Run, seed, k/n
+A **run** is one training job. Runs are not seeds: the bf16 kernels are
+non-deterministic, so the same seed can give different outcomes. Results are
+reported as **k/n** (runs that succeeded out of runs made) with a 95% interval and
+the sorted list of values, never as a mean over bimodal outcomes.
+
+### Late average (late E)
+The mean of the last 4 quick evaluations of a run. Used to decide wherever the
+learning rate is constant (Boxes, MIMIC, group tasks at depth, the clinical
+benchmark), because single checkpoints swing by 0.03–0.15.
+
+### Boxes, and E
+Boxes is entity tracking in English text ("the apple is in box 2; move it to box
+5; what is in box 5?"). **E** is exact match averaged over the extrapolation
+buckets (3, 4 and 5+ operations). On MIMIC, E is exact match of the medication
+list averaged over 8 and 12 updates.
+
+### Shape notation [2, 1]
+Factors per layer, first layer first. [2, 1] has two factors in layer 1 and one
+in layer 2; [2, 1, 1, 1] is a four-layer model. "Fixed 2" means [2, 2]. In the
+Chomsky runs, **dp1–dp4** are DeltaProduct with 1–4 factors in every layer
+(dp1 is DeltaNet with eigenvalues in [−1, 1]).
+
+### γ (gamma) — penalty weight
+The strength of the budget loss. Larger γ closes more factors. **C0** and **R1**
+are two rules tried for setting γ without a search; neither survived a
+prospective test, so γ is chosen from a fixed grid on a validation split.
+
+### Arm B, restart procedure, logit wall
+**Arm B** is the standard S₅ gate recipe: open start, hard (straight-through)
+gates and the penalty from step 1, first factor always on. The **restart
+procedure** restarts a run whose order at step 500 shows a collapse. The **logit
+wall** bounds the halting logit so the sigmoid cannot saturate; tried, not
+adopted.
+
+### Notional, measured, MEASURED SAVING, NO CLAIM
+**Notional**: a factor count. **Measured**: a timing. A timing verdict is
+**MEASURED SAVING** when the whole 95% interval of the time ratio (bootstrap over
+30 rounds after 3 warm-up passes) lies below 0.95, and **NO CLAIM** otherwise.
+
+### Cut-and-fine-tune, switch-off (ablation)
+**Cut**: build a smaller shape from a trained gated model by dropping the closed
+factors, then optionally fine-tune. **Switch-off**: set one factor's β to zero in
+a trained fixed model and measure the loss of accuracy; used as a baseline for
+the gate's placement.
+
+### Fresh re-score
+MIMIC models re-scored on 59 235 validation examples that no training-time
+evaluation used (11 November). Every later MIMIC decision uses these.
+
+### W4, W8, W12
+MIMIC examples by history length: the medication list after 4, 8 or 12 order
+updates. Training uses 4; 8 and 12 test longer histories.
+
+### T1, T2, T3 — the clinical state-tracking benchmark
+Built from MIMIC-IV event streams. **T1**: is drug X active now? **T2**: is
+warfarin active together with an interacting drug (the alert must clear when
+either stops)? **T3**: the current rate band of an ICU drip. A **shortcut
+floor** is the score of a rule that does not track state (for example "has the
+drug ever been started"); each task is judged on the queries its best shortcut
+cannot answer (the **judged subset**).
+
+### Scaled accuracy (Chomsky hierarchy)
+Accuracy rescaled so that chance is 0 and perfect is 1, as in Grazzi et al. and
+DeltaProduct. A row is "solved" at 0.9 or above.
+
+### Datasets and baselines named in December
+**Synthea**: synthetic patient records (no use restriction). **MIMIC-IV 3.1**:
+de-identified hospital records under a data use agreement (never handled by
+Claude). **MultiWOZ**: multi-domain dialogue state tracking; **TRADE** is its
+standard GRU-based baseline, scored by **joint goal accuracy (JGA)**, the share of
+turns whose whole dialogue state is right. **catbAbI**: bAbI question answering
+as one continuous stream. **YAIB**: a benchmark of clinical prediction tasks on
+ICU data. **MedState**: our local demonstration tool for the benchmark's models.
