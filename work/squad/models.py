@@ -57,9 +57,11 @@ if DELTANET_PATCHED:
 
 
 def parse(name: str) -> tuple[str, list[int] | None]:
-    """'deltanet' -> ('fla_deltanet', None); 'gdp:2,1,...' -> ('fla_gdp', [2, 1, ...])."""
+    """'deltanet' -> ('fla_deltanet', None); 'diag' -> ('diag', None); 'gdp:2,1,...' -> ('fla_gdp', [2, 1, ...])."""
     if name == "deltanet":
         return "fla_deltanet", None
+    if name == "diag":                               # their "Diagonal reference" (PDiag + MLP, no fla): attribution only
+        return "diag", None
     if name.startswith("gdp:"):
         ks = [int(k) for k in name[4:].split(",")]
         n = flm.LM_PRESETS[PRESET]["n_layers"]

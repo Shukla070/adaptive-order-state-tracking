@@ -39,6 +39,9 @@ in our trainer. Their environment `~/venvs/grazzi` and clone `~/ext/unlocking_st
      all self-tests pass on the laptop (after the `models.py` fix, PLAN 29 Dec), data in ~/squad_study. Smoke and speed check done 29 Dec
      (PLAN "SQuAD study: smoke, speed check and two fixes"). **Next:** with `mp` active and `PYTHONPATH=~/ext/FLINT-EGAM:<repo>/work/squad`,
      the tests, `python work/squad/study.py --root ~/squad_study --smoke` again, then `--seeds 1234` (about 3 days), then decide on seeds 1235 and 1236.
+     **Resumed 31 Dec as our reruns** (PLAN, 31 Dec: diagonal 31.997 against 40.739, not explained):
+     `nohup python study.py --root ~/squad_study --seeds 1234 >> ~/squad_study/run_seed1234.log 2>&1 &` (about 2.5–3 days); issue to the authors
+     posted 1 Jan 2027 (github.com/Brain-Inspired-Computing-Lab/FLINT-EGAM/issues/1), awaiting a reply; then decide seeds 1235 and 1236.
   1. **YAIB on MIMIC-IV** (PLAN "YAIB before MultiWOZ" and "YAIB installed; demo passes"): install and demo done 23 Dec.
      Cohorts built 24 Dec. Step 1 (GRU, one repetition) 25 Dec: AUROC reproduced, AUPRC not. Plan amended 25 Dec. Now, in
      order: checks done 25 Dec (all pass); kidney-injury smoke done; runs use the resumable `work/yaib/run_cv.sh` (`run_baselines.sh` is retired); step 1b (GRU,

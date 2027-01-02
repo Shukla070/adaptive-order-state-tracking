@@ -6931,6 +6931,88 @@ now starts afresh each time and prints the speed after compilation (steps 51–6
 **Cost now expected** (to be confirmed by a second smoke): pretraining about 15 h per run for every model (236M tokens at about
 4,400 tokens/s), fine-tuning and scoring about 1–2 h each; one seed of the four models about 3 days, three seeds about 8–9 days.
 
+### SQuAD study: DeltaNet seed 1234 at 23.93, far from the published 30.73 — study paused for attribution (rule R) — 30 December
+
+**Second smoke, 29 Dec (after the fixes):** pretraining 4,641–4,958 tokens/s, peak 3.37–3.53 GB, 13.2–14.1 h per run for every model (as
+predicted). **Fine-tuning still slow, prediction failed** (I predicted under about 1 s per step): DeltaNet 13.26 s/step, [2×8] 12.40,
+[1×8] 3.45, [2,1×7] 3.72 (steps 51–60), that is 18.2 / 17.0 / 4.7 / 5.1 h per fine-tune. Cause not known; `work/squad/diag_finetune.py`
+times the real fine-tuning step micro-batch by micro-batch (forward, backward, new or repeated length, and all micro-batches at one length).
+**DeltaNet seed 1234 pretraining finished, 30 Dec:** validation perplexity **23.933** (their evaluation: 40 validation batches, seeds
+777000 + i, checked against their `evaluate_ppl`), final = best; training cross-entropy about 3.1 at the end; 3 WSL CUDA faults continued
+from the last save. Published DeltaNet 30.726 ± 0.110. **Rule R's early stop applies** (more than 1.5 from 30.726): the study is paused
+for attribution, although the difference is in our favour. Our DeltaNet is also below every arm of their Table 4 (attention 28.823,
+Mamba2 26.765, their combined model 26.705), so a better result is not read as good news until explained.
+**Attribution, registered now, before running.**
+1. *Data* (`work/squad/check_wikitext_data.py`, CPU): their `prepare_wikitext103` on the real data against our files, SHA-256.
+   SAME → data is not the cause. DIFFERENT → cause found; redo the data and the run.
+2. *Pipeline without fla*: their "Diagonal reference" (PDiag + MLP, no fla layer; `models.py` name `diag`, 50,717,992 parameters,
+   their build, checked equal weight for weight), seed 1234, our `pretrain.py`. Published 40.739 (3-seed mean). Within ±1.5 → our
+   data, training and evaluation match theirs, and the DeltaNet gap is in the fla layer (fla 0.2.2 against 0.5.2, or our build of
+   DeltaNet without the convolution); next, the same DeltaNet layer with identical weights and inputs under both versions (needs the
+   registered fla 0.5.2 fallback environment). Below 39.24 → the shift is in our pipeline, not in fla: compare `pretrain.py` with their
+   `train_lm.py` line by line, then run their `train_lm.py` itself. Above 42.24 → reported as found, cause looked for.
+   **Prediction:** within ±1.5 (weakly: their DeltaNet is worse than their attention arm, unusual for DeltaNet, which points at their
+   fla arms rather than at our pipeline). About 10–14 h.
+The SQuAD fine-tuning of DeltaNet waits (its speed problem first). No comparison with their table is made until this is explained.
+
+### Attribution step 1 and the fine-tuning speed — results, 30 December
+
+**Data: SAME.** Their `prepare_wikitext103` run on the real data gives files identical to ours (SHA-256 train ccf601213b9e, validation
+07e4f53bd294, test e09c617da90c). Data is not the cause of DeltaNet's 23.93. Next: the diagonal arm (registered above).
+**Fine-tuning speed explained** (`diag_finetune.py`, real rows, micro-batch 2). At a length already seen: DeltaNet forward 0.056 s,
+backward 0.093 s per micro-batch, [1×8] 0.067 s and 0.106 s; optimiser 0.028 s; so about 1.2–1.4 s per step, about 2 h per fine-tune.
+The first micro-batch at a new padded length compiles the kernels: 1–1.5 s for short lengths, but at 832 tokens 26 s (DeltaNet) and 65 s
+([1×8]). With padding to 64 there are at most 13 lengths, so this is a few minutes once per process. The smoke's 60 steps were too short:
+its steps 51–60 still met new long lengths (my reading of them as "after compilation" was wrong). No code change.
+
+### Attribution step 2: their diagonal reference — result, 31 December
+
+**Diagonal reference, seed 1234, our `pretrain.py`: validation perplexity 31.997** (final = best; 5,900–6,050 tokens/s, 3.19 GB). Published
+40.739. **Below 39.24, so by the registered rule the shift is not in fla** — this model has no fla layer. **Prediction failed** (I predicted
+within ±1.5). Both of our runs are lower than published by almost the same factor: DeltaNet 23.933 / 30.726 = 0.779, diagonal 31.997 /
+40.739 = 0.785, that is about 0.25 nats of mean cross-entropy in both, across two unrelated architectures.
+**Line-by-line comparison of `pretrain.py` with their `train_lm.py` (registered next step), done 31 Dec:** same batches (their `get_batch`,
+seed 9000 + 8·step), same schedule (their `cosine_lr`), same optimiser groups (`_no_weight_decay`), AdamW (0.9, 0.995), weight decay 0.1,
+clipping 1 with `error_if_nonfinite`, bf16 autocast, cross-entropy on float logits, same evaluation (their `get_batch`, seeds 777000 + i,
+mean of 40 batch means). Their `configure_fast` affects FLINT arms only; no dropout anywhere. The only differences: our batch of 16 is
+computed as micro-batches of 2 (gradient equal up to rounding, tested on CPU), and the environment (torch 2.6.0 and an RTX 4050 here;
+torch 2.11 nightly, Triton 3.6.0 there). Their paper's settings table (Appendix C.4) agrees with their code's defaults. Running their
+`train_lm.py` itself, unchanged, needs a batch of 16 × 1,024 in one pass, which does not fit 6 GB (it would spill to system memory).
+**State:** not explained. With their code and their data we get about 0.25 nats lower loss than their table, for two architectures.
+No comparison with their Table 4 or 14 is claimed until it is explained (rule R).
+
+### SQuAD study resumed as our reruns; authors asked — amendment, 31 December (Utkarsh's decision, before resuming)
+
+Rule R's pause ends with the attribution above recorded as NOT EXPLAINED. The study resumes from where it stopped (DeltaNet's
+pretraining kept): every number is labelled as our rerun of their procedure, beside (never merged with) their published numbers, and
+no claim of reproducing their Table 4 or 14 is made. Questions A, B and C compare our own four models, all trained here under the same
+procedure, so they do not depend on matching the published level. DeltaNet's SQuAD exact match (published 19.33) is a further check.
+Utkarsh opens an issue on their repository asking how Table 4 was produced (text drafted 31 Dec). Seed 1234 of all four models first
+(about 2.5–3 days); seeds 1235 and 1236 decided after it.
+
+### SQuAD study, seed 1234: DeltaNet and [2×8] scored — 1 January (our reruns; one seed, no verdict)
+
+**Learning rate** (chosen on DeltaNet seed 1234, held-out exact match, as registered): 1e-4 16.2, 3e-4 14.0, 1e-3 10.4 → **1e-4**,
+the smallest rate in the registered grid (a smaller rate might do better; the grid is not changed).
+**Validation (1,000 questions), our reruns:** DeltaNet exact match **18.50**, F1 26.42 (published 19.33 ± 1.03, 3 seeds: inside one
+standard deviation, although its perplexity was not: 23.93 against 30.73); [2×8] exact match **16.00**, F1 25.41 (no published SQuAD
+number). One seed each; the sampling error of one exact match on 1,000 questions is about ±1.2 points, and seeds differ more. No
+comparison is read until three seeds (questions A, B, C). Times: fine-tuning 1.8–2.3 h, scoring about 10 min, pretraining about 14 h.
+Next in the run: [1×8] (pretraining started 1 Jan 04:15 UTC), then [2,1×7]; seed 1234 complete about 3 Jan.
+
+### SQuAD study, seed 1234: pretraining perplexities of three models — 1 January (our reruns; one seed)
+
+Validation perplexity after 14,400 steps (their evaluation): DeltaNet **23.933**, [1×8] **23.844**, [2×8] **23.930** (published Gated
+DeltaProduct k = 2: 29.876; the same shift of about 0.22 nats as DeltaNet and the diagonal model). The three are within 0.09 of each
+other: on WikiText perplexity at this scale the second factor shows no gain in one seed; no verdict before three. [1×8] fine-tuning
+started 1 Jan 18:08 UTC; [2,1×7] next.
+
+### SQuAD study, seed 1234: [1×8] scored — 2 January (our reruns; one seed, no verdict)
+
+[1×8] validation exact match **16.00**, F1 25.84 (learning rate 1e-4). Seed 1234 so far: DeltaNet 18.50 / 26.42, [1×8] 16.00 / 25.84,
+[2×8] 16.00 / 25.41. The two DeltaProduct shapes are equal in exact match; F1 differs by 0.43. All within about two sampling errors of
+each other (about ±1.2 points on 1,000 questions); no comparison is read before three seeds. [2,1×7] pretraining started 1 Jan 20:34 UTC.
+
 ### Revised plan, 8 October (supersedes the October list below)
 
 **Main deliverable:** a DeltaProduct layer whose order is *learned by the halting
