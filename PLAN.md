@@ -2431,7 +2431,7 @@ by default** (`ragged_kernel = "recurrent"`). Every pre-registered check passed.
   PyTorch float32, RTX 4050.
 - **A₅:** the gate stops at 3; the predicted 2 is not confirmed.
 - **Documents:** progress deck `presentation/Progress_Review_Oct2026.pptx` (+ .pdf,
-  committed 26 Oct) and the Claude Docs progress review, both up to 25 Oct.
+  committed 26 Oct) and the online progress review, both up to 25 Oct.
 
 *Decision, 26 October.* The learned gate is not run on any new task until the
 architecture items below have met their finish lines or had their fallbacks
@@ -2484,18 +2484,16 @@ histories, test on longer ones.
   list; one patient has 1 302 prescription rows, so histories need windows.
 - **MIMIC-IV 3.1** (PhysioNet, credentialed): the real-data test, hosp module
   (prescriptions with starttime/stoptime, pharmacy, emar, admissions, patients).
-  Status 27 Oct: Utkarsh's CITI training ("Data or Specimens Only Research" +
-  "Conflicts of Interest", via MIT Affiliates) done, credentialing submitted with
-  Anand Kumar M as reference (informed); Shashwat applying separately; approval
-  expected in 1–2 weeks, then sign the DUA.
+  Status 27 Oct: the required training done and credentialing submitted; access was
+  granted on 4 November, under PhysioNet's data use agreement.
 - **n2c2 2022 Track 1 (CMED):** registration closed in 2022 and no post-challenge
   access route was found; treated as unavailable unless the organisers' discussion
   group says otherwise. Not needed for the plan.
 - **Data rules (PhysioNet DUA and its guidance on online services):** credentialed
   data never inside the repo folder, never in a cloud-synced folder, never shared
-  (each person has their own access), and never sent to an online service —
-  Claude included. Code is written in the session, run locally, and only aggregate
-  numbers come back. Synthea has no such restriction. If results are published,
+  (each person has their own access), and never sent to an online service.
+  Code runs locally, and only aggregate
+  numbers leave the machine. Synthea has no such restriction. If results are published,
   the code goes to an open repository (DUA item 9). Results that use MIMIC-IV cite
   the dataset (v3.1), the 2023 Scientific Data paper and PhysioNet.
 - **First medical experiment:** a fixed-order sweep (1, 2, 3 factors at equal
@@ -2843,7 +2841,7 @@ and smoke pass, then the S₅ check for R1 (`work/run_s5_check.sh`, `ARMS=R1`, ~
 otherwise the S₅ checks alone. The C0 arm follows on the next free night.
 
 *Amendment, 27 October (22:20), after a CPU smoke and before any GPU run.* Smoke in
-Claude's workspace (CPU PyTorch from conda-forge; real Boxes data; parent seed 10; 100
+a CPU workspace (CPU PyTorch from conda-forge; real Boxes data; parent seed 10; 100
 steps per arm; `results/boxes_cut_smoke_cpu.log`): self-test 18 checks pass, 10 of 10
 broken versions caught; the real checkpoint reloads and passes the build check; the cut
 model equals its parent with the gates forced, to float32 rounding (relative 1.4e-7);
@@ -3409,8 +3407,7 @@ resume), none diverged; 503 680 parameters at every order; 32 / 67 / 138 min per
 **What follows.** As registered, NO GAIN means the gate is not run on this task and the next step
 was the two-drug-event version of the data. The 1 November screen found that version not viable
 on Synthea (switches 0.3% of new starts; a written switch names both drugs). A new decision is
-needed; the options are set out in the screen (above) and for the guide in
-`claude/MEDICAL_TASK_SCREEN.md`.
+needed; the options are set out in the screen (above) and in a separate note for the guide.
 
 ### The gate on the medication task — pre-registered 3 November, before any run
 
@@ -3558,8 +3555,8 @@ all 13 683 dev examples; greedy decoding; cross-check 0 disagreements in 5/5).**
 
 ### MIMIC-IV 3.1 screen — built 4 November (exploratory; decides nothing)
 
-Access granted; `hosp/admissions, patients, prescriptions, pharmacy, emar` (1.8 GB) downloaded by
-Utkarsh to `~/mimic/3.1` (WSL home: outside the repository and outside any synced folder), SHA-256
+Access granted; `hosp/admissions, patients, prescriptions, pharmacy, emar` (1.8 GB) downloaded
+to `~/mimic/3.1` (WSL home: outside the repository and outside any synced folder), SHA-256
 checked against PhysioNet's SHA256SUMS (all OK). `work/mimic_screen.py` (standard library only)
 reads them locally and prints aggregates only: no rows, identifiers, timestamps or free text other
 than medicine names and coded category values with their counts; counts below 10 shown as "<10";
@@ -3616,7 +3613,7 @@ they start, 3,618 after discharge, 1,145 without a start; 19,955 moved to the ad
 
 ### MIMIC-IV medication task — data design, agreed 4 November (before any data is built)
 
-Agreed with Utkarsh after both screens. Generator `work/mimic_task.py` (self-test 11 checks, 5/5
+Agreed after both screens. Generator `work/mimic_task.py` (self-test 11 checks, 5/5
 broken versions caught: renewals written as starts, the answer taken one update early, an identifier in
 the text, reversed orders kept, a split by admission instead of patient). Runs locally; writes to
 `~/mimic_task/v1` (WSL home: outside the repository, not synced; it refuses the repository and Windows
@@ -3780,7 +3777,7 @@ Late averages (mean of the last 4 quick evaluations), median over 5 runs:
    This suggests the runs are near convergence; it does not replace the registered check.
 
 **What follows.** As registered, NOT CONVERGED → one rerun at 64 000 steps, 5 runs per order (measured
-cost ~60 h); if NOT CONVERGED again, no third rerun. **Deferred, decided 7 November with Utkarsh, before
+cost ~60 h); if NOT CONVERGED again, no third rerun. **Deferred, decided 7 November, before
 any further run:** the end-semester review comes first; the rerun remains the registered next step for
 this question and runs after the review. Until then nothing is claimed about order on MIMIC beyond the
 numbers above. Before the review: per-medicine scores of the 15 models.
@@ -3831,7 +3828,7 @@ Medians over 5 models (n_h 1 / 2 / 3):
 at 32 000 steps; not decided, the sweep is NOT CONVERGED). Given up to K = 3 factors, does the gate
 keep the 3-factor accuracy while using fewer factors per token?
 
-**Order of work, decided 7 November with Utkarsh:** per-medicine scores of the 15 fixed models (running),
+**Order of work, decided 7 November:** per-medicine scores of the 15 fixed models (running),
 then this gate experiment, then the end-semester review, then the 64 000-step rerun of the fixed sweep.
 
 **Setup.** `work/exp_mimic_gate.py`, driver `work/run_mimic_gate.sh`. Everything as the MIMIC fixed sweep at
@@ -3964,7 +3961,7 @@ qualifications and the factor count stated as notional.
 
 ### Re-scoring the saved MIMIC models on unused validation examples — registered 11 November, before it is run
 
-**Why.** Audit of 11 November (`claude/AUDIT_2026-11-11.md`, item 2): every MIMIC decision so far —
+**Why.** Audit of 11 November (`archive/AUDIT_2026-11-11.md`, item 2): every MIMIC decision so far —
 the fixed sweep's verdict, the choice of γ, the gate's verdict — rests on the same 1 000 validation
 examples (the first 500 of the W8 and of the W12 evaluation set, scored at the last four quick
 evaluations). One example is 0.001 of E; the gate cleared its bar by 0.005. The late average smooths
@@ -4057,7 +4054,7 @@ Gate γ 0.003, factors per token [1.608, 1.639, 1.646, 1.701, 1.723]; layer 1 2.
 
 **Caveat.** Final checkpoints, not late averages; all configurations scored alike.
 
-**Consequences.** (1) Report wording — done 12 November (v8), on Utkarsh's decision; it was to read: MIMIC — "the second
+**Consequences.** (1) Report wording — done 12 November (v8), as decided; it was to read: MIMIC — "the second
 factor helps; a third is not shown to"; the gate "reaches accuracy between one and two factors at 1.65
 factors per token", with the 0.03 statement kept as it passed. (2) The 64 000-step rerun matters less for
 "2 v 3" than more seeds do. (3) Any future MIMIC decision is scored on the fresh sample, not on 1 000
@@ -4065,9 +4062,9 @@ examples.
 
 ### Plan change, 12 November: the audit's Phase 1 is adopted
 
-Utkarsh, 12 November: go with the recommendation. So (a) the MIMIC wording in the report and slides now
+Decided 12 November: go with the recommendation. So (a) the MIMIC wording in the report and slides now
 includes the re-scoring (v8: a paragraph and table in Chapter 4, one sentence each in the abstract and
-conclusion, one limitation, one slide); (b) Phase 1 of `claude/AUDIT_2026-11-11.md` replaces the open
+conclusion, one limitation, one slide); (b) Phase 1 of `archive/AUDIT_2026-11-11.md` replaces the open
 items of Part 7 as the working plan, one experiment at a time, each registered here before it runs.
 This sets aside, with reasons recorded in the audit, "penalty strength without a search" and the layer
 at the gate's order on MIMIC as the next steps: neither can change the finding that at two layers the
@@ -4731,8 +4728,8 @@ it would say that mechanism is not specific to solvable groups.
 
 ### Medical application, decided 17 November: drug-driven lab prediction — and its first screen, registered before running
 
-**Decision (17 November, with Utkarsh).** The application is predicting drug-driven lab values from the hospital event
-stream, with state tracking as the step in between (analysis: `claude/MEDICAL_APPLICATIONS.md`). Not a pipeline that
+**Decision (17 November).** The application is predicting drug-driven lab values from the hospital event
+stream, with state tracking as the step in between (analysis in a separate note). Not a pipeline that
 hands a predicted medication list to another model: in MIMIC's structured tables the list is recorded exactly, so that
 step would add nothing. The group-task line is paused after the A₅ stage (run in the background); its follow-ups wait
 until the medical work has reached step 3 below.
@@ -4837,7 +4834,7 @@ state tracking, and it is not an application for our model. As registered, **thi
 
 ### Anticoagulation (INR) screen — registered 18 November, before running
 
-**Why, and why this is not fishing after a failure.** Utkarsh asked whether PT/INR can be used. It is the one common lab
+**Why, and why this is not fishing after a failure.** The question was whether PT/INR can be used. It is the one common lab
 where pharmacology predicts that the current value does *not* already contain the drugs' effect: warfarin's "peak
 anticoagulant effect may be delayed 72 to 96 hours" and "the duration of action of a single dose … is 2 to 5 days"
 (Coumadin label, FDA); several common drugs raise the INR with it (trimethoprim-sulfamethoxazole, metronidazole,
@@ -4907,7 +4904,7 @@ which any sequence model sees without tracking state over a long history. It wou
 ### Clinical state-tracking benchmark: census — registered 19 November, before running
 
 **Why.** The application is now the state-tracking benchmark (T1 "is drug X active now?", T2 "is warfarin active with an
-interacting drug?", T3 "what rate is ICU drip X running at now?"; `claude/MEDICAL_APPLICATIONS.md` section 8). Before
+interacting drug?", T3 "what rate is ICU drip X running at now?"). Before
 building any of them, count whether each has enough *changing* state to be worth building. The ICU files (icustays,
 d_items, inputevents) were downloaded on 19 November and pass PhysioNet's checksums.
 
@@ -5293,12 +5290,12 @@ reads added events exactly as it was trained; the actions are kept in `added.jso
 repository). Self-test 8 checks, 7/7 broken versions caught (new: stopping all overlapping orders, exact undo, saved and
 reloaded; streams of edited and created stays equal the builder's).
 
-### Guide meeting and the December plan — 28 November
+### The December plan — 28 November
 
-**Meeting (28 November, Anand Kumar M, Utkarsh, Shashwat).** The guide asked us to research four points: (1) whether
+**Questions for December (28 November).** Four points to research: (1) whether
 tracking methods have been used on MIMIC; (2) where MIMIC is used and what the current dataset is; (3) a well-known,
 labelled benchmark (in standing like SQuAD) on which our method can be compared directly with published results;
-(4) published MIMIC work, its tasks, and whether our method applies to them. Minutes kept separately.
+(4) published MIMIC work, its tasks, and whether our method applies to them.
 
 **First answers (from a literature search the same day; the full review is Week 1 work).** (1) Yes, for a hidden
 physiological state (switching state-space models of vital signs, deep state-space models, KD-SSM 2025, patient
@@ -5308,8 +5305,7 @@ Benchmark, YAIB), EHR foundation models (EHRMamba), medication recommendation (S
 records (EHRSQL, EHRNoteQA). (3) SQuAD's answers rarely need tracking (one sentence holds the answer); benchmarks that do:
 group word problems (ours already), the Chomsky hierarchy, bAbI / catbAbI, MultiWOZ. (4) Best fits: YAIB, EHRMamba.
 
-**Decisions (taken by us, 28 November: no guide meeting in December).** The December plan is a shared document
-(https://claude.ai/artifact/8XnYVuK1kRYZZ8hMw5swzZ). Three levels, each beside published numbers:
+**Decisions (28 November).** The December plan has three levels, each beside published numbers:
 - *Mechanism:* group word problems (done) and the **Chomsky hierarchy** as in DeltaProduct's Appendix C.2 (which
   extends Grazzi et al.): parity, modular arithmetic without and with brackets; 3 layers, one head of 128 (12 x 32 with
   brackets); AdamW lr 5e-4, batch 1024; parity 20k steps, modular arithmetic 100k; train lengths 3-40, test 40-256;
@@ -5400,7 +5396,7 @@ tool quotes only [2,1] against [2,2].
 ### Chomsky-hierarchy benchmark: generators, trainer and smoke — registered 12 December, before any GPU run
 
 **Status on 12 December.** Nothing ran between 28 November and 12 December; the December plan slipped by two weeks.
-About 19 days remain, and from January GPU time is mostly overnight (Utkarsh's internship). The plan document is redrawn
+About 19 days remain, and from January GPU time is mostly overnight. The plan document is redrawn
 to match.
 
 **Generators** (`work/chomsky_tasks.py`, written 28 November from the task definitions; Grazzi et al.'s code is
@@ -5808,7 +5804,7 @@ checks, 13/13 broken versions caught (new `convention_ignored`). Otherwise as C1
 - **Time limit reached (16 Dec):** the attribution stops here. The remaining untested difference is their fixed training
   set and its order. Next: the protocol for our Chomsky table, registered before any further Chomsky run.
 
-### Chomsky protocol v2 — registered 14 December (chosen by Utkarsh)
+### Chomsky protocol v2 — registered 14 December
 **Decision.** After the attribution tests, our Chomsky table uses the setup with which our pipeline reaches the published
 level on this laptop: Grazzi et al.'s repository setting (`--setting grazzi_repo`: 2 layers, 4 heads of 32, batch 256,
 lr 1e-3, 2 000 warm-up steps, cosine to 1e-6, weight decay 0, 20 000 steps), their answer conventions (`--answer
@@ -5893,7 +5889,7 @@ dp1: 0.347, 0.382, 0.413, 0.426, 0.485 (median 0.413); dp2 so far 0.591, 0.813, 
   explain it.
 - Grazzi et al. report a median of 0.826 for DeltaNet [−1,1] on this setting, and our two C.2 dp1 runs were also low
   (0.117, 0.219). Attribution before mechanism: suspect our pipeline first.
-- **Decision (Utkarsh, 16 Dec 09:51):** let dp2 finish (seeds 14, 15; about 14:00), then stop the job before dp4 and
+- **Decision (16 Dec 09:51):** let dp2 finish (seeds 14, 15; about 14:00), then stop the job before dp4 and
   run test E below. The job resumes later from its results file (finished runs are skipped).
 
 ### Modular-arithmetic attribution (test E) — registered 16 December
@@ -5963,7 +5959,7 @@ UNCLEAR, or if E2 is OFFSET MATTERS.
   is reported as "our reruns, protocol v2", beside their repository code's two runs, with this stated.
 
 ### dp4 resumed; Grazzi et al.'s paper setting found; H2 code ready — 17 December
-- **dp4 resumed** 17 Dec about 09:55 (finished dp1 and dp2 runs skipped), after Utkarsh questioned it; kept by the
+- **dp4 resumed** 17 Dec about 09:55 (finished dp1 and dp2 runs skipped), after it was questioned; kept by the
   registered rule (SAME → dp4 resumes) and because dp4 is the above-demand arm of a natural H2 comparison on this task
   (addition mod 5 is a rotation, demand about 2): dp1 below, dp2 at, dp4 two above.
 - **Why their repository config scores ~0.42.** Grazzi et al.'s published modular-arithmetic numbers (Appendix E.1.1)
@@ -5972,7 +5968,7 @@ UNCLEAR, or if E2 is OFFSET MATTERS.
   DeltaNet [−1,1] 0.826 ± 0.146, median ± MAD). Their repository's `mod_arithmetic_delta_net_2.yaml`, which test E ran,
   differs in four ways: 2 layers, batch 256, no clipping, one rate (1e-3). Not tested; a faithful test is 12 runs at
   batch 1024 (an estimated 70–100 GPU hours, not measured); a first cut is their code at the paper setting with rates
-  1e-3 and 5e-4, one run each. Utkarsh to choose after dp4; nothing registered yet.
+  1e-3 and 5e-4, one run each. To choose after dp4; nothing registered yet.
 - **H2 code** (`work/exp_chomsky.py`): setting `grazzi_parity_cfg` (the parity configuration, for even pairs and cycle
   navigation only, labelled); the answer convention extended to even pairs (its symbol tokens, as in Grazzi et al.'s
   even_pairs.py) and cycle navigation (five position tokens after the vocabulary, as in their cycle_navigation.py,
@@ -6016,7 +6012,7 @@ placement**; H1 stays open, for tasks with smaller run-to-run spread (group task
 - Laptop: YAIB (GitHub, `~/ext/YAIB`, its own Python 3.12 environment, torch 2.6.0 cu118) installed; the README's demo
   command (XGBoost, mortality, MIMIC-III demo, 5 × 5 cross-validation) finished in 56 s with the GPU visible. The demo
   has about 100 stays, 19–20 per test fold: its scores (AUC 0.59) test the install, not a model.
-- Checked in Claude's workspace (CPU, demo data, commit af9a5b3): their GRU with the paper's chosen mortality settings.
+- Checked in a CPU workspace (demo data, commit af9a5b3): their GRU with the paper's chosen mortality settings.
   Two traps: (1) without `--tune` and without explicit values, YAIB draws hyperparameters **at random** from its ranges;
   the values must be bound directly (`GRUNet.hidden_dim=77 GRUNet.layer_dim=2 Adam.lr=1.43e-4`), and the saved
   `train_config.gin` confirms they were used. (2) Fewer repetitions must be set with
@@ -6030,7 +6026,7 @@ placement**; H1 stays open, for tasks with smaller run-to-run spread (group task
 `work/yaib/` (`deltaproduct.py`, `DeltaProduct.gin`, `install.sh`, `check_model.py`): a YAIB model with any number of
 factors per layer, reusing the pure-PyTorch layer of `work/boxes_lib.py` unchanged; it adds files to YAIB and changes none
 of theirs. Checks: 5 pass, 4/4 broken versions caught (per-layer orders, causality, memory, equality with the
-factor-by-factor reference, one prediction per hour). In Claude's workspace [1,1], [2,1] and [2,2] each trained through
+factor-by-factor reference, one prediction per hour). In a CPU workspace [1,1], [2,1] and [2,2] each trained through
 5 folds of the public demo; those scores mean nothing (19–20 stays a fold). Width, learning rate and how they are chosen
 fairly against YAIB's tuned baselines are to be registered before any MIMIC-IV run. The laptop has neither Docker inside
 Ubuntu nor R; cohorts will be built with the authors' Docker image. Ubuntu sees 7 GB of memory, possibly too little.
@@ -6058,8 +6054,8 @@ by the rule.
 - **The registered next step (10 more runs per cell on parity, the widest interval) can hardly decide.** Under the
   pooled rule the chance of HOLDS is about 1% if the true parity rates are 40% and 20%, and 10% at 60% and 20%, because
   the other tasks add only ties. Parity alone would need about 64 runs an arm for 80% power at 40% against 20%.
-  **Proposed amendment, awaiting Utkarsh:** do not run it; test 1 closes as UNCLEAR, "no effect shown".
-  **Agreed by Utkarsh, 23 December:** the 10 extra runs are not made. H2 test 1 is closed: UNCLEAR, no effect shown.
+  **Proposed amendment:** do not run it; test 1 closes as UNCLEAR, "no effect shown".
+  **Decided 23 December:** the 10 extra runs are not made. H2 test 1 is closed: UNCLEAR, no effect shown.
 
 ### YAIB cohort tool works on the demo; MIMIC-IV import prepared — 23 December
 
@@ -6137,7 +6133,7 @@ folds as if they were independent.
 **Checks:** the runner confirms the settings used in every fold, because YAIB ignores a misspelt setting silently and then
 picks that value at random; caught on demo data: misspelt name, overridden value, missing folds, crash.
 
-### YAIB plan reviewed before step 1b; amended — 25 December (asked for by Utkarsh; nothing of step 1b had run)
+### YAIB plan reviewed before step 1b; amended — 25 December (nothing of step 1b had run)
 
 **Checked and in order:** laptop copies equal the project's (checksums); GRU, LSTM and Transformer settings against the
 paper's Tables 24, 25, 27; loss weighting, masking and scoring code; our layer's 5 checks (4/4 broken versions caught).
@@ -6184,7 +6180,7 @@ folds), so there are at most 5 independent values.
 **What this can give:** a direct comparison with a published benchmark, which the guide asked for. It probably does not give
 evidence for adaptive order; that rests on S₅, Boxes and the medication task.
 
-### Review of December's Chomsky, S1 and H2 work — 25 December (asked for by Utkarsh; no new runs)
+### Review of December's Chomsky, S1 and H2 work — 25 December (no new runs)
 
 **Recomputed from the result files:** 168 runs, 177 GPU hours, plus about 12 h of Grazzi et al.'s own code. Every median, solved
 count and p-value recorded for protocol v2, S1 (0.40, 0.082) and H2 (0.40) reproduces. Published table and setting (DeltaProduct,
@@ -6219,7 +6215,7 @@ DeltaNet-2 with the gates known in advance. In the extracts the choice is all or
 What may remain ours: a number of factors that varies between 1 and K, the minimum over the alphabet's group, and building
 the layer at the order the gate chose. To be settled by reading the PDF before any novelty claim is written.
 
-### Pay at the Event, read in full (Utkarsh supplied the PDF) — 25 December
+### Pay at the Event, read in full — 25 December
 Lee, Lee and Yang, arXiv 2612.38664v1, 31 pages; the PDF is headed "Published as a conference paper at ICLR 2027".
 **What it has that we also have.**
 - *The theory.* Appendix B.3 defines b(G) = min over faithful real representations of max over g of rank(π(g) − I), and proves
@@ -6259,7 +6255,7 @@ Part 3.3 row "1, 2, 3" mixes two choices.
 otherwise, the average cost is 3 − 2q against 2: the standard representation is cheaper above q = 0.5, the cube below it.
 The worst-case count b(S₄) = 2 cannot show this, and a gate that spends 0 or k factors cannot use it.
 **Status:** algebra checked; not found in the papers read or in one search (not proof that it is new); no run.
-**Proposed test, not registered (awaiting Utkarsh):** S₄, one layer, K = 3. *Pilot first* (rule of 25 December): fixed orders 2 and
+**Proposed test, not registered:** S₄, one layer, K = 3. *Pilot first* (rule of 25 December): fixed orders 2 and
 3 at q = 0.1 and 0.9, to show that both learn. Then the gate at both q: it should use about 1.2 factors per token at q = 0.9
 and 2.0 at q = 0.1. **Main risk:** on A₅ our gate stopped at 3 and never found the 2-factor solution, and fixed 2 was not
 learned in our setup; the cube solution may fail the same way.
@@ -6325,13 +6321,13 @@ Generalization with Log-Depth Recurrent Units** (arXiv 2605.26035): Gated DeltaN
 converged to strong generalization performance but then diverges after training for further steps"; they did not use
 early stopping and note it "would likely have improved the results". This matches our late-training drop (dp2, dp4 on
 modular arithmetic) and suggests that which checkpoint is scored matters; Grazzi et al. do not state theirs.
-**Decided 21 Dec (Utkarsh questioned it): DeltaProduct's setting is not rerun on modular arithmetic.** The two dp1 runs
+**Decided 21 Dec: DeltaProduct's setting is not rerun on modular arithmetic.** The two dp1 runs
 already made under it (`results/chomsky_mod_arith.json`: 1 head, as_run, 0.117 and 0.219) answer the question: on
 parity the `authors` and `as_run` variants under this setting gave the same picture (0.166 / 0.763 / 0.831 against
-0.627 / 0.775 / 0.824), so a rerun would most likely repeat a far-below-published result. Claude's proposal to rerun it
+0.627 / 0.775 / 0.824), so a rerun would most likely repeat a far-below-published result. The proposal to rerun it
 was redundant. The Chomsky reproduction is closed: reported as it stands, with the setting differences stated.
 
-### YAIB before MultiWOZ — decision, 21 December (Utkarsh agreed)
+### YAIB before MultiWOZ — decision, 21 December
 The guide's items 3 and 4 (28 Nov) ask for our method compared directly with published results, on a well-known
 labelled benchmark and on published MIMIC tasks; neither is done (Chomsky's published numbers are not reachable with the
 released configuration; our MIMIC results are on tasks we built). YAIB (Yet Another ICU Benchmark, van de Water et al.,
@@ -6342,8 +6338,8 @@ is to download v2.2 (same credentials) rather than adapt their pipeline. Steps, 
 (1) install YAIB and YAIB-cohorts in their own environment and run their demo data (no MIMIC); (2) build their cohorts
 on MIMIC-IV v2.2 with their code; (3) run their GRU, LSTM and Transformer baselines unchanged and compare with their
 published numbers (rule of 18 Dec: the authors' code first); (4) add DeltaNet [1,1], DeltaProduct [2,2] and [2,1] as
-YAIB models in the same pipeline and compare AUROC / AUPRC and time. Clinical data stays on the laptop; Claude writes
-code and reads only aggregate numbers. Also queued: Grazzi et al.'s paper setting for modular arithmetic, two runs
+YAIB models in the same pipeline and compare AUROC / AUPRC and time. Clinical data stays on the laptop; only aggregate
+numbers leave it. Also queued: Grazzi et al.'s paper setting for modular arithmetic, two runs
 (about 15 h), overnight after H2, once it is checked that batch 1024 fits in 6 GB.
 
 ### H2 test 1 — smokes and launch, 20 December
@@ -6372,7 +6368,7 @@ is labelled so.
 - Notional, from a 60-step smoke, not a claim: a [2,1] training step costs 13% less than [2,2].
 - **S1 budget:** 10 × 2.48 h + 10 × 2.52 h ≈ 50 h. Launched 18 Dec afternoon.
 
-### Two amendments before S1 runs — 18 December (Utkarsh agreed to Claude's recommendation)
+### Two amendments before S1 runs — 18 December
 **1. Rule for every new benchmark: the authors' code first.** Where the authors' code exists (TRADE for MultiWOZ,
 YAIB, others), it runs first, unchanged, on the laptop. If it lands near the published number, our pipeline must match
 it; if not, the gap is recorded as the authors' configuration on this hardware, and work moves to our mechanism without
@@ -6411,7 +6407,7 @@ shape, the registered Mann–Whitney test could detect only a very large [2,1]�
     by the end while training loss went to zero: longer training hurt length generalisation at four factors. Whether
     this happens less at the demand order is a mechanism question for H2 (the logged curves allow it to be checked).
 
-### Decisions for December and January — 17 December (delegated to Claude by Utkarsh)
+### Decisions for December and January — 17 December
 **Why.** December's GPU time has gone to reproducing published baselines (the Chomsky table); our own layer has not yet
 run on any benchmark with published numbers, which is what the guide asked for on 28 Nov. The January summary needs
 our method on such a benchmark. dp4's first run (0.529) confirms the pipeline is producing ordinary numbers.
@@ -6453,10 +6449,9 @@ Fails as stated in the rule.
 **Budget.** About 22 h (between dp1's 1.8 h and dp2's 2.7 h a run), after a smoke.
 
 ### Research direction and prior work — decision, 16 December
-Utkarsh asked whether the project is worth doing and how it can grow beyond per-layer order; the baselines the guide
-asked for stay. Claude read the closest prior work (through a summarising fetch tool, key sentences quoted; the decisive
-passages are to be checked in the PDFs before anything is written for submission). Direction document:
-https://claude.ai/artifact/JeHtxCCuKQwNYpt5PGDiTG. What the reading settles:
+The question: is the project worth doing, and how can it grow beyond per-layer order; the planned baselines
+stay. The closest prior work was read (key sentences quoted; the decisive passages are to be checked in the PDFs
+before anything is written for submission). What the reading settles:
 - **Demand model, partly known.** rank(ρ(g) − I) reflections per representation is classical (Cartan–Dieudonné);
   Howe (arXiv 2609.18966, Jul 2026) states n_h ≥ max rank(I − P_g) "in whatever faithful representation the model
   realizes" and checks that S₅'s bound holds in every faithful representation; DeltaProduct (§5.2) explains S₄ and A₅
@@ -6477,7 +6472,7 @@ https://claude.ai/artifact/JeHtxCCuKQwNYpt5PGDiTG. What the reading settles:
   depth counts are reproduced (our four-layer A₅ 0/10 conflicts with their A₅ fitting at three layers).
 - Literature review updated with Terzić, Shakerinava, Howe and Shikder.
 
-### Cost of order beyond the demand (H2) — registered 16 December (chosen by Utkarsh)
+### Cost of order beyond the demand (H2) — registered 16 December
 **Hypothesis H2.** Householder factors beyond a task's demand d lower the fraction of runs that generalise in length,
 although the models fit the training lengths. Corollary, tested only if H2 holds: the gate at d + 3 generalises more
 often than fixed d + 3.
@@ -6495,7 +6490,7 @@ convention that test E's rule leaves in force.
 - Parity reuses protocol v2's seeds 11–15 for dp1, dp2, dp4 and adds seeds 16–20, **only if test E leaves the reading
   unchanged**; if test E amends the reading, all three parity rows rerun with seeds 11–20.
 - Even pairs and cycle navigation have no published configuration in Grazzi et al.'s repository; they run at the parity
-  setting, labelled as such. Code needed first (Claude): the setting and the answer convention extended to these two
+  setting, labelled as such. Code needed first: the setting and the answer convention extended to these two
   tasks and to dp5, with self-test checks and broken versions; then a smoke.
 - Score: solved = scaled test accuracy ≥ 0.9 at lengths 40–256 (8,192 examples), as for the Chomsky table.
 
@@ -6540,7 +6535,7 @@ Synthea, MIMIC (re-score, gate, swap, timing), the clinical benchmark (sweep, LS
 kernel timing were found in their summary or JSON files; the S₅ gate counts (13/20, 18/20) and the A₅ statements were
 taken from this file's own entries.
 
-### Review of the September to November claims — 26 December (asked for by Utkarsh; no new runs)
+### Review of the September to November claims — 26 December (no new runs)
 
 **Method.** The main numbers were recomputed from the result files: S₅ gate and timing, Boxes grid, depth, placement and timing, the
 MIMIC medication sweep, swap and timing, the clinical benchmark sweep and timing. **All of them reproduce.** What was wrong is how some
@@ -6580,7 +6575,7 @@ benchmark: [2,1] is faster than [2,2]; no clear gain from order on the benchmark
 our protocol, so none of these tasks compares with a published number. YAIB is the first that will.
 
 ### Second correction to the demand model; the S₄ test is dropped — 26 December
-**Decision.** Utkarsh agreed to the S₄ test if it was still recommended after the reasoning. **It is not:** the reasoning shows its prediction is
+**Decision.** The S₄ test was to run only if still recommended after the reasoning. **It is not:** the reasoning shows its prediction is
 wrong. The "token-frequency effect" of 25 December is **withdrawn** as a possible contribution. No GPU time was spent.
 **Error, ours.** The demand model asked for matrices that represent the group G. The layer only needs its state to *determine* the
 group element, because the readout is non-linear. The matrices may generate a larger group that maps onto G (a cover), and track something extra.
@@ -6633,7 +6628,7 @@ rates may need more epochs.
 **Order of the final runs, fixed now (changes no question or rule):** about 11 h for [1,1], 16 h for [2,1] and 22 h for [2,2]. [1,1] and [2,2]
 run first and answer question A. [2,1] runs only if A is YES, or if it has the lowest validation loss and is therefore needed for question C.
 
-### Why Grazzi et al.'s results did not reproduce: review of both code bases — 26 December (asked for by Utkarsh; no GPU)
+### Why Grazzi et al.'s results did not reproduce: review of both code bases — 26 December (no GPU)
 
 **Their DeltaNet runs and ours were compared line by line** (their commit 68f8e5f, model, trainer, schedule, data, scoring), and 12 of our saved parity
 models were opened. Our layer was rebuilt in plain float32; on the 8 models scored so far it agrees with the logged GPU scores within 0.03.
@@ -6695,7 +6690,7 @@ registered rule. If tuning keeps the paper's setting for GRU, the 25 folds above
 `CUDA error: unknown error` (up to 5 attempts); any other error stops them. Tested on demo data: rules A, B and C on made-up scores, missing repetition, wrong setting,
 retry, other error not retried; scores agree with `read_run.py`.
 
-### Is the high kidney-injury score a bug? Leakage and scoring checks — 26 December (asked for by Utkarsh)
+### Is the high kidney-injury score a bug? Leakage and scoring checks — 26 December
 
 **No fault found.** Checked on YAIB's public demo data and on two synthetic cohorts, CPU, the same YAIB version:
 | check | result |
@@ -6783,7 +6778,7 @@ amendment, before the final runs start.
 
 ### SCONE chosen as the next benchmark; first runs; where the promises stand — 28 December
 
-**Decision (Utkarsh, 28 Dec):** SCONE (Long et al., ACL 2016) comes after YAIB and before MultiWOZ. It is objective 6 of the September report
+**Decision (28 Dec):** SCONE (Long et al., ACL 2016) comes after YAIB and before MultiWOZ. It is objective 6 of the September report
 (planned there for March) and had dropped out of our plan. Aim: a second dataset, not designed by us, for the first-layer result, and the learned gate on a benchmark with
 published scores. Data: github.com/lil-lab/scone, CC BY-SA 4.0. Training / dev / test examples: Alchemy 3,657 / 245 / 899, Scene 3,352 / 198 / 1,035, Tangrams 4,189 / 199 / 800.
 Published test scores after five instructions (Alchemy / Scene / Tangrams): Guu 2017 52.9 / 46.2 / 37.1; Suhr and Artzi 2018 62.7 / 62.0 / 62.4;
@@ -6808,7 +6803,7 @@ against 8 of 199 examples in one run each: a hint, not a result. **SCONE has not
 from one that should not). Next, on the GPU after the tuning: longer training, then a registered pilot with 3 runs and the blind control. If no model gets clearly
 beyond the control there, SCONE is dropped.
 
-**The brief of 20 November and the minutes of 28 November, checked today.** Done: the three-task clinical benchmark; the comparison of Transformer, LSTM, decay models and
+**The goals set on 20 and 28 November, checked today.** Done: the three-task clinical benchmark; the comparison of Transformer, LSTM, decay models and
 our layer at equal size. Partly: speed (measured only between our own shapes; the Transformer, LSTM and decay model are all faster than our PyTorch layer);
 the learned gate itself was not run on the clinical benchmark (its rule was not met), only the shape [2,1]. Not done: release of code, pipeline and synthetic data.
 Two sentences of the brief need narrower wording in anything we write next: "we proved that the number of updates needed depends on the task's whole structure" (proved for
@@ -6818,7 +6813,7 @@ Minutes: items 1, 2 and 4 are in the literature review (draft; lacks Pay at the 
 **YAIB tuning:** [2,1] trial 1 finished, validation loss 0.3941 ([1,1] at the same setting 0.3873). Continuing after an interruption is confirmed on the GPU
 (fold 0 went on after epoch 89). 5 of 14 trials done.
 
-### WikiText-103 and supervised SQuAD — registered 28 December, before any run (Utkarsh's decision: this study goes first)
+### WikiText-103 and supervised SQuAD — registered 28 December, before any run (this study goes first)
 
 **Why.** Pay at the Event (Lee, Lee and Yang, ICLR 2027) pretrains 50.7M-parameter language models on WikiText-103 and fine-tunes them on
 SQuAD (their Appendix E.2, Table 14). Their table gives published numbers in a fixed procedure, on a famous benchmark, with their code public
@@ -6856,7 +6851,7 @@ seed 1234 by exact match on 1,000 held-out training questions (5% of contexts by
 choices). A: YES (weakly: at 392M parameters the DeltaProduct paper's gain from a second factor was only 0.14 perplexity). B: FIRST LAYER HELPS
 (weakly; against it: in their language models the busiest layer of the learned gate differed by seed). C: NO CLEAR DIFFERENCE (moderately).
 
-**Environment (amended 28 December, before any run, at Utkarsh's request: no separate environment).** The project's environment
+**Environment (amended 28 December, before any run: no separate environment).** The project's environment
 (`mp`: torch 2.6.0, Triton 3.2.0, transformers 4.49.0, datasets 3.3.0, our patched fla 0.2.2) is used; their `flint` code needs only
 torch ≥ 2.2 (its own Triton kernel serves FLINT arms, not used here). The paper used torch 2.11 (nightly), Triton 3.6.0, fla 0.5.2.
 Checked by reading both fla versions: DeltaNet takes the same arguments; Gated DeltaProduct takes the arguments their wrapper passes
@@ -6891,7 +6886,7 @@ their chosen settings, and the order between them changes from trial to trial: n
 registered rule, [2,1] enters the final runs only if question A is YES or it has the lowest validation loss; it has not, so the final
 runs are [1,1] and [2,2] (`final.py ... --models 1-1,2-2`). Both chose the slow width-32 setting: estimated 20–27 h per repetition of 5
 folds, 4–5.5 days for 5 repetitions. **Decision still open, to be recorded before the final runs start:** 5 repetitions as registered,
-or 3. The final runs come after the SQuAD study (Utkarsh's order).
+or 3. The final runs come after the SQuAD study (decided order).
 
 **SQuAD study (registered 28 Dec): amendment of 29 December, before any run.** `models.py` failed on the laptop: our fla 0.2.2
 refuses DeltaNet with the short convolution off (`raise UserWarning`), where fla 0.5.2, which the paper used, only warns and builds the
@@ -6981,13 +6976,13 @@ torch 2.11 nightly, Triton 3.6.0 there). Their paper's settings table (Appendix 
 **State:** not explained. With their code and their data we get about 0.25 nats lower loss than their table, for two architectures.
 No comparison with their Table 4 or 14 is claimed until it is explained (rule R).
 
-### SQuAD study resumed as our reruns; authors asked — amendment, 31 December (Utkarsh's decision, before resuming)
+### SQuAD study resumed as our reruns; authors asked — amendment, 31 December (before resuming)
 
 Rule R's pause ends with the attribution above recorded as NOT EXPLAINED. The study resumes from where it stopped (DeltaNet's
 pretraining kept): every number is labelled as our rerun of their procedure, beside (never merged with) their published numbers, and
 no claim of reproducing their Table 4 or 14 is made. Questions A, B and C compare our own four models, all trained here under the same
 procedure, so they do not depend on matching the published level. DeltaNet's SQuAD exact match (published 19.33) is a further check.
-Utkarsh opens an issue on their repository asking how Table 4 was produced (text drafted 31 Dec). Seed 1234 of all four models first
+An issue is opened on their repository asking how Table 4 was produced (text drafted 31 Dec). Seed 1234 of all four models first
 (about 2.5–3 days); seeds 1235 and 1236 decided after it.
 
 ### SQuAD study, seed 1234: DeltaNet and [2×8] scored — 1 January (our reruns; one seed, no verdict)
@@ -7265,8 +7260,8 @@ these were mine and stated as findings before being caught.
 | Straight-through estimator grouping bug rounded off {0,1} | unit test |
 | `--k_test=512` measured extrapolation, never training-length accuracy | my error; caught on review |
 | Per-batch metrics dominated training: 22m34s → 4m47s | profiling, after 3 wrong hypotheses |
-| **Overclaimed "trained end-to-end" on the departmental form** | **user caught it** |
-| Missed DeltaProduct's own future-work paragraph | user prompted a re-read |
+| **Overclaimed "trained end-to-end" on the departmental form** | **caught on review** |
+| Missed DeltaProduct's own future-work paragraph | a re-read |
 | Vocabulary trap: 34 inputs, 120 targets, 86 would become UNK | caught before running |
 | `β = 2·sigmoid(raw)` cannot attain β=2 — exact solutions floored at 1e-5 | disagreed with theory |
 | Unconstrained β optimizer collapsed to A=I and reported it as "unreachable" | residual was exactly ‖P−I‖ |

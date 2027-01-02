@@ -48,3 +48,6 @@ physionet*/
 
 # Console logs of Grazzi et al.'s own code run for comparison (29 MB); the figures quoted are in PLAN.md
 results/grazzi_ref_*.log
+
+# Private notes (personal details, links): never committed
+private/

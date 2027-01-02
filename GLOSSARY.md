@@ -448,8 +448,8 @@ DeltaProduct. A row is "solved" at 0.9 or above.
 
 ### Datasets and baselines named in December
 **Synthea**: synthetic patient records (no use restriction). **MIMIC-IV 3.1**:
-de-identified hospital records under a data use agreement (never handled by
-Claude). **MultiWOZ**: multi-domain dialogue state tracking; **TRADE** is its
+de-identified hospital records under a data use agreement (never leaves the local
+machine). **MultiWOZ**: multi-domain dialogue state tracking; **TRADE** is its
 standard GRU-based baseline, scored by **joint goal accuracy (JGA)**, the share of
 turns whose whole dialogue state is right. **catbAbI**: bAbI question answering
 as one continuous stream. **YAIB**: a benchmark of clinical prediction tasks on

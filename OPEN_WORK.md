@@ -15,7 +15,7 @@ Every item: registered in PLAN.md before it runs, self-test and smoke first, one
 Registered 12 Dec (PLAN "Chomsky-hierarchy benchmark: generators, trainer and smoke").
 Smoke done 12 Dec; the budget rule decided the December runs (PLAN "Chomsky-hierarchy smoke — result, 12 December").
 **Now — locate the gap in our pipeline** (attribution stops 16 Dec). Step B: PIPELINES DIFFER — their code 0.788 /
-0.984 / 0.985 (median 0.984) against ours 0.899 / 0.906 / 0.966 on the same setting. Next (Claude to build and
+0.984 / 0.985 (median 0.984) against ours 0.899 / 0.906 / 0.966 on the same setting. Next (to build and
 register): their DeltaNet model inside our trainer, run in their environment; then, if needed, their data stream
 in our trainer. Their environment `~/venvs/grazzi` and clone `~/ext/unlocking_state_tracking` were deleted on 28 Dec for disk space (closed work).
   **14 Dec, overnight — swap test C** (PLAN "Swap test C"), no venv active:
@@ -34,7 +34,7 @@ in our trainer. Their environment `~/venvs/grazzi` and clone `~/ext/unlocking_st
   Done 20 Dec: S1 — UNCLEAR ([2,1] 0.559 against [1,2] 0.505, p 0.40); prediction failed; the gate on modular
   arithmetic not registered.
   Done 23 Dec: H2 test 1 — UNCLEAR (14/30 against 12/30, p 0.40); prediction failed.
-  H2 test 1 closed 23 Dec without the extra parity runs (Utkarsh agreed).
+  H2 test 1 closed 23 Dec without the extra parity runs.
   0. **WikiText-103 + supervised SQuAD (first, decided 28 Dec; PLAN, same date).** Done 29 Dec: their code cloned to ~/ext/FLINT-EGAM at aa5e577,
      all self-tests pass on the laptop (after the `models.py` fix, PLAN 29 Dec), data in ~/squad_study. Smoke and speed check done 29 Dec
      (PLAN "SQuAD study: smoke, speed check and two fixes"). **Next:** with `mp` active and `PYTHONPATH=~/ext/FLINT-EGAM:<repo>/work/squad`,
@@ -68,7 +68,7 @@ The original December plan, kept until the check decides:
 - **a. Parity, in full, now** (4 models × 3 runs; about 7.5 h of training plus evaluation):
   `nohup python -u work/exp_chomsky.py --task parity --models dp1,dp2,dp3,dp4 --seeds 1,2,3 --out results/chomsky_parity.json > results/chomsky_parity.log 2>&1 &`
   The `--out` file is resumable: finished runs are skipped on relaunch.
-- **b. Fix the projection defect** (Claude, while parity runs): time one evaluation after a warm-up evaluation, so the
+- **b. Fix the projection defect** (while parity runs): time one evaluation after a warm-up evaluation, so the
   estimate excludes Triton compilation; re-estimate from the parity log's real evaluation times. Changes no rule.
 - **c. Modular arithmetic, dp1, dp2, dp4** (dp3 dropped by the rule; about 25 h of training):
   `nohup python -u work/exp_chomsky.py --task mod_arith --models dp1,dp2,dp4 --seeds 1,2,3 --out results/chomsky_mod_arith.json > results/chomsky_mod_arith.log 2>&1 &`
@@ -82,12 +82,8 @@ The original December plan, kept until the check decides:
   otherwise January.
 - Results are read as registered: best of 3 beside the published table, median and k/n solved.
 
-### 2. Guide email, mid-December
-Minutes of 28 Nov, the plan document, the literature review, the clinical timing result, and the Chomsky status.
-Claude drafts when Utkarsh asks.
-
 ### 3. Literature review
-Drafted (https://claude.ai/artifact/WR2tFxkB8GjjTZbtEzmm4T). Utkarsh to review.
+Drafted; under review.
 
 ---
 
@@ -103,7 +99,7 @@ Downloads done (`~/bench_data/MultiWOZ_2.1.zip`, `MULTIWOZ2.4.zip`).
 ### 5. January (overnight GPU runs)
 - **H2, cost of order beyond the demand** (PLAN "Cost of order beyond the demand (H2)", registered 16 Dec), after
   test E and the modular-arithmetic table:
-  1. Done 17 Dec (Claude): setting `grazzi_parity_cfg`, answer convention for even pairs and cycle navigation, dp5;
+  1. Done 17 Dec: setting `grazzi_parity_cfg`, answer convention for even pairs and cycle navigation, dp5;
      self-test 19 checks, 17/17. After dp4, `mp` active: `python work/exp_chomsky.py --selftest`, then
      `python work/exp_chomsky.py --smoke --tasks even_pairs --models dp1,dp2,dp4 --setting grazzi_parity_cfg --answer grazzi --pad_to 256 --backward_in_autocast --out results/chomsky_smoke_h2_even.json 2>&1 | tee results/chomsky_smoke_h2_even.log`
      and the same with `--tasks cycle_nav --models dp2,dp3,dp5` (`..._h2_cycle`).
@@ -138,7 +134,4 @@ Downloads done (`~/bench_data/MultiWOZ_2.1.zip`, `MULTIWOZ2.4.zip`).
 | A fused kernel for our layer | needed before any speed comparison with other architectures |
 
 ## Documents
-- Report, slides and LaTeX: edited only when asked. December results enter the final report once their verdicts
-  are recorded.
-- Draft project instructions for the claude.ai project (pointing to STATUS.md): `claude/PROJECT_INSTRUCTIONS.md`
-  in the project; Utkarsh pastes them into the project settings.
+- December results enter the final report once their verdicts are recorded.

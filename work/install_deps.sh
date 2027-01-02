@@ -23,5 +23,5 @@ for m in mods:
         __import__(m); print(f"  ok    {m}")
     except Exception as e:
         bad.append((m, e)); print(f"  FAIL  {m}: {type(e).__name__}: {e}")
-print("\nALL IMPORTS OK" if not bad else f"\n{len(bad)} MISSING — paste these to Claude")
+print("\nALL IMPORTS OK" if not bad else f"\n{len(bad)} MISSING")
 PY

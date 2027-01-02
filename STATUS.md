@@ -31,8 +31,7 @@ not find it), **planned**.
 
 **Title.** Adaptive-Order State Transitions in Linear RNNs for Efficient State Tracking.
 B.Tech major project IT448, NITK Surathkal, September 2026 – April 2027. Utkarsh Shukla and Shashwat
-Chaturvedi; guide Anand Kumar M. From December all work is Utkarsh's, with Claude. From January 2027
-Utkarsh is an intern at eBay (Bengaluru, January – 9 July 2027): GPU time is then mostly overnight runs.
+Chaturvedi; guide Anand Kumar M. From January 2027 GPU time is mostly overnight runs.
 
 **Base method.** DeltaProduct (Siems et al., NeurIPS 2025, arXiv 2502.10297): a linear RNN whose state transition
 per token is a product of `n_h` generalized Householder factors `I − β k kᵀ`, β ∈ (0, 2) so eigenvalues lie in
@@ -143,7 +142,7 @@ scored on 59 235 fresh validation examples, re-scored 11 Nov; test split never r
 - Registered and deferred: the 64 000-step fixed rerun (NOT CONVERGED at 32 000 on 7 Nov).
 
 *Lab prediction from the medication state* (6 labs including INR on warfarin): **NO SIGNAL**; recent labs already
-carry the drugs' effects. Closed as an application. (18–19 Nov; `claude/MEDICAL_APPLICATIONS.md`.)
+carry the drugs' effects. Closed as an application. (18–19 Nov.)
 
 *Clinical state-tracking benchmark* (built from MIMIC-IV; streams stay on the laptop). Three tasks, each asked at
 random times in a stay's event stream: **T1** is drug X active now; **T2** is warfarin active together with an
@@ -196,12 +195,10 @@ T2: all). Train 127 340 medication streams and 44 806 ICU streams; dev 16 827 an
 
 ## 3. What is happening now (December 2026)
 
-**Guide meeting, 28 November.** The guide asked us to place the work on well-known, labelled benchmarks with
-published numbers ("like SQuAD"), and to survey tracking methods and tasks on MIMIC. No meeting in December; the
-decisions are ours. Plan document: https://claude.ai/artifact/8XnYVuK1kRYZZ8hMw5swzZ. Literature review (drafted,
-awaiting Utkarsh's review): https://claude.ai/artifact/WR2tFxkB8GjjTZbtEzmm4T.
+**Aim for December (set 28 November).** Place the work on well-known, labelled benchmarks with published numbers
+(such as SQuAD), and survey tracking methods and tasks on MIMIC. A literature review is drafted.
 
-**Rules for every new benchmark** (PLAN "Guide meeting and the December plan"): reproduce one published baseline
+**Rules for every new benchmark** (PLAN "The December plan"): reproduce one published baseline
 first; register before running; smoke and self-tests with broken versions; fixed orders before the gate (γ from a
 fixed validation grid); our reruns labelled apart from numbers "as published"; official test splits once per
 registered comparison; no untimed speed claim. Priority if time runs short: literature review > Chomsky > MultiWOZ
@@ -279,7 +276,7 @@ MultiWOZ encoder swap in February · deferred: brackets dp4, catbAbI, SQuAD chai
   **our model with them 0.927 / 0.989 / 0.997** (median 0.989, 3/3 solved — at the published numbers). At 3 runs per
   arm neither the conventions effect (p 0.10) nor the trainer gap (p 0.13) is established. Attribution stops (time
   limit). Next: choose and register the protocol for our Chomsky table.
-- **Protocol v2 registered 14 Dec (Utkarsh's choice):** Grazzi et al.'s setting + their answer conventions, padded to
+- **Protocol v2 registered 14 Dec:** Grazzi et al.'s setting + their answer conventions, padded to
   256, backward in autocast; 5 fresh runs per row (seeds 11–15; test D's runs excluded); rows labelled as our reruns.
   Parity dp1–dp4 first; modular arithmetic needs the protocol extended, registered separately.
 - **Parity under protocol v2, 15 Dec (5 fresh runs each):** best of 3 dp1 0.941 / dp2 0.875 / dp3 0.983 / dp4 0.981
@@ -339,7 +336,7 @@ MultiWOZ encoder swap in February · deferred: brackets dp4, catbAbI, SQuAD chai
   best). Our layers are compared with our rerun (72.75), not with the paper. Leakage and scoring checks found no
   fault (26 Dec). Smoke of our largest settings passed
   (26 Dec).
-- **WikiText-103 + supervised SQuAD study, registered 28 Dec, goes first** (Utkarsh's decision; YAIB tuning paused): Pay at the Event's
+- **WikiText-103 + supervised SQuAD study, registered 28 Dec, goes first** (YAIB tuning paused): Pay at the Event's
   procedure and code; deltanet, [2×8], [1×8], [2,1×7], 3 seeds; rules R, A, B, C in PLAN. Runs in the project's environment (`mp`) with our fla 0.2.2 (amended 28 Dec).
   Code `work/squad/` passes all self-tests on the laptop (29 Dec, after a fix for fla 0.2.2's refusal of DeltaNet without the short
   convolution); data prepared. Smoke and speed check 29 Dec: kernels slow on every new length and pretraining spilling out of 6 GB;
@@ -368,7 +365,7 @@ MultiWOZ encoder swap in February · deferred: brackets dp4, catbAbI, SQuAD chai
 - **H2 test 1 result, 23 Dec: UNCLEAR, prediction failed.** Pooled 14/30 solved at the demand against 12/30 with three
   extra factors (p 0.40): parity 4/10, 4/10, 2/10; even pairs 10/10 everywhere (ceiling); cycle navigation 0/10
   everywhere (floor). No harm from extra order is shown. Closed 23 Dec
-  (Utkarsh agreed) without the 10 extra parity runs, which had about a 1–10% chance of deciding it.
+  without the 10 extra parity runs, which had about a 1–10% chance of deciding it.
 - **S1 result, 20 Dec: UNCLEAR** (weakened 26 Dec: wrong starting weights in the second layer of both shapes; only [2,1] against [1,2] may be read). [2,1] median 0.559 against [1,2] 0.505 (10 runs each, p 0.40); [2,1] not shown
   lower than dp2 is not established (it does not beat dp1 at p < 0.05: 0.082). Prediction failed. Run-to-run spread
   (sd about 0.2) is too wide for this task to test placement (needs 100+ runs a shape); H1 moves to group tasks. [2,1]
@@ -383,8 +380,7 @@ MultiWOZ encoder swap in February · deferred: brackets dp4, catbAbI, SQuAD chai
 - **17 Dec decisions:** our layer goes onto the published benchmark next — **test S1 registered** (per-layer order on
   modular arithmetic: [2,1] and [1,2] against the existing dp1 and dp2 runs; prediction FIRST LAYER). dp4's first run
   0.529.
-- **Research direction, 16 Dec** (PLAN "Research direction and prior work"; doc
-  https://claude.ai/artifact/JeHtxCCuKQwNYpt5PGDiTG): the question becomes how many factors a linear RNN needs, in
+- **Research direction, 16 Dec** (PLAN "Research direction and prior work"): the question becomes how many factors a linear RNN needs, in
   which layer, and what unneeded order costs. Prior work read: the per-representation count and the depth-for-factors
   story are already published (DeltaProduct, Howe 2026, Shakerinava 2026, Shikder 2026); the demand model's new part is
   the minimum over the alphabet's group. Central open question: **H2, order beyond the demand hurts length
@@ -417,10 +413,9 @@ MultiWOZ encoder swap in February · deferred: brackets dp4, catbAbI, SQuAD chai
 - Separate notional from measured: a factor count is not a speedup; every timing names its baseline, batch,
   hardware and implementation.
 - Attribution before mechanism: every failure so far was in our setup; ask "is this our fault?" first.
-- Clinical data under a data use agreement never passes through Claude: Claude writes the code, Utkarsh runs it on
-  the laptop, only aggregates come back. Data lives outside the repository and outside synced folders.
-- Git is run by Utkarsh only. Commit messages readable by an outsider; no Claude attribution.
-- The report, slides and LaTeX are edited only when asked.
+- Clinical data under a data use agreement stays on the local machine: code runs there and only aggregate numbers
+  leave it. Data lives outside the repository and outside synced folders, and is never sent to an online service.
+- Commit messages are readable by someone outside the project.
 
 ---
 
@@ -460,8 +455,7 @@ default "recurrent"; patches marked `PATCH(adaptive-order)`).
 
 **Documents outside the record.** Mid-semester report `report_sept2026/` (54 pp) and
 `presentation/Major_Project_Mid_Presentation.pptx`; October progress deck `presentation/Progress_Review_Oct2026.pptx`;
-end-semester report and slides v8 (12 Nov; carry the MIMIC re-score); IndiaAI Fellowship brief
-(`claude/INDIAAI_FELLOWSHIP_BRIEF.md`, 20 Nov). `report/` is an empty September template.
+end-semester report and slides v8 (12 Nov; carry the MIMIC re-score). `report/` is an empty September template.
 
 **Environment.** RTX 4050 laptop, 6 GB; WSL2 Ubuntu; Python 3.12.7, torch 2.6.0+cu126, Triton 3.2.0 (`ENVIRONMENT.md`,
 `requirements.lock.txt`). Traps: WSL spills to system RAM silently above about 5.5 GB and runs several times slower;

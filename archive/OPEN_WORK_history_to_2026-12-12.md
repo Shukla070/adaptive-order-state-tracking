@@ -115,7 +115,7 @@ their fallbacks are recorded.
    two-drug-event data version (the NO GAIN branch).
    *1 Nov:* screen of medical tasks: the two-drug-event version is not viable on Synthea (switches
    0.3%); no candidate both needs extra factors and occurs often in our data
-   (`claude/MEDICAL_TASK_SCREEN.md`). *3 Nov:* **32 000 steps: NO GAIN, converged** (late E
+   (a separate note). *3 Nov:* **32 000 steps: NO GAIN, converged** (late E
    0.852 / 0.843 / 0.856; prediction held). The model tracks (hard>=3 ≈ 0.80); one factor is
    enough here. **Decision needed (with the guide):** what replaces the registered NO GAIN branch.
    *3 Nov:* decided: **the gate on the medication task** (K = 3, γ = 0.000126 by C0, 5 runs,
@@ -154,7 +154,7 @@ their fallbacks are recorded.
    **Next, after the review:** (a) pre-register the layer at the gate's order on MIMIC — settle the
    rounding first ("rounded up" gives [3, 2]; nearest gives [2, 1]) — train and time against fixed 3;
    (b) the 64 000-step fixed rerun (registered, deferred); (c) test split, every saved model, once.
-   *11 Nov, audit (`claude/AUDIT_2026-11-11.md`, a proposal — not adopted):* every MIMIC decision rests
+   *11 Nov, audit (`AUDIT_2026-11-11.md`, a proposal — not adopted):* every MIMIC decision rests
    on 1 000 validation examples. **Next action (registered 11 Nov, report only, ~2–3 h, no training):**
    `python work/rescore_mimic_full.py --data_dir ~/mimic_task/v1` (smoke first: `--limit_models 1
    --per_w 500`) → `results/mimic_rescore.json`, `_summary.txt`. Then decide on the audit's Phase 1
@@ -199,7 +199,7 @@ their fallbacks are recorded.
    instead of late averages). [1,1,1,1] solved **5/5**, so ORDER MATTERS AT DEPTH is excluded; my prediction failed.
    Post hoc: DEPTH SUFFICES. Controls AS PUBLISHED. Nothing to place on S₃ at four layers.
    **17 Nov, direction:** the medical application is drug-driven lab prediction with state
-   tracking in between (`claude/MEDICAL_APPLICATIONS.md`; PLAN.md "Medical application, decided 17 November", steps
+   tracking in between (PLAN.md "Medical application, decided 17 November", steps
    1–5). Group line paused after A₅. **RUNNING / NEXT, registered 17 Nov:** (a) *18 Nov, A₅ result:* BASELINE FAILS (four layers 0/5 and 0/5,
    all on the plateau); controls ONE LAYER NOT LEARNED ([3] 1/3; one [2] at 0.964). Our budget/optimisation, not the
    architecture. The registered 48k retry is deferred (amendment in PLAN.md); group line paused.
@@ -244,9 +244,9 @@ their fallbacks are recorded.
    confirmatory test on the test split at the end; (d) the demo: export, then run the app.
    *25 Nov:* demo runs on the laptop (12 validation stays; medians picked). (a) done: LSTM at 20,000 steps converged, T1 0.907;
    **[2,2] BETTER than the LSTM on T1** (+0.044, p 0.004); T2 verdict unchanged ([2,2] WORSE than the LSTM). **NEXT:** (b) timing study.
-   *28 Nov, guide meeting:* ground the work in standard, labelled benchmarks (PLAN.md "Guide meeting and the December
-   plan"; plan document https://claude.ai/artifact/8XnYVuK1kRYZZ8hMw5swzZ). No guide meeting in December; decisions are ours.
-   December, in priority order: literature review (Claude drafts, Utkarsh reviews; all December work is ours) > Chomsky hierarchy (Grazzi et al.'s protocol; our own
+   *28 Nov:* ground the work in standard, labelled benchmarks (PLAN.md "The December
+   plan").
+   December, in priority order: literature review > Chomsky hierarchy (Grazzi et al.'s protocol; our own
    generators) > MultiWOZ 2.1 (TRADE reproduced, then its GRU encoder swapped for our layer) > clinical timing > catbAbI >
    YAIB on MIMIC-IV (mortality 24 h, AKI). **RUNNING / NEXT, registered 28 Nov:** the clinical timing (PLAN.md "Timing on
    the clinical state-tracking benchmark"): `python work/time_state_bench.py --selftest`, then
@@ -255,7 +255,7 @@ their fallbacks are recorded.
    *28 Nov, timing result:* **MEASURED SAVING on all six** ([2,1]/[2,2]: batch 0.782 / 0.789, single stream 0.847 / 0.813,
    training step 0.646 / 0.614, med / icu); all three predictions held, the single-stream one for a wrong reason (streams
    of a few hundred tokens). Report only: Transformer, LSTM and decay are faster than our pure-PyTorch DeltaProduct; no
-   cross-architecture speed claim. Literature review drafted (https://claude.ai/artifact/WR2tFxkB8GjjTZbtEzmm4T). **NEXT:**
+   cross-architecture speed claim. Literature review drafted. **NEXT:**
    Chomsky generators (GPU from about 4 Dec); downloads: bAbI v1.2 (original host now behind a browser check), MultiWOZ
    2.1 (done), MultiWOZ 2.4.
    *28 Nov:* downloads done (bAbI v1.2 from ParlAI's copy, SHA-256 as ParlAI publishes; MultiWOZ 2.1 and 2.4). Chomsky
@@ -267,7 +267,7 @@ their fallbacks are recorded.
    factor at depth, with the gate as predictor; (c) MIMIC swap [2,1] v [1,2], ~14 h, which also builds
    and times [2,1] on clinical records. Pruning and gate-with-context wait on (a), (b).
    MIMIC data never enters the repo, a synced folder or any online service,
-   Claude included: code here, runs local, aggregates back. n2c2 CMED unavailable.
+   code runs locally, only aggregates leave the machine. n2c2 CMED unavailable.
 6. **Later:** revise the mid-semester report; small-batch overhead; A₅.
 
 *The record below is how the queue got here.*
