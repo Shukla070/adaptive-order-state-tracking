@@ -1,0 +1,47 @@
+[
+ {
+  "task": "mod_arith",
+  "model": "dp1",
+  "params": 531904,
+  "hidden": 128,
+  "heads": 4,
+  "head_dim": 32,
+  "variant": "authors",
+  "ms_per_step": 70.09051908535184,
+  "data_ms_per_step": 5.992150450765621,
+  "peak_mem_gb": 1.304614912,
+  "loss": 1.4191421270370483,
+  "hours_per_run": 1.953464457028555,
+  "steps_per_run": 100000
+ },
+ {
+  "task": "mod_arith",
+  "model": "dp2",
+  "params": 601536,
+  "hidden": 128,
+  "heads": 4,
+  "head_dim": 32,
+  "variant": "authors",
+  "ms_per_step": 103.45795516477665,
+  "data_ms_per_step": 7.947476081123265,
+  "peak_mem_gb": 1.599098368,
+  "loss": 1.423726201057434,
+  "hours_per_run": 2.881562405685545,
+  "steps_per_run": 100000
+ },
+ {
+  "task": "mod_arith",
+  "model": "dp4",
+  "params": 740800,
+  "hidden": 128,
+  "heads": 4,
+  "head_dim": 32,
+  "variant": "authors",
+  "ms_per_step": 164.41000213089865,
+  "data_ms_per_step": 8.886118365141252,
+  "peak_mem_gb": 2.652905984,
+  "loss": 1.406899333000183,
+  "hours_per_run": 4.578281781961592,
+  "steps_per_run": 100000
+ }
+]

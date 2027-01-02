@@ -1,0 +1,10 @@
+Fri Oct 30 12:55:05 UTC 2026 smoke: gamma 0.00295 + wall, seed 11, 600 steps
+Fri Oct 30 13:07:17 UTC 2026 smoke OK: seed 11: step 500 zmax 5.19 sat 0.0
+Fri Oct 30 13:07:17 UTC 2026 W0: step-1 fingerprint, gamma 0, seeds 11-15
+Fri Oct 30 13:16:05 UTC 2026 W0: fingerprint OK; runs start
+Fri Oct 30 15:03:32 UTC 2026 W0: exit 0
+Fri Oct 30 15:04:20 UTC 2026 W0: read-out in results/wallcheck_W0_readout.txt
+Fri Oct 30 15:04:20 UTC 2026 WS: step-1 fingerprint, gamma 0.00295, seeds 11-30
+Fri Oct 30 15:15:03 UTC 2026 WS: fingerprint OK; runs start
+Fri Oct 30 21:47:22 UTC 2026 WS: exit 0
+Fri Oct 30 21:48:16 UTC 2026 WS: read-out in results/wallcheck_WS_readout.txt

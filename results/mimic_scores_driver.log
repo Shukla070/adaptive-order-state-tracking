@@ -1,0 +1,32 @@
+Sat Nov  7 07:45:41 UTC 2026 fixed_nh1_seed0: scoring
+Sat Nov  7 07:52:46 UTC 2026 fixed_nh1_seed0: done (  decoded 6000 answers in 4.6 min)
+Sat Nov  7 07:52:46 UTC 2026 fixed_nh2_seed0: scoring
+Sat Nov  7 08:00:45 UTC 2026 fixed_nh2_seed0: done (  decoded 6000 answers in 4.2 min)
+Sat Nov  7 08:00:45 UTC 2026 fixed_nh3_seed0: scoring
+Sat Nov  7 08:09:07 UTC 2026 fixed_nh3_seed0: done (  decoded 6000 answers in 4.5 min)
+Sat Nov  7 08:09:07 UTC 2026 fixed_nh1_seed1: scoring
+Sat Nov  7 08:15:41 UTC 2026 fixed_nh1_seed1: done (  decoded 6000 answers in 3.2 min)
+Sat Nov  7 08:15:41 UTC 2026 fixed_nh2_seed1: scoring
+Sat Nov  7 08:22:23 UTC 2026 fixed_nh2_seed1: done (  decoded 6000 answers in 3.3 min)
+Sat Nov  7 08:22:23 UTC 2026 fixed_nh3_seed1: scoring
+Sat Nov  7 08:29:56 UTC 2026 fixed_nh3_seed1: done (  decoded 6000 answers in 4.0 min)
+Sat Nov  7 08:29:56 UTC 2026 fixed_nh1_seed2: scoring
+Sat Nov  7 08:37:13 UTC 2026 fixed_nh1_seed2: done (  decoded 6000 answers in 3.9 min)
+Sat Nov  7 08:37:13 UTC 2026 fixed_nh2_seed2: scoring
+Sat Nov  7 08:45:01 UTC 2026 fixed_nh2_seed2: done (  decoded 6000 answers in 4.3 min)
+Sat Nov  7 08:45:01 UTC 2026 fixed_nh3_seed2: scoring
+Sat Nov  7 08:53:06 UTC 2026 fixed_nh3_seed2: done (  decoded 6000 answers in 4.4 min)
+Sat Nov  7 08:53:06 UTC 2026 fixed_nh1_seed3: scoring
+Sat Nov  7 08:59:39 UTC 2026 fixed_nh1_seed3: done (  decoded 6000 answers in 3.1 min)
+Sat Nov  7 08:59:39 UTC 2026 fixed_nh2_seed3: scoring
+Sat Nov  7 09:06:49 UTC 2026 fixed_nh2_seed3: done (  decoded 6000 answers in 3.7 min)
+Sat Nov  7 09:06:49 UTC 2026 fixed_nh3_seed3: scoring
+Sat Nov  7 09:15:42 UTC 2026 fixed_nh3_seed3: done (  decoded 6000 answers in 5.3 min)
+Sat Nov  7 09:15:42 UTC 2026 fixed_nh1_seed4: scoring
+Sat Nov  7 09:22:19 UTC 2026 fixed_nh1_seed4: done (  decoded 6000 answers in 3.3 min)
+Sat Nov  7 09:22:19 UTC 2026 fixed_nh2_seed4: scoring
+Sat Nov  7 09:30:34 UTC 2026 fixed_nh2_seed4: done (  decoded 6000 answers in 4.6 min)
+Sat Nov  7 09:30:34 UTC 2026 fixed_nh3_seed4: scoring
+Sat Nov  7 09:39:08 UTC 2026 fixed_nh3_seed4: done (  decoded 6000 answers in 5.0 min)
+Sat Nov  7 09:39:08 UTC 2026 scored 15, skipped 0 (already done), failed 0
+Sat Nov  7 09:39:08 UTC 2026 COMPLETE

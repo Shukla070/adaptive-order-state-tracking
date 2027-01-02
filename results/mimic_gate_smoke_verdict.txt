@@ -1,0 +1,3 @@
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+g0.003 seed 0: OK   steps 300  2.83 min  order 2.897 (layers [2.91, 2.88])  early {'order': 2.928760051727295, 'task_loss': 1.3784292936325073, 'zmax': 4.487300395965576}
+SMOKE OK

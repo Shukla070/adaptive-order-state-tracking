@@ -1,0 +1,82 @@
+PART 1: known-answer checks (synthetic)
+  ok   ranges: geometric midpoints, half a decade at the ends
+  ok   ranges: printed values 0.00032 / 0.0017 / 0.0055 / 0.017 / 0.055 / 0.32
+  ok   which_range: a midpoint belongs to the upper range
+  ok   which_range: 0.004 -> 0.003, 0.02 -> 0.03, 0.0002 and 0.5 -> None
+  ok   S5 range [0.05, 0.2): 0.05 PASS, 0.2 UNTESTED, 0.1999 PASS, 0.0499 UNTESTED
+  ok   MW: a=[1,2] below b=[3,4,5] -> p = 1/C(5,2) = 0.1
+  ok   MW: a above b -> p = 1
+  ok   MW: 2 runs vs 8, both below -> p = 1/45
+  ok   MW: ties count 1/2 (a=[1], b=[1]) -> p = 1
+  ok   MW: equals scipy exact one-sided (no ties)
+  ok   late_E: mean of the last 4 evaluations (0.35)
+  ok   extrap_score: mean of ops 3, 4, >=5 only
+  ok   late_loss: points after 12 000 of 16 000 (8 points, mean 14.25), order ignored
+  ok   label: median >= 0.825 but all runs below fixed 2 -> LOSES
+  ok   label: median 0.80 -> LOSES
+  ok   label: interleaved with fixed 2, median >= 0.825 -> WORKS, probe flag for 3 runs
+  ok   label: 0.825 exactly with no significance -> WORKS (inclusive bar)
+  ok   status: WORKS range PASS, LOSES range FAIL, outside UNTESTED
+  ok   R1: Boxes gets exactly 0.003
+  ok   R1: ratio 30 -> gamma 0.09 -> S5 PASS; ratio 1.5 -> 0.0045 -> UNTESTED
+  ok   R1: S5 PASS iff ratio in [16.7, 66.7)
+  ok   C0: gap = L(lower) - L(max), positive
+  ok   R2: monotone r -> largest gamma with r <= 1.5
+  ok   R2: not monotone -> INCONCLUSIVE
+  ok   R2: smallest gamma already above -> INCONCLUSIVE if a larger one is below, else UNTESTED_LOW
+  ok   R2: all below -> the largest gamma; boundary r = 1.5 counts as within
+  ok   R2: tau changes the landing (1.0 -> 0.01, 0.25 -> 0.001)
+  ok   verdict: FAIL dominates; PASS needs both; else INCONCLUSIVE
+  ok   timing: order settles at 250; r first > 1.5 at 2000 (shared steps only)
+  ok   timing: steps missing from the reference are skipped
+  ok   timing: settle needs the order to stay within 0.05 to the end
+  ok   sweep log: one arm's (step, loss) lines only
+  ok   Fisher one-sided vs 13/20 (= scipy): k=6 -> 0.0281, k=7 -> 0.0564, k=13 -> 0.6295
+  ok   Wilson 95%: 13/20 -> [0.433, 0.819]; 0/20 lower bound 0
+  ok   S5 verdict: 13 PASS, 12 and 7 INCONCLUSIVE, 6 FAIL
+  ok   exact: 1.0/4.0/0.999 yes; 2.0/4.0 (the 2.199 class) no; 1.0/3.67 no; 1.0/4.0/0.98 no
+  ok   exact: near misses 1.05 / 4.0 and 1.0 / 3.95 are not exact (tolerance 0.01)
+  ok   failure kinds
+  ok   s5_check on a fake 13/20 file: k 13, PASS, 7 under-allocated
+  ok   s5_check refuses a different recipe or a different gamma
+  ok   fingerprint: a |W|-only difference is not a mismatch
+  ok   fingerprint: a task-loss mismatch fails; a missing seed fails
+PART 2: anchors -- earlier recorded numbers reproduced from the real files
+  ok   anchor: 8 fixed-2 runs, median late E 0.855 (PLAN 24 Oct)
+  ok   anchor: bar = 0.855 - 0.03 = LATE_BAR 0.825
+  ok   anchor: 5 sweep fixed-2 runs, median late E 0.872
+  ok   anchor: fixed 1 median late E 0.799
+  ok   anchor: gamma 0.1 final stage median late E 0.842
+  ok   anchor: gamma 0.003 final stage median late E 0.851
+  ok   anchor: gamma 0.1 final vs 5 sweep fixed-2 runs, exact one-sided MW p = 4/252 = 0.016
+  ok   anchor: gamma 0.1 final vs fixed 1, two-sided exact MW p = 0.69 (PLAN 23 Oct)
+  ok   anchor: run counts per gamma 3 / 8 / 2 / 2 / 7
+  ok   anchor: S5 gated runs 3 + 20 + 3 + 20 = 46
+  ok   anchor: B20 exact 13 / 20 (PLAN 7 Oct)
+  ok   anchor: restart procedure exact 18 / 20 (PLAN 14 Oct)
+  ok   anchor: s5_check on gate_early_B20 itself -> 13/20, PASS, 7 failures (registered recipe accepted)
+  ok   anchor: stricter exact criterion gives 18/20 on the restart runs
+  ok   anchor: sweep log has fixed3 and fixed4 at steps 1 and 1000..20000
+  ok   anchor: A5 probe 3 runs at order 1.000; 2 gamma-0 references at 4.000
+PART 3: deliberately broken versions -- each must make some check fail
+  caught  extrap_includes_2        (10 checks fail: late_E: mean of the last 4 evaluations (0.35))
+  caught  late_E_last3             (7 checks fail: late_E: mean of the last 4 evaluations (0.35))
+  caught  late_loss_inclusive      (1 checks fail: late_loss: points after 12 000 of 16 000 (8 points, mean 14.25), order ignored)
+  caught  late_loss_uses_order     (1 checks fail: late_loss: points after 12 000 of 16 000 (8 points, mean 14.25), order ignored)
+  caught  mw_two_sided             (6 checks fail: MW: a=[1,2] below b=[3,4,5] -> p = 1/C(5,2) = 0.1)
+  caught  mw_reversed              (6 checks fail: MW: a=[1,2] below b=[3,4,5] -> p = 1/C(5,2) = 0.1)
+  caught  ranges_arithmetic        (3 checks fail: ranges: geometric midpoints, half a decade at the ends)
+  caught  range_upper_inclusive    (1 checks fail: which_range: a midpoint belongs to the upper range)
+  caught  s5_upper_inclusive       (1 checks fail: S5 range [0.05, 0.2): 0.05 PASS, 0.2 UNTESTED, 0.1999 PASS, 0.0499 UNTESTED)
+  caught  label_no_mw              (1 checks fail: label: median >= 0.825 but all runs below fixed 2 -> LOSES)
+  caught  r1_inverted              (2 checks fail: R1: ratio 30 -> gamma 0.09 -> S5 PASS; ratio 1.5 -> 0.0045 -> UNTESTED)
+  caught  c0_sign                  (1 checks fail: C0: gap = L(lower) - L(max), positive)
+  caught  r2_no_prefix             (2 checks fail: R2: not monotone -> INCONCLUSIVE)
+  caught  timing_own_start         (1 checks fail: timing: order settles at 250; r first > 1.5 at 2000 (shared steps only))
+  caught  exact_loose              (1 checks fail: exact: near misses 1.05 / 4.0 and 1.0 / 3.95 are not exact (tolerance 0.01))
+  caught  fisher_greater           (1 checks fail: Fisher one-sided vs 13/20 (= scipy): k=6 -> 0.0281, k=7 -> 0.0564, k=13 -> 0.6295)
+  caught  wilson_wald              (1 checks fail: Wilson 95%: 13/20 -> [0.433, 0.819]; 0/20 lower bound 0)
+  caught  fail_bound_7             (1 checks fail: S5 verdict: 13 PASS, 12 and 7 INCONCLUSIVE, 6 FAIL)
+  caught  fp_counts_W              (1 checks fail: fingerprint: a |W|-only difference is not a mismatch)
+
+42 synthetic checks, 16 anchors: ALL PASS; mutants caught 19/19

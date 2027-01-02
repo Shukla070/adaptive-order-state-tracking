@@ -1,0 +1,35 @@
+  ok   collate right-pads with PAD and points at each example's QUERY
+  ok   the logits read at QUERY equal those of each example run alone (padding after QUERY changes nothing)
+  ok   answers are read from the class outputs only
+  ok   learning rate: warm-up over the first 10% to 0.0005, cosine down to 1e-06 (start 0.010, step 100 1.000, end 1.00e-06)
+  ok   gradient clipping for modular arithmetic only
+  ok   each data worker draws its own stream, and the same seed repeats the same batches
+  ok   test examples have the test lengths (40-256) and differ from validation
+  ok   aggregation: best as published, plus median and runs solved
+  ok   end to end on CPU with a stand-in model (learning rate 1e-2): even pairs learned in 400 steps (in-distribution scaled 1.00), one evaluation logged, test scored on 8,192 examples
+  caught  gather_wrong       (2 fail: collate right-pads with PAD and points at each example's QUERY)
+  caught  argmax_full        (1 fail: answers are read from the class outputs only)
+  caught  no_warmup          (1 fail: learning rate: warm-up over the first 10% to 0.0005, cosine down to 1e)
+  caught  clip_all           (1 fail: gradient clipping for modular arithmetic only)
+  caught  same_worker_seed   (1 fail: each data worker draws its own stream, and the same seed repeats the s)
+  caught  eval_short         (1 fail: test examples have the test lengths (3-40) and differ from validation)
+
+exp_chomsky self-test: ALL PASS (9 checks, 6/6 broken versions caught)
+torch 2.6.0+cu126 | NVIDIA GeForce RTX 4050 Laptop GPU
+resuming: 11 runs already in results/chomsky_parity.json
+    parity dp4 seed 3 step   2000  loss 0.0002  val scaled 0.605  210 ms/step (data 61)
+    parity dp4 seed 3 step   4000  loss 0.0002  val scaled 0.828  177 ms/step (data 61)
+    parity dp4 seed 3 step   6000  loss 0.0000  val scaled 0.650  166 ms/step (data 61)
+    parity dp4 seed 3 step   8000  loss 0.0000  val scaled 0.798  161 ms/step (data 60)
+    parity dp4 seed 3 step  10000  loss 0.0000  val scaled 0.685  158 ms/step (data 60)
+    parity dp4 seed 3 step  12000  loss 0.0000  val scaled 0.719  155 ms/step (data 61)
+    parity dp4 seed 3 step  14000  loss 0.0000  val scaled 0.863  154 ms/step (data 61)
+    parity dp4 seed 3 step  16000  loss 0.0000  val scaled 0.856  153 ms/step (data 61)
+    parity dp4 seed 3 step  18000  loss 0.0000  val scaled 0.857  152 ms/step (data 61)
+    parity dp4 seed 3 step  20000  loss 0.0000  val scaled 0.859  151 ms/step (data 61)
+  RUN parity dp4 seed 3: test scaled 0.848  in-distribution 1.000  (51.0 min)
+
+CHOMSKY parity dp1: best 0.824 (as published), median 0.775, solved 0/3, sorted [0.627, 0.775, 0.824]
+CHOMSKY parity dp2: best 0.938 (as published), median 0.919, solved 2/3, sorted [0.719, 0.919, 0.938]
+CHOMSKY parity dp3: best 0.886 (as published), median 0.841, solved 0/3, sorted [0.824, 0.841, 0.886]
+CHOMSKY parity dp4: best 0.848 (as published), median 0.799, solved 0/3, sorted [0.742, 0.799, 0.848]

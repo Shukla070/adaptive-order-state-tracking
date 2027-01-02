@@ -1,0 +1,21 @@
+seed 11: MATCH   task 4.8698 vs 4.8698  n_t 4.0000 vs 4.0000  |W| 0.1874 vs 0.1876
+seed 12: MATCH   task 4.8731 vs 4.8731  n_t 4.0000 vs 4.0000  |W| 0.1891 vs 0.1891
+seed 13: MATCH   task 4.8676 vs 4.8676  n_t 4.0000 vs 4.0000  |W| 0.1835 vs 0.1836
+seed 14: MATCH   task 4.8697 vs 4.8697  n_t 4.0000 vs 4.0000  |W| 0.1891 vs 0.1890
+seed 15: MATCH   task 4.8712 vs 4.8712  n_t 4.0000 vs 4.0000  |W| 0.1864 vs 0.1860
+seed 16: MATCH   task 4.8695 vs 4.8695  n_t 4.0000 vs 4.0000  |W| 0.1869 vs 0.1863
+seed 17: MATCH   task 4.8709 vs 4.8709  n_t 4.0000 vs 4.0000  |W| 0.1858 vs 0.1857
+seed 18: MATCH   task 4.8644 vs 4.8644  n_t 4.0000 vs 4.0000  |W| 0.1882 vs 0.1881
+seed 19: MATCH   task 4.8696 vs 4.8696  n_t 4.0000 vs 4.0000  |W| 0.1865 vs 0.1863
+seed 20: MATCH   task 4.8704 vs 4.8704  n_t 4.0000 vs 4.0000  |W| 0.1881 vs 0.1881
+seed 21: MATCH   task 4.8690 vs 4.8690  n_t 4.0000 vs 4.0000  |W| 0.1872 vs 0.1873
+seed 22: MATCH   task 4.8699 vs 4.8699  n_t 4.0000 vs 4.0000  |W| 0.1877 vs 0.1877
+seed 23: MATCH   task 4.8696 vs 4.8696  n_t 4.0000 vs 4.0000  |W| 0.1864 vs 0.1863
+seed 24: MATCH   task 4.8649 vs 4.8649  n_t 4.0000 vs 4.0000  |W| 0.1875 vs 0.1874
+seed 25: MATCH   task 4.8675 vs 4.8675  n_t 4.0000 vs 4.0000  |W| 0.1878 vs 0.1878
+seed 26: MATCH   task 4.8644 vs 4.8644  n_t 4.0000 vs 4.0000  |W| 0.1899 vs 0.1899
+seed 27: MATCH   task 4.8713 vs 4.8713  n_t 4.0000 vs 4.0000  |W| 0.1874 vs 0.1875
+seed 28: MATCH   task 4.8668 vs 4.8668  n_t 4.0000 vs 4.0000  |W| 0.1863 vs 0.1863
+seed 29: MATCH   task 4.8703 vs 4.8703  n_t 4.0000 vs 4.0000  |W| 0.1858 vs 0.1858
+seed 30: MATCH   task 4.8695 vs 4.8695  n_t 4.0000 vs 4.0000  |W| 0.1856 vs 0.1857
+FINGERPRINT OK

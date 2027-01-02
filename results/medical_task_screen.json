@@ -1,0 +1,25 @@
+{
+ "patients_with_medications": 16734,
+ "medication_rows": 844545,
+ "events": {
+  "new_start": 93135,
+  "group_start": 3869,
+  "switch": 311,
+  "group_stop": 287
+ },
+ "switch_share_of_new_starts": 0.0033392387394642186,
+ "respiratory_patients": 1391,
+ "respiratory_regimen_changes": {
+  "median": 0,
+  "p90": 0,
+  "max": 4
+ },
+ "facility": {
+  "stays": 26256,
+  "transfer": 310,
+  "organisations": 687,
+  "stays_busiest": 3400,
+  "present_median": 2.0,
+  "present_max": 7
+ }
+}

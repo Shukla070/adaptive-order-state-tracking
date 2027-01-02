@@ -1,0 +1,15 @@
+Clinical state-tracking benchmark, model sweep (late average of the primary score; dev)
+  med T1  (floor 0.5000; tracks = median >= floor + 0.1)
+    lstm         median 0.9071  runs [0.8915, 0.894, 0.9071, 0.9095, 0.9202]  rise +0.0084  tracks
+    ORDER ([2,2] v [1,1]): INCOMPLETE (0/5 and 0/5 runs)
+    [2,1]: INCOMPLETE (0/5 and 0/5 runs)
+    [2,2] against baselines: transformer INCOMPLETE (0/5 and 0/5 runs); lstm INCOMPLETE (0/5 and 5/5 runs); decay INCOMPLETE (0/5 and 0/5 runs)
+  med T2  (floor 0.8423; tracks = median >= floor + 0.1)
+    lstm         median 0.9817  runs [0.9758, 0.9788, 0.9817, 0.9824, 0.9862]  rise -0.0099  tracks
+    ORDER ([2,2] v [1,1]): INCOMPLETE (0/5 and 0/5 runs)
+    [2,1]: INCOMPLETE (0/5 and 0/5 runs)
+    [2,2] against baselines: transformer INCOMPLETE (0/5 and 0/5 runs); lstm INCOMPLETE (0/5 and 5/5 runs); decay INCOMPLETE (0/5 and 0/5 runs)
+  icu T3  (floor 0.5000; tracks = median >= floor + 0.1)
+    ORDER ([2,2] v [1,1]): INCOMPLETE (0/5 and 0/5 runs)
+    [2,1]: INCOMPLETE (0/5 and 0/5 runs)
+    [2,2] against baselines: transformer INCOMPLETE (0/5 and 0/5 runs); lstm INCOMPLETE (0/5 and 0/5 runs); decay INCOMPLETE (0/5 and 0/5 runs)

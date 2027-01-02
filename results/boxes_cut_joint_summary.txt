@@ -1,0 +1,4 @@
+BOXES CUT: CUT KEEPS ACCURACY   (drop with the second factor off in layers 2-4 together, sorted [0.002, 0.004, 0.012, 0.015, 0.029]; median 0.012; below 0.03 in 5/5)
+          validation split: CUT KEEPS ACCURACY   (drop with the second factor off in layers 2-4 together, sorted [-0.006, 0.001, 0.008, 0.019, 0.037]; median 0.008; below 0.03 in 4/5)
+  E, sorted: full [2,2,2,2] [0.795, 0.875, 0.919, 0.925, 0.926]; cut to [2,1,1,1] [0.766, 0.863, 0.909, 0.914, 0.924]; trained [2,1,1,1] [0.82, 0.833, 0.871, 0.897, 0.956]
+  report only: FIRST factor off in layers 2-4 together, drop sorted [-0.004, 0.0, 0.005, 0.009, 0.014]; first factor off in one layer, median drop by layer [0.908, 0.002, 0.002, 0.001]

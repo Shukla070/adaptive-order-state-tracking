@@ -1,0 +1,6 @@
+seed 11: MATCH   task 4.8698 vs 4.8698  n_t 4.0000 vs 4.0000  |W| 0.1879 vs 0.1876
+seed 12: MATCH   task 4.8731 vs 4.8731  n_t 4.0000 vs 4.0000  |W| 0.1891 vs 0.1891
+seed 13: MATCH   task 4.8676 vs 4.8676  n_t 4.0000 vs 4.0000  |W| 0.1843 vs 0.1836
+seed 14: MATCH   task 4.8697 vs 4.8697  n_t 4.0000 vs 4.0000  |W| 0.1886 vs 0.1890
+seed 15: MATCH   task 4.8712 vs 4.8712  n_t 4.0000 vs 4.0000  |W| 0.1866 vs 0.1860
+FINGERPRINT OK

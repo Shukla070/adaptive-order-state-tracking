@@ -1,0 +1,17 @@
+Shortcut floors on dev (state accuracy; a list that ignores stops scores 0.5)
+  T1: exact 1.0; ignore 0.5; bag 0.9542; last 0.9887; recent32 0.8292 (else YES); window128 0.9672 (else NO); window512 0.9878 (else NO)
+      state queries 98695; exact on all queries 1.0; distance (tokens) {'ACTIVE': [2.0, 20.0, 81.0, 1686.0], 'STOPPED': [2.0, 18.0, 92.0, 1537.0]}; beyond 32 / 128 / 512 / 2048: [0.3384, 0.0501, 0.0024, 0.0]
+      {'share_last_wrong (counting needed)': 0.0157, 'share_bag_wrong (order needed)': 0.0634}; subsets {'shortcut_wrong': 6260, 'far_over_512': 236, 'counting': 1550}
+      queries bag cannot see: {'ACTIVE': 6260, 'STOPPED': 30406}, where it scores 0.5
+      best shortcut bag 0.9542; sanity pass  ->  SHORTCUT, judged on the hard subset
+  T2: exact 1.0; ignore 0.5; bag 0.7386; last 0.9046; recent32 0.8423 (else NO); window128 0.9032 (else NO); window512 0.9046 (else YES)
+      state queries 1038; exact on all queries 1.0; distance (tokens) {'ON': [1.0, 11.0, 39.0, 298.0], 'ENDED': [1.0, 11.0, 53.8, 337.0]}; beyond 32 / 128 / 512 / 2048: [0.1628, 0.0154, 0.0, 0.0]
+      {'share_last_wrong (counting needed)': 0.1329, 'share_bag_wrong (order needed)': 0.3642}; subsets {'shortcut_wrong': 228, 'far_over_512': '<10', 'counting': None}
+      queries recent32 cannot see: {'ON': 106, 'ENDED': 63}, where it scores 0.5
+      best shortcut recent32 0.8423; sanity pass  ->  NEEDS TRACKING
+  T3: exact 1.0; ignore 0.5; first 0.2594; mode 0.3463; recent32 0.9846 (else OFF); window128 0.9997 (else OFF); window512 1.0 (else OFF)
+      state queries 32948; exact on all queries 1.0; distance (tokens) {'ON': [2.0, 2.0, 14.0, 189.0], 'OFF_AFTER': [2.0, 13.0, 110.0, 2492.0]}; beyond 32 / 128 / 512 / 2048: [0.1344, 0.0309, 0.0048, 0.0002]
+      {'share_on_changed_since_start': 0.4811}; subsets {'shortcut_wrong': 644, 'far_over_512': 157, 'counting': None}
+      queries recent32 cannot see: {'ON': 644, 'OFF_AFTER': 3783}, where it scores 0.5
+      best shortcut recent32 0.9846; sanity pass  ->  SHORTCUT, judged on the hard subset
+FLOORS DONE (0.1 min)

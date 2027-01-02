@@ -37,3 +37,16 @@ checkpoints/
 
 # Boxes dataset, downloaded by work/exp_boxes_order.py (28 MB zip)
 boxes_data/
+
+# Synthea sample data (synthetic; regenerate or re-download, never committed)
+synthea_sample_data_csv_latest/
+# Synthea output we generate (synthetic) and the task data built from it
+synthea_out/
+med_data/
+# Clinical data under a data use agreement (MIMIC-IV etc.) must live OUTSIDE
+# this repository; these patterns are only a second line of defence.
+mimic*/
+physionet*/
+
+# Console logs of Grazzi et al.'s own code run for comparison (29 MB); the figures quoted are in PLAN.md
+results/grazzi_ref_*.log

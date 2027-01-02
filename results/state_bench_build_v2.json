@@ -1,0 +1,161 @@
+{
+ "meta": {
+  "train_adm": 150000,
+  "eval_adm": 20000,
+  "limit_adm": 0,
+  "nq": 8,
+  "nq_icu": 8,
+  "min_count": 20,
+  "seed": 20261120,
+  "medicine_vocab": 1178,
+  "drip_vocab": 64,
+  "drips_kept": [
+   "propofol",
+   "norepinephrine",
+   "phenylephrine",
+   "fentanyl_(concentrate)",
+   "insulin_-_regular",
+   "heparin_sodium",
+   "acetaminophen-iv",
+   "nitroglycerin",
+   "dexmedetomidine_(precedex)",
+   "midazolam_(versed)",
+   "vasopressin",
+   "epinephrine",
+   "phenylephrine_(50+250)",
+   "furosemide_(lasix)_250+50",
+   "nicardipine",
+   "pantoprazole_(protonix)",
+   "morphine_sulfate",
+   "calcium_gluconate_(crrt)",
+   "levetiracetam_(keppra)",
+   "furosemide_(lasix)",
+   "dopamine",
+   "kcl_(crrt)",
+   "amiodarone_600+500",
+   "octreotide",
+   "diltiazem",
+   "cisatracurium",
+   "milrinone",
+   "nicardipine_40mg+200",
+   "amiodarone",
+   "esmolol"
+  ],
+  "patients_in_two_splits": 0,
+  "out_dir_inside_repo": false
+ },
+ "splits": {
+  "train": {
+   "alert_episodes": 6510,
+   "alert_episodes_ended": 4456,
+   "aside_after_discharge": 17906,
+   "aside_base_rows": 960030,
+   "aside_ended_before_admission": 657,
+   "aside_no_start": 6520,
+   "aside_stop_not_after_start": 283636,
+   "icu_streams": 44806,
+   "med_streams": 127340,
+   "q_T1_ACTIVE": 514590,
+   "q_T1_NEVER": 131837,
+   "q_T1_STOPPED": 229843,
+   "q_T2_ENDED": 2320,
+   "q_T2_ON": 4474,
+   "q_T2_WARFARIN_ONLY": 5446,
+   "q_T3_NEVER": 46985,
+   "q_T3_OFF_AFTER": 96125,
+   "q_T3_ON": 168972,
+   "stays_viable": 15864,
+   "warfarin_streams": 12329,
+   "med_tokens": [
+    33.0,
+    87.0,
+    296.0,
+    6195.0
+   ],
+   "icu_tokens": [
+    15.0,
+    76.0,
+    356.0,
+    8121.0
+   ]
+  },
+  "dev": {
+   "alert_episodes": 913,
+   "alert_episodes_ended": 610,
+   "aside_after_discharge": 2324,
+   "aside_base_rows": 125696,
+   "aside_ended_before_admission": 91,
+   "aside_no_start": 909,
+   "aside_stop_not_after_start": 37170,
+   "icu_streams": 5589,
+   "med_streams": 16826,
+   "q_T1_ACTIVE": 68289,
+   "q_T1_NEVER": 17268,
+   "q_T1_STOPPED": 30406,
+   "q_T2_ENDED": 315,
+   "q_T2_ON": 723,
+   "q_T2_WARFARIN_ONLY": 796,
+   "q_T3_NEVER": 5920,
+   "q_T3_OFF_AFTER": 12050,
+   "q_T3_ON": 20898,
+   "stays_viable": 2001,
+   "warfarin_streams": 1735,
+   "med_tokens": [
+    33.0,
+    87.0,
+    294.0,
+    2968.0
+   ],
+   "icu_tokens": [
+    15.0,
+    77.0,
+    364.2,
+    6077.0
+   ]
+  },
+  "test": {
+   "alert_episodes": 847,
+   "alert_episodes_ended": 565,
+   "aside_after_discharge": 2284,
+   "aside_base_rows": 127417,
+   "aside_ended_before_admission": 93,
+   "aside_no_start": 781,
+   "aside_stop_not_after_start": 37274,
+   "icu_streams": 5609,
+   "med_streams": 16946,
+   "q_T1_ACTIVE": 68931,
+   "q_T1_NEVER": 17410,
+   "q_T1_STOPPED": 30378,
+   "q_T2_ENDED": 262,
+   "q_T2_ON": 653,
+   "q_T2_WARFARIN_ONLY": 736,
+   "q_T3_NEVER": 5802,
+   "q_T3_OFF_AFTER": 12110,
+   "q_T3_ON": 21184,
+   "stays_viable": 2009,
+   "warfarin_streams": 1676,
+   "med_tokens": [
+    33.0,
+    86.0,
+    293.0,
+    2988.0
+   ],
+   "icu_tokens": [
+    15.0,
+    78.0,
+    349.0,
+    6526.0
+   ]
+  }
+ },
+ "minutes": 10.185555517673492,
+ "dev_ignore_stops_state_accuracy": {
+  "T1": 0.5,
+  "T2": 0.5,
+  "T3": 0.5
+ },
+ "recount": {
+  "T2_alert_episodes_ended_train_dev": 5066,
+  "T3_stays_viable_train_dev": 17865
+ }
+}

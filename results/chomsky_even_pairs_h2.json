@@ -1,0 +1,2383 @@
+{
+ "task": "even_pairs",
+ "steps": 20000,
+ "protocol": "grazzi_parity_cfg",
+ "setting": "grazzi_parity_cfg",
+ "variant": "authors",
+ "backend": "fla",
+ "pad_to": 256,
+ "backward_in_autocast": true,
+ "answer": "grazzi",
+ "runs": [
+  {
+   "task": "even_pairs",
+   "model": "dp1",
+   "n_h": 1,
+   "seed": 11,
+   "steps": 20000,
+   "params": 530112,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 23.741174893882512,
+   "data_fraction": 0.34437867114016085
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp1",
+   "n_h": 1,
+   "seed": 12,
+   "steps": 20000,
+   "params": 530112,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 22.727382765233052,
+   "data_fraction": 0.33604257018442574
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp1",
+   "n_h": 1,
+   "seed": 13,
+   "steps": 20000,
+   "params": 530112,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 23.44365375151586,
+   "data_fraction": 0.302743232667665
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp1",
+   "n_h": 1,
+   "seed": 14,
+   "steps": 20000,
+   "params": 530112,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 23.672200311534105,
+   "data_fraction": 0.2892056637837472
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp1",
+   "n_h": 1,
+   "seed": 15,
+   "steps": 20000,
+   "params": 530112,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 24.50071610403247,
+   "data_fraction": 0.27269254353112543
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp1",
+   "n_h": 1,
+   "seed": 16,
+   "steps": 20000,
+   "params": 530112,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 22.678163107533084,
+   "data_fraction": 0.3231203277595766
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp1",
+   "n_h": 1,
+   "seed": 17,
+   "steps": 20000,
+   "params": 530112,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 22.433893565899538,
+   "data_fraction": 0.3308999652908131
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp1",
+   "n_h": 1,
+   "seed": 18,
+   "steps": 20000,
+   "params": 530112,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 22.61360354425075,
+   "data_fraction": 0.3236532207479264
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp1",
+   "n_h": 1,
+   "seed": 19,
+   "steps": 20000,
+   "params": 530112,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 23.47914866213299,
+   "data_fraction": 0.29729885682208634
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp1",
+   "n_h": 1,
+   "seed": 20,
+   "steps": 20000,
+   "params": 530112,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 22.275957979265755,
+   "data_fraction": 0.34752050681401514
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp2",
+   "n_h": 2,
+   "seed": 11,
+   "steps": 20000,
+   "params": 599744,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 33.010852227117475,
+   "data_fraction": 0.3652137537472705
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp2",
+   "n_h": 2,
+   "seed": 12,
+   "steps": 20000,
+   "params": 599744,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 33.60335680815042,
+   "data_fraction": 0.35158082868415125
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp2",
+   "n_h": 2,
+   "seed": 13,
+   "steps": 20000,
+   "params": 599744,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 34.141049064932545,
+   "data_fraction": 0.3394849102842497
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp2",
+   "n_h": 2,
+   "seed": 14,
+   "steps": 20000,
+   "params": 599744,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 32.9601780333013,
+   "data_fraction": 0.35993352153459385
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp2",
+   "n_h": 2,
+   "seed": 15,
+   "steps": 20000,
+   "params": 599744,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 32.746027972333835,
+   "data_fraction": 0.36600999971467346
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp2",
+   "n_h": 2,
+   "seed": 16,
+   "steps": 20000,
+   "params": 599744,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 33.18867406436669,
+   "data_fraction": 0.3584818573073704
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp2",
+   "n_h": 2,
+   "seed": 17,
+   "steps": 20000,
+   "params": 599744,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 33.44503831141628,
+   "data_fraction": 0.35194120830451125
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp2",
+   "n_h": 2,
+   "seed": 18,
+   "steps": 20000,
+   "params": 599744,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 32.66884836466634,
+   "data_fraction": 0.36981233705778177
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp2",
+   "n_h": 2,
+   "seed": 19,
+   "steps": 20000,
+   "params": 599744,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 32.613775497149135,
+   "data_fraction": 0.3731037798714285
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp2",
+   "n_h": 2,
+   "seed": 20,
+   "steps": 20000,
+   "params": 599744,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 32.63563353054924,
+   "data_fraction": 0.3728003880390691
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp4",
+   "n_h": 4,
+   "seed": 11,
+   "steps": 20000,
+   "params": 739008,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 53.111962478266406,
+   "data_fraction": 0.4123654243405825
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp4",
+   "n_h": 4,
+   "seed": 12,
+   "steps": 20000,
+   "params": 739008,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 52.95879681504836,
+   "data_fraction": 0.4156074724733151
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp4",
+   "n_h": 4,
+   "seed": 13,
+   "steps": 20000,
+   "params": 739008,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 53.043031542917014,
+   "data_fraction": 0.41193303937513237
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp4",
+   "n_h": 4,
+   "seed": 14,
+   "steps": 20000,
+   "params": 739008,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 57.19382722791634,
+   "data_fraction": 0.3950514463064864
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp4",
+   "n_h": 4,
+   "seed": 15,
+   "steps": 20000,
+   "params": 739008,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 56.15069930448468,
+   "data_fraction": 0.38673031604085484
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp4",
+   "n_h": 4,
+   "seed": 16,
+   "steps": 20000,
+   "params": 739008,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 54.26659406566566,
+   "data_fraction": 0.36761109681717374
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp4",
+   "n_h": 4,
+   "seed": 17,
+   "steps": 20000,
+   "params": 739008,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 55.313899810482205,
+   "data_fraction": 0.32957379740344184
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp4",
+   "n_h": 4,
+   "seed": 18,
+   "steps": 20000,
+   "params": 739008,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 52.86652023973487,
+   "data_fraction": 0.41573086448073304
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp4",
+   "n_h": 4,
+   "seed": 19,
+   "steps": 20000,
+   "params": 739008,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 52.736330092867135,
+   "data_fraction": 0.42489808372765314
+  },
+  {
+   "task": "even_pairs",
+   "model": "dp4",
+   "n_h": 4,
+   "seed": 20,
+   "steps": 20000,
+   "params": 739008,
+   "hidden": 128,
+   "heads": 4,
+   "head_dim": 32,
+   "variant": "authors",
+   "setting": "grazzi_parity_cfg",
+   "batch": 256,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "layers": 2,
+   "backend": "fla",
+   "pad_to": 256,
+   "backward_in_autocast": true,
+   "answer": "grazzi",
+   "test_acc": 1.0,
+   "test_scaled": 1.0,
+   "indist_acc": 1.0,
+   "indist_scaled": 1.0,
+   "curve": [
+    [
+     2000,
+     0.0001,
+     1.0
+    ],
+    [
+     4000,
+     0.0,
+     1.0
+    ],
+    [
+     6000,
+     0.0,
+     1.0
+    ],
+    [
+     8000,
+     0.0,
+     1.0
+    ],
+    [
+     10000,
+     0.0,
+     1.0
+    ],
+    [
+     12000,
+     0.0,
+     1.0
+    ],
+    [
+     14000,
+     0.0,
+     1.0
+    ],
+    [
+     16000,
+     0.0,
+     1.0
+    ],
+    [
+     18000,
+     0.0,
+     1.0
+    ],
+    [
+     20000,
+     0.0,
+     1.0
+    ]
+   ],
+   "minutes": 52.78920612628378,
+   "data_fraction": 0.42424470961465943
+  }
+ ]
+}

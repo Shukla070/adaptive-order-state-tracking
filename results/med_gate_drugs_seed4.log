@@ -1,0 +1,44 @@
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+med: vocab 21, train 2, UNK tokens in eval: 63
+  ok   parse: 'aspirin and lisinopril .' -> 2 drugs, well formed
+  ok   parse: 'none .' -> empty; 'aspirin and and .' -> {aspirin}, malformed; no '.' -> malformed
+  ok   cross-check: a right list in the wrong order is wrong in both greedy sequence and teacher-forced scoring, so they agree (0 disagreements); a set comparison would count 1
+  ok   scores: pooled P 0.5, R 0.667, F1 0.571; per-answer F1 (0.5+1+1+0)/4 = 0.625; exact 2/4; wrong 3/4; malformed 1/4
+  ok   scores: a group with only empty true lists -> precision, recall, F1 n/a; exact 2/3; wrong 1/3
+  ok   decoding: batched equals one at a time (prompts of different lengths)
+  ok   exact match: greedy and teacher-forced agree (right: True, wrong first drug: False)
+med: vocab 21, train 2, UNK tokens in eval: 63
+  caught  parse_keeps_and      (2 fail: parse: 'aspirin and lisinopril .' -> 2 drugs, well formed)
+med: vocab 21, train 2, UNK tokens in eval: 63
+  caught  f1_arithmetic        (1 fail: scores: pooled P 0.5, R 0.667, F1 0.571; per-answer F1 (0.5+1+1+0)/4 = 0.625; exact 2/4; wrong 3/4; malformed 1/4)
+med: vocab 21, train 2, UNK tokens in eval: 63
+  caught  pad_mixed_lengths    (1 fail: decoding: batched equals one at a time (prompts of different lengths))
+med: vocab 21, train 2, UNK tokens in eval: 63
+  caught  tf_off_by_one        (1 fail: exact match: greedy and teacher-forced agree (right: True, wrong first drug: False))
+med: vocab 21, train 2, UNK tokens in eval: 63
+  caught  empty_as_zero        (1 fail: scores: a group with only empty true lists -> precision, recall, F1 n/a; exact 2/3; wrong 1/3)
+med: vocab 21, train 2, UNK tokens in eval: 63
+  caught  cross_check_on_sets  (1 fail: cross-check: a right list in the wrong order is wrong in both greedy sequence and teacher-forced scoring, so they agree (0 disagreements); a set comparison would count 1)
+med: vocab 21, train 2, UNK tokens in eval: 63
+  caught  duplicates_allowed   (1 fail: parse: 'none .' -> empty; 'aspirin and and .' -> {aspirin}, malformed; no '.' -> malformed)
+
+score_med_drugs self-test: ALL PASS (7 checks, 7/7 broken versions caught)
+med: vocab 258, train 87898, UNK tokens in eval: 2
+  model checkpoints/med_gate/gate_K3_seed4.pt (seed 4, K 3, gamma 0.00012581897404753478); 13683 dev examples
+  decoded 13683 answers in 1.9 min
+  ALL  exact (sequence, as training) 0.965  exact (right set) 0.968  right set in wrong order or repeated 0.003
+  ALL  precision 0.992  recall 0.993  F1 0.993  (per answer 0.994)  wrong drugs per answer 0.049  malformed 0.009
+  hard>=3  n  1876  exact seq 0.847  set 0.861  P 0.973  R 0.975  F1 0.974  wrong/answer 0.226
+  len1-2   n  4930  exact seq 0.985  set 0.985  P 0.991  R 0.999  F1 0.995  wrong/answer 0.014
+  len3-4   n  2993  exact seq 0.963  set 0.969  P 0.992  R 0.998  F1 0.995  wrong/answer 0.034
+  len5-6   n  1817  exact seq 0.945  set 0.948  P 0.992  R 0.991  F1 0.991  wrong/answer 0.095
+  len=0    n  2018  exact seq 0.987  set 0.987  P   n/a  R   n/a  F1   n/a  wrong/answer 0.015
+  len>=7   n  1925  exact seq 0.916  set 0.923  P 0.994  R 0.989  F1 0.992  wrong/answer 0.154
+  ops=0    n  5586  exact seq 0.995  set 0.995  P 0.999  R 0.998  F1 0.999  wrong/answer 0.011
+  ops=1    n  2173  exact seq 0.987  set 0.989  P 0.997  R 0.997  F1 0.997  wrong/answer 0.013
+  ops=2    n  2525  exact seq 0.981  set 0.985  P 0.994  R 0.997  F1 0.995  wrong/answer 0.023
+  ops=3    n  1212  exact seq 0.946  set 0.954  P 0.988  R 0.993  F1 0.991  wrong/answer 0.052
+  ops=4    n  1098  exact seq 0.940  set 0.948  P 0.986  R 0.986  F1 0.986  wrong/answer 0.082
+  ops>=5   n  1089  exact seq 0.781  set 0.788  P 0.942  R 0.956  F1 0.949  wrong/answer 0.335
+  cross-check: exact match greedy 0.9654 vs teacher-forced 0.9654; disagreements 0
+  written: results/med_gate_drugs_seed4.json

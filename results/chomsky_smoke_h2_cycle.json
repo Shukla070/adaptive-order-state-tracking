@@ -1,0 +1,47 @@
+[
+ {
+  "task": "cycle_nav",
+  "model": "dp2",
+  "params": 601280,
+  "hidden": 128,
+  "heads": 4,
+  "head_dim": 32,
+  "variant": "authors",
+  "ms_per_step": 104.29869873526816,
+  "data_ms_per_step": 9.220556161987284,
+  "peak_mem_gb": 1.79735552,
+  "loss": 1.4731956720352173,
+  "hours_per_run": 0.581350534082718,
+  "steps_per_run": 20000
+ },
+ {
+  "task": "cycle_nav",
+  "model": "dp3",
+  "params": 670912,
+  "hidden": 128,
+  "heads": 4,
+  "head_dim": 32,
+  "variant": "authors",
+  "ms_per_step": 133.96726560313255,
+  "data_ms_per_step": 9.222007552549863,
+  "peak_mem_gb": 2.093575168,
+  "loss": 1.418857216835022,
+  "hours_per_run": 0.7456386960767365,
+  "steps_per_run": 20000
+ },
+ {
+  "task": "cycle_nav",
+  "model": "dp5",
+  "params": 810176,
+  "hidden": 128,
+  "heads": 4,
+  "head_dim": 32,
+  "variant": "authors",
+  "ms_per_step": 188.1478896131739,
+  "data_ms_per_step": 6.970018581099187,
+  "peak_mem_gb": 3.212622848,
+  "loss": 1.485883355140686,
+  "hours_per_run": 1.0476740895559002,
+  "steps_per_run": 20000
+ }
+]

@@ -1,0 +1,132 @@
+{
+ "gate_K3_seed0.pt": [
+  {
+   "layer": 0,
+   "order": 2.4536,
+   "share_2plus": 0.7287,
+   "share_all": 0.7249,
+   "by_kind": {
+    "description": 2.925,
+    "visits": 2.292,
+    "query": 3.0,
+    "answer": 2.946
+   }
+  },
+  {
+   "layer": 1,
+   "order": 1.2869,
+   "share_2plus": 0.1532,
+   "share_all": 0.1337,
+   "by_kind": {
+    "description": 1.518,
+    "visits": 1.173,
+    "query": 1.658,
+    "answer": 1.835
+   }
+  }
+ ],
+ "gate_K3_seed1.pt": [
+  {
+   "layer": 0,
+   "order": 2.2431,
+   "share_2plus": 0.7305,
+   "share_all": 0.5126,
+   "by_kind": {
+    "description": 2.321,
+    "visits": 2.133,
+    "query": 3.0,
+    "answer": 2.933
+   }
+  },
+  {
+   "layer": 1,
+   "order": 1.4332,
+   "share_2plus": 0.2191,
+   "share_all": 0.214,
+   "by_kind": {
+    "description": 1.836,
+    "visits": 1.248,
+    "query": 1.824,
+    "answer": 2.343
+   }
+  }
+ ],
+ "gate_K3_seed2.pt": [
+  {
+   "layer": 0,
+   "order": 1.9355,
+   "share_2plus": 0.5037,
+   "share_all": 0.4319,
+   "by_kind": {
+    "description": 2.515,
+    "visits": 1.699,
+    "query": 2.5,
+    "answer": 2.945
+   }
+  },
+  {
+   "layer": 1,
+   "order": 1.3272,
+   "share_2plus": 0.1793,
+   "share_all": 0.1479,
+   "by_kind": {
+    "description": 1.644,
+    "visits": 1.172,
+    "query": 1.852,
+    "answer": 2.063
+   }
+  }
+ ],
+ "gate_K3_seed3.pt": [
+  {
+   "layer": 0,
+   "order": 2.1779,
+   "share_2plus": 0.6012,
+   "share_all": 0.5767,
+   "by_kind": {
+    "description": 2.458,
+    "visits": 2.018,
+    "query": 3.0,
+    "answer": 2.945
+   }
+  },
+  {
+   "layer": 1,
+   "order": 1.2243,
+   "share_2plus": 0.1293,
+   "share_all": 0.0949,
+   "by_kind": {
+    "description": 1.528,
+    "visits": 1.088,
+    "query": 1.613,
+    "answer": 1.852
+   }
+  }
+ ],
+ "gate_K3_seed4.pt": [
+  {
+   "layer": 0,
+   "order": 2.2097,
+   "share_2plus": 0.6582,
+   "share_all": 0.5515,
+   "by_kind": {
+    "description": 2.58,
+    "visits": 2.046,
+    "query": 3.0,
+    "answer": 2.839
+   }
+  },
+  {
+   "layer": 1,
+   "order": 1.3201,
+   "share_2plus": 0.1912,
+   "share_all": 0.1289,
+   "by_kind": {
+    "description": 1.537,
+    "visits": 1.166,
+    "query": 2.196,
+    "answer": 2.135
+   }
+  }
+ ]
+}

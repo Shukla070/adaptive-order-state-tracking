@@ -1,0 +1,392 @@
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+PART 1: checks
+  ok   C1 cut model = parent with first layer open and second layer's factor 2 closed (float64)  1.1e-15
+  ok   C1b control: with the parent's factor 2 open the outputs differ  1.9e+00
+  ok   C1c control: closing the first layer's factor 2 instead also differs  2.9e+00
+  ok   C2 layer orders [2, 1], no gate modules left  
+  ok   C2b parameters = parent - gates - the cut layer's factor 1  17312 vs 24164 - 4484 - 2368
+  ok   C2c a parent with a missing tensor is refused  
+  ok   C3 a gamma-0.003 checkpoint reloads exactly; another gamma or build is refused  
+  ok   C4 fine-tune: 8 evaluations, late E = mean of the last 4 (0.65), finite losses  
+  ok   C4b fine-tune data order differs from the parent run's  
+  ok   C4c cut0: one evaluation, no training  
+  ok   C4d evaluation alone changes no weight  
+  ok   C5 shortest passing length wins: cut0 drops, cut2000 holds -> CUT WORKS at 2000  
+  ok   C5b cut0 holds -> CUT WORKS at 0  
+  ok   C5c the control passing too -> NOT ATTRIBUTABLE  
+  ok   C5d nothing passes -> CUT LOSES  
+  ok   C5e paired tolerance 0.03: a 0.025 drop still passes, a 0.10 drop does not  
+  ok   C5f the label still applies: no paired drop but median below 0.825 fails  
+  ok   C6 pairing: cut0 against the parent's same-weights quick E, fine-tuned arms against its late average  
+  ok   C7 default dtype is float32 after the checks (training uses it)  
+PART 2: deliberately broken versions -- each must make some check fail
+  caught  cut_layer0           (1 fail: raised ValueError: blocks.0.mix.delta.base.k.weight: parent (64, 32) vs cut (32, 32))
+  caught  slice_factor1        (1 fail: C1 cut model = parent with first layer open and second layer's factor 2 closed (float64))
+  caught  slice_interleaved    (1 fail: C1 cut model = parent with first layer open and second layer's factor 2 closed (float64))
+  caught  conv_second_half     (1 fail: C1 cut model = parent with first layer open and second layer's factor 2 closed (float64))
+  caught  same_data_order      (1 fail: C4b fine-tune data order differs from the parent run's)
+  caught  late_from_start      (2 fail: C4 fine-tune: 8 evaluations, late E = mean of the last 4 (0.65), finite losses)
+  caught  paired_strict        (1 fail: C5e paired tolerance 0.03: a 0.025 drop still passes, a 0.10 drop does not)
+  caught  longest_first        (2 fail: C5 shortest passing length wins: cut0 drops, cut2000 holds -> CUT WORKS at 2000)
+  caught  ignore_control       (1 fail: C5c the control passing too -> NOT ATTRIBUTABLE)
+  caught  cut0_vs_late         (1 fail: C6 pairing: cut0 against the parent's same-weights quick E, fine-tuned arms against its late average)
+  caught  dtype_leak           (1 fail: C7 default dtype left at torch.float64)
+
+19 checks: ALL PASS; mutants caught 11/11
+boxes: vocab 123, train 78402, eval [2000, 2000, 2000, 2000, 2000, 1020], UNK tokens in eval: 0
+
+>>> boxes_cut|cut0|seed0  (08:05)
+<<< boxes_cut|cut0|seed0  late E 0.889  (parent late 0.876)  full-test E 0.891  train 0.0 min, eval 0.0 min
+
+>>> boxes_cut|cut0|seed1  (08:05)
+<<< boxes_cut|cut0|seed1  late E 0.778  (parent late 0.767)  full-test E 0.773  train 0.0 min, eval 0.0 min
+
+>>> boxes_cut|cut0|seed2  (08:06)
+<<< boxes_cut|cut0|seed2  late E 0.920  (parent late 0.858)  full-test E 0.923  train 0.0 min, eval 0.0 min
+
+>>> boxes_cut|cut0|seed10  (08:06)
+<<< boxes_cut|cut0|seed10  late E 0.872  (parent late 0.862)  full-test E 0.875  train 0.0 min, eval 0.0 min
+
+>>> boxes_cut|cut0|seed11  (08:06)
+<<< boxes_cut|cut0|seed11  late E 0.878  (parent late 0.851)  full-test E 0.888  train 0.0 min, eval 0.0 min
+
+>>> boxes_cut|cut0|seed12  (08:06)
+<<< boxes_cut|cut0|seed12  late E 0.615  (parent late 0.876)  full-test E 0.628  train 0.0 min, eval 0.0 min
+
+>>> boxes_cut|cut0|seed13  (08:06)
+<<< boxes_cut|cut0|seed13  late E 0.551  (parent late 0.697)  full-test E 0.529  train 0.0 min, eval 0.0 min
+
+>>> boxes_cut|cut0|seed14  (08:06)
+<<< boxes_cut|cut0|seed14  late E 0.853  (parent late 0.850)  full-test E 0.852  train 0.0 min, eval 0.0 min
+
+>>> boxes_cut|cut2000|seed0  (08:06)
+    step   250  task 0.0010  quick-eval E 0.887
+    step   500  task 0.0021  quick-eval E 0.855
+    step   750  task 0.0027  quick-eval E 0.874
+    step  1000  task 0.0026  quick-eval E 0.889
+    step  1250  task 0.0025  quick-eval E 0.898
+    step  1500  task 0.0022  quick-eval E 0.887
+    step  1750  task 0.0024  quick-eval E 0.900
+    step  2000  task 0.0028  quick-eval E 0.895
+<<< boxes_cut|cut2000|seed0  late E 0.895  (parent late 0.876)  full-test E 0.907  train 3.1 min, eval 0.2 min
+
+>>> boxes_cut|cut2000|seed1  (08:10)
+    step   250  task 0.0017  quick-eval E 0.741
+    step   500  task 0.0020  quick-eval E 0.777
+    step   750  task 0.0031  quick-eval E 0.709
+    step  1000  task 0.0023  quick-eval E 0.785
+    step  1250  task 0.0024  quick-eval E 0.701
+    step  1500  task 0.0026  quick-eval E 0.729
+    step  1750  task 0.0024  quick-eval E 0.783
+    step  2000  task 0.0023  quick-eval E 0.677
+<<< boxes_cut|cut2000|seed1  late E 0.723  (parent late 0.767)  full-test E 0.691  train 3.0 min, eval 0.2 min
+
+>>> boxes_cut|cut2000|seed2  (08:13)
+    step   250  task 0.0016  quick-eval E 0.877
+    step   500  task 0.0023  quick-eval E 0.888
+    step   750  task 0.0026  quick-eval E 0.786
+    step  1000  task 0.0025  quick-eval E 0.867
+    step  1250  task 0.0024  quick-eval E 0.928
+    step  1500  task 0.0023  quick-eval E 0.915
+    step  1750  task 0.0027  quick-eval E 0.930
+    step  2000  task 0.0028  quick-eval E 0.910
+<<< boxes_cut|cut2000|seed2  late E 0.921  (parent late 0.858)  full-test E 0.911  train 3.0 min, eval 0.2 min
+
+>>> boxes_cut|cut2000|seed10  (08:17)
+    step   250  task 0.0015  quick-eval E 0.835
+    step   500  task 0.0021  quick-eval E 0.861
+    step   750  task 0.0028  quick-eval E 0.874
+    step  1000  task 0.0024  quick-eval E 0.881
+    step  1250  task 0.0027  quick-eval E 0.863
+    step  1500  task 0.0023  quick-eval E 0.833
+    step  1750  task 0.0026  quick-eval E 0.880
+    step  2000  task 0.0020  quick-eval E 0.844
+<<< boxes_cut|cut2000|seed10  late E 0.855  (parent late 0.862)  full-test E 0.861  train 3.0 min, eval 0.2 min
+
+>>> boxes_cut|cut2000|seed11  (08:20)
+    step   250  task 0.0014  quick-eval E 0.903
+    step   500  task 0.0023  quick-eval E 0.903
+    step   750  task 0.0025  quick-eval E 0.855
+    step  1000  task 0.0022  quick-eval E 0.869
+    step  1250  task 0.0020  quick-eval E 0.880
+    step  1500  task 0.0017  quick-eval E 0.887
+    step  1750  task 0.0020  quick-eval E 0.902
+    step  2000  task 0.0018  quick-eval E 0.863
+<<< boxes_cut|cut2000|seed11  late E 0.883  (parent late 0.851)  full-test E 0.860  train 2.9 min, eval 0.2 min
+
+>>> boxes_cut|cut2000|seed12  (08:23)
+    step   250  task 0.0155  quick-eval E 0.893
+    step   500  task 0.0022  quick-eval E 0.867
+    step   750  task 0.0019  quick-eval E 0.865
+    step  1000  task 0.0024  quick-eval E 0.920
+    step  1250  task 0.0024  quick-eval E 0.901
+    step  1500  task 0.0021  quick-eval E 0.825
+    step  1750  task 0.0019  quick-eval E 0.919
+    step  2000  task 0.0023  quick-eval E 0.917
+<<< boxes_cut|cut2000|seed12  late E 0.890  (parent late 0.876)  full-test E 0.914  train 3.1 min, eval 0.2 min
+
+>>> boxes_cut|cut2000|seed13  (08:27)
+    step   250  task 0.0216  quick-eval E 0.723
+    step   500  task 0.0030  quick-eval E 0.679
+    step   750  task 0.0031  quick-eval E 0.701
+    step  1000  task 0.0028  quick-eval E 0.665
+    step  1250  task 0.0031  quick-eval E 0.708
+    step  1500  task 0.0032  quick-eval E 0.708
+    step  1750  task 0.0029  quick-eval E 0.723
+    step  2000  task 0.0031  quick-eval E 0.690
+<<< boxes_cut|cut2000|seed13  late E 0.707  (parent late 0.697)  full-test E 0.711  train 3.3 min, eval 0.2 min
+
+>>> boxes_cut|cut2000|seed14  (08:30)
+    step   250  task 0.0021  quick-eval E 0.867
+    step   500  task 0.0021  quick-eval E 0.895
+    step   750  task 0.0022  quick-eval E 0.877
+    step  1000  task 0.0028  quick-eval E 0.851
+    step  1250  task 0.0020  quick-eval E 0.907
+    step  1500  task 0.0019  quick-eval E 0.885
+    step  1750  task 0.0015  quick-eval E 0.896
+    step  2000  task 0.0025  quick-eval E 0.839
+<<< boxes_cut|cut2000|seed14  late E 0.882  (parent late 0.850)  full-test E 0.841  train 3.1 min, eval 0.2 min
+
+>>> boxes_cut|cut4000|seed0  (08:34)
+    step   500  task 0.0016  quick-eval E 0.855
+    step  1000  task 0.0026  quick-eval E 0.889
+    step  1500  task 0.0023  quick-eval E 0.887
+    step  2000  task 0.0026  quick-eval E 0.895
+    step  2500  task 0.0028  quick-eval E 0.811
+    step  3000  task 0.0021  quick-eval E 0.879
+    step  3500  task 0.0026  quick-eval E 0.897
+    step  4000  task 0.0020  quick-eval E 0.885
+<<< boxes_cut|cut4000|seed0  late E 0.868  (parent late 0.876)  full-test E 0.890  train 6.0 min, eval 0.2 min
+
+>>> boxes_cut|cut4000|seed1  (08:40)
+    step   500  task 0.0019  quick-eval E 0.777
+    step  1000  task 0.0027  quick-eval E 0.785
+    step  1500  task 0.0025  quick-eval E 0.729
+    step  2000  task 0.0023  quick-eval E 0.677
+    step  2500  task 0.0025  quick-eval E 0.745
+    step  3000  task 0.0023  quick-eval E 0.787
+    step  3500  task 0.0022  quick-eval E 0.726
+    step  4000  task 0.0023  quick-eval E 0.784
+<<< boxes_cut|cut4000|seed1  late E 0.761  (parent late 0.767)  full-test E 0.794  train 6.0 min, eval 0.2 min
+
+>>> boxes_cut|cut4000|seed2  (08:47)
+    step   500  task 0.0019  quick-eval E 0.888
+    step  1000  task 0.0026  quick-eval E 0.867
+    step  1500  task 0.0024  quick-eval E 0.915
+    step  2000  task 0.0027  quick-eval E 0.910
+    step  2500  task 0.0021  quick-eval E 0.913
+    step  3000  task 0.0026  quick-eval E 0.907
+    step  3500  task 0.0022  quick-eval E 0.889
+    step  4000  task 0.0024  quick-eval E 0.920
+<<< boxes_cut|cut4000|seed2  late E 0.907  (parent late 0.858)  full-test E 0.923  train 6.1 min, eval 0.2 min
+
+>>> boxes_cut|cut4000|seed10  (08:53)
+    step   500  task 0.0018  quick-eval E 0.861
+    step  1000  task 0.0026  quick-eval E 0.881
+    step  1500  task 0.0025  quick-eval E 0.833
+    step  2000  task 0.0023  quick-eval E 0.844
+    step  2500  task 0.0023  quick-eval E 0.852
+    step  3000  task 0.0023  quick-eval E 0.863
+    step  3500  task 0.0020  quick-eval E 0.851
+    step  4000  task 0.0016  quick-eval E 0.865
+<<< boxes_cut|cut4000|seed10  late E 0.858  (parent late 0.862)  full-test E 0.873  train 6.0 min, eval 0.2 min
+
+>>> boxes_cut|cut4000|seed11  (08:59)
+    step   500  task 0.0018  quick-eval E 0.903
+    step  1000  task 0.0023  quick-eval E 0.869
+    step  1500  task 0.0019  quick-eval E 0.887
+    step  2000  task 0.0019  quick-eval E 0.863
+    step  2500  task 0.0018  quick-eval E 0.903
+    step  3000  task 0.0016  quick-eval E 0.890
+    step  3500  task 0.0017  quick-eval E 0.859
+    step  4000  task 0.0017  quick-eval E 0.878
+<<< boxes_cut|cut4000|seed11  late E 0.883  (parent late 0.851)  full-test E 0.887  train 6.1 min, eval 0.2 min
+
+>>> boxes_cut|cut4000|seed12  (09:06)
+    step   500  task 0.0088  quick-eval E 0.867
+    step  1000  task 0.0021  quick-eval E 0.920
+    step  1500  task 0.0022  quick-eval E 0.825
+    step  2000  task 0.0021  quick-eval E 0.917
+    step  2500  task 0.0016  quick-eval E 0.901
+    step  3000  task 0.0020  quick-eval E 0.901
+    step  3500  task 0.0018  quick-eval E 0.924
+    step  4000  task 0.0018  quick-eval E 0.909
+<<< boxes_cut|cut4000|seed12  late E 0.909  (parent late 0.876)  full-test E 0.910  train 6.2 min, eval 0.2 min
+
+>>> boxes_cut|cut4000|seed13  (09:12)
+    step   500  task 0.0123  quick-eval E 0.679
+    step  1000  task 0.0030  quick-eval E 0.665
+    step  1500  task 0.0032  quick-eval E 0.708
+    step  2000  task 0.0030  quick-eval E 0.690
+    step  2500  task 0.0029  quick-eval E 0.681
+    step  3000  task 0.0030  quick-eval E 0.703
+    step  3500  task 0.0027  quick-eval E 0.673
+    step  4000  task 0.0026  quick-eval E 0.719
+<<< boxes_cut|cut4000|seed13  late E 0.694  (parent late 0.697)  full-test E 0.709  train 6.2 min, eval 0.2 min
+
+>>> boxes_cut|cut4000|seed14  (09:19)
+    step   500  task 0.0021  quick-eval E 0.895
+    step  1000  task 0.0025  quick-eval E 0.851
+    step  1500  task 0.0019  quick-eval E 0.885
+    step  2000  task 0.0020  quick-eval E 0.839
+    step  2500  task 0.0022  quick-eval E 0.882
+    step  3000  task 0.0018  quick-eval E 0.872
+    step  3500  task 0.0022  quick-eval E 0.893
+    step  4000  task 0.0020  quick-eval E 0.912
+<<< boxes_cut|cut4000|seed14  late E 0.890  (parent late 0.850)  full-test E 0.917  train 6.4 min, eval 0.2 min
+
+>>> boxes_cut|scratch4000|seed0  (09:26)
+    step   500  task 1.5095  quick-eval E 0.053
+    step  1000  task 0.7964  quick-eval E 0.242
+    step  1500  task 0.1614  quick-eval E 0.577
+Traceback (most recent call last):
+  File "/mnt/c/D/B.Tech/Major Project/adaptive-order-state-tracking/work/exp_boxes_cut.py", line 521, in <module>
+    main()
+  File "/mnt/c/D/B.Tech/Major Project/adaptive-order-state-tracking/work/exp_boxes_cut.py", line 504, in main
+    r = finetune(model, a, task, s, steps, every, args.device, log=lambda *m: print(*m, flush=True))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/D/B.Tech/Major Project/adaptive-order-state-tracking/work/exp_boxes_cut.py", line 191, in finetune
+    sync(); t_train += time.time() - t0
+    ^^^^^^
+  File "/mnt/c/D/B.Tech/Major Project/adaptive-order-state-tracking/work/exp_boxes_cut.py", line 177, in <lambda>
+    sync = (lambda: torch.cuda.synchronize()) if str(device).startswith("cuda") else (lambda: None)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/D/B.Tech/Major Project/adaptive-order-state-tracking/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py", line 985, in synchronize
+    return torch._C._cuda_synchronize()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: unknown error
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+PART 1: checks
+  ok   C1 cut model = parent with first layer open and second layer's factor 2 closed (float64)  1.1e-15
+  ok   C1b control: with the parent's factor 2 open the outputs differ  1.9e+00
+  ok   C1c control: closing the first layer's factor 2 instead also differs  2.9e+00
+  ok   C2 layer orders [2, 1], no gate modules left  
+  ok   C2b parameters = parent - gates - the cut layer's factor 1  17312 vs 24164 - 4484 - 2368
+  ok   C2c a parent with a missing tensor is refused  
+  ok   C3 a gamma-0.003 checkpoint reloads exactly; another gamma or build is refused  
+  ok   C4 fine-tune: 8 evaluations, late E = mean of the last 4 (0.65), finite losses  
+  ok   C4b fine-tune data order differs from the parent run's  
+  ok   C4c cut0: one evaluation, no training  
+  ok   C4d evaluation alone changes no weight  
+  ok   C5 shortest passing length wins: cut0 drops, cut2000 holds -> CUT WORKS at 2000  
+  ok   C5b cut0 holds -> CUT WORKS at 0  
+  ok   C5c the control passing too -> NOT ATTRIBUTABLE  
+  ok   C5d nothing passes -> CUT LOSES  
+  ok   C5e paired tolerance 0.03: a 0.025 drop still passes, a 0.10 drop does not  
+  ok   C5f the label still applies: no paired drop but median below 0.825 fails  
+  ok   C6 pairing: cut0 against the parent's same-weights quick E, fine-tuned arms against its late average  
+  ok   C7 default dtype is float32 after the checks (training uses it)  
+PART 2: deliberately broken versions -- each must make some check fail
+  caught  cut_layer0           (1 fail: raised ValueError: blocks.0.mix.delta.base.k.weight: parent (64, 32) vs cut (32, 32))
+  caught  slice_factor1        (1 fail: C1 cut model = parent with first layer open and second layer's factor 2 closed (float64))
+  caught  slice_interleaved    (1 fail: C1 cut model = parent with first layer open and second layer's factor 2 closed (float64))
+  caught  conv_second_half     (1 fail: C1 cut model = parent with first layer open and second layer's factor 2 closed (float64))
+  caught  same_data_order      (1 fail: C4b fine-tune data order differs from the parent run's)
+  caught  late_from_start      (2 fail: C4 fine-tune: 8 evaluations, late E = mean of the last 4 (0.65), finite losses)
+  caught  paired_strict        (1 fail: C5e paired tolerance 0.03: a 0.025 drop still passes, a 0.10 drop does not)
+  caught  longest_first        (2 fail: C5 shortest passing length wins: cut0 drops, cut2000 holds -> CUT WORKS at 2000)
+  caught  ignore_control       (1 fail: C5c the control passing too -> NOT ATTRIBUTABLE)
+  caught  cut0_vs_late         (1 fail: C6 pairing: cut0 against the parent's same-weights quick E, fine-tuned arms against its late average)
+  caught  dtype_leak           (1 fail: C7 default dtype left at torch.float64)
+
+19 checks: ALL PASS; mutants caught 11/11
+boxes: vocab 123, train 78402, eval [2000, 2000, 2000, 2000, 2000, 1020], UNK tokens in eval: 0
+
+>>> boxes_cut|scratch4000|seed0  (14:45)
+    step   500  task 1.5095  quick-eval E 0.053
+    step  1000  task 0.7964  quick-eval E 0.242
+    step  1500  task 0.1614  quick-eval E 0.577
+    step  2000  task 0.0606  quick-eval E 0.650
+    step  2500  task 0.0341  quick-eval E 0.781
+    step  3000  task 0.0196  quick-eval E 0.788
+    step  3500  task 0.0157  quick-eval E 0.795
+    step  4000  task 0.0119  quick-eval E 0.819
+<<< boxes_cut|scratch4000|seed0  late E 0.796  (parent late 0.854)  full-test E 0.814  train 6.5 min, eval 0.2 min
+
+>>> boxes_cut|scratch4000|seed1  (14:52)
+    step   500  task 1.4995  quick-eval E 0.241
+    step  1000  task 0.8930  quick-eval E 0.244
+    step  1500  task 0.3379  quick-eval E 0.452
+    step  2000  task 0.0901  quick-eval E 0.604
+    step  2500  task 0.0464  quick-eval E 0.625
+    step  3000  task 0.0294  quick-eval E 0.629
+    step  3500  task 0.0218  quick-eval E 0.723
+    step  4000  task 0.0178  quick-eval E 0.727
+<<< boxes_cut|scratch4000|seed1  late E 0.676  (parent late 0.854)  full-test E 0.724  train 6.8 min, eval 0.2 min
+
+>>> boxes_cut|scratch4000|seed2  (14:59)
+    step   500  task 1.5183  quick-eval E 0.091
+    step  1000  task 1.0099  quick-eval E 0.103
+    step  1500  task 0.4675  quick-eval E 0.403
+    step  2000  task 0.1238  quick-eval E 0.551
+    step  2500  task 0.0465  quick-eval E 0.620
+    step  3000  task 0.0292  quick-eval E 0.653
+    step  3500  task 0.0194  quick-eval E 0.781
+    step  4000  task 0.0148  quick-eval E 0.819
+<<< boxes_cut|scratch4000|seed2  late E 0.718  (parent late 0.854)  full-test E 0.817  train 6.6 min, eval 0.2 min
+
+>>> boxes_cut|scratch4000|seed3  (15:06)
+    step   500  task 1.5095  quick-eval E 0.040
+    step  1000  task 0.8991  quick-eval E 0.301
+    step  1500  task 0.2260  quick-eval E 0.582
+    step  2000  task 0.0600  quick-eval E 0.641
+    step  2500  task 0.0337  quick-eval E 0.743
+    step  3000  task 0.0233  quick-eval E 0.782
+    step  3500  task 0.0194  quick-eval E 0.752
+    step  4000  task 0.0157  quick-eval E 0.835
+<<< boxes_cut|scratch4000|seed3  late E 0.778  (parent late 0.854)  full-test E 0.833  train 6.3 min, eval 0.2 min
+
+>>> boxes_cut|scratch4000|seed4  (15:12)
+    step   500  task 1.5175  quick-eval E 0.043
+    step  1000  task 0.8657  quick-eval E 0.265
+    step  1500  task 0.2163  quick-eval E 0.530
+    step  2000  task 0.0770  quick-eval E 0.563
+    step  2500  task 0.0477  quick-eval E 0.674
+    step  3000  task 0.0354  quick-eval E 0.705
+    step  3500  task 0.0256  quick-eval E 0.736
+    step  4000  task 0.0206  quick-eval E 0.725
+<<< boxes_cut|scratch4000|seed4  late E 0.710  (parent late 0.854)  full-test E 0.723  train 6.2 min, eval 0.2 min
+
+>>> boxes_cut|scratch4000|seed5  (15:19)
+    step   500  task 1.4990  quick-eval E 0.028
+    step  1000  task 0.9643  quick-eval E 0.107
+    step  1500  task 0.4219  quick-eval E 0.429
+    step  2000  task 0.0986  quick-eval E 0.569
+    step  2500  task 0.0462  quick-eval E 0.697
+    step  3000  task 0.0290  quick-eval E 0.688
+    step  3500  task 0.0220  quick-eval E 0.717
+    step  4000  task 0.0175  quick-eval E 0.782
+<<< boxes_cut|scratch4000|seed5  late E 0.721  (parent late 0.854)  full-test E 0.770  train 6.2 min, eval 0.2 min
+
+>>> boxes_cut|scratch4000|seed6  (15:25)
+    step   500  task 1.5268  quick-eval E 0.000
+    step  1000  task 0.9312  quick-eval E 0.127
+    step  1500  task 0.3013  quick-eval E 0.472
+    step  2000  task 0.1093  quick-eval E 0.531
+    step  2500  task 0.0698  quick-eval E 0.549
+    step  3000  task 0.0465  quick-eval E 0.617
+    step  3500  task 0.0306  quick-eval E 0.700
+    step  4000  task 0.0183  quick-eval E 0.756
+<<< boxes_cut|scratch4000|seed6  late E 0.655  (parent late 0.854)  full-test E 0.749  train 6.5 min, eval 0.2 min
+
+>>> boxes_cut|scratch4000|seed7  (15:32)
+    step   500  task 1.5004  quick-eval E 0.017
+    step  1000  task 0.7954  quick-eval E 0.383
+    step  1500  task 0.1697  quick-eval E 0.549
+    step  2000  task 0.0553  quick-eval E 0.624
+    step  2500  task 0.0331  quick-eval E 0.637
+    step  3000  task 0.0224  quick-eval E 0.705
+    step  3500  task 0.0161  quick-eval E 0.745
+    step  4000  task 0.0144  quick-eval E 0.706
+<<< boxes_cut|scratch4000|seed7  late E 0.698  (parent late 0.854)  full-test E 0.694  train 6.3 min, eval 0.2 min
+  cut0         n=8 late E 0.551 0.615 0.778 0.853 0.872 0.878 0.889 0.920  median 0.863  p 0.480 -> WORKS;  paired change median -0.021  train 0.0 min;  below [2,1]-from-scratch p 0.253 (reported, not used)
+               parent quick E (learned gates) -> cut0 E: 0.893->0.889  0.822->0.778  0.921->0.920  0.895->0.872  0.868->0.878  0.865->0.615  0.721->0.551  0.873->0.853
+  cut2000      n=8 late E 0.707 0.723 0.855 0.882 0.883 0.890 0.895 0.921  median 0.882  p 0.779 -> WORKS;  paired change median +0.017  train 3.1 min;  below [2,1]-from-scratch p 0.779 (reported, not used)
+  cut4000      n=8 late E 0.694 0.761 0.858 0.868 0.883 0.890 0.907 0.909  median 0.875  p 0.809 -> WORKS;  paired change median +0.015  train 6.1 min;  below [2,1]-from-scratch p 0.601 (reported, not used)
+  scratch4000  n=8 late E 0.655 0.676 0.698 0.710 0.718 0.721 0.778 0.796  median 0.714  p 0.005 -> LOSES;  paired change median -0.140  train 6.4 min;  below [2,1]-from-scratch p 0.001 (reported, not used)
+
+  DECISION: CUT WORKS at 0 fine-tune steps

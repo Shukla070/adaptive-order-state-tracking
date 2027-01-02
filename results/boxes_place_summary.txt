@@ -1,0 +1,15 @@
+Boxes at four layers: one two-factor layer, by position; late averages, seeds 0-4
+  [1, 1, 1, 1]   median 0.753  [0.67, 0.738, 0.753, 0.791, 0.887]  (stage A)
+  [2, 1, 1, 1]   median 0.881  [0.834, 0.869, 0.881, 0.901, 0.937]  n 5  (37 min/run)
+  [1, 2, 1, 1]   median 0.785  [0.733, 0.736, 0.785, 0.823, 0.835]  n 5  (37 min/run)
+  [1, 1, 2, 1]   median 0.772  [0.697, 0.755, 0.772, 0.811, 0.823]  n 5  (37 min/run)
+  [1, 1, 1, 2]   median 0.764  [0.615, 0.729, 0.764, 0.787, 0.828]  n 5  (37 min/run)
+  [2, 2, 2, 2]   median 0.890  [0.728, 0.872, 0.89, 0.898, 0.901]  (stage A)
+  gate seed 0: late E 0.896, factors per token 1.149, second factor kept per layer [0.596, 0.002, 0.0, 0.0]
+  gate seed 1: late E 0.877, factors per token 1.234, second factor kept per layer [0.936, 0.0, 0.001, 0.0]
+  gate seed 2: late E 0.844, factors per token 1.232, second factor kept per layer [0.926, 0.001, 0.0, 0.0]
+  gate seed 3: late E 0.912, factors per token 1.170, second factor kept per layer [0.68, 0.0, 0.0, 0.0]
+  gate seed 4: late E 0.917, factors per token 1.176, second factor kept per layer [0.703, 0.0, 0.0, 0.0]
+
+PART 1: FIRST LAYER ONLY   (recovering, i.e. within 0.03 of 0.890: layer(s) [1]; p that the other placements are lower than the first: 0.000)
+PART 2: GATE PREDICTS   (gate median late E 0.896, factors per token 1.176; median share keeping factor 2 per layer [0.703, 0.0, 0.0, 0.0]; selected layer(s) [1]; runs whose most-used layer recovers: 5/5)

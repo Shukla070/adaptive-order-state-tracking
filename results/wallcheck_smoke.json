@@ -1,0 +1,115 @@
+{
+  "config": {
+    "p": 0.1,
+    "k": 128,
+    "data_dir": "state_tracking/data",
+    "n_train": 100000,
+    "n_test": 2000,
+    "steps": 600,
+    "batch": 128,
+    "lr": 0.001,
+    "n_heads": 12,
+    "head_dim": 32,
+    "hidden": 128,
+    "n_layers": 1,
+    "max_order": 4,
+    "gammas": "0.00295",
+    "seeds": "11",
+    "budget_warmup": 0,
+    "budget_ramp": 4000,
+    "gate_lr": null,
+    "gate_init_bias": 4.0,
+    "gate_init": "repaired",
+    "logit_walls": "5",
+    "demand": "ell",
+    "min_order": 1,
+    "hard_froms": "1",
+    "logit_wall_weight": 1.0,
+    "fingerprint": null,
+    "arms": "learned",
+    "log_every": 2000,
+    "log_dense_until": 4000,
+    "out": "results/wallcheck_smoke.json",
+    "save_dir": null,
+    "restart_below": 0.0,
+    "restart_at": 500,
+    "max_attempts": 5,
+    "selftest": false,
+    "vocab": 127
+  },
+  "results": [
+    {
+      "arm": "learned(g=0.00295,wall=5,hard@1)",
+      "mode": "learned",
+      "n_h": 4,
+      "gamma": 0.00295,
+      "seed": 11,
+      "token_acc": 0.5333828125,
+      "seq_acc": 0.0025,
+      "train_s": 141.52149670396466,
+      "gate_lr": null,
+      "gate_init": "repaired",
+      "gate_init_bias": 4.0,
+      "fingerprint": null,
+      "logit_wall": 5.0,
+      "min_order": 1,
+      "hard_from": 1,
+      "demand_rule": "ell",
+      "soft_eval": {
+        "token_acc": 0.43062109375,
+        "seq_acc": 0.0,
+        "mean_n_t_all": 3.8284800415039064
+      },
+      "logit_wall_weight": 1.0,
+      "gate_w_final": 5.484499931335449,
+      "order_at_check": 4.0,
+      "restart_rule": null,
+      "loss_trace": [
+        [
+          1,
+          4.8698,
+          4.0,
+          0.187867,
+          4.0,
+          0.0
+        ],
+        [
+          250,
+          4.6758,
+          4.0,
+          5.508957,
+          4.8675,
+          0.0
+        ],
+        [
+          500,
+          3.337,
+          4.0,
+          5.63103,
+          5.1892,
+          0.0
+        ]
+      ],
+      "alloc": {
+        "n_eval": 256000,
+        "n_special_excluded": 0,
+        "mean_n_t": 4.0,
+        "mean_demand": 1.2984648447036744,
+        "by_demand": {
+          "1": {
+            "n": 230531,
+            "mean_n_t": 3.99999993901442
+          },
+          "4": {
+            "n": 25469,
+            "mean_n_t": 3.9999999542240823
+          }
+        },
+        "mae": 2.7015351600646973,
+        "under_frac": 0.0,
+        "over_frac": 0.9005117192268371,
+        "corr": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+ "sample_mod": 20,
+ "A_admissions": {
+  "rows": 546028,
+  "length_of_stay_days": {
+   "p10": 0.57,
+   "p50": 2.82,
+   "p90": 10.14,
+   "p99": 33.92
+  },
+  "share_8plus_full_days": 0.1455,
+  "sampled": 27354
+ },
+ "B_prescriptions": {
+  "rows": 20292611,
+  "admissions_with_rows": 463328,
+  "rows_per_admission": {
+   "p10": 12,
+   "p50": 28,
+   "p90": 92,
+   "p99": 263
+  },
+  "drug_type": {
+   "MAIN": 16791812,
+   "BASE": 3471112,
+   "ADDITIVE": 29687
+  },
+  "share_missing_start": 0.0011,
+  "share_missing_stop": 0.0015,
+  "share_stop_before_start": 0.0403,
+  "distinct_drug_strings": 10927,
+  "distinct_main_medicines_normalised": 6229,
+  "top_main_medicines": {
+   "insulin": 845231,
+   "potassium chloride": 702928,
+   "sodium chloride": 696852,
+   "acetaminophen": 599666,
+   "furosemide": 446772,
+   "heparin": 408390,
+   "magnesium sulfate": 368855,
+   "hydromorphone": 359641,
+   "docusate sodium": 357471,
+   "senna": 340085,
+   "metoprolol tartrate": 301570,
+   "oxycodone": 300790,
+   "ondansetron": 266665,
+   "lorazepam": 256519,
+   "vancomycin": 230000,
+   "bisacodyl": 225953,
+   "aspirin": 182017,
+   "warfarin": 179891,
+   "morphine sulfate": 172870,
+   "dextrose": 167864,
+   "calcium gluconate": 159282,
+   "pantoprazole": 144661,
+   "glucagon": 141613,
+   "polyethylene glycol": 135374,
+   "heparin flush": 132053,
+   "lidocaine": 128747,
+   "heparin sodium": 127916,
+   "potassium chloride replacement": 122333,
+   "atorvastatin": 114360,
+   "lisinopril": 110274
+  },
+  "prescribed_hours_sample": {
+   "p10": 6.0,
+   "p50": 31.0,
+   "p90": 157.0,
+   "p99": 543.0
+  },
+  "renewals_sample": {
+   "rows": 840493,
+   "rows_with_earlier_row": 361019,
+   "renewed": 85597,
+   "overlapping": 163328
+  }
+ },
+ "C_timeline_sample": {
+  "admissions": 27354,
+  "full_days": 115263,
+  "changes_per_day": {
+   "p10": 0,
+   "p50": 3,
+   "p90": 13,
+   "p99": 25
+  },
+  "share_days_no_change": 0.1585,
+  "share_change_days_with_start_and_stop": 0.436,
+  "starts_per_start_day": {
+   "p10": 1,
+   "p50": 3,
+   "p90": 14,
+   "p99": 25
+  },
+  "share_start_days_with_2plus_starts": 0.7118,
+  "windows": {
+   "ops=0": 166,
+   "ops=1": 135,
+   "ops=2": 141,
+   "ops=3": 144,
+   "ops=4": 167,
+   "ops>=5": 10051
+  },
+  "list_length_at_window_end": {
+   "p10": 11,
+   "p50": 20,
+   "p90": 30,
+   "p99": 39
+  },
+  "distinct_medicines_in_window_answers": 1235,
+  "shortcut_E_on_3plus": {
+   "copy_start": 0.0467,
+   "none": 0.0,
+   "any": 0.0467
+  }
+ },
+ "D_pharmacy": {
+  "rows": 17847567,
+  "status": {
+   "Discontinued via patient discharge": 7806181,
+   "Discontinued": 6066650,
+   "Expired": 2069800,
+   "Inactive (Due to a change order)": 1880205,
+   "Active": 23314,
+   "H": 1291,
+   "TPN Order (Acknowledged, Not Pumped)": 65,
+   "U": 60,
+   "Inactive": "<10"
+  },
+  "proc_type": {
+   "Unit Dose": 14254377,
+   "IV Piggyback": 2420274,
+   "IV Large Volume": 1050775,
+   "TPN": 68439,
+   "Non-Formulary": 25422,
+   "Discharge Med": 21731,
+   "Miscellaneous Charges": 6434,
+   "Irrigation": 115
+  },
+  "share_missing_stop": 0.0052
+ },
+ "E_emar": {
+  "rows": 42808593,
+  "share_without_admission": 0.0331,
+  "event_txt": {
+   "Administered": 28419780,
+   "Flushed": 3350325,
+   "Not Given": 2978274,
+   "Confirmed": 1852934,
+   "Not Flushed": 1444424,
+   "Not Given per Sliding Scale": 943457,
+   "Started": 808052,
+   "Assessed": 582474,
+   "Stopped": 517092,
+   "(blank)": 446102,
+   "Applied": 232117,
+   "Removed": 195372,
+   "Stopped - Unscheduled": 169925,
+   "Delayed Administered": 152898,
+   "Hold Dose": 108624
+  },
+  "administrations_per_admission": {
+   "p10": 8,
+   "p50": 63,
+   "p90": 319,
+   "p99": 1265
+  }
+ }
+}

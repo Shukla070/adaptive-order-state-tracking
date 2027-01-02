@@ -1,0 +1,7 @@
+  22: layers [2, 2], d_ff 455, 1,728,640 parameters, seed 0, exact match on the timed batches 0.880
+  21: layers [2, 1], d_ff 522, 1,728,640 parameters, seed 0, exact match on the timed batches 0.852
+  12: layers [1, 2], d_ff 522, 1,728,640 parameters, seed 0, exact match on the timed batches 0.688
+  11: layers [1, 1], d_ff 589, 1,728,640 parameters, seed 0, exact match on the timed batches 0.859
+MIMIC TIMING infer32: ms per batch [2,2] 14.07  [2,1] 11.83  [1,2] 11.86  [1,1] 9.38;  [2,1]/[2,2] median 0.836 (95% 0.814-0.888) -> MEASURED SAVING;  [1,2]/[2,2] 0.830  [1,1]/[2,2] 0.662
+MIMIC TIMING infer1: ms per example [2,2] 7.29  [2,1] 6.55  [1,2] 6.78  [1,1] 5.64;  [2,1]/[2,2] median 0.888 (95% 0.801-0.951) -> NO CLAIM;  [1,2]/[2,2] 0.859  [1,1]/[2,2] 0.776
+MIMIC TIMING train64: ms per batch [2,2] 123.56  [2,1] 92.78  [1,2] 90.05  [1,1] 61.79;  [2,1]/[2,2] median 0.759 (95% 0.737-0.771) -> MEASURED SAVING;  [1,2]/[2,2] 0.739  [1,1]/[2,2] 0.502

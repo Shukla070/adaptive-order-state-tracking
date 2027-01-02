@@ -1,0 +1,6 @@
+Anticoagulation (INR) screen: 40,574 train/dev admissions with warfarin; sampled up to 40,000 train / 10,000 dev (limit 1500); patients in two splits 0; test admissions used 0
+  next INR >= 4.0 from a current INR below 4: dev 3,912 points, positives 121, prevalence 0.031
+  AUROC (trees / logistic): F1 0.813/0.865  F2 0.809/0.806  F3 0.808/0.818  F4 0.836/0.810   (F1 labs, F2 + active now, F3 + ever started, F4 + medication history)
+  F4-F1 +0.0234 [-0.0002, +0.0505] -> no signal;  F4-F2 +0.0269 [+0.0037, +0.0517] -> HISTORY;  F2-F3 +0.0006 [-0.0289, +0.0303] -> state not shown
+  report only, next INR >= 5.0 (positives 26): trees AUROC F1 0.849  F4 0.859
+INR SCREEN: NO SIGNAL   (4 min)

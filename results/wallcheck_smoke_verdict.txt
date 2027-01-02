@@ -1,0 +1,2 @@
+seed 11: step 500 zmax 5.19 sat 0.0
+WALL SMOKE OK

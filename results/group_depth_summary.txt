@@ -1,0 +1,7 @@
+S3, K = 2: token accuracy at the end of training; SOLVED = 0.99 or more on the trained length (positions 0-127)
+  [1, 1, 1, 1]  solved 5/5   trained length, sorted [0.997, 0.998, 1.0, 1.0, 1.0]   beyond it (128-511), sorted [0.802, 0.873, 0.93, 0.964, 0.994]   (d_ff 589, 876,672 parameters, 13 min/run)
+  [2, 2, 2, 2]  solved 3/5   trained length, sorted [0.983, 0.984, 1.0, 1.0, 1.0]   beyond it (128-511), sorted [0.078, 0.132, 0.975, 0.99, 0.993]   (d_ff 455, 876,672 parameters, 24 min/run)
+  [1]           solved 0/3   trained length, sorted [0.391, 0.403, 0.406]   beyond it (128-511), sorted [0.313, 0.322, 0.333]   (d_ff 589, 220,416 parameters, 4 min/run)
+  [2]           solved 2/3   trained length, sorted [0.451, 1.0, 1.0]   beyond it (128-511), sorted [0.304, 0.917, 0.972]   (d_ff 455, 220,416 parameters, 7 min/run)
+S3 STAGE A: BASELINE FAILS   ([2]x4 solved 3/5, [1]x4 solved 5/5)
+S3 CONTROLS (one layer): AS PUBLISHED   ([1] solved 0/3, [2] solved 2/3)

@@ -1,0 +1,47 @@
+[
+ {
+  "task": "even_pairs",
+  "model": "dp1",
+  "params": 530112,
+  "hidden": 128,
+  "heads": 4,
+  "head_dim": 32,
+  "variant": "authors",
+  "ms_per_step": 70.10279640671797,
+  "data_ms_per_step": 6.972399136672418,
+  "peak_mem_gb": 1.303686656,
+  "loss": 0.004367540590465069,
+  "hours_per_run": 0.3913415590162104,
+  "steps_per_run": 20000
+ },
+ {
+  "task": "even_pairs",
+  "model": "dp2",
+  "params": 599744,
+  "hidden": 128,
+  "heads": 4,
+  "head_dim": 32,
+  "variant": "authors",
+  "ms_per_step": 102.9638381015199,
+  "data_ms_per_step": 8.199545025127009,
+  "peak_mem_gb": 1.598155776,
+  "loss": 0.004244518931955099,
+  "hours_per_run": 0.5733575237327239,
+  "steps_per_run": 20000
+ },
+ {
+  "task": "even_pairs",
+  "model": "dp4",
+  "params": 739008,
+  "hidden": 128,
+  "heads": 4,
+  "head_dim": 32,
+  "variant": "authors",
+  "ms_per_step": 164.02115310969143,
+  "data_ms_per_step": 8.470524830045179,
+  "peak_mem_gb": 2.651963392,
+  "loss": 0.004946725443005562,
+  "hours_per_run": 0.9136945410859686,
+  "steps_per_run": 20000
+ }
+]

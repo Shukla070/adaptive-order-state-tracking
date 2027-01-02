@@ -1,0 +1,31 @@
+Clinical state-tracking benchmark, model sweep (late average of the primary score; dev)
+  med T1  (floor 0.5000; tracks = median >= floor + 0.1)
+    transformer  median 0.9797  runs [0.9718, 0.9784, 0.9797, 0.9826, 0.9859]  rise -0.0030  tracks
+    lstm         median 0.8677  runs [0.8537, 0.8641, 0.8677, 0.8757, 0.8769]  rise +0.0379  NOT CONVERGED  tracks
+    decay        median 0.9739  runs [0.9589, 0.9707, 0.9739, 0.9758, 0.9774]  rise +0.0064  tracks
+    deltanet     median 0.9247  runs [0.9049, 0.9051, 0.9247, 0.9341, 0.9525]  rise +0.0168  tracks
+    dp22         median 0.9510  runs [0.9347, 0.9414, 0.951, 0.9526, 0.9564]  rise +0.0255  tracks
+    dp21         median 0.9601  runs [0.9487, 0.9541, 0.9601, 0.9655, 0.972]  rise +0.0056  tracks
+    ORDER ([2,2] v [1,1]): NO CLEAR DIFFERENCE  (p([1,1] below [2,2]) 0.028)
+    [2,1]: KEEPS  (p(below [2,2]) 0.972)
+    [2,2] against baselines: transformer NO CLEAR DIFFERENCE; lstm NOT CONVERGED; decay NO CLEAR DIFFERENCE
+  med T2  (floor 0.8423; tracks = median >= floor + 0.1)
+    transformer  median 0.9218  runs [0.8886, 0.889, 0.9218, 0.9398, 0.9503]  rise -0.0055  does not track
+    lstm         median 0.9781  runs [0.9726, 0.9747, 0.9781, 0.9825, 0.9851]  rise +0.0096  tracks
+    decay        median 0.9543  runs [0.9497, 0.95, 0.9543, 0.9726, 0.9776]  rise -0.0151  tracks
+    deltanet     median 0.9328  runs [0.9056, 0.9231, 0.9328, 0.948, 0.9588]  rise -0.0080  does not track
+    dp22         median 0.9370  runs [0.925, 0.9349, 0.937, 0.9534, 0.9542]  rise -0.0153  does not track
+    dp21         median 0.9500  runs [0.9424, 0.9443, 0.95, 0.9791, 0.9795]  rise +0.0159  tracks
+    ORDER ([2,2] v [1,1]): NO CLEAR DIFFERENCE  (p([1,1] below [2,2]) 0.274)
+    [2,1]: KEEPS  (p(below [2,2]) 0.925)
+    [2,2] against baselines: transformer NO CLEAR DIFFERENCE; lstm WORSE; decay NO CLEAR DIFFERENCE
+  icu T3  (floor 0.5000; tracks = median >= floor + 0.1)
+    transformer  median 0.9770  runs [0.9698, 0.977, 0.977, 0.9781, 0.9797]  rise +0.0064  tracks
+    lstm         median 0.9287  runs [0.8915, 0.9284, 0.9287, 0.9345, 0.937]  rise +0.0251  tracks
+    decay        median 0.9306  runs [0.9241, 0.9297, 0.9306, 0.9374, 0.943]  rise +0.0044  tracks
+    deltanet     median 0.9955  runs [0.9932, 0.9939, 0.9955, 0.9961, 0.9971]  rise -0.0002  tracks
+    dp22         median 0.9955  runs [0.9936, 0.9936, 0.9955, 0.9958, 0.9959]  rise +0.0032  tracks
+    dp21         median 0.9941  runs [0.9928, 0.9937, 0.9941, 0.9949, 0.9951]  rise +0.0021  tracks
+    ORDER ([2,2] v [1,1]): NO CLEAR DIFFERENCE  (p([1,1] below [2,2]) 0.675)
+    [2,1]: KEEPS  (p(below [2,2]) 0.210)
+    [2,2] against baselines: transformer NO CLEAR DIFFERENCE; lstm BETTER; decay BETTER

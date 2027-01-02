@@ -1,0 +1,7 @@
+Sun Nov  1 05:51:12 UTC 2026 sweep: n_h 1,2,3 x seeds 0-4, 32 000 steps
+Sun Nov  1 10:38:26 UTC 2026 sweep: exit 1
+Sun Nov  1 10:40:26 UTC 2026 read-out in results/med_order_32k_summary.txt
+Mon Nov  2 03:33:07 UTC 2026 resuming: runs already in results/med_order_32k.json are skipped
+Mon Nov  2 03:33:07 UTC 2026 sweep: n_h 1,2,3 x seeds 0-4, 32 000 steps (attempt 1)
+Mon Nov  2 19:08:12 UTC 2026 sweep: exit 0
+Mon Nov  2 19:10:41 UTC 2026 read-out in results/med_order_32k_summary.txt

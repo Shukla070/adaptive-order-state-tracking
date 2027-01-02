@@ -1,0 +1,30 @@
+  ok   points: only from the first warfarin order on; current INR below 4; the next INR is the label; nothing whose next INR is more than 72 h away ([(1, 1, 0)])
+  ok   history at 60 h: warfarin 1 / 2 / 3 orders in 24 / 48 / 96 h, 12.5 mg in 96 h, last 12 h and first 60 h ago; one INR-raising drug active for 50 h; vitamin K in the last 48 h; the inducer started at 60 h is active ([1.0, 2.0, 3.0, 12.5, 12.0, 60.0, 1.0, 50.0, 1.0, 1.0])
+  ok   names: warfarin and its brand names, INR-raising drugs, vitamin K
+  ok   readings: +0.03 with history +0.01 -> GO, HISTORY; +0.03 alone -> GO, STATE ONLY; +0.015 -> NO SIGNAL even with history
+  ok   planted lagged warfarin effect found: verdict GO, HISTORY (F4-F1 +0.124, F4-F2 +0.132)
+  ok   no patient in two splits; no test admission used; the result holds no identifier or date
+  caught  label_current            (2 fail: points: only from the first warfarin order on; current INR below 4; th)
+  caught  no_population_filter     (1 fail: points: only from the first warfarin order on; current INR below 4; th)
+  caught  history_future           (1 fail: history at 60 h: warfarin 1 / 2 / 3 orders in 24 / 48 / 96 h, 12.5 mg )
+  caught  verdict_ignores_signal   (1 fail: readings: +0.03 with history +0.01 -> GO, HISTORY; +0.03 alone -> GO, )
+  caught  test_used                (2 fail: planted lagged warfarin effect found: verdict TOO FEW POINTS (F4-F1 +n)
+
+lab_inr_screen self-test: ALL PASS (6 checks, 5/5 broken versions caught)
+admissions: 545,848; with a warfarin order (train and dev only): 40,574 (1.5 min)
+sampled 35,862 train, 4,712 dev warfarin admissions
+    labevents: 22 M rows read, 0.3 M kept
+    labevents: 42 M rows read, 0.6 M kept
+    labevents: 63 M rows read, 0.9 M kept
+    labevents: 84 M rows read, 1.2 M kept
+    labevents: 105 M rows read, 1.5 M kept
+    labevents: 126 M rows read, 1.8 M kept
+    labevents: 147 M rows read, 2.0 M kept
+labs and prescriptions read (3.5 min)
+
+Anticoagulation (INR) screen: 40,574 train/dev admissions with warfarin; sampled up to 40,000 train / 10,000 dev (limit none); patients in two splits 0; test admissions used 0
+  next INR >= 4.0 from a current INR below 4: dev 11,741 points, positives 333, prevalence 0.028
+  AUROC (trees / logistic): F1 0.909/0.890  F2 0.910/0.894  F3 0.911/0.892  F4 0.914/0.893   (F1 labs, F2 + active now, F3 + ever started, F4 + medication history)
+  F4-F1 +0.0045 [-0.0008, +0.0100] -> no signal;  F4-F2 +0.0041 [-0.0017, +0.0099] -> history not shown;  F2-F3 -0.0012 [-0.0080, +0.0044] -> state not shown
+  report only, next INR >= 5.0 (positives 81): trees AUROC F1 0.906  F4 0.900
+INR SCREEN: NO SIGNAL   (5 min)

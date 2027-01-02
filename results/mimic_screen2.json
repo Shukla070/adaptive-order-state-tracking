@@ -1,0 +1,122 @@
+{
+ "sample_mod": 20,
+ "admissions_sampled": 27345,
+ "admissions_with_updates": 23213,
+ "rows_set_aside": {
+  "moved_to_admission": 19955,
+  "base_rows": 173720,
+  "stop_before_start": 34853,
+  "after_discharge": 3618,
+  "no_start": 1145
+ },
+ "updates_per_admission": {
+  "p10": 3,
+  "p50": 13,
+  "p90": 51,
+  "p99": 167
+ },
+ "changes_per_update": {
+  "p10": 0,
+  "p50": 1,
+  "p90": 3,
+  "p99": 12
+ },
+ "order_events_per_update": {
+  "p10": 1,
+  "p50": 1,
+  "p90": 5,
+  "p99": 14
+ },
+ "share_updates_no_change": 0.17,
+ "share_updates_1_change": 0.5274,
+ "share_updates_2plus_changes": 0.3026,
+ "medicine_names": {
+  "distinct": 6232,
+  "names_for_95pct_of_rows": 318,
+  "names_for_99pct_of_rows": 661,
+  "share_rows_names_under_100_rows": 0.0028,
+  "distinct_words_in_names": 5234
+ },
+ "distinct_medicines_in_answers_W8": 1957,
+ "windows_W8_stride4": {
+  "by_changes": {
+   "ops=0": 194,
+   "ops=1": 469,
+   "ops=2": 1051,
+   "ops=3": 1860,
+   "ops=4": 3095,
+   "ops>=5": 98370
+  },
+  "list_length_at_end": {
+   "p10": 10,
+   "p50": 18,
+   "p90": 28,
+   "p99": 37
+  },
+  "tokens_estimate": {
+   "p10": 102,
+   "p50": 138,
+   "p90": 186,
+   "p99": 234
+  },
+  "shortcut_E_on_3plus": {
+   "copy_start": 0.0366,
+   "none": 0.0003,
+   "any": 0.0368
+  }
+ },
+ "windows_W4_stride2": {
+  "by_changes": {
+   "ops=0": 3197,
+   "ops=1": 8449,
+   "ops=2": 18432,
+   "ops=3": 30060,
+   "ops=4": 46585,
+   "ops>=5": 133990
+  },
+  "list_length_at_end": {
+   "p10": 9,
+   "p50": 17,
+   "p90": 28,
+   "p99": 37
+  },
+  "tokens_estimate": {
+   "p10": 70,
+   "p50": 106,
+   "p90": 150,
+   "p99": 190
+  },
+  "shortcut_E_on_3plus": {
+   "copy_start": 0.0249,
+   "none": 0.0005,
+   "any": 0.0253
+  }
+ },
+ "windows_W12_stride6": {
+  "by_changes": {
+   "ops=0": 32,
+   "ops=1": 51,
+   "ops=2": 150,
+   "ops=3": 247,
+   "ops=4": 456,
+   "ops>=5": 60661
+  },
+  "list_length_at_end": {
+   "p10": 11,
+   "p50": 19,
+   "p90": 29,
+   "p99": 38
+  },
+  "tokens_estimate": {
+   "p10": 132,
+   "p50": 172,
+   "p90": 224,
+   "p99": 278
+  },
+  "shortcut_E_on_3plus": {
+   "copy_start": 0.0498,
+   "none": 0.0002,
+   "any": 0.0499
+  }
+ }
+}

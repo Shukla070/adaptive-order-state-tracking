@@ -1,0 +1,39 @@
+{
+ "orders_sorted": [
+  4.0,
+  4.0,
+  4.0,
+  4.0,
+  4.0
+ ],
+ "closed": 0,
+ "n": 5,
+ "verdict": "WALL DOES NOT CLOSE ON ITS OWN",
+ "token_acc": [
+  0.99945,
+  0.99964,
+  0.99972,
+  0.99989,
+  0.99993
+ ],
+ "saturation": {
+  "500": {
+   "zmax_median": 5.0281,
+   "sat_median": 0.0,
+   "sat_max": 0.0,
+   "n": 5
+  },
+  "4000": {
+   "zmax_median": 5.0143,
+   "sat_median": 0.0,
+   "sat_max": 0.0,
+   "n": 5
+  },
+  "end": {
+   "zmax_median": 5.0061,
+   "sat_median": 0.0,
+   "sat_max": 0.0,
+   "n": 5
+  }
+ }
+}

@@ -1,0 +1,304 @@
+{
+ "split": "dev",
+ "bar": 0.95,
+ "min_per_kind": 500,
+ "tasks": {
+  "T1": {
+   "rules": {
+    "exact": {
+     "state_accuracy": 1.0,
+     "per_kind": {
+      "ACTIVE": 1.0,
+      "STOPPED": 1.0
+     }
+    },
+    "ignore": {
+     "state_accuracy": 0.5,
+     "per_kind": {
+      "ACTIVE": 1.0,
+      "STOPPED": 0.0
+     }
+    },
+    "bag": {
+     "state_accuracy": 0.9542,
+     "per_kind": {
+      "ACTIVE": 0.9083,
+      "STOPPED": 1.0
+     }
+    },
+    "last": {
+     "state_accuracy": 0.9887,
+     "per_kind": {
+      "ACTIVE": 0.9773,
+      "STOPPED": 1.0
+     }
+    },
+    "recent32": {
+     "state_accuracy": 0.8292,
+     "per_kind": {
+      "ACTIVE": 0.9857,
+      "STOPPED": 0.6728
+     },
+     "default": "YES"
+    },
+    "window128": {
+     "state_accuracy": 0.9672,
+     "per_kind": {
+      "ACTIVE": 0.9344,
+      "STOPPED": 1.0
+     },
+     "default": "NO"
+    },
+    "window512": {
+     "state_accuracy": 0.9878,
+     "per_kind": {
+      "ACTIVE": 0.9756,
+      "STOPPED": 1.0
+     },
+     "default": "NO"
+    }
+   },
+   "describe": {
+    "state_queries": 98695,
+    "all_queries": 115963,
+    "exact_all_queries": 1.0,
+    "distance_by_kind": {
+     "ACTIVE": [
+      2.0,
+      20.0,
+      81.0,
+      1686.0
+     ],
+     "STOPPED": [
+      2.0,
+      18.0,
+      92.0,
+      1537.0
+     ]
+    },
+    "distance_shares": {
+     "over_32": 0.3384,
+     "over_128": 0.0501,
+     "over_512": 0.0024,
+     "over_2048": 0.0
+    },
+    "share_last_wrong (counting needed)": 0.0157,
+    "share_bag_wrong (order needed)": 0.0634
+   },
+   "sanity_pass": true,
+   "best_shortcut": "bag",
+   "best_shortcut_state_accuracy": 0.9542,
+   "judged_subset": {
+    "kinds": {
+     "ACTIVE": 6260,
+     "STOPPED": 30406
+    },
+    "shortcut_there": 0.5
+   },
+   "subsets": {
+    "shortcut_wrong": 6260,
+    "far_over_512": 236,
+    "counting": 1550
+   },
+   "verdict": "SHORTCUT, judged on the hard subset"
+  },
+  "T2": {
+   "rules": {
+    "exact": {
+     "state_accuracy": 1.0,
+     "per_kind": {
+      "ON": 1.0,
+      "ENDED": 1.0
+     }
+    },
+    "ignore": {
+     "state_accuracy": 0.5,
+     "per_kind": {
+      "ON": 1.0,
+      "ENDED": 0.0
+     }
+    },
+    "bag": {
+     "state_accuracy": 0.7386,
+     "per_kind": {
+      "ON": 0.4772,
+      "ENDED": 1.0
+     }
+    },
+    "last": {
+     "state_accuracy": 0.9046,
+     "per_kind": {
+      "ON": 0.8091,
+      "ENDED": 1.0
+     }
+    },
+    "recent32": {
+     "state_accuracy": 0.8423,
+     "per_kind": {
+      "ON": 0.6846,
+      "ENDED": 1.0
+     },
+     "default": "NO"
+    },
+    "window128": {
+     "state_accuracy": 0.9032,
+     "per_kind": {
+      "ON": 0.8064,
+      "ENDED": 1.0
+     },
+     "default": "NO"
+    },
+    "window512": {
+     "state_accuracy": 0.9046,
+     "per_kind": {
+      "ON": 0.8091,
+      "ENDED": 1.0
+     },
+     "default": "YES"
+    }
+   },
+   "describe": {
+    "state_queries": 1038,
+    "all_queries": 1834,
+    "exact_all_queries": 1.0,
+    "distance_by_kind": {
+     "ON": [
+      1.0,
+      11.0,
+      39.0,
+      298.0
+     ],
+     "ENDED": [
+      1.0,
+      11.0,
+      53.8,
+      337.0
+     ]
+    },
+    "distance_shares": {
+     "over_32": 0.1628,
+     "over_128": 0.0154,
+     "over_512": 0.0,
+     "over_2048": 0.0
+    },
+    "share_last_wrong (counting needed)": 0.1329,
+    "share_bag_wrong (order needed)": 0.3642
+   },
+   "sanity_pass": true,
+   "best_shortcut": "recent32",
+   "best_shortcut_state_accuracy": 0.8423,
+   "judged_subset": {
+    "kinds": {
+     "ON": 106,
+     "ENDED": 63
+    },
+    "shortcut_there": 0.5
+   },
+   "subsets": {
+    "shortcut_wrong": 228,
+    "far_over_512": "<10",
+    "counting": null
+   },
+   "verdict": "NEEDS TRACKING"
+  },
+  "T3": {
+   "rules": {
+    "exact": {
+     "state_accuracy": 1.0,
+     "per_kind": {
+      "ON": 1.0,
+      "OFF_AFTER": 1.0
+     }
+    },
+    "ignore": {
+     "state_accuracy": 0.5,
+     "per_kind": {
+      "ON": 1.0,
+      "OFF_AFTER": 0.0
+     }
+    },
+    "first": {
+     "state_accuracy": 0.2594,
+     "per_kind": {
+      "ON": 0.5189,
+      "OFF_AFTER": 0.0
+     }
+    },
+    "mode": {
+     "state_accuracy": 0.3463,
+     "per_kind": {
+      "ON": 0.6646,
+      "OFF_AFTER": 0.0281
+     }
+    },
+    "recent32": {
+     "state_accuracy": 0.9846,
+     "per_kind": {
+      "ON": 0.9692,
+      "OFF_AFTER": 1.0
+     },
+     "default": "OFF"
+    },
+    "window128": {
+     "state_accuracy": 0.9997,
+     "per_kind": {
+      "ON": 0.9995,
+      "OFF_AFTER": 1.0
+     },
+     "default": "OFF"
+    },
+    "window512": {
+     "state_accuracy": 1.0,
+     "per_kind": {
+      "ON": 1.0,
+      "OFF_AFTER": 1.0
+     },
+     "default": "OFF"
+    }
+   },
+   "describe": {
+    "state_queries": 32948,
+    "all_queries": 38868,
+    "exact_all_queries": 1.0,
+    "distance_by_kind": {
+     "ON": [
+      2.0,
+      2.0,
+      14.0,
+      189.0
+     ],
+     "OFF_AFTER": [
+      2.0,
+      13.0,
+      110.0,
+      2492.0
+     ]
+    },
+    "distance_shares": {
+     "over_32": 0.1344,
+     "over_128": 0.0309,
+     "over_512": 0.0048,
+     "over_2048": 0.0002
+    },
+    "share_on_changed_since_start": 0.4811
+   },
+   "sanity_pass": true,
+   "best_shortcut": "recent32",
+   "best_shortcut_state_accuracy": 0.9846,
+   "judged_subset": {
+    "kinds": {
+     "ON": 644,
+     "OFF_AFTER": 3783
+    },
+    "shortcut_there": 0.5
+   },
+   "subsets": {
+    "shortcut_wrong": 644,
+    "far_over_512": 157,
+    "counting": null
+   },
+   "verdict": "SHORTCUT, judged on the hard subset"
+  }
+ },
+ "minutes": 0.1
+}

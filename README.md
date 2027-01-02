@@ -3,8 +3,10 @@
 BTech Major Project — **Shashwat Chaturvedi and Utkarsh Shukla**, NITK Surathkal
 Guide: Anand Kumar M · Sept 2026 – Apr 2027
 
-**→ [`PLAN.md`](PLAN.md) is the master document**: the idea in plain language, the
-status board, all results, and the reasoning behind every design decision.
+**→ [`STATUS.md`](STATUS.md) is the current state of the project** — what is established, what is running,
+where everything is. [`PLAN.md`](PLAN.md) is the full research record (every registration, result and
+correction, dated); [`OPEN_WORK.md`](OPEN_WORK.md) is the live queue; [`GLOSSARY.md`](GLOSSARY.md) explains
+every term.
 
 ---
 
@@ -25,6 +27,9 @@ not. Adding one transposition to an alphabet of 5-cycles — the cheapest symbol
 exists — doubles the cost of every 5-cycle. Proved by construction in
 `work/exp_minimal_order.py`; see `PLAN.md` Part 3.
 
+This is the minimum among representations of the group itself. A layer can sometimes do better by
+tracking a larger group that maps onto it (`work/exp_cover_demand.py`); for S₅ no such case is known.
+
 So `n_h` is a hyperparameter **nobody can choose correctly** without knowing the
 closure of their alphabet. A fixed-`n_h` model over-provisions and wastes compute,
 or under-provisions and fails silently.
@@ -32,11 +37,12 @@ or under-provisions and fails silently.
 This project aims to make that order **input-dependent and learned**, via a monotone
 halting gate trained with a budget penalty and no supervision on the allocation.
 
-> **Status, honestly.** The gate is implemented and unit-tested but **has never been
-> trained end-to-end** — every adaptive number in this repository comes from an
-> *oracle* that reads ground truth. There is **no measured wall-clock speedup**;
-> unused factors are still computed and multiplied by zero. See `PLAN.md` Part 1 for
-> the status board and `AUDIT.md` for what is proved versus measured versus open.
+> **Status (12 December 2026), in short.** The gate is trained end to end. On S₅ it finds the exact
+> allocation in 13 of 20 runs. On text and clinical tasks its useful output is per layer: a layer built at the
+> shape it chooses (for example two factors in the first layer, one in the second) keeps accuracy and is measured
+> faster than the full shape on our pure-PyTorch implementation (Boxes, MIMIC-IV medication lists, a clinical
+> state-tracking benchmark). Per-token skipping gives a measured saving only for S₅ inference at large batches.
+> The penalty strength is chosen on a validation split. Details, numbers and limits: `STATUS.md`.
 
 ## Relationship to upstream
 

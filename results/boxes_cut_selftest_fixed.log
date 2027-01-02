@@ -1,0 +1,36 @@
+torch 2.14.1 | device: cpu
+NO GPU: everything works but is many times slower. Kaggle: Settings -> Accelerator -> GPU T4.
+PART 1: checks
+  ok   C1 cut model = parent with first layer open and second layer's factor 2 closed (float64)  1.1e-15
+  ok   C1b control: with the parent's factor 2 open the outputs differ  1.9e+00
+  ok   C1c control: closing the first layer's factor 2 instead also differs  2.9e+00
+  ok   C2 layer orders [2, 1], no gate modules left  
+  ok   C2b parameters = parent - gates - the cut layer's factor 1  17312 vs 24164 - 4484 - 2368
+  ok   C2c a parent with a missing tensor is refused  
+  ok   C3 a gamma-0.003 checkpoint reloads exactly; another gamma or build is refused  
+  ok   C4 fine-tune: 8 evaluations, late E = mean of the last 4 (0.65), finite losses  
+  ok   C4b fine-tune data order differs from the parent run's  
+  ok   C4c cut0: one evaluation, no training  
+  ok   C4d evaluation alone changes no weight  
+  ok   C5 shortest passing length wins: cut0 drops, cut2000 holds -> CUT WORKS at 2000  
+  ok   C5b cut0 holds -> CUT WORKS at 0  
+  ok   C5c the control passing too -> NOT ATTRIBUTABLE  
+  ok   C5d nothing passes -> CUT LOSES  
+  ok   C5e paired tolerance 0.03: a 0.025 drop still passes, a 0.10 drop does not  
+  ok   C5f the label still applies: no paired drop but median below 0.825 fails  
+  ok   C6 pairing: cut0 against the parent's same-weights quick E, fine-tuned arms against its late average  
+  ok   C7 default dtype is float32 after the checks (training uses it)  
+PART 2: deliberately broken versions -- each must make some check fail
+  caught  cut_layer0           (1 fail: raised ValueError: blocks.0.mix.delta.base.k.weight: parent (64, 32) vs cut (32, 32))
+  caught  slice_factor1        (1 fail: C1 cut model = parent with first layer open and second layer's factor 2 closed (float64))
+  caught  slice_interleaved    (1 fail: C1 cut model = parent with first layer open and second layer's factor 2 closed (float64))
+  caught  conv_second_half     (1 fail: C1 cut model = parent with first layer open and second layer's factor 2 closed (float64))
+  caught  same_data_order      (1 fail: C4b fine-tune data order differs from the parent run's)
+  caught  late_from_start      (2 fail: C4 fine-tune: 8 evaluations, late E = mean of the last 4 (0.65), finite losses)
+  caught  paired_strict        (1 fail: C5e paired tolerance 0.03: a 0.025 drop still passes, a 0.10 drop does not)
+  caught  longest_first        (2 fail: C5 shortest passing length wins: cut0 drops, cut2000 holds -> CUT WORKS at 2000)
+  caught  ignore_control       (1 fail: C5c the control passing too -> NOT ATTRIBUTABLE)
+  caught  cut0_vs_late         (1 fail: C6 pairing: cut0 against the parent's same-weights quick E, fine-tuned arms against its late average)
+  caught  dtype_leak           (1 fail: C7 default dtype left at torch.float64)
+
+19 checks: ALL PASS; mutants caught 11/11

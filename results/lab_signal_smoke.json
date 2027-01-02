@@ -1,0 +1,511 @@
+{
+ "meta": {
+  "train_adm": 50000,
+  "dev_adm": 25000,
+  "per_adm": 4,
+  "limit_adm": 2000,
+  "seed": 20261117,
+  "top_drugs": 200,
+  "labevents": {
+   "rows_read": "158,374,764",
+   "rows_kept": "147,465"
+  },
+  "rx_rows_set_aside": {
+   "base_rows": "25,656",
+   "after_discharge": "549",
+   "stop_before_start": "5,060",
+   "no_start": "127"
+  },
+  "patients_in_two_splits": 0,
+  "test_admissions_used": 0
+ },
+ "labs": {
+  "potassium": {
+   "n_train": 3377,
+   "n_dev": 3353,
+   "prevalence_train": 0.017767249037607343,
+   "prevalence_dev": 0.011631374888159856,
+   "positives_dev": 39,
+   "trees": {
+    "F0": {
+     "auroc": 0.6579275180663231,
+     "auprc": 0.04702009885307983
+    },
+    "F1": {
+     "auroc": 0.6820211070361946,
+     "auprc": 0.04083633300632818
+    },
+    "F2": {
+     "auroc": 0.7157204091422558,
+     "auprc": 0.045764577408235696
+    },
+    "F3": {
+     "auroc": 0.7200493632298098,
+     "auprc": 0.03467368158967746
+    }
+   },
+   "logistic": {
+    "F0": {
+     "auroc": 0.7650294786685855,
+     "auprc": 0.14980304862230315
+    },
+    "F1": {
+     "auroc": 0.7750027080141745,
+     "auprc": 0.09899436034868177
+    },
+    "F2": {
+     "auroc": 0.7601395787877381,
+     "auprc": 0.04533353416048172
+    },
+    "F3": {
+     "auroc": 0.7103662782600623,
+     "auprc": 0.04545083256929309
+    }
+   },
+   "top_drugs_logistic_F2": [
+    [
+     "albuterol_inhaler",
+     0.293
+    ],
+    [
+     "propofol",
+     0.248
+    ],
+    [
+     "mycophenolate_mofetil",
+     0.234
+    ],
+    [
+     "vancomycin_oral_liquid",
+     0.23
+    ],
+    [
+     "loperamide",
+     0.206
+    ],
+    [
+     "tamsulosin",
+     0.205
+    ],
+    [
+     "levofloxacin",
+     0.203
+    ],
+    [
+     "cefazolin",
+     0.195
+    ],
+    [
+     "methylprednisolone_sodium_succ",
+     0.193
+    ],
+    [
+     "labetalol",
+     0.192
+    ]
+   ],
+   "d_signal": 0.0336993021060612,
+   "ci_signal": [
+    -0.026396845452436635,
+    0.11347531682141371
+   ],
+   "d_state": -0.004328954087554071,
+   "ci_state": [
+    -0.05898597932595221,
+    0.049407361760631374
+   ],
+   "SIGNAL": false,
+   "STATE_MATTERS": false
+  },
+  "glucose": {
+   "n_train": 3275,
+   "n_dev": 3234,
+   "prevalence_train": 0.020763358778625954,
+   "prevalence_dev": 0.02257266542980829,
+   "positives_dev": 73,
+   "trees": {
+    "F0": {
+     "auroc": 0.6684333464787025,
+     "auprc": 0.07986270163367676
+    },
+    "F1": {
+     "auroc": 0.7362742846246852,
+     "auprc": 0.08647806401773481
+    },
+    "F2": {
+     "auroc": 0.7013559953716744,
+     "auprc": 0.07315674799665049
+    },
+    "F3": {
+     "auroc": 0.7134555130377502,
+     "auprc": 0.07414042214141367
+    }
+   },
+   "logistic": {
+    "F0": {
+     "auroc": 0.6119313725065328,
+     "auprc": 0.03610059189683894
+    },
+    "F1": {
+     "auroc": 0.679102763561037,
+     "auprc": 0.045533714805824146
+    },
+    "F2": {
+     "auroc": 0.5111699522866442,
+     "auprc": 0.025142808185720178
+    },
+    "F3": {
+     "auroc": 0.5828093242558059,
+     "auprc": 0.029350757699193538
+    }
+   },
+   "top_drugs_logistic_F2": [
+    [
+     "insulin",
+     0.306
+    ],
+    [
+     "lisinopril",
+     0.285
+    ],
+    [
+     "glucose_gel",
+     0.271
+    ],
+    [
+     "ferrous_sulfate",
+     0.266
+    ],
+    [
+     "heparin",
+     0.256
+    ],
+    [
+     "sulfameth+trimethoprim_ds",
+     0.238
+    ],
+    [
+     "multivitamins_w+minerals",
+     0.219
+    ],
+    [
+     "diazepam",
+     0.218
+    ],
+    [
+     "sulfameth+trimethoprim_ss",
+     0.206
+    ],
+    [
+     "ondansetron_odt",
+     0.206
+    ]
+   ],
+   "d_signal": -0.03491828925301088,
+   "ci_signal": [
+    -0.08031076684963717,
+    0.006189260978525939
+   ],
+   "d_state": -0.012099517666075865,
+   "ci_state": [
+    -0.054300631704967225,
+    0.027929022765346284
+   ],
+   "SIGNAL": false,
+   "STATE_MATTERS": false
+  },
+  "sodium": {
+   "n_train": 3332,
+   "n_dev": 3295,
+   "prevalence_train": 0.012304921968787515,
+   "prevalence_dev": 0.014871016691957511,
+   "positives_dev": 49,
+   "trees": {
+    "F0": {
+     "auroc": 0.8924516202044587,
+     "auprc": 0.15570604887706263
+    },
+    "F1": {
+     "auroc": 0.9197096583550239,
+     "auprc": 0.18628359740005943
+    },
+    "F2": {
+     "auroc": 0.8958121141247626,
+     "auprc": 0.18459776258269606
+    },
+    "F3": {
+     "auroc": 0.8958121141247626,
+     "auprc": 0.1743209063820664
+    }
+   },
+   "logistic": {
+    "F0": {
+     "auroc": 0.9342173098444554,
+     "auprc": 0.23071483475684204
+    },
+    "F1": {
+     "auroc": 0.9363800973254366,
+     "auprc": 0.25315397636591597
+    },
+    "F2": {
+     "auroc": 0.8085933079331548,
+     "auprc": 0.08926702081209817
+    },
+    "F3": {
+     "auroc": 0.7865001823280144,
+     "auprc": 0.06063262759940177
+    }
+   },
+   "top_drugs_logistic_F2": [
+    [
+     "artificial_tears",
+     0.292
+    ],
+    [
+     "potassium_chloride_replacement",
+     0.275
+    ],
+    [
+     "tamsulosin",
+     0.262
+    ],
+    [
+     "lactulose",
+     0.241
+    ],
+    [
+     "acetaminophen_iv",
+     0.222
+    ],
+    [
+     "lisinopril",
+     0.216
+    ],
+    [
+     "guaifenesin",
+     0.201
+    ],
+    [
+     "hydralazine",
+     0.197
+    ],
+    [
+     "calcium_carbonate",
+     0.193
+    ],
+    [
+     "quetiapine_fumarate",
+     0.192
+    ]
+   ],
+   "d_signal": -0.02389754423026136,
+   "ci_signal": [
+    -0.06543052648778987,
+    0.0057783925353002245
+   ],
+   "d_state": 0.0,
+   "ci_state": [
+    -0.03994016376962595,
+    0.03179488467533593
+   ],
+   "SIGNAL": false,
+   "STATE_MATTERS": false
+  },
+  "platelets": {
+   "n_train": 3076,
+   "n_dev": 3133,
+   "prevalence_train": 0.01950585175552666,
+   "prevalence_dev": 0.016916693265240982,
+   "positives_dev": 53,
+   "trees": {
+    "F0": {
+     "auroc": 0.9456230090664053,
+     "auprc": 0.2904929609531557
+    },
+    "F1": {
+     "auroc": 0.9433135260965448,
+     "auprc": 0.3537172671266747
+    },
+    "F2": {
+     "auroc": 0.9569866454300416,
+     "auprc": 0.4144881712129209
+    },
+    "F3": {
+     "auroc": 0.9450318549375154,
+     "auprc": 0.44112729862748906
+    }
+   },
+   "logistic": {
+    "F0": {
+     "auroc": 0.9468206321979906,
+     "auprc": 0.16976882365120738
+    },
+    "F1": {
+     "auroc": 0.9361185983827494,
+     "auprc": 0.139086870725489
+    },
+    "F2": {
+     "auroc": 0.8078779710855184,
+     "auprc": 0.1535283089251184
+    },
+    "F3": {
+     "auroc": 0.8194560156824308,
+     "auprc": 0.06898166112063273
+    }
+   },
+   "top_drugs_logistic_F2": [
+    [
+     "potassium_phosphate",
+     0.314
+    ],
+    [
+     "alteplase",
+     0.252
+    ],
+    [
+     "acetylcysteine",
+     0.237
+    ],
+    [
+     "furosemide",
+     0.218
+    ],
+    [
+     "prednisone",
+     0.216
+    ],
+    [
+     "albuterol",
+     0.215
+    ],
+    [
+     "norepinephrine",
+     0.203
+    ],
+    [
+     "atenolol",
+     0.2
+    ],
+    [
+     "multivitamins",
+     0.198
+    ],
+    [
+     "haloperidol",
+     0.197
+    ]
+   ],
+   "d_signal": 0.013673119333496797,
+   "ci_signal": [
+    0.0016557535127180196,
+    0.030348688355038934
+   ],
+   "d_state": 0.011954790492526235,
+   "ci_state": [
+    0.00011169205456502417,
+    0.03027263284479271
+   ],
+   "SIGNAL": true,
+   "STATE_MATTERS": true
+  },
+  "creatinine": {
+   "n_train": 3348,
+   "n_dev": 3284,
+   "prevalence_train": 0.07915173237753884,
+   "prevalence_dev": 0.07369062119366626,
+   "positives_dev": 242,
+   "trees": {
+    "F0": {
+     "auroc": 0.803007889546351,
+     "auprc": 0.38989870613452593
+    },
+    "F1": {
+     "auroc": 0.8009438114333219,
+     "auprc": 0.40700087631813364
+    },
+    "F2": {
+     "auroc": 0.8106882433805511,
+     "auprc": 0.423004157414466
+    },
+    "F3": {
+     "auroc": 0.80057704533229,
+     "auprc": 0.404025308518938
+    }
+   },
+   "logistic": {
+    "F0": {
+     "auroc": 0.7478048369656761,
+     "auprc": 0.3297160632627628
+    },
+    "F1": {
+     "auroc": 0.7223159513369304,
+     "auprc": 0.3179855219524913
+    },
+    "F2": {
+     "auroc": 0.6929121771779114,
+     "auprc": 0.2764146129729226
+    },
+    "F3": {
+     "auroc": 0.6738389815312892,
+     "auprc": 0.2367443673891405
+    }
+   },
+   "top_drugs_logistic_F2": [
+    [
+     "sulfameth+trimethoprim_ds",
+     0.284
+    ],
+    [
+     "epoetin_alfa",
+     0.214
+    ],
+    [
+     "sevelamer_carbonate",
+     0.213
+    ],
+    [
+     "nephrocaps",
+     0.206
+    ],
+    [
+     "escitalopram_oxalate",
+     0.204
+    ],
+    [
+     "nitroglycerin",
+     0.187
+    ],
+    [
+     "midodrine",
+     0.174
+    ],
+    [
+     "influenza_virus_vaccine",
+     0.167
+    ],
+    [
+     "docusate_sodium",
+     0.165
+    ],
+    [
+     "glycopyrrolate",
+     0.155
+    ]
+   ],
+   "d_signal": 0.009744431947229182,
+   "ci_signal": [
+    -0.007079803268865667,
+    0.02654154297091118
+   ],
+   "d_state": 0.010111198048261105,
+   "ci_state": [
+    -0.003571216564588897,
+    0.025366084872299254
+   ],
+   "SIGNAL": false,
+   "STATE_MATTERS": false
+  }
+ },
+ "verdict": "NO SIGNAL",
+ "minutes": 3.3543983459472657
+}

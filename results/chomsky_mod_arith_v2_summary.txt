@@ -1,0 +1,3 @@
+CHOMSKY mod_arith dp1: best 0.485 (as published), median 0.413, solved 0/5, sorted [0.347, 0.382, 0.413, 0.426, 0.485]
+CHOMSKY mod_arith dp2: best 0.906 (as published), median 0.592, solved 1/5, sorted [0.402, 0.591, 0.592, 0.813, 0.906]
+CHOMSKY mod_arith dp4: best 0.529 (as published), median 0.466, solved 0/5, sorted [0.346, 0.456, 0.466, 0.505, 0.529]

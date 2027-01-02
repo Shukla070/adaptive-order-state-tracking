@@ -1,0 +1,662 @@
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+  [delta seed0]   quick-eval pos[0:16) 0.237  pos[16:32) 0.162  pos[32:48) 0.138
+  [delta seed0]   quick-eval pos[0:16) 0.244  pos[16:32) 0.156  pos[32:48) 0.144
+  ok   S3: four-layer shapes [1,1,1,1] and [2,2,2,2] on seeds 0-4, one-layer controls [1] and [2] on seeds 0-2
+  ok   each shape is built with its own factors per layer and matched to its family's parameter budget (widths {'1111': 492, '2222': 455, '1': 492, '2': 455})
+  ok   scores: the trained length is the first position block (0.9), beyond it the mean of the rest (0.4), all 0.567
+  ok   solved: 0.995 on the trained length counts, 0.98 does not
+  ok   reading: 5 and 0 solved -> ORDER MATTERS AT DEPTH; 5 and 1 -> the same; 5 and 5 -> DEPTH SUFFICES; 3 and 0 -> BASELINE FAILS; 5 and 2 -> UNCLEAR
+  ok   controls: [1] 0 of 3 and [K] 2 of 3 -> AS PUBLISHED; [1] 1 of 3 -> NOT; [K] 1 of 3 -> NOT
+  ok   a run trains the shaped model (layers [2,1,1,1]), scores it, saves it, and it reloads to identical outputs
+  [delta seed0]   quick-eval pos[0:16) 0.237  pos[16:32) 0.162  pos[32:48) 0.138
+  [delta seed0]   quick-eval pos[0:16) 0.244  pos[16:32) 0.156  pos[32:48) 0.144
+  caught  width_unmatched    (1 fail: each shape is built with its own factors per layer and matched to its )
+  [delta seed0]   quick-eval pos[0:16) 0.237  pos[16:32) 0.162  pos[32:48) 0.138
+  [delta seed0]   quick-eval pos[0:16) 0.244  pos[16:32) 0.156  pos[32:48) 0.144
+  caught  in_len_last_block  (2 fail: scores: the trained length is the first position block (0.9), beyond i)
+  [delta seed0]   quick-eval pos[0:16) 0.237  pos[16:32) 0.162  pos[32:48) 0.138
+  [delta seed0]   quick-eval pos[0:16) 0.244  pos[16:32) 0.156  pos[32:48) 0.144
+  caught  solved_half        (1 fail: solved: 0.995 on the trained length counts, 0.98 does not)
+  [delta seed0]   quick-eval pos[0:16) 0.237  pos[16:32) 0.162  pos[32:48) 0.138
+  [delta seed0]   quick-eval pos[0:16) 0.244  pos[16:32) 0.156  pos[32:48) 0.144
+  caught  no_baseline_check  (1 fail: reading: 5 and 0 solved -> ORDER MATTERS AT DEPTH; 5 and 1 -> the same)
+
+exp_group_depth self-test: ALL PASS (7 checks, 4/4 broken versions caught)
+
+S3, train length 128, eval length 512; 12000 steps, batch 64
+    [1, 1, 1, 1]  d_ff 589, params 876,672 (budget 876,672)
+    [2, 2, 2, 2]  d_ff 455, params 876,672 (budget 876,672)
+    [1]           d_ff 589, params 220,416 (budget 220,416)
+    [2]           d_ff 455, params 220,416 (budget 220,416)
+
+>>> S3|delta|shape1111|seed0  (09:04)
+  [delta seed0] step    500  loss 1.7666  0.6 min
+  [delta seed0] step   1000  loss 1.4842  1.2 min
+  [delta seed0]   quick-eval pos[0:128) 0.359  pos[128:256) 0.321  pos[256:384) 0.297  pos[384:512) 0.261
+  [delta seed0] step   1500  loss 1.0524  1.8 min
+  [delta seed0] step   2000  loss 0.5530  2.4 min
+  [delta seed0]   quick-eval pos[0:128) 0.995  pos[128:256) 0.889  pos[256:384) 0.584  pos[384:512) 0.359
+  [delta seed0] step   2500  loss 0.0343  3.0 min
+  [delta seed0] step   3000  loss 0.0209  3.6 min
+  [delta seed0]   quick-eval pos[0:128) 0.997  pos[128:256) 0.955  pos[256:384) 0.742  pos[384:512) 0.493
+  [delta seed0] step   3500  loss 0.0126  4.1 min
+  [delta seed0] step   4000  loss 0.0076  4.7 min
+  [delta seed0]   quick-eval pos[0:128) 1.000  pos[128:256) 0.997  pos[256:384) 0.945  pos[384:512) 0.740
+  [delta seed0] step   4500  loss 0.0085  5.2 min
+  [delta seed0] step   5000  loss 0.0119  5.7 min
+  [delta seed0]   quick-eval pos[0:128) 1.000  pos[128:256) 0.995  pos[256:384) 0.924  pos[384:512) 0.685
+  [delta seed0] step   5500  loss 0.0100  6.3 min
+  [delta seed0] step   6000  loss 0.0123  6.8 min
+  [delta seed0]   quick-eval pos[0:128) 0.996  pos[128:256) 0.983  pos[256:384) 0.936  pos[384:512) 0.775
+  [delta seed0] step   6500  loss 0.0185  7.6 min
+  [delta seed0] step   7000  loss 0.0071  8.2 min
+  [delta seed0]   quick-eval pos[0:128) 1.000  pos[128:256) 0.998  pos[256:384) 0.939  pos[384:512) 0.720
+  [delta seed0] step   7500  loss 0.0182  8.8 min
+  [delta seed0] step   8000  loss 0.0041  9.3 min
+  [delta seed0]   quick-eval pos[0:128) 1.000  pos[128:256) 0.970  pos[256:384) 0.811  pos[384:512) 0.456
+  [delta seed0] step   8500  loss 0.0153  9.9 min
+  [delta seed0] step   9000  loss 0.0014  10.4 min
+  [delta seed0]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 1.000  pos[384:512) 0.988
+  [delta seed0] step   9500  loss 0.1032  11.0 min
+  [delta seed0] step  10000  loss 0.1266  11.6 min
+  [delta seed0]   quick-eval pos[0:128) 1.000  pos[128:256) 0.999  pos[256:384) 0.994  pos[384:512) 0.984
+  [delta seed0] step  10500  loss 0.0022  12.1 min
+  [delta seed0] step  11000  loss 0.0137  12.7 min
+  [delta seed0]   quick-eval pos[0:128) 1.000  pos[128:256) 0.999  pos[256:384) 0.989  pos[384:512) 0.940
+  [delta seed0] step  11500  loss 0.0012  13.2 min
+  [delta seed0] step  12000  loss 0.0166  13.7 min
+  [delta seed0]   quick-eval pos[0:128) 1.000  pos[128:256) 0.997  pos[256:384) 0.978  pos[384:512) 0.935
+<<< S3|delta|shape1111|seed0  trained length 0.9999  beyond 0.9642  SOLVED  (13.8 min)
+
+>>> S3|delta|shape2222|seed0  (09:18)
+  [delta seed0] step    500  loss 1.7630  1.0 min
+  [delta seed0] step   1000  loss 1.0662  2.0 min
+  [delta seed0]   quick-eval pos[0:128) 0.388  pos[128:256) 0.336  pos[256:384) 0.340  pos[384:512) 0.323
+  [delta seed0] step   1500  loss 0.8572  3.0 min
+  [delta seed0] step   2000  loss 0.2947  4.0 min
+  [delta seed0]   quick-eval pos[0:128) 0.960  pos[128:256) 0.747  pos[256:384) 0.430  pos[384:512) 0.292
+  [delta seed0] step   2500  loss 0.1222  5.0 min
+  [delta seed0] step   3000  loss 0.1276  6.0 min
+  [delta seed0]   quick-eval pos[0:128) 1.000  pos[128:256) 0.991  pos[256:384) 0.878  pos[384:512) 0.635
+  [delta seed0] step   3500  loss 0.1672  7.0 min
+  [delta seed0] step   4000  loss 0.1888  8.0 min
+  [delta seed0]   quick-eval pos[0:128) 0.759  pos[128:256) 0.008  pos[256:384) 0.051  pos[384:512) 0.413
+  [delta seed0] step   4500  loss 0.0876  9.0 min
+  [delta seed0] step   5000  loss 0.0640  10.0 min
+  [delta seed0]   quick-eval pos[0:128) 1.000  pos[128:256) 0.897  pos[256:384) 0.314  pos[384:512) 0.081
+  [delta seed0] step   5500  loss 0.0182  11.0 min
+  [delta seed0] step   6000  loss 0.0927  12.0 min
+  [delta seed0]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 0.993  pos[384:512) 0.966
+  [delta seed0] step   6500  loss 0.0285  13.0 min
+  [delta seed0] step   7000  loss 0.0261  14.0 min
+  [delta seed0]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 1.000  pos[384:512) 0.994
+  [delta seed0] step   7500  loss 0.0183  15.0 min
+  [delta seed0] step   8000  loss 0.0626  16.0 min
+  [delta seed0]   quick-eval pos[0:128) 0.999  pos[128:256) 0.243  pos[256:384) 0.001  pos[384:512) 0.021
+  [delta seed0] step   8500  loss 0.0202  17.0 min
+  [delta seed0] step   9000  loss 0.0166  18.0 min
+  [delta seed0]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 0.993  pos[384:512) 0.894
+  [delta seed0] step   9500  loss 0.0037  19.1 min
+  [delta seed0] step  10000  loss 0.0213  20.0 min
+  [delta seed0]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 0.992  pos[384:512) 0.936
+  [delta seed0] step  10500  loss 0.0173  21.1 min
+  [delta seed0] step  11000  loss 0.0181  22.1 min
+  [delta seed0]   quick-eval pos[0:128) 0.989  pos[128:256) 0.120  pos[256:384) 0.000  pos[384:512) 0.009
+  [delta seed0] step  11500  loss 0.0073  23.1 min
+  [delta seed0] step  12000  loss 0.0065  24.1 min
+  [delta seed0]   quick-eval pos[0:128) 0.986  pos[128:256) 0.419  pos[256:384) 0.024  pos[384:512) 0.005
+<<< S3|delta|shape2222|seed0  trained length 0.9835  beyond 0.1317  not solved  (24.1 min)
+
+>>> S3|delta|shape1|seed0  (09:42)
+  [delta seed0] step    500  loss 1.7662  0.2 min
+  [delta seed0] step   1000  loss 1.6514  0.3 min
+  [delta seed0]   quick-eval pos[0:128) 0.342  pos[128:256) 0.283  pos[256:384) 0.233  pos[384:512) 0.202
+  [delta seed0] step   1500  loss 1.0709  0.5 min
+  [delta seed0] step   2000  loss 1.0522  0.7 min
+  [delta seed0]   quick-eval pos[0:128) 0.375  pos[128:256) 0.328  pos[256:384) 0.319  pos[384:512) 0.298
+  [delta seed0] step   2500  loss 1.0411  0.9 min
+  [delta seed0] step   3000  loss 1.0351  1.0 min
+  [delta seed0]   quick-eval pos[0:128) 0.378  pos[128:256) 0.333  pos[256:384) 0.331  pos[384:512) 0.329
+  [delta seed0] step   3500  loss 1.0313  1.2 min
+  [delta seed0] step   4000  loss 1.0283  1.4 min
+  [delta seed0]   quick-eval pos[0:128) 0.379  pos[128:256) 0.336  pos[256:384) 0.337  pos[384:512) 0.328
+  [delta seed0] step   4500  loss 1.0261  1.6 min
+  [delta seed0] step   5000  loss 1.0244  1.7 min
+  [delta seed0]   quick-eval pos[0:128) 0.382  pos[128:256) 0.328  pos[256:384) 0.324  pos[384:512) 0.314
+  [delta seed0] step   5500  loss 1.0229  1.9 min
+  [delta seed0] step   6000  loss 1.0220  2.1 min
+  [delta seed0]   quick-eval pos[0:128) 0.383  pos[128:256) 0.328  pos[256:384) 0.330  pos[384:512) 0.330
+  [delta seed0] step   6500  loss 1.0204  2.3 min
+  [delta seed0] step   7000  loss 1.0199  2.4 min
+  [delta seed0]   quick-eval pos[0:128) 0.389  pos[128:256) 0.335  pos[256:384) 0.331  pos[384:512) 0.331
+  [delta seed0] step   7500  loss 1.0186  2.6 min
+  [delta seed0] step   8000  loss 1.0182  2.8 min
+  [delta seed0]   quick-eval pos[0:128) 0.384  pos[128:256) 0.333  pos[256:384) 0.338  pos[384:512) 0.330
+  [delta seed0] step   8500  loss 1.0175  3.0 min
+  [delta seed0] step   9000  loss 1.0168  3.1 min
+  [delta seed0]   quick-eval pos[0:128) 0.390  pos[128:256) 0.333  pos[256:384) 0.327  pos[384:512) 0.330
+  [delta seed0] step   9500  loss 1.0165  3.3 min
+  [delta seed0] step  10000  loss 1.0157  3.5 min
+  [delta seed0]   quick-eval pos[0:128) 0.387  pos[128:256) 0.335  pos[256:384) 0.336  pos[384:512) 0.332
+  [delta seed0] step  10500  loss 1.0153  3.7 min
+  [delta seed0] step  11000  loss 1.0147  3.8 min
+  [delta seed0]   quick-eval pos[0:128) 0.389  pos[128:256) 0.334  pos[256:384) 0.337  pos[384:512) 0.329
+  [delta seed0] step  11500  loss 1.0143  4.0 min
+  [delta seed0] step  12000  loss 1.0140  4.2 min
+  [delta seed0]   quick-eval pos[0:128) 0.388  pos[128:256) 0.334  pos[256:384) 0.332  pos[384:512) 0.332
+<<< S3|delta|shape1|seed0  trained length 0.3907  beyond 0.3331  not solved  (4.2 min)
+
+>>> S3|delta|shape2|seed0  (09:46)
+  [delta seed0] step    500  loss 1.5829  0.3 min
+  [delta seed0] step   1000  loss 1.0692  0.6 min
+  [delta seed0]   quick-eval pos[0:128) 0.356  pos[128:256) 0.334  pos[256:384) 0.335  pos[384:512) 0.335
+  [delta seed0] step   1500  loss 1.0663  0.9 min
+  [delta seed0] step   2000  loss 1.0634  1.2 min
+  [delta seed0]   quick-eval pos[0:128) 0.360  pos[128:256) 0.331  pos[256:384) 0.330  pos[384:512) 0.331
+  [delta seed0] step   2500  loss 1.0611  1.4 min
+  [delta seed0] step   3000  loss 1.0592  1.7 min
+  [delta seed0]   quick-eval pos[0:128) 0.359  pos[128:256) 0.334  pos[256:384) 0.331  pos[384:512) 0.331
+  [delta seed0] step   3500  loss 1.0571  2.0 min
+  [delta seed0] step   4000  loss 1.0545  2.3 min
+  [delta seed0]   quick-eval pos[0:128) 0.359  pos[128:256) 0.337  pos[256:384) 0.333  pos[384:512) 0.332
+  [delta seed0] step   4500  loss 1.0519  2.6 min
+  [delta seed0] step   5000  loss 1.0496  2.9 min
+  [delta seed0]   quick-eval pos[0:128) 0.363  pos[128:256) 0.329  pos[256:384) 0.329  pos[384:512) 0.334
+  [delta seed0] step   5500  loss 1.0478  3.2 min
+  [delta seed0] step   6000  loss 1.0459  3.5 min
+  [delta seed0]   quick-eval pos[0:128) 0.368  pos[128:256) 0.330  pos[256:384) 0.329  pos[384:512) 0.331
+  [delta seed0] step   6500  loss 1.0433  3.7 min
+  [delta seed0] step   7000  loss 1.0397  4.0 min
+  [delta seed0]   quick-eval pos[0:128) 0.373  pos[128:256) 0.334  pos[256:384) 0.332  pos[384:512) 0.335
+  [delta seed0] step   7500  loss 1.0339  4.3 min
+  [delta seed0] step   8000  loss 1.0217  4.6 min
+  [delta seed0]   quick-eval pos[0:128) 0.389  pos[128:256) 0.331  pos[256:384) 0.333  pos[384:512) 0.331
+  [delta seed0] step   8500  loss 1.0051  4.9 min
+  [delta seed0] step   9000  loss 0.9846  5.2 min
+  [delta seed0]   quick-eval pos[0:128) 0.409  pos[128:256) 0.337  pos[256:384) 0.331  pos[384:512) 0.328
+  [delta seed0] step   9500  loss 0.9708  5.5 min
+  [delta seed0] step  10000  loss 0.9585  5.8 min
+  [delta seed0]   quick-eval pos[0:128) 0.427  pos[128:256) 0.337  pos[256:384) 0.338  pos[384:512) 0.333
+  [delta seed0] step  10500  loss 0.9485  6.1 min
+  [delta seed0] step  11000  loss 0.9440  6.3 min
+  [delta seed0]   quick-eval pos[0:128) 0.441  pos[128:256) 0.328  pos[256:384) 0.329  pos[384:512) 0.304
+  [delta seed0] step  11500  loss 0.9331  6.6 min
+  [delta seed0] step  12000  loss 0.9268  6.9 min
+  [delta seed0]   quick-eval pos[0:128) 0.448  pos[128:256) 0.329  pos[256:384) 0.322  pos[384:512) 0.263
+<<< S3|delta|shape2|seed0  trained length 0.4513  beyond 0.3044  not solved  (6.9 min)
+
+>>> S3|delta|shape1111|seed1  (09:53)
+  [delta seed1] step    500  loss 1.7656  0.5 min
+  [delta seed1] step   1000  loss 1.7369  1.1 min
+  [delta seed1]   quick-eval pos[0:128) 0.204  pos[128:256) 0.168  pos[256:384) 0.163  pos[384:512) 0.167
+  [delta seed1] step   1500  loss 1.6756  1.6 min
+  [delta seed1] step   2000  loss 0.8022  2.1 min
+  [delta seed1]   quick-eval pos[0:128) 0.988  pos[128:256) 0.794  pos[256:384) 0.426  pos[384:512) 0.202
+  [delta seed1] step   2500  loss 0.0457  2.7 min
+  [delta seed1] step   3000  loss 0.0230  3.2 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 0.972  pos[256:384) 0.830  pos[384:512) 0.535
+  [delta seed1] step   3500  loss 0.0164  3.8 min
+  [delta seed1] step   4000  loss 0.0187  4.3 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 0.948  pos[256:384) 0.813  pos[384:512) 0.610
+  [delta seed1] step   4500  loss 0.0107  4.8 min
+  [delta seed1] step   5000  loss 0.0111  5.4 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 0.994  pos[256:384) 0.922  pos[384:512) 0.728
+  [delta seed1] step   5500  loss 0.0140  6.0 min
+  [delta seed1] step   6000  loss 0.0335  6.5 min
+  [delta seed1]   quick-eval pos[0:128) 0.998  pos[128:256) 0.961  pos[256:384) 0.847  pos[384:512) 0.645
+  [delta seed1] step   6500  loss 0.0146  7.1 min
+  [delta seed1] step   7000  loss 0.0137  7.6 min
+  [delta seed1]   quick-eval pos[0:128) 0.999  pos[128:256) 0.982  pos[256:384) 0.870  pos[384:512) 0.465
+  [delta seed1] step   7500  loss 0.0117  8.1 min
+  [delta seed1] step   8000  loss 0.0209  8.7 min
+  [delta seed1]   quick-eval pos[0:128) 0.998  pos[128:256) 0.986  pos[256:384) 0.904  pos[384:512) 0.700
+  [delta seed1] step   8500  loss 0.0064  9.3 min
+  [delta seed1] step   9000  loss 0.0052  9.8 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 0.995  pos[256:384) 0.951  pos[384:512) 0.846
+  [delta seed1] step   9500  loss 0.0067  10.4 min
+  [delta seed1] step  10000  loss 0.0053  10.9 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 0.989  pos[256:384) 0.895  pos[384:512) 0.635
+  [delta seed1] step  10500  loss 0.0042  11.5 min
+  [delta seed1] step  11000  loss 0.0071  12.0 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 0.999  pos[256:384) 0.987  pos[384:512) 0.909
+  [delta seed1] step  11500  loss 0.0056  12.6 min
+  [delta seed1] step  12000  loss 0.0038  13.1 min
+  [delta seed1]   quick-eval pos[0:128) 0.997  pos[128:256) 0.961  pos[256:384) 0.903  pos[384:512) 0.749
+<<< S3|delta|shape1111|seed1  trained length 0.9973  beyond 0.8728  SOLVED  (13.1 min)
+
+>>> S3|delta|shape2222|seed1  (10:06)
+  [delta seed1] step    500  loss 1.7643  1.0 min
+  [delta seed1] step   1000  loss 1.6323  2.0 min
+  [delta seed1]   quick-eval pos[0:128) 0.648  pos[128:256) 0.194  pos[256:384) 0.171  pos[384:512) 0.168
+  [delta seed1] step   1500  loss 0.1052  3.0 min
+  [delta seed1] step   2000  loss 0.0061  4.0 min
+  [delta seed1]   quick-eval pos[0:128) 0.999  pos[128:256) 0.956  pos[256:384) 0.768  pos[384:512) 0.550
+  [delta seed1] step   2500  loss 0.0049  5.0 min
+  [delta seed1] step   3000  loss 0.0027  6.0 min
+  [delta seed1]   quick-eval pos[0:128) 0.996  pos[128:256) 0.903  pos[256:384) 0.640  pos[384:512) 0.405
+  [delta seed1] step   3500  loss 0.0022  7.0 min
+  [delta seed1] step   4000  loss 0.0022  8.0 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 0.989  pos[256:384) 0.903  pos[384:512) 0.712
+  [delta seed1] step   4500  loss 0.0012  9.0 min
+  [delta seed1] step   5000  loss 0.0013  10.0 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 0.999  pos[256:384) 0.987  pos[384:512) 0.939
+  [delta seed1] step   5500  loss 0.0007  11.0 min
+  [delta seed1] step   6000  loss 0.0008  12.0 min
+  [delta seed1]   quick-eval pos[0:128) 0.999  pos[128:256) 0.952  pos[256:384) 0.791  pos[384:512) 0.560
+  [delta seed1] step   6500  loss 0.0004  13.0 min
+  [delta seed1] step   7000  loss 0.0004  14.0 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 0.997  pos[256:384) 0.957  pos[384:512) 0.828
+  [delta seed1] step   7500  loss 0.0006  15.0 min
+  [delta seed1] step   8000  loss 0.0007  16.0 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 0.998  pos[384:512) 0.990
+  [delta seed1] step   8500  loss 0.0004  17.0 min
+  [delta seed1] step   9000  loss 0.0007  18.0 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 0.996  pos[256:384) 0.967  pos[384:512) 0.838
+  [delta seed1] step   9500  loss 0.0004  19.0 min
+  [delta seed1] step  10000  loss 0.0002  20.0 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 0.991  pos[384:512) 0.952
+  [delta seed1] step  10500  loss 0.0005  21.0 min
+  [delta seed1] step  11000  loss 0.0002  22.0 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 0.998  pos[256:384) 0.948  pos[384:512) 0.826
+  [delta seed1] step  11500  loss 0.0004  23.0 min
+  [delta seed1] step  12000  loss 0.0004  24.0 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 0.999  pos[256:384) 0.984  pos[384:512) 0.940
+<<< S3|delta|shape2222|seed1  trained length 1.0000  beyond 0.9747  SOLVED  (24.0 min)
+
+>>> S3|delta|shape1|seed1  (10:30)
+  [delta seed1] step    500  loss 1.7595  0.2 min
+  [delta seed1] step   1000  loss 1.0777  0.3 min
+  [delta seed1]   quick-eval pos[0:128) 0.353  pos[128:256) 0.334  pos[256:384) 0.332  pos[384:512) 0.334
+  [delta seed1] step   1500  loss 1.0624  0.5 min
+  [delta seed1] step   2000  loss 1.0552  0.7 min
+  [delta seed1]   quick-eval pos[0:128) 0.364  pos[128:256) 0.332  pos[256:384) 0.329  pos[384:512) 0.332
+  [delta seed1] step   2500  loss 1.0468  0.9 min
+  [delta seed1] step   3000  loss 1.0374  1.0 min
+  [delta seed1]   quick-eval pos[0:128) 0.379  pos[128:256) 0.336  pos[256:384) 0.338  pos[384:512) 0.333
+  [delta seed1] step   3500  loss 1.0298  1.2 min
+  [delta seed1] step   4000  loss 1.0246  1.4 min
+  [delta seed1]   quick-eval pos[0:128) 0.391  pos[128:256) 0.337  pos[256:384) 0.335  pos[384:512) 0.330
+  [delta seed1] step   4500  loss 1.0209  1.6 min
+  [delta seed1] step   5000  loss 1.0180  1.7 min
+  [delta seed1]   quick-eval pos[0:128) 0.389  pos[128:256) 0.330  pos[256:384) 0.332  pos[384:512) 0.334
+  [delta seed1] step   5500  loss 1.0157  1.9 min
+  [delta seed1] step   6000  loss 1.0147  2.1 min
+  [delta seed1]   quick-eval pos[0:128) 0.387  pos[128:256) 0.337  pos[256:384) 0.338  pos[384:512) 0.336
+  [delta seed1] step   6500  loss 1.0126  2.3 min
+  [delta seed1] step   7000  loss 1.0097  2.4 min
+  [delta seed1]   quick-eval pos[0:128) 0.393  pos[128:256) 0.337  pos[256:384) 0.329  pos[384:512) 0.332
+  [delta seed1] step   7500  loss 1.0076  2.6 min
+  [delta seed1] step   8000  loss 1.0058  2.8 min
+  [delta seed1]   quick-eval pos[0:128) 0.395  pos[128:256) 0.332  pos[256:384) 0.331  pos[384:512) 0.318
+  [delta seed1] step   8500  loss 1.0042  3.0 min
+  [delta seed1] step   9000  loss 1.0023  3.1 min
+  [delta seed1]   quick-eval pos[0:128) 0.398  pos[128:256) 0.330  pos[256:384) 0.326  pos[384:512) 0.313
+  [delta seed1] step   9500  loss 1.0005  3.3 min
+  [delta seed1] step  10000  loss 0.9989  3.5 min
+  [delta seed1]   quick-eval pos[0:128) 0.395  pos[128:256) 0.335  pos[256:384) 0.334  pos[384:512) 0.316
+  [delta seed1] step  10500  loss 0.9981  3.6 min
+  [delta seed1] step  11000  loss 0.9966  3.8 min
+  [delta seed1]   quick-eval pos[0:128) 0.394  pos[128:256) 0.342  pos[256:384) 0.323  pos[384:512) 0.303
+  [delta seed1] step  11500  loss 0.9952  4.0 min
+  [delta seed1] step  12000  loss 0.9938  4.2 min
+  [delta seed1]   quick-eval pos[0:128) 0.409  pos[128:256) 0.333  pos[256:384) 0.325  pos[384:512) 0.290
+<<< S3|delta|shape1|seed1  trained length 0.4057  beyond 0.3130  not solved  (4.2 min)
+
+>>> S3|delta|shape2|seed1  (10:34)
+  [delta seed1] step    500  loss 1.5917  0.3 min
+  [delta seed1] step   1000  loss 1.0346  0.6 min
+  [delta seed1]   quick-eval pos[0:128) 0.550  pos[128:256) 0.339  pos[256:384) 0.331  pos[384:512) 0.340
+  [delta seed1] step   1500  loss 0.2710  0.9 min
+  [delta seed1] step   2000  loss 0.0527  1.1 min
+  [delta seed1]   quick-eval pos[0:128) 0.986  pos[128:256) 0.908  pos[256:384) 0.825  pos[384:512) 0.736
+  [delta seed1] step   2500  loss 0.0487  1.4 min
+  [delta seed1] step   3000  loss 0.0169  1.7 min
+  [delta seed1]   quick-eval pos[0:128) 0.999  pos[128:256) 0.983  pos[256:384) 0.937  pos[384:512) 0.870
+  [delta seed1] step   3500  loss 0.0153  2.0 min
+  [delta seed1] step   4000  loss 0.0090  2.3 min
+  [delta seed1]   quick-eval pos[0:128) 0.999  pos[128:256) 0.981  pos[256:384) 0.918  pos[384:512) 0.829
+  [delta seed1] step   4500  loss 0.0070  2.6 min
+  [delta seed1] step   5000  loss 0.0059  2.9 min
+  [delta seed1]   quick-eval pos[0:128) 0.999  pos[128:256) 0.980  pos[256:384) 0.914  pos[384:512) 0.821
+  [delta seed1] step   5500  loss 0.0039  3.2 min
+  [delta seed1] step   6000  loss 0.0040  3.4 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 0.996  pos[256:384) 0.962  pos[384:512) 0.895
+  [delta seed1] step   6500  loss 0.0033  3.7 min
+  [delta seed1] step   7000  loss 0.0029  4.0 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 0.988  pos[256:384) 0.958  pos[384:512) 0.915
+  [delta seed1] step   7500  loss 0.0021  4.3 min
+  [delta seed1] step   8000  loss 0.0024  4.6 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 0.997  pos[256:384) 0.991  pos[384:512) 0.970
+  [delta seed1] step   8500  loss 0.0028  4.9 min
+  [delta seed1] step   9000  loss 0.0018  5.2 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 0.999  pos[256:384) 0.996  pos[384:512) 0.988
+  [delta seed1] step   9500  loss 0.0017  5.5 min
+  [delta seed1] step  10000  loss 0.0019  5.7 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 0.995  pos[256:384) 0.968  pos[384:512) 0.926
+  [delta seed1] step  10500  loss 0.0012  6.0 min
+  [delta seed1] step  11000  loss 0.0013  6.3 min
+  [delta seed1]   quick-eval pos[0:128) 0.999  pos[128:256) 0.995  pos[256:384) 0.981  pos[384:512) 0.954
+  [delta seed1] step  11500  loss 0.0020  6.6 min
+  [delta seed1] step  12000  loss 0.0015  6.9 min
+  [delta seed1]   quick-eval pos[0:128) 1.000  pos[128:256) 0.998  pos[256:384) 0.985  pos[384:512) 0.946
+<<< S3|delta|shape2|seed1  trained length 0.9997  beyond 0.9725  SOLVED  (6.9 min)
+
+>>> S3|delta|shape1111|seed2  (10:41)
+  [delta seed2] step    500  loss 1.7676  0.5 min
+  [delta seed2] step   1000  loss 1.3591  1.1 min
+  [delta seed2]   quick-eval pos[0:128) 0.349  pos[128:256) 0.321  pos[256:384) 0.240  pos[384:512) 0.180
+  [delta seed2] step   1500  loss 1.0744  1.6 min
+  [delta seed2] step   2000  loss 1.0608  2.2 min
+  [delta seed2]   quick-eval pos[0:128) 0.361  pos[128:256) 0.333  pos[256:384) 0.331  pos[384:512) 0.330
+  [delta seed2] step   2500  loss 1.0437  2.7 min
+  [delta seed2] step   3000  loss 1.0180  3.2 min
+  [delta seed2]   quick-eval pos[0:128) 0.403  pos[128:256) 0.333  pos[256:384) 0.326  pos[384:512) 0.268
+  [delta seed2] step   3500  loss 0.9410  3.8 min
+  [delta seed2] step   4000  loss 0.3919  4.3 min
+  [delta seed2]   quick-eval pos[0:128) 0.914  pos[128:256) 0.623  pos[256:384) 0.381  pos[384:512) 0.330
+  [delta seed2] step   4500  loss 0.1455  4.9 min
+  [delta seed2] step   5000  loss 0.0849  5.4 min
+  [delta seed2]   quick-eval pos[0:128) 0.978  pos[128:256) 0.818  pos[256:384) 0.625  pos[384:512) 0.480
+  [delta seed2] step   5500  loss 0.0536  6.0 min
+  [delta seed2] step   6000  loss 0.0359  6.5 min
+  [delta seed2]   quick-eval pos[0:128) 0.992  pos[128:256) 0.894  pos[256:384) 0.759  pos[384:512) 0.528
+  [delta seed2] step   6500  loss 0.0346  7.1 min
+  [delta seed2] step   7000  loss 0.0201  7.6 min
+  [delta seed2]   quick-eval pos[0:128) 0.994  pos[128:256) 0.917  pos[256:384) 0.822  pos[384:512) 0.669
+  [delta seed2] step   7500  loss 0.0202  8.1 min
+  [delta seed2] step   8000  loss 0.0204  8.7 min
+  [delta seed2]   quick-eval pos[0:128) 0.994  pos[128:256) 0.898  pos[256:384) 0.613  pos[384:512) 0.342
+  [delta seed2] step   8500  loss 0.0128  9.2 min
+  [delta seed2] step   9000  loss 0.0106  9.8 min
+  [delta seed2]   quick-eval pos[0:128) 0.999  pos[128:256) 0.955  pos[256:384) 0.876  pos[384:512) 0.757
+  [delta seed2] step   9500  loss 0.0115  10.3 min
+  [delta seed2] step  10000  loss 0.0120  10.9 min
+  [delta seed2]   quick-eval pos[0:128) 0.999  pos[128:256) 0.961  pos[256:384) 0.905  pos[384:512) 0.803
+  [delta seed2] step  10500  loss 0.0080  11.4 min
+  [delta seed2] step  11000  loss 0.0075  11.9 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 0.971  pos[256:384) 0.911  pos[384:512) 0.819
+  [delta seed2] step  11500  loss 0.0079  12.5 min
+  [delta seed2] step  12000  loss 0.0071  13.0 min
+  [delta seed2]   quick-eval pos[0:128) 0.998  pos[128:256) 0.965  pos[256:384) 0.845  pos[384:512) 0.613
+<<< S3|delta|shape1111|seed2  trained length 0.9982  beyond 0.8022  SOLVED  (13.1 min)
+
+>>> S3|delta|shape2222|seed2  (10:54)
+  [delta seed2] step    500  loss 1.7637  1.0 min
+  [delta seed2] step   1000  loss 1.1292  2.0 min
+  [delta seed2]   quick-eval pos[0:128) 0.355  pos[128:256) 0.333  pos[256:384) 0.332  pos[384:512) 0.307
+  [delta seed2] step   1500  loss 1.0617  3.0 min
+  [delta seed2] step   2000  loss 1.0132  4.0 min
+  [delta seed2]   quick-eval pos[0:128) 0.541  pos[128:256) 0.329  pos[256:384) 0.326  pos[384:512) 0.311
+  [delta seed2] step   2500  loss 0.4483  5.0 min
+  [delta seed2] step   3000  loss 0.1462  6.0 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 0.972  pos[256:384) 0.618  pos[384:512) 0.245
+  [delta seed2] step   3500  loss 0.0917  7.0 min
+  [delta seed2] step   4000  loss 0.0794  8.0 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 0.999  pos[256:384) 0.977  pos[384:512) 0.843
+  [delta seed2] step   4500  loss 0.0236  9.0 min
+  [delta seed2] step   5000  loss 0.0238  10.0 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 0.943  pos[256:384) 0.443  pos[384:512) 0.107
+  [delta seed2] step   5500  loss 0.0798  11.0 min
+  [delta seed2] step   6000  loss 0.0184  12.0 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 1.000  pos[384:512) 0.997
+  [delta seed2] step   6500  loss 0.0478  13.0 min
+  [delta seed2] step   7000  loss 0.0163  14.0 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 0.989  pos[256:384) 0.814  pos[384:512) 0.326
+  [delta seed2] step   7500  loss 0.0405  15.0 min
+  [delta seed2] step   8000  loss 0.0207  16.0 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 1.000  pos[384:512) 0.987
+  [delta seed2] step   8500  loss 0.0053  17.0 min
+  [delta seed2] step   9000  loss 0.0128  18.0 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 0.962  pos[256:384) 0.405  pos[384:512) 0.055
+  [delta seed2] step   9500  loss 0.0193  19.0 min
+  [delta seed2] step  10000  loss 0.0054  20.0 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 1.000  pos[384:512) 0.986
+  [delta seed2] step  10500  loss 0.0467  21.0 min
+  [delta seed2] step  11000  loss 0.0069  22.0 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 0.987  pos[256:384) 0.665  pos[384:512) 0.193
+  [delta seed2] step  11500  loss 0.0000  23.0 min
+  [delta seed2] step  12000  loss 0.0330  24.0 min
+  [delta seed2]   quick-eval pos[0:128) 0.984  pos[128:256) 0.241  pos[256:384) 0.002  pos[384:512) 0.005
+<<< S3|delta|shape2222|seed2  trained length 0.9828  beyond 0.0777  not solved  (24.0 min)
+
+>>> S3|delta|shape1|seed2  (11:18)
+  [delta seed2] step    500  loss 1.7377  0.2 min
+  [delta seed2] step   1000  loss 1.1151  0.4 min
+  [delta seed2]   quick-eval pos[0:128) 0.349  pos[128:256) 0.302  pos[256:384) 0.266  pos[384:512) 0.237
+  [delta seed2] step   1500  loss 1.0760  0.5 min
+  [delta seed2] step   2000  loss 1.0683  0.7 min
+  [delta seed2]   quick-eval pos[0:128) 0.366  pos[128:256) 0.322  pos[256:384) 0.271  pos[384:512) 0.239
+  [delta seed2] step   2500  loss 1.0571  0.9 min
+  [delta seed2] step   3000  loss 1.0407  1.0 min
+  [delta seed2]   quick-eval pos[0:128) 0.377  pos[128:256) 0.332  pos[256:384) 0.327  pos[384:512) 0.328
+  [delta seed2] step   3500  loss 1.0320  1.2 min
+  [delta seed2] step   4000  loss 1.0274  1.4 min
+  [delta seed2]   quick-eval pos[0:128) 0.385  pos[128:256) 0.326  pos[256:384) 0.307  pos[384:512) 0.283
+  [delta seed2] step   4500  loss 1.0233  1.6 min
+  [delta seed2] step   5000  loss 1.0194  1.7 min
+  [delta seed2]   quick-eval pos[0:128) 0.390  pos[128:256) 0.335  pos[256:384) 0.339  pos[384:512) 0.324
+  [delta seed2] step   5500  loss 1.0160  1.9 min
+  [delta seed2] step   6000  loss 1.0132  2.1 min
+  [delta seed2]   quick-eval pos[0:128) 0.398  pos[128:256) 0.335  pos[256:384) 0.336  pos[384:512) 0.327
+  [delta seed2] step   6500  loss 1.0106  2.3 min
+  [delta seed2] step   7000  loss 1.0085  2.4 min
+  [delta seed2]   quick-eval pos[0:128) 0.397  pos[128:256) 0.328  pos[256:384) 0.310  pos[384:512) 0.285
+  [delta seed2] step   7500  loss 1.0071  2.6 min
+  [delta seed2] step   8000  loss 1.0052  2.8 min
+  [delta seed2]   quick-eval pos[0:128) 0.397  pos[128:256) 0.330  pos[256:384) 0.337  pos[384:512) 0.316
+  [delta seed2] step   8500  loss 1.0038  3.0 min
+  [delta seed2] step   9000  loss 1.0031  3.1 min
+  [delta seed2]   quick-eval pos[0:128) 0.401  pos[128:256) 0.328  pos[256:384) 0.320  pos[384:512) 0.309
+  [delta seed2] step   9500  loss 1.0023  3.3 min
+  [delta seed2] step  10000  loss 1.0006  3.5 min
+  [delta seed2]   quick-eval pos[0:128) 0.403  pos[128:256) 0.335  pos[256:384) 0.329  pos[384:512) 0.306
+  [delta seed2] step  10500  loss 0.9998  3.6 min
+  [delta seed2] step  11000  loss 0.9989  3.8 min
+  [delta seed2]   quick-eval pos[0:128) 0.406  pos[128:256) 0.336  pos[256:384) 0.334  pos[384:512) 0.321
+  [delta seed2] step  11500  loss 0.9977  4.0 min
+  [delta seed2] step  12000  loss 0.9972  4.2 min
+  [delta seed2]   quick-eval pos[0:128) 0.400  pos[128:256) 0.337  pos[256:384) 0.331  pos[384:512) 0.311
+<<< S3|delta|shape1|seed2  trained length 0.4028  beyond 0.3223  not solved  (4.2 min)
+
+>>> S3|delta|shape2|seed2  (11:22)
+  [delta seed2] step    500  loss 1.7466  0.3 min
+  [delta seed2] step   1000  loss 0.9860  0.6 min
+  [delta seed2]   quick-eval pos[0:128) 0.863  pos[128:256) 0.485  pos[256:384) 0.359  pos[384:512) 0.345
+  [delta seed2] step   1500  loss 0.0556  0.9 min
+  [delta seed2] step   2000  loss 0.0133  1.2 min
+  [delta seed2]   quick-eval pos[0:128) 0.987  pos[128:256) 0.885  pos[256:384) 0.753  pos[384:512) 0.629
+  [delta seed2] step   2500  loss 0.0102  1.4 min
+  [delta seed2] step   3000  loss 0.0077  1.7 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 0.986  pos[256:384) 0.923  pos[384:512) 0.819
+  [delta seed2] step   3500  loss 0.0056  2.0 min
+  [delta seed2] step   4000  loss 0.0041  2.3 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 0.994  pos[384:512) 0.968
+  [delta seed2] step   4500  loss 0.0030  2.6 min
+  [delta seed2] step   5000  loss 0.0013  2.9 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 0.994  pos[256:384) 0.963  pos[384:512) 0.892
+  [delta seed2] step   5500  loss 0.0016  3.2 min
+  [delta seed2] step   6000  loss 0.0000  3.4 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 1.000  pos[384:512) 1.000
+  [delta seed2] step   6500  loss 0.0000  3.7 min
+  [delta seed2] step   7000  loss 0.0000  4.0 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 1.000  pos[384:512) 1.000
+  [delta seed2] step   7500  loss 0.0000  4.3 min
+  [delta seed2] step   8000  loss 0.0000  4.6 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 1.000  pos[384:512) 1.000
+  [delta seed2] step   8500  loss 0.0004  4.9 min
+  [delta seed2] step   9000  loss 0.0032  5.2 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 0.999  pos[256:384) 0.987  pos[384:512) 0.936
+  [delta seed2] step   9500  loss 0.0014  5.5 min
+  [delta seed2] step  10000  loss 0.0000  5.7 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 1.000  pos[384:512) 1.000
+  [delta seed2] step  10500  loss 0.0018  6.0 min
+  [delta seed2] step  11000  loss 0.0006  6.3 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 0.998  pos[384:512) 0.993
+  [delta seed2] step  11500  loss 0.0005  6.6 min
+  [delta seed2] step  12000  loss 0.0012  6.9 min
+  [delta seed2]   quick-eval pos[0:128) 1.000  pos[128:256) 0.997  pos[256:384) 0.962  pos[384:512) 0.812
+<<< S3|delta|shape2|seed2  trained length 1.0000  beyond 0.9172  SOLVED  (6.9 min)
+
+>>> S3|delta|shape1111|seed3  (11:29)
+  [delta seed3] step    500  loss 1.7342  0.5 min
+  [delta seed3] step   1000  loss 1.0713  1.1 min
+  [delta seed3]   quick-eval pos[0:128) 0.369  pos[128:256) 0.335  pos[256:384) 0.334  pos[384:512) 0.329
+  [delta seed3] step   1500  loss 1.0426  1.6 min
+  [delta seed3] step   2000  loss 1.0039  2.1 min
+  [delta seed3]   quick-eval pos[0:128) 0.413  pos[128:256) 0.337  pos[256:384) 0.338  pos[384:512) 0.334
+  [delta seed3] step   2500  loss 0.9072  2.7 min
+  [delta seed3] step   3000  loss 0.0613  3.2 min
+  [delta seed3]   quick-eval pos[0:128) 0.997  pos[128:256) 0.918  pos[256:384) 0.599  pos[384:512) 0.366
+  [delta seed3] step   3500  loss 0.0435  3.8 min
+  [delta seed3] step   4000  loss 0.0123  4.3 min
+  [delta seed3]   quick-eval pos[0:128) 1.000  pos[128:256) 0.965  pos[256:384) 0.739  pos[384:512) 0.435
+  [delta seed3] step   4500  loss 0.0107  4.8 min
+  [delta seed3] step   5000  loss 0.0410  5.4 min
+  [delta seed3]   quick-eval pos[0:128) 0.999  pos[128:256) 0.990  pos[256:384) 0.914  pos[384:512) 0.693
+  [delta seed3] step   5500  loss 0.0632  5.9 min
+  [delta seed3] step   6000  loss 0.0403  6.5 min
+  [delta seed3]   quick-eval pos[0:128) 0.996  pos[128:256) 0.996  pos[256:384) 0.989  pos[384:512) 0.892
+  [delta seed3] step   6500  loss 0.0029  7.0 min
+  [delta seed3] step   7000  loss 0.0059  7.5 min
+  [delta seed3]   quick-eval pos[0:128) 1.000  pos[128:256) 0.994  pos[256:384) 0.954  pos[384:512) 0.790
+  [delta seed3] step   7500  loss 0.0108  8.1 min
+  [delta seed3] step   8000  loss 0.0087  8.6 min
+  [delta seed3]   quick-eval pos[0:128) 0.999  pos[128:256) 0.950  pos[256:384) 0.725  pos[384:512) 0.405
+  [delta seed3] step   8500  loss 0.0328  9.1 min
+  [delta seed3] step   9000  loss 0.0458  9.7 min
+  [delta seed3]   quick-eval pos[0:128) 1.000  pos[128:256) 0.996  pos[256:384) 0.918  pos[384:512) 0.675
+  [delta seed3] step   9500  loss 0.2019  10.2 min
+  [delta seed3] step  10000  loss 0.0104  10.8 min
+  [delta seed3]   quick-eval pos[0:128) 0.995  pos[128:256) 0.977  pos[256:384) 0.936  pos[384:512) 0.831
+  [delta seed3] step  10500  loss 0.0072  11.3 min
+  [delta seed3] step  11000  loss 0.0015  11.8 min
+  [delta seed3]   quick-eval pos[0:128) 0.999  pos[128:256) 0.990  pos[256:384) 0.934  pos[384:512) 0.837
+  [delta seed3] step  11500  loss 0.4812  12.4 min
+  [delta seed3] step  12000  loss 0.0174  12.9 min
+  [delta seed3]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 0.999  pos[384:512) 0.980
+<<< S3|delta|shape1111|seed3  trained length 1.0000  beyond 0.9944  SOLVED  (12.9 min)
+
+>>> S3|delta|shape2222|seed3  (11:42)
+  [delta seed3] step    500  loss 1.7410  1.0 min
+  [delta seed3] step   1000  loss 1.0743  2.0 min
+  [delta seed3]   quick-eval pos[0:128) 0.363  pos[128:256) 0.335  pos[256:384) 0.336  pos[384:512) 0.331
+  [delta seed3] step   1500  loss 1.0408  3.0 min
+  [delta seed3] step   2000  loss 0.1637  4.0 min
+  [delta seed3]   quick-eval pos[0:128) 0.999  pos[128:256) 0.983  pos[256:384) 0.747  pos[384:512) 0.339
+  [delta seed3] step   2500  loss 0.0043  5.0 min
+  [delta seed3] step   3000  loss 0.0019  6.0 min
+  [delta seed3]   quick-eval pos[0:128) 0.996  pos[128:256) 0.980  pos[256:384) 0.893  pos[384:512) 0.693
+  [delta seed3] step   3500  loss 0.0014  7.0 min
+  [delta seed3] step   4000  loss 0.0012  8.0 min
+  [delta seed3]   quick-eval pos[0:128) 0.999  pos[128:256) 0.994  pos[256:384) 0.957  pos[384:512) 0.775
+  [delta seed3] step   4500  loss 0.0011  9.0 min
+  [delta seed3] step   5000  loss 0.0005  10.0 min
+  [delta seed3]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 0.984  pos[384:512) 0.847
+  [delta seed3] step   5500  loss 0.0009  11.0 min
+  [delta seed3] step   6000  loss 0.0007  12.0 min
+  [delta seed3]   quick-eval pos[0:128) 1.000  pos[128:256) 0.998  pos[256:384) 0.940  pos[384:512) 0.716
+  [delta seed3] step   6500  loss 0.0003  13.0 min
+  [delta seed3] step   7000  loss 0.0002  14.0 min
+  [delta seed3]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 0.997  pos[384:512) 0.989
+  [delta seed3] step   7500  loss 0.0004  15.0 min
+  [delta seed3] step   8000  loss 0.0006  16.0 min
+  [delta seed3]   quick-eval pos[0:128) 1.000  pos[128:256) 0.998  pos[256:384) 0.987  pos[384:512) 0.879
+  [delta seed3] step   8500  loss 0.0016  17.0 min
+  [delta seed3] step   9000  loss 0.0006  18.0 min
+  [delta seed3]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 0.978  pos[384:512) 0.831
+  [delta seed3] step   9500  loss 0.0007  19.0 min
+  [delta seed3] step  10000  loss 0.0002  20.0 min
+  [delta seed3]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 0.998  pos[384:512) 0.938
+  [delta seed3] step  10500  loss 0.0000  21.0 min
+  [delta seed3] step  11000  loss 0.0000  22.0 min
+  [delta seed3]   quick-eval pos[0:128) 1.000  pos[128:256) 0.989  pos[256:384) 0.926  pos[384:512) 0.704
+  [delta seed3] step  11500  loss 0.0003  23.0 min
+  [delta seed3] step  12000  loss 0.0007  24.0 min
+  [delta seed3]   quick-eval pos[0:128) 0.998  pos[128:256) 0.997  pos[256:384) 0.991  pos[384:512) 0.984
+<<< S3|delta|shape2222|seed3  trained length 0.9997  beyond 0.9928  SOLVED  (24.0 min)
+
+>>> S3|delta|shape1111|seed4  (12:06)
+  [delta seed4] step    500  loss 1.7657  0.5 min
+  [delta seed4] step   1000  loss 1.7345  1.1 min
+  [delta seed4]   quick-eval pos[0:128) 0.207  pos[128:256) 0.165  pos[256:384) 0.166  pos[384:512) 0.167
+  [delta seed4] step   1500  loss 1.6117  1.6 min
+  [delta seed4] step   2000  loss 0.6090  2.2 min
+  [delta seed4]   quick-eval pos[0:128) 0.954  pos[128:256) 0.634  pos[256:384) 0.250  pos[384:512) 0.161
+  [delta seed4] step   2500  loss 0.1745  2.7 min
+  [delta seed4] step   3000  loss 0.0885  3.3 min
+  [delta seed4]   quick-eval pos[0:128) 1.000  pos[128:256) 0.973  pos[256:384) 0.825  pos[384:512) 0.518
+  [delta seed4] step   3500  loss 0.0259  3.8 min
+  [delta seed4] step   4000  loss 0.0169  4.3 min
+  [delta seed4]   quick-eval pos[0:128) 1.000  pos[128:256) 0.989  pos[256:384) 0.902  pos[384:512) 0.662
+  [delta seed4] step   4500  loss 0.0152  4.9 min
+  [delta seed4] step   5000  loss 0.0110  5.4 min
+  [delta seed4]   quick-eval pos[0:128) 0.998  pos[128:256) 0.963  pos[256:384) 0.831  pos[384:512) 0.616
+  [delta seed4] step   5500  loss 0.0217  6.0 min
+  [delta seed4] step   6000  loss 0.0082  6.5 min
+  [delta seed4]   quick-eval pos[0:128) 1.000  pos[128:256) 0.993  pos[256:384) 0.950  pos[384:512) 0.843
+  [delta seed4] step   6500  loss 0.0067  7.0 min
+  [delta seed4] step   7000  loss 0.0105  7.6 min
+  [delta seed4]   quick-eval pos[0:128) 1.000  pos[128:256) 0.995  pos[256:384) 0.924  pos[384:512) 0.720
+  [delta seed4] step   7500  loss 0.0121  8.2 min
+  [delta seed4] step   8000  loss 0.0030  8.7 min
+  [delta seed4]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 0.991  pos[384:512) 0.923
+  [delta seed4] step   8500  loss 0.0043  9.3 min
+  [delta seed4] step   9000  loss 0.0035  9.8 min
+  [delta seed4]   quick-eval pos[0:128) 0.999  pos[128:256) 0.986  pos[256:384) 0.928  pos[384:512) 0.743
+  [delta seed4] step   9500  loss 0.0051  10.4 min
+  [delta seed4] step  10000  loss 0.0027  10.9 min
+  [delta seed4]   quick-eval pos[0:128) 1.000  pos[128:256) 0.988  pos[256:384) 0.948  pos[384:512) 0.816
+  [delta seed4] step  10500  loss 0.0022  11.5 min
+  [delta seed4] step  11000  loss 0.0011  12.0 min
+  [delta seed4]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 0.988  pos[384:512) 0.939
+  [delta seed4] step  11500  loss 0.0017  12.5 min
+  [delta seed4] step  12000  loss 0.0026  13.1 min
+  [delta seed4]   quick-eval pos[0:128) 1.000  pos[128:256) 0.998  pos[256:384) 0.961  pos[384:512) 0.842
+<<< S3|delta|shape1111|seed4  trained length 1.0000  beyond 0.9305  SOLVED  (13.1 min)
+
+>>> S3|delta|shape2222|seed4  (12:19)
+  [delta seed4] step    500  loss 1.7631  1.0 min
+  [delta seed4] step   1000  loss 1.6956  2.0 min
+  [delta seed4]   quick-eval pos[0:128) 0.262  pos[128:256) 0.164  pos[256:384) 0.165  pos[384:512) 0.168
+  [delta seed4] step   1500  loss 0.9298  3.0 min
+  [delta seed4] step   2000  loss 0.1425  4.0 min
+  [delta seed4]   quick-eval pos[0:128) 0.988  pos[128:256) 0.776  pos[256:384) 0.354  pos[384:512) 0.183
+  [delta seed4] step   2500  loss 0.0133  5.0 min
+  [delta seed4] step   3000  loss 0.0065  6.0 min
+  [delta seed4]   quick-eval pos[0:128) 1.000  pos[128:256) 0.938  pos[256:384) 0.587  pos[384:512) 0.311
+  [delta seed4] step   3500  loss 0.0042  6.9 min
+  [delta seed4] step   4000  loss 0.0034  7.9 min
+  [delta seed4]   quick-eval pos[0:128) 1.000  pos[128:256) 0.957  pos[256:384) 0.710  pos[384:512) 0.450
+  [delta seed4] step   4500  loss 0.0029  8.9 min
+  [delta seed4] step   5000  loss 0.0025  9.9 min
+  [delta seed4]   quick-eval pos[0:128) 1.000  pos[128:256) 0.957  pos[256:384) 0.757  pos[384:512) 0.513
+  [delta seed4] step   5500  loss 0.0020  10.9 min
+  [delta seed4] step   6000  loss 0.0012  11.9 min
+  [delta seed4]   quick-eval pos[0:128) 1.000  pos[128:256) 0.994  pos[256:384) 0.943  pos[384:512) 0.744
+  [delta seed4] step   6500  loss 0.0009  12.9 min
+  [delta seed4] step   7000  loss 0.0013  13.9 min
+  [delta seed4]   quick-eval pos[0:128) 0.999  pos[128:256) 0.967  pos[256:384) 0.786  pos[384:512) 0.480
+  [delta seed4] step   7500  loss 0.0011  14.9 min
+  [delta seed4] step   8000  loss 0.0010  15.9 min
+  [delta seed4]   quick-eval pos[0:128) 1.000  pos[128:256) 0.984  pos[256:384) 0.852  pos[384:512) 0.543
+  [delta seed4] step   8500  loss 0.0007  16.9 min
+  [delta seed4] step   9000  loss 0.0004  17.9 min
+  [delta seed4]   quick-eval pos[0:128) 1.000  pos[128:256) 0.987  pos[256:384) 0.871  pos[384:512) 0.606
+  [delta seed4] step   9500  loss 0.0011  18.9 min
+  [delta seed4] step  10000  loss 0.0004  19.9 min
+  [delta seed4]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 0.989  pos[384:512) 0.865
+  [delta seed4] step  10500  loss 0.0004  20.9 min
+  [delta seed4] step  11000  loss 0.0016  21.9 min
+  [delta seed4]   quick-eval pos[0:128) 1.000  pos[128:256) 0.995  pos[256:384) 0.899  pos[384:512) 0.575
+  [delta seed4] step  11500  loss 0.0003  22.9 min
+  [delta seed4] step  12000  loss 0.0000  23.9 min
+  [delta seed4]   quick-eval pos[0:128) 1.000  pos[128:256) 1.000  pos[256:384) 0.998  pos[384:512) 0.977
+<<< S3|delta|shape2222|seed4  trained length 1.0000  beyond 0.9896  SOLVED  (23.9 min)
+
+S3, K = 2: token accuracy at the end of training; SOLVED = 0.99 or more on the trained length (positions 0-127)
+  [1, 1, 1, 1]  solved 5/5   trained length, sorted [0.997, 0.998, 1.0, 1.0, 1.0]   beyond it (128-511), sorted [0.802, 0.873, 0.93, 0.964, 0.994]   (d_ff 589, 876,672 parameters, 13 min/run)
+  [2, 2, 2, 2]  solved 3/5   trained length, sorted [0.983, 0.984, 1.0, 1.0, 1.0]   beyond it (128-511), sorted [0.078, 0.132, 0.975, 0.99, 0.993]   (d_ff 455, 876,672 parameters, 24 min/run)
+  [1]           solved 0/3   trained length, sorted [0.391, 0.403, 0.406]   beyond it (128-511), sorted [0.313, 0.322, 0.333]   (d_ff 589, 220,416 parameters, 4 min/run)
+  [2]           solved 2/3   trained length, sorted [0.451, 1.0, 1.0]   beyond it (128-511), sorted [0.304, 0.917, 0.972]   (d_ff 455, 220,416 parameters, 7 min/run)
+S3 STAGE A: BASELINE FAILS   ([2]x4 solved 3/5, [1]x4 solved 5/5)
+S3 CONTROLS (one layer): AS PUBLISHED   ([1] solved 0/3, [2] solved 2/3)

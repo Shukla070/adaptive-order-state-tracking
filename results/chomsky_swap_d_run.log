@@ -1,0 +1,42 @@
+=== self-test (project environment) Mon Dec 14 10:06:13 UTC 2026
+  ok   collate right-pads with PAD and points at each example's QUERY
+  ok   the logits read at QUERY equal those of each example run alone (padding after QUERY changes nothing)
+  ok   answers are read from the class outputs only
+  ok   learning rate: warm-up over the first 10% to 0.0005, cosine down to 1e-06 (start 0.010, step 100 1.000, end 1.00e-06)
+  ok   gradient clipping for modular arithmetic only
+  ok   each data worker draws its own stream, and the same seed repeats the same batches
+  ok   test examples have the test lengths (40-256) and differ from validation
+  ok   aggregation: best as published, plus median and runs solved
+  ok   variant authors: 3 layers, 0 with an output gate, 0 live beta biases, 6 weights outside the optimiser; as_run: 3 gated, 3 live biases
+  ok   evaluation can swap the layer's recurrence for the float32-state recurrent kernel, and restores it
+  ok   end to end on CPU with a stand-in model (learning rate 1e-2): even pairs learned in 400 steps (in-distribution scaled 1.00), one evaluation logged, test scored on 8,192 examples
+  ok   every run option reaches train_one: ['backend', 'backward_in_autocast', 'batch', 'lr', 'variant', 'workers']
+  ok   --answer grazzi: the answer slot is PAD, targets are symbol tokens (class + 2), loss over every output
+  ok   --pad_to 256 pads batches to 256 tokens with PAD after QUERY; QUERY positions unchanged
+  ok   setting grazzi_repo: batch 256, lr 0.001, weight decay 0.0, 2 layers, built 2 layers with heads [4]; c2 restored
+  caught  gather_wrong       (2 fail: collate right-pads with PAD and points at each example's QUERY)
+  caught  argmax_full        (1 fail: answers are read from the class outputs only)
+  caught  no_warmup          (1 fail: learning rate: warm-up over the first 10% to 0.0005, cosine down to 1e)
+  caught  clip_all           (1 fail: gradient clipping for modular arithmetic only)
+  caught  same_worker_seed   (1 fail: each data worker draws its own stream, and the same seed repeats the s)
+  caught  eval_short         (1 fail: test examples have the test lengths (3-40) and differ from validation)
+  caught  gate_kept          (1 fail: variant authors: 3 layers, 3 with an output gate, 0 live beta biases, )
+  caught  bias_trainable     (1 fail: variant authors: 3 layers, 0 with an output gate, 3 live beta biases, )
+  caught  kernel_not_swapped (1 fail: evaluation can swap the layer's recurrence for the float32-state recur)
+  caught  setting_ignored    (1 fail: setting grazzi_repo: batch 1024, lr 0.0005, weight decay 0.1, 3 layers)
+  caught  pad_ignored        (1 fail: --pad_to 256 pads batches to 3 tokens with PAD after QUERY; QUERY posi)
+  caught  backend_dropped    (1 fail: every run option reaches train_one: ['backward_in_autocast', 'batch', )
+  caught  convention_ignored (1 fail: --answer grazzi: the answer slot is PAD, targets are symbol tokens (cl)
+
+exp_chomsky self-test: ALL PASS (15 checks, 13/13 broken versions caught)
+=== D1: their DeltaNet, their answer conventions (their environment) Mon Dec 14 10:13:18 UTC 2026
+  RUN parity dp1 seed 1: test scaled 0.895  in-distribution 1.000  (29.3 min)
+  RUN parity dp1 seed 2: test scaled 0.983  in-distribution 1.000  (28.9 min)
+  RUN parity dp1 seed 3: test scaled 0.815  in-distribution 1.000  (28.8 min)
+CHOMSKY parity dp1: best 0.983 (as published), median 0.895, solved 1/3, sorted [0.815, 0.895, 0.983]
+=== D2: our DeltaProduct-1, their answer conventions (project environment) Mon Dec 14 11:40:36 UTC 2026
+  RUN parity dp1 seed 1: test scaled 0.989  in-distribution 1.000  (23.0 min)
+  RUN parity dp1 seed 2: test scaled 0.997  in-distribution 1.000  (21.2 min)
+  RUN parity dp1 seed 3: test scaled 0.927  in-distribution 1.000  (21.1 min)
+CHOMSKY parity dp1: best 0.997 (as published), median 0.989, solved 3/3, sorted [0.927, 0.989, 0.997]
+=== done Mon Dec 14 12:51:29 UTC 2026

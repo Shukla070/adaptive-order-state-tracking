@@ -1,0 +1,58 @@
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+mimic: vocab 37, train 12, UNK tokens in eval: 192
+  ok   boxes: factors switched off (layers 2-4 together, either factor; one layer alone) = a model built without them, weights copied; restoring gives the full model exactly
+  ok   the cut switches off the second factor in layers 2, 3 and 4 and leaves layer 1 whole ([1, 2, 3])
+  ok   cut reading: 4 of 5 below 0.03 -> KEEPS; 3 of 5 (median still below) -> LOSES; all 0.1 -> LOSES
+  ok   mimic: making the layers switchable leaves the model's output unchanged, bit for bit
+  ok   mimic: of three factors, keeping 1 and 3, only 2, or 2 and 3 = a model built with those factors' weights
+  ok   a factor that does not exist is refused
+  ok   the two halves share no example, together are the fresh sample, and each history length is halved (23 + 25)
+  ok   the kept factor is chosen on the select half and its drop read on the report half (kept [1], drop 0.30)
+  ok   ties go to the lowest factor numbers
+  ok   mimic reading: FIRST LAYER (4 of 5), SECOND LAYER, BOTH, NEITHER (layer 1 larger but under 0.03), UNCLEAR (median clear, 2 of 5)
+  ok   one model end to end (full E 0.500, drops [0.167, 0.111]): layer 2's drop = full - masked on the report half, recomputed; E on both halves = E on the whole sample; the record holds no example text
+mimic: vocab 37, train 12, UNK tokens in eval: 192
+  caught  mask_next_layer        (2 fail: boxes: factors switched off (layers 2-4 together, either factor; one l)
+mimic: vocab 37, train 12, UNK tokens in eval: 192
+  caught  mask_complement        (2 fail: boxes: factors switched off (layers 2-4 together, either factor; one l)
+mimic: vocab 37, train 12, UNK tokens in eval: 192
+  caught  joint_includes_layer1  (1 fail: the cut switches off the second factor in layers 2, 3 and 4 and leaves)
+mimic: vocab 37, train 12, UNK tokens in eval: 192
+  caught  cut_no_majority        (1 fail: cut reading: 4 of 5 below 0.03 -> KEEPS; 3 of 5 (median still below) -)
+mimic: vocab 37, train 12, UNK tokens in eval: 192
+  caught  split_overlap          (2 fail: the two halves share no example, together are the fresh sample, and ea)
+mimic: vocab 37, train 12, UNK tokens in eval: 192
+  caught  choose_on_report       (1 fail: the kept factor is chosen on the select half and its drop read on the )
+mimic: vocab 37, train 12, UNK tokens in eval: 192
+  caught  no_size_check          (1 fail: mimic reading: FIRST LAYER (4 of 5), SECOND LAYER, BOTH, NEITHER (laye)
+mimic: vocab 37, train 12, UNK tokens in eval: 192
+  caught  report_on_select       (1 fail: one model end to end (full E 0.354, drops [0.292, -0.062]): layer 2's )
+
+factor_ablation self-test: ALL PASS (11 checks, 8/8 broken versions caught)
+dev rows 98120; fresh sample 59235: 29617 to choose, 29618 to report
+mimic: vocab 5043, train 0, UNK tokens in eval: 4
+  mimic|delta|nh2|seed0    E 0.8793 (re-score 0.8793: MATCH)   layer 1 to 1: +0.8777 (kept factor 1)  layer 2 to 1: +0.4781 (kept factor 1)   (1.9 min)
+  mimic|delta|nh2|seed1    E 0.8007 (re-score 0.8007: MATCH)   layer 1 to 1: +0.8010 (kept factor 1)  layer 2 to 1: +0.4290 (kept factor 2)   (1.9 min)
+  mimic|delta|nh2|seed2    E 0.8705 (re-score 0.8705: MATCH)   layer 1 to 1: +0.8686 (kept factor 2)  layer 2 to 1: +0.2774 (kept factor 2)   (1.8 min)
+  mimic|delta|nh2|seed3    E 0.8933 (re-score 0.8933: MATCH)   layer 1 to 1: +0.8944 (kept factor 1)  layer 2 to 1: +0.8830 (kept factor 2)   (1.9 min)
+  mimic|delta|nh2|seed4    E 0.9080 (re-score 0.908: MATCH)   layer 1 to 1: +0.9073 (kept factor 2)  layer 2 to 1: +0.2830 (kept factor 1)   (1.9 min)
+  mimic|delta|nh3|seed0    E 0.7863 (re-score 0.7863: MATCH)   layer 1 to 1: +0.7879 (kept factor 1)  layer 2 to 1: +0.7595 (kept factor 2)   (4.8 min)
+  mimic|delta|nh3|seed1    E 0.8808 (re-score 0.8808: MATCH)   layer 1 to 1: +0.8827 (kept factor 2)  layer 2 to 1: +0.7663 (kept factor 2)   (4.8 min)
+  mimic|delta|nh3|seed2    E 0.8850 (re-score 0.885: MATCH)   layer 1 to 1: +0.8835 (kept factor 1)  layer 2 to 1: +0.8779 (kept factor 3)   (4.8 min)
+  mimic|delta|nh3|seed3    E 0.8981 (re-score 0.8981: MATCH)   layer 1 to 1: +0.8995 (kept factor 2)  layer 2 to 1: +0.3260 (kept factor 1)   (4.8 min)
+  mimic|delta|nh3|seed4    E 0.8872 (re-score 0.8872: MATCH)   layer 1 to 1: +0.8857 (kept factor 1)  layer 2 to 1: +0.7336 (kept factor 2)   (4.8 min)
+
+MIMIC switch-off on saved models: 10 models; 29617 examples to choose, 29618 to report, none in any training-time evaluation set.
+  every model's E on the two halves together equals the E stored by the re-score (within 0.002)
+  fixed 2 (5 models; full E on the report half, sorted [0.8015, 0.869, 0.878, 0.8962, 0.9077])
+    layer 1 reduced to 1 factor: drop sorted [0.801, 0.8686, 0.8777, 0.8944, 0.9073], median 0.8777
+    layer 2 reduced to 1 factor: drop sorted [0.2774, 0.283, 0.429, 0.4781, 0.883], median 0.4290
+    both layers reduced to one factor: drop sorted [0.8011, 0.8689, 0.8778, 0.8962, 0.9077]
+MIMIC ABLATION: BOTH LAYERS   (to one factor: layer 1 median drop 0.8777, layer 2 0.4290; layer 1 larger in 5/5)
+  fixed 3 (5 models; full E on the report half, sorted [0.788, 0.8833, 0.8835, 0.8861, 0.9])
+    layer 1 reduced to 2 factors: drop sorted [0.772, 0.8604, 0.8793, 0.8803, 0.8995], median 0.8793
+    layer 2 reduced to 2 factors: drop sorted [0.0544, 0.142, 0.4534, 0.5542, 0.6362], median 0.4534
+    layer 1 reduced to 1 factor: drop sorted [0.7879, 0.8827, 0.8835, 0.8857, 0.8995], median 0.8835
+    layer 2 reduced to 1 factor: drop sorted [0.326, 0.7336, 0.7595, 0.7663, 0.8779], median 0.7595
+    both layers reduced to one factor: drop sorted [0.788, 0.8833, 0.8835, 0.8861, 0.9]
+    report only, fixed 3: BOTH LAYERS   (to one factor: layer 1 median drop 0.8835, layer 2 0.7595; layer 1 larger in 5/5)

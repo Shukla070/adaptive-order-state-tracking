@@ -1,0 +1,143 @@
+{
+ "patients_train_dev_overlap": 0,
+ "train_used": 87898,
+ "vocab_train": 256,
+ "dev_unseen_token_examples": [
+  21,
+  13683
+ ],
+ "dev_unseen_token_examples_extrap": [
+  5,
+  3399
+ ],
+ "train_tokens": {
+  "median": 73,
+  "p90": 108,
+  "p99": 165,
+  "max": 288
+ },
+ "train_events_per_example": {
+  "start": 0.444,
+  "stop": 0.256,
+  "renew": 3.75,
+  "given": 1.344,
+  "nochange": 4.668
+ },
+ "dev_prompts_in_train_verbatim": {
+  "0": [
+   917,
+   5586
+  ],
+  "1": [
+   169,
+   2173
+  ],
+  "2": [
+   110,
+   2525
+  ],
+  "3": [
+   7,
+   1212
+  ],
+  "4": [
+   38,
+   1098
+  ],
+  "5": [
+   4,
+   1089
+  ]
+ },
+ "dev_shortcuts": {
+  "by_bucket": {
+   "0": {
+    "copy_start": 1.0,
+    "last_visit": 0.40225563909774437,
+    "none": 0.0954171142141067,
+    "any": 1.0,
+    "order_ignored": 1.0
+   },
+   "1": {
+    "copy_start": 0.0,
+    "last_visit": 0.47491946617579384,
+    "none": 0.10722503451449608,
+    "any": 0.47491946617579384,
+    "order_ignored": 1.0
+   },
+   "2": {
+    "copy_start": 0.6297029702970297,
+    "last_visit": 0.43603960396039604,
+    "none": 0.2598019801980198,
+    "any": 0.7465346534653465,
+    "order_ignored": 0.9897029702970297
+   },
+   "3": {
+    "copy_start": 0.0,
+    "last_visit": 0.36716171617161714,
+    "none": 0.11056105610561057,
+    "any": 0.36716171617161714,
+    "order_ignored": 0.9711221122112211
+   },
+   "4": {
+    "copy_start": 0.4198542805100182,
+    "last_visit": 0.42531876138433516,
+    "none": 0.24772313296903462,
+    "any": 0.5746812386156649,
+    "order_ignored": 0.9644808743169399
+   },
+   "5": {
+    "copy_start": 0.1386593204775023,
+    "last_visit": 0.371900826446281,
+    "none": 0.17447199265381083,
+    "any": 0.41046831955922863,
+    "order_ignored": 0.9127640036730946
+   }
+  },
+  "E": {
+   "copy_start": 0.18617120032917348,
+   "last_visit": 0.38812710133407774,
+   "none": 0.17758539390948536,
+   "any": 0.4507704247821702,
+   "order_ignored": 0.9494556634004185
+  },
+  "E_any": 0.4507704247821702,
+  "buckets_in_E": [
+   3,
+   4,
+   5
+  ],
+  "n_hard": 1876,
+  "n_extrap": 3399
+ },
+ "boxes_test": {
+  "by_bucket": {
+   "0": {
+    "copy_initial": 1.0,
+    "order_ignored": 1.0
+   },
+   "1": {
+    "copy_initial": 0.0,
+    "order_ignored": 1.0
+   },
+   "2": {
+    "copy_initial": 0.10994475138121547,
+    "order_ignored": 0.9863720073664825
+   },
+   "3": {
+    "copy_initial": 0.03130800643484717,
+    "order_ignored": 0.9685682465041455
+   },
+   "4": {
+    "copy_initial": 0.04722509479489831,
+    "order_ignored": 0.9489831092726646
+   },
+   "5": {
+    "copy_initial": 0.03823529411764706,
+    "order_ignored": 0.9352941176470588
+   }
+  },
+  "E_copy_initial": 0.038922798449130845,
+  "E_order_ignored": 0.9509484911412898
+ }
+}

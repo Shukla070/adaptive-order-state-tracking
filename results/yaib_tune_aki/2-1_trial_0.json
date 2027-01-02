@@ -1,0 +1,1 @@
+{"model": "2-1", "trial": 0, "settings": {"DeltaProductNet.orders": "2-1", "DeltaProductNet.hidden": 128, "DeltaProductNet.heads": 4, "DeltaProductNet.ff_mult": 2, "DeltaProductNet.dropout": 0.0, "Adam.lr": 0.000238}, "loss": [0.44079551100730896, 0.4486985504627228], "best_epoch": [5, 6], "epochs": [15, 16], "limit": 1000, "minutes": 52.6}

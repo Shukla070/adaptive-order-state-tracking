@@ -1,0 +1,1007 @@
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 56
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  ok   choose: the largest gamma with mean late E >= bar (bar 0.839 -> 0.003); none above 0.9 -> None
+  ok   decide: E kept, order 1.5 -> WITH SAVING; 2.0 exactly -> WITH SAVING; 2.5 -> SMALL; 2.9 -> NO SAVING
+  ok   decide: median 0.835 (above fixed 1's bar, below fixed 3's 0.84) -> LOSES; all runs below fixed 3 but above the bar (p = 1/252) -> LOSES; best run 0.10 -> UNINFORMATIVE
+  ok   gamma is chosen only when all 6 probe runs are finished
+  ok   evaluation: accuracies and orders identical to exp_boxes_gate.evaluate
+  ok   order: pooled over W4, W8, W12 tokens only, per layer, matches a one-example-at-a-time recount (1.4495; gates mixed: True)
+  ok   run: 4 quick evaluations -> late E and late order; early order at 250-step marks absent in 8 steps; the checkpoint loads in the per-medicine scorer
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 56
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  caught  choose_smallest      (1 fail: choose: the largest gamma with mean late E >= bar (bar 0.839 -> 0.003))
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 56
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  caught  ref_fixed1           (1 fail: decide: median 0.835 (above fixed 1's bar, below fixed 3's 0.84) -> LO)
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 56
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  caught  ignore_mw            (1 fail: decide: median 0.835 (above fixed 1's bar, below fixed 3's 0.84) -> LO)
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 56
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  caught  saves_strict         (1 fail: decide: E kept, order 1.5 -> WITH SAVING; 2.0 exactly -> WITH SAVING; )
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 56
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  caught  probe_incomplete_ok  (1 fail: gamma is chosen only when all 6 probe runs are finished)
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 56
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  caught  order_all_groups     (1 fail: order: pooled over W4, W8, W12 tokens only, per layer, matches a one-e)
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 56
+  caught  save_without_vocab   (1 fail: run: 4 quick evaluations -> late E and late order; early order at 250-)
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  ok   groups: W4 1, W8 2, W12 1; changes c0-2 1, c3-4 1, c5-9 2; lengths by the final list (L0-9 4)
+  ok   evaluation batches hold at most 32 examples
+  ok   E = mean of W8 and W12 only
+  ok   every training row is used (no change filter)
+  ok   with a saved vocabulary: no training rows read, same vocabulary, same encoded evaluation
+  ok   shortcut floor over W8 and W12: copy-start solves the W8 renewal example only -> (1/2 + 0/1) / 2
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  caught  len_from_start (1 fail)
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  caught  E_includes_W4 (1 fail)
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  caught  eval_bs_boxes (1 fail)
+
+mimic_lib self-test: ALL PASS (6 checks, 3/3 broken versions caught)
+
+exp_mimic_gate self-test: ALL PASS (7 checks, 7/7 broken versions caught; mimic_lib included)
+mimic: vocab 5043, train 627423, UNK tokens in eval: 331
+    train on all 627423 four-update windows, eval on dev: W4 2000, W8 2000, W12 2000, c0-2 2000, c3-4 2000, c5-9 2000, c10-19 2000, c20+ 2000, L0-9 2000, L10-19 2000, L20-29 2000, L30+ 2000
+    K 3, d_ff 288, params 1,728,646 (target 1,728,640); UNINFORMATIVE below 0.107
+
+>>> mimic|gate|K3|g0.001|seed0  (10:13)
+  [gate g0.001 seed0] step    250  task 3.1046  order 2.983  zmax 4.50  gamma_eff 0.000063  1.8 min
+  [gate g0.001 seed0] step    500  task 1.0363  order 2.956  zmax 4.25  gamma_eff 0.000125  3.4 min
+  [gate g0.001 seed0] step    750  task 0.4605  order 2.974  zmax 4.37  gamma_eff 0.000188  5.0 min
+  [gate g0.001 seed0] step   1000  task 0.2196  order 2.984  zmax 4.46  gamma_eff 0.000250  6.7 min
+  [gate g0.001 seed0] step   1250  task 0.1368  order 2.987  zmax 5.03  gamma_eff 0.000313  8.4 min
+  [gate g0.001 seed0] step   1500  task 0.1025  order 2.980  zmax 4.96  gamma_eff 0.000375  10.0 min
+  [gate g0.001 seed0] step   1750  task 0.0794  order 2.977  zmax 5.96  gamma_eff 0.000438  11.6 min
+  [gate g0.001 seed0] step   2000  task 0.0677  order 2.960  zmax 5.69  gamma_eff 0.000500  13.3 min
+  [gate g0.001 seed0]   quick-eval E 0.425  W4 0.706  order 2.972
+  [gate g0.001 seed0] step   2250  task 0.0579  order 2.946  zmax 5.59  gamma_eff 0.000563  15.1 min
+  [gate g0.001 seed0] step   2500  task 0.0512  order 2.934  zmax 6.52  gamma_eff 0.000625  16.9 min
+  [gate g0.001 seed0] step   2750  task 0.0458  order 2.913  zmax 5.54  gamma_eff 0.000687  18.7 min
+  [gate g0.001 seed0] step   3000  task 0.0457  order 2.892  zmax 7.13  gamma_eff 0.000750  20.4 min
+  [gate g0.001 seed0] step   3250  task 0.0407  order 2.870  zmax 6.69  gamma_eff 0.000813  22.1 min
+  [gate g0.001 seed0] step   3500  task 0.0373  order 2.851  zmax 5.77  gamma_eff 0.000875  23.7 min
+  [gate g0.001 seed0] step   3750  task 0.0363  order 2.833  zmax 7.21  gamma_eff 0.000937  25.4 min
+  [gate g0.001 seed0] step   4000  task 0.0331  order 2.788  zmax 7.01  gamma_eff 0.001000  27.2 min
+  [gate g0.001 seed0]   quick-eval E 0.546  W4 0.812  order 2.850
+  [gate g0.001 seed0] step   4500  task 0.0319  order 2.789  zmax 6.49  gamma_eff 0.001000  30.6 min
+  [gate g0.001 seed0] step   5000  task 0.0296  order 2.753  zmax 8.57  gamma_eff 0.001000  34.0 min
+  [gate g0.001 seed0] step   5500  task 0.0277  order 2.747  zmax 8.73  gamma_eff 0.001000  37.3 min
+  [gate g0.001 seed0] step   6000  task 0.0261  order 2.703  zmax 10.87  gamma_eff 0.001000  40.6 min
+  [gate g0.001 seed0]   quick-eval E 0.661  W4 0.864  order 2.491
+  [gate g0.001 seed0] step   6500  task 0.0247  order 2.685  zmax 12.56  gamma_eff 0.001000  44.0 min
+  [gate g0.001 seed0] step   7000  task 0.0234  order 2.653  zmax 7.30  gamma_eff 0.001000  47.3 min
+  [gate g0.001 seed0] step   7500  task 0.0217  order 2.630  zmax 13.59  gamma_eff 0.001000  50.7 min
+  [gate g0.001 seed0] step   8000  task 0.0215  order 2.598  zmax 9.65  gamma_eff 0.001000  53.9 min
+  [gate g0.001 seed0]   quick-eval E 0.710  W4 0.914  order 2.828
+  [gate g0.001 seed0] step   8500  task 0.0206  order 2.535  zmax 10.19  gamma_eff 0.001000  57.3 min
+  [gate g0.001 seed0] step   9000  task 0.0193  order 2.537  zmax 11.53  gamma_eff 0.001000  60.6 min
+  [gate g0.001 seed0] step   9500  task 0.0202  order 2.546  zmax 12.77  gamma_eff 0.001000  63.8 min
+  [gate g0.001 seed0] step  10000  task 0.0187  order 2.459  zmax 14.23  gamma_eff 0.001000  67.0 min
+  [gate g0.001 seed0]   quick-eval E 0.756  W4 0.900  order 2.409
+  [gate g0.001 seed0] step  10500  task 0.0184  order 2.472  zmax 16.00  gamma_eff 0.001000  70.5 min
+  [gate g0.001 seed0] step  11000  task 0.0177  order 2.411  zmax 11.17  gamma_eff 0.001000  73.7 min
+  [gate g0.001 seed0] step  11500  task 0.0170  order 2.397  zmax 13.97  gamma_eff 0.001000  76.8 min
+  [gate g0.001 seed0] step  12000  task 0.0167  order 2.398  zmax 12.99  gamma_eff 0.001000  80.1 min
+  [gate g0.001 seed0]   quick-eval E 0.781  W4 0.894  order 2.556
+  [gate g0.001 seed0] step  12500  task 0.0180  order 2.345  zmax 14.42  gamma_eff 0.001000  83.6 min
+  [gate g0.001 seed0] step  13000  task 0.0169  order 2.320  zmax 14.04  gamma_eff 0.001000  86.8 min
+  [gate g0.001 seed0] step  13500  task 0.0161  order 2.306  zmax 13.43  gamma_eff 0.001000  90.1 min
+  [gate g0.001 seed0] step  14000  task 0.0167  order 2.306  zmax 14.76  gamma_eff 0.001000  93.4 min
+  [gate g0.001 seed0]   quick-eval E 0.790  W4 0.908  order 2.188
+  [gate g0.001 seed0] step  14500  task 0.0161  order 2.289  zmax 15.27  gamma_eff 0.001000  96.9 min
+  [gate g0.001 seed0] step  15000  task 0.0160  order 2.283  zmax 15.96  gamma_eff 0.001000  100.4 min
+  [gate g0.001 seed0] step  15500  task 0.0160  order 2.286  zmax 15.31  gamma_eff 0.001000  103.7 min
+  [gate g0.001 seed0] step  16000  task 0.0154  order 2.247  zmax 17.68  gamma_eff 0.001000  107.1 min
+  [gate g0.001 seed0]   quick-eval E 0.785  W4 0.908  order 2.288
+  [gate g0.001 seed0] step  16500  task 0.0155  order 2.265  zmax 18.44  gamma_eff 0.001000  110.4 min
+  [gate g0.001 seed0] step  17000  task 0.0155  order 2.245  zmax 18.74  gamma_eff 0.001000  113.7 min
+  [gate g0.001 seed0] step  17500  task 0.0157  order 2.238  zmax 22.02  gamma_eff 0.001000  117.0 min
+  [gate g0.001 seed0] step  18000  task 0.0150  order 2.211  zmax 15.87  gamma_eff 0.001000  120.2 min
+  [gate g0.001 seed0]   quick-eval E 0.765  W4 0.904  order 2.114
+  [gate g0.001 seed0] step  18500  task 0.0150  order 2.204  zmax 17.72  gamma_eff 0.001000  123.6 min
+  [gate g0.001 seed0] step  19000  task 0.0207  order 2.234  zmax 17.31  gamma_eff 0.001000  126.7 min
+  [gate g0.001 seed0] step  19500  task 0.0204  order 2.206  zmax 21.81  gamma_eff 0.001000  130.0 min
+  [gate g0.001 seed0] step  20000  task 0.0141  order 2.185  zmax 19.18  gamma_eff 0.001000  133.1 min
+  [gate g0.001 seed0]   quick-eval E 0.856  W4 0.924  order 2.240
+  [gate g0.001 seed0] step  20500  task 0.0200  order 2.212  zmax 18.56  gamma_eff 0.001000  136.7 min
+  [gate g0.001 seed0] step  21000  task 0.0239  order 2.201  zmax 18.86  gamma_eff 0.001000  140.1 min
+  [gate g0.001 seed0] step  21500  task 0.0190  order 2.186  zmax 17.39  gamma_eff 0.001000  143.5 min
+  [gate g0.001 seed0] step  22000  task 0.0152  order 2.181  zmax 19.68  gamma_eff 0.001000  146.9 min
+  [gate g0.001 seed0]   quick-eval E 0.825  W4 0.930  order 2.148
+  [gate g0.001 seed0] step  22500  task 0.0184  order 2.175  zmax 18.42  gamma_eff 0.001000  150.4 min
+  [gate g0.001 seed0] step  23000  task 0.0188  order 2.163  zmax 22.07  gamma_eff 0.001000  153.6 min
+  [gate g0.001 seed0] step  23500  task 0.0178  order 2.145  zmax 17.94  gamma_eff 0.001000  156.8 min
+  [gate g0.001 seed0] step  24000  task 0.0178  order 2.165  zmax 18.75  gamma_eff 0.001000  160.0 min
+  [gate g0.001 seed0]   quick-eval E 0.840  W4 0.920  order 2.129
+  [gate g0.001 seed0] step  24500  task 0.0211  order 2.140  zmax 20.36  gamma_eff 0.001000  163.3 min
+  [gate g0.001 seed0] step  25000  task 0.0168  order 2.164  zmax 22.94  gamma_eff 0.001000  166.7 min
+  [gate g0.001 seed0] step  25500  task 0.0145  order 2.157  zmax 21.54  gamma_eff 0.001000  170.0 min
+  [gate g0.001 seed0] step  26000  task 0.0207  order 2.146  zmax 20.18  gamma_eff 0.001000  173.3 min
+  [gate g0.001 seed0]   quick-eval E 0.831  W4 0.920  order 2.073
+  [gate g0.001 seed0] step  26500  task 0.0137  order 2.138  zmax 20.64  gamma_eff 0.001000  176.6 min
+  [gate g0.001 seed0] step  27000  task 0.0140  order 2.149  zmax 19.78  gamma_eff 0.001000  179.8 min
+  [gate g0.001 seed0] step  27500  task 0.0168  order 2.136  zmax 23.94  gamma_eff 0.001000  183.0 min
+  [gate g0.001 seed0] step  28000  task 0.0142  order 2.155  zmax 19.29  gamma_eff 0.001000  186.4 min
+  [gate g0.001 seed0]   quick-eval E 0.839  W4 0.952  order 2.026
+  [gate g0.001 seed0] step  28500  task 0.0135  order 2.142  zmax 21.94  gamma_eff 0.001000  189.6 min
+  [gate g0.001 seed0] step  29000  task 0.0209  order 2.135  zmax 20.74  gamma_eff 0.001000  192.7 min
+  [gate g0.001 seed0] step  29500  task 0.0138  order 2.138  zmax 20.57  gamma_eff 0.001000  195.9 min
+  [gate g0.001 seed0] step  30000  task 0.0195  order 2.134  zmax 20.04  gamma_eff 0.001000  199.1 min
+  [gate g0.001 seed0]   quick-eval E 0.875  W4 0.938  order 2.070
+  [gate g0.001 seed0] step  30500  task 0.0133  order 2.109  zmax 20.90  gamma_eff 0.001000  202.4 min
+  [gate g0.001 seed0] step  31000  task 0.0164  order 2.120  zmax 19.54  gamma_eff 0.001000  205.6 min
+  [gate g0.001 seed0] step  31500  task 0.0169  order 2.113  zmax 21.51  gamma_eff 0.001000  208.7 min
+  [gate g0.001 seed0] step  32000  task 0.0135  order 2.107  zmax 22.15  gamma_eff 0.001000  211.9 min
+  [gate g0.001 seed0]   quick-eval E 0.824  W4 0.932  order 2.093
+<<< mimic|gate|K3|g0.001|seed0  E 0.825  late E 0.842  order 2.094  layers [2.736, 1.452]  (213.1 min)
+
+>>> mimic|gate|K3|g0.003|seed0  (13:46)
+  [gate g0.003 seed0] step    250  task 3.1046  order 2.980  zmax 4.49  gamma_eff 0.000188  1.8 min
+  [gate g0.003 seed0] step    500  task 1.0373  order 2.942  zmax 4.25  gamma_eff 0.000375  3.4 min
+  [gate g0.003 seed0] step    750  task 0.4578  order 2.962  zmax 4.30  gamma_eff 0.000563  5.0 min
+  [gate g0.003 seed0] step   1000  task 0.2175  order 2.979  zmax 4.40  gamma_eff 0.000750  6.7 min
+  [gate g0.003 seed0] step   1250  task 0.1361  order 2.970  zmax 4.98  gamma_eff 0.000937  8.5 min
+  [gate g0.003 seed0] step   1500  task 0.1019  order 2.951  zmax 4.93  gamma_eff 0.001125  10.1 min
+  [gate g0.003 seed0] step   1750  task 0.0792  order 2.922  zmax 6.03  gamma_eff 0.001313  11.7 min
+  [gate g0.003 seed0] step   2000  task 0.0680  order 2.886  zmax 5.42  gamma_eff 0.001500  13.3 min
+  [gate g0.003 seed0]   quick-eval E 0.389  W4 0.712  order 2.956
+  [gate g0.003 seed0] step   2250  task 0.0589  order 2.812  zmax 5.10  gamma_eff 0.001687  15.1 min
+  [gate g0.003 seed0] step   2500  task 0.0517  order 2.798  zmax 5.56  gamma_eff 0.001875  16.8 min
+  [gate g0.003 seed0] step   2750  task 0.0477  order 2.770  zmax 6.82  gamma_eff 0.002063  18.4 min
+  [gate g0.003 seed0] step   3000  task 0.0469  order 2.700  zmax 5.44  gamma_eff 0.002250  20.1 min
+  [gate g0.003 seed0] step   3250  task 0.0420  order 2.679  zmax 7.97  gamma_eff 0.002437  21.7 min
+  [gate g0.003 seed0] step   3500  task 0.0379  order 2.593  zmax 6.04  gamma_eff 0.002625  23.3 min
+  [gate g0.003 seed0] step   3750  task 0.0368  order 2.554  zmax 6.91  gamma_eff 0.002812  24.9 min
+  [gate g0.003 seed0] step   4000  task 0.0341  order 2.516  zmax 7.84  gamma_eff 0.003000  26.5 min
+  [gate g0.003 seed0]   quick-eval E 0.629  W4 0.834  order 2.464
+  [gate g0.003 seed0] step   4500  task 0.0320  order 2.444  zmax 8.01  gamma_eff 0.003000  29.8 min
+  [gate g0.003 seed0] step   5000  task 0.0303  order 2.382  zmax 9.42  gamma_eff 0.003000  33.0 min
+  [gate g0.003 seed0] step   5500  task 0.0344  order 2.323  zmax 8.69  gamma_eff 0.003000  35.9 min
+  [gate g0.003 seed0] step   6000  task 0.0269  order 2.259  zmax 12.08  gamma_eff 0.003000  39.4 min
+  [gate g0.003 seed0]   quick-eval E 0.641  W4 0.838  order 2.108
+  [gate g0.003 seed0] step   6500  task 0.0306  order 2.203  zmax 12.52  gamma_eff 0.003000  42.6 min
+  [gate g0.003 seed0] step   7000  task 0.0295  order 2.180  zmax 10.50  gamma_eff 0.003000  45.9 min
+  [gate g0.003 seed0] step   7500  task 0.0275  order 2.175  zmax 11.44  gamma_eff 0.003000  49.0 min
+  [gate g0.003 seed0] step   8000  task 0.0270  order 2.140  zmax 11.39  gamma_eff 0.003000  52.0 min
+  [gate g0.003 seed0]   quick-eval E 0.751  W4 0.882  order 2.065
+  [gate g0.003 seed0] step   8500  task 0.0262  order 2.137  zmax 8.14  gamma_eff 0.003000  55.2 min
+  [gate g0.003 seed0] step   9000  task 0.0243  order 2.120  zmax 7.23  gamma_eff 0.003000  58.1 min
+  [gate g0.003 seed0] step   9500  task 0.0294  order 2.105  zmax 8.06  gamma_eff 0.003000  61.7 min
+  [gate g0.003 seed0] step  10000  task 0.0232  order 2.101  zmax 11.12  gamma_eff 0.003000  65.0 min
+  [gate g0.003 seed0]   quick-eval E 0.752  W4 0.888  order 2.101
+  [gate g0.003 seed0] step  10500  task 0.0269  order 2.082  zmax 11.94  gamma_eff 0.003000  68.3 min
+  [gate g0.003 seed0] step  11000  task 0.0253  order 2.076  zmax 12.72  gamma_eff 0.003000  71.3 min
+  [gate g0.003 seed0] step  11500  task 0.0214  order 2.052  zmax 9.91  gamma_eff 0.003000  74.9 min
+  [gate g0.003 seed0] step  12000  task 0.0210  order 2.035  zmax 11.52  gamma_eff 0.003000  78.1 min
+  [gate g0.003 seed0]   quick-eval E 0.806  W4 0.890  order 1.963
+  [gate g0.003 seed0] step  12500  task 0.0222  order 2.029  zmax 6.02  gamma_eff 0.003000  81.3 min
+  [gate g0.003 seed0] step  13000  task 0.0241  order 2.016  zmax 12.00  gamma_eff 0.003000  84.6 min
+  [gate g0.003 seed0] step  13500  task 0.0198  order 2.006  zmax 12.42  gamma_eff 0.003000  87.7 min
+  [gate g0.003 seed0] step  14000  task 0.0204  order 1.983  zmax 11.57  gamma_eff 0.003000  90.4 min
+  [gate g0.003 seed0]   quick-eval E 0.776  W4 0.884  order 1.752
+  [gate g0.003 seed0] step  14500  task 0.0194  order 1.974  zmax 9.46  gamma_eff 0.003000  93.4 min
+  [gate g0.003 seed0] step  15000  task 0.0220  order 1.968  zmax 9.59  gamma_eff 0.003000  96.4 min
+  [gate g0.003 seed0] step  15500  task 0.0195  order 1.960  zmax 10.00  gamma_eff 0.003000  99.7 min
+  [gate g0.003 seed0] step  16000  task 0.0209  order 1.938  zmax 13.58  gamma_eff 0.003000  102.8 min
+  [gate g0.003 seed0]   quick-eval E 0.799  W4 0.926  order 1.925
+  [gate g0.003 seed0] step  16500  task 0.0187  order 1.928  zmax 7.24  gamma_eff 0.003000  106.1 min
+  [gate g0.003 seed0] step  17000  task 0.0180  order 1.909  zmax 9.62  gamma_eff 0.003000  109.7 min
+  [gate g0.003 seed0] step  17500  task 0.0203  order 1.893  zmax 8.08  gamma_eff 0.003000  113.1 min
+  [gate g0.003 seed0] step  18000  task 0.0199  order 1.879  zmax 9.01  gamma_eff 0.003000  116.5 min
+  [gate g0.003 seed0]   quick-eval E 0.796  W4 0.910  order 1.831
+  [gate g0.003 seed0] step  18500  task 0.0173  order 1.883  zmax 9.13  gamma_eff 0.003000  120.1 min
+  [gate g0.003 seed0] step  19000  task 0.0189  order 1.863  zmax 9.97  gamma_eff 0.003000  123.3 min
+  [gate g0.003 seed0] step  19500  task 0.0175  order 1.862  zmax 11.43  gamma_eff 0.003000  126.4 min
+  [gate g0.003 seed0] step  20000  task 0.0192  order 1.836  zmax 9.36  gamma_eff 0.003000  129.4 min
+  [gate g0.003 seed0]   quick-eval E 0.833  W4 0.918  order 1.785
+  [gate g0.003 seed0] step  20500  task 0.0167  order 1.835  zmax 9.18  gamma_eff 0.003000  133.0 min
+  [gate g0.003 seed0] step  21000  task 0.0171  order 1.828  zmax 8.40  gamma_eff 0.003000  136.7 min
+  [gate g0.003 seed0] step  21500  task 0.0200  order 1.829  zmax 6.85  gamma_eff 0.003000  140.0 min
+  [gate g0.003 seed0] step  22000  task 0.0185  order 1.817  zmax 10.08  gamma_eff 0.003000  142.9 min
+  [gate g0.003 seed0]   quick-eval E 0.807  W4 0.922  order 1.698
+  [gate g0.003 seed0] step  22500  task 0.0160  order 1.809  zmax 8.69  gamma_eff 0.003000  146.1 min
+  [gate g0.003 seed0] step  23000  task 0.0177  order 1.807  zmax 11.87  gamma_eff 0.003000  149.5 min
+  [gate g0.003 seed0] step  23500  task 0.0171  order 1.800  zmax 13.62  gamma_eff 0.003000  152.9 min
+  [gate g0.003 seed0] step  24000  task 0.0173  order 1.787  zmax 10.36  gamma_eff 0.003000  155.9 min
+  [gate g0.003 seed0]   quick-eval E 0.781  W4 0.920  order 1.780
+  [gate g0.003 seed0] step  24500  task 0.0160  order 1.781  zmax 8.75  gamma_eff 0.003000  159.5 min
+  [gate g0.003 seed0] step  25000  task 0.0179  order 1.765  zmax 10.19  gamma_eff 0.003000  162.7 min
+  [gate g0.003 seed0] step  25500  task 0.0163  order 1.764  zmax 6.77  gamma_eff 0.003000  165.7 min
+  [gate g0.003 seed0] step  26000  task 0.0152  order 1.743  zmax 10.50  gamma_eff 0.003000  168.8 min
+  [gate g0.003 seed0]   quick-eval E 0.841  W4 0.910  order 1.693
+  [gate g0.003 seed0] step  26500  task 0.0158  order 1.746  zmax 7.49  gamma_eff 0.003000  172.2 min
+  [gate g0.003 seed0] step  27000  task 0.0170  order 1.741  zmax 10.33  gamma_eff 0.003000  175.1 min
+  [gate g0.003 seed0] step  27500  task 0.0159  order 1.746  zmax 7.20  gamma_eff 0.003000  178.3 min
+  [gate g0.003 seed0] step  28000  task 0.0162  order 1.719  zmax 8.13  gamma_eff 0.003000  181.4 min
+  [gate g0.003 seed0]   quick-eval E 0.847  W4 0.936  order 1.742
+  [gate g0.003 seed0] step  28500  task 0.0162  order 1.729  zmax 7.65  gamma_eff 0.003000  184.7 min
+  [gate g0.003 seed0] step  29000  task 0.0165  order 1.719  zmax 7.29  gamma_eff 0.003000  187.9 min
+  [gate g0.003 seed0] step  29500  task 0.0159  order 1.696  zmax 7.10  gamma_eff 0.003000  191.4 min
+  [gate g0.003 seed0] step  30000  task 0.0159  order 1.713  zmax 12.34  gamma_eff 0.003000  195.0 min
+  [gate g0.003 seed0]   quick-eval E 0.837  W4 0.934  order 1.774
+  [gate g0.003 seed0] step  30500  task 0.0146  order 1.705  zmax 11.20  gamma_eff 0.003000  198.6 min
+  [gate g0.003 seed0] step  31000  task 0.0159  order 1.680  zmax 7.76  gamma_eff 0.003000  201.9 min
+  [gate g0.003 seed0] step  31500  task 0.0164  order 1.680  zmax 12.20  gamma_eff 0.003000  204.8 min
+  [gate g0.003 seed0] step  32000  task 0.0159  order 1.671  zmax 6.87  gamma_eff 0.003000  207.7 min
+  [gate g0.003 seed0]   quick-eval E 0.847  W4 0.912  order 1.706
+<<< mimic|gate|K3|g0.003|seed0  E 0.849  late E 0.843  order 1.707  layers [2.199, 1.214]  (208.7 min)
+
+>>> mimic|gate|K3|g0.01|seed0  (17:15)
+  [gate g0.01 seed0] step    250  task 3.1042  order 2.967  zmax 4.51  gamma_eff 0.000625  1.5 min
+  [gate g0.01 seed0] step    500  task 1.0331  order 2.923  zmax 4.22  gamma_eff 0.001250  3.2 min
+  [gate g0.01 seed0] step    750  task 0.4608  order 2.923  zmax 4.26  gamma_eff 0.001875  4.8 min
+  [gate g0.01 seed0] step   1000  task 0.2195  order 2.896  zmax 4.25  gamma_eff 0.002500  6.3 min
+  [gate g0.01 seed0] step   1250  task 0.1364  order 2.826  zmax 4.94  gamma_eff 0.003125  8.0 min
+  [gate g0.01 seed0] step   1500  task 0.1022  order 2.749  zmax 5.11  gamma_eff 0.003750  9.6 min
+  [gate g0.01 seed0] step   1750  task 0.0809  order 2.652  zmax 5.21  gamma_eff 0.004375  11.0 min
+  [gate g0.01 seed0] step   2000  task 0.0700  order 2.574  zmax 5.00  gamma_eff 0.005000  12.5 min
+  [gate g0.01 seed0]   quick-eval E 0.392  W4 0.682  order 2.632
+  [gate g0.01 seed0] step   2250  task 0.0608  order 2.516  zmax 5.24  gamma_eff 0.005625  14.1 min
+  [gate g0.01 seed0] step   2500  task 0.0536  order 2.408  zmax 5.65  gamma_eff 0.006250  15.6 min
+  [gate g0.01 seed0] step   2750  task 0.0492  order 2.305  zmax 5.74  gamma_eff 0.006875  17.0 min
+  [gate g0.01 seed0] step   3000  task 0.0681  order 2.262  zmax 5.53  gamma_eff 0.007500  18.5 min
+  [gate g0.01 seed0] step   3250  task 0.0533  order 2.183  zmax 7.56  gamma_eff 0.008125  20.0 min
+  [gate g0.01 seed0] step   3500  task 0.0505  order 2.128  zmax 4.23  gamma_eff 0.008750  21.4 min
+  [gate g0.01 seed0] step   3750  task 0.0483  order 2.086  zmax 9.26  gamma_eff 0.009375  22.9 min
+  [gate g0.01 seed0] step   4000  task 0.0512  order 2.056  zmax 6.90  gamma_eff 0.010000  24.3 min
+  [gate g0.01 seed0]   quick-eval E 0.520  W4 0.806  order 2.035
+  [gate g0.01 seed0] step   4500  task 0.0446  order 2.012  zmax 7.41  gamma_eff 0.010000  27.5 min
+  [gate g0.01 seed0] step   5000  task 0.0450  order 1.955  zmax 5.81  gamma_eff 0.010000  30.6 min
+  [gate g0.01 seed0] step   5500  task 0.0389  order 1.915  zmax 12.51  gamma_eff 0.010000  33.7 min
+  [gate g0.01 seed0] step   6000  task 0.0381  order 1.866  zmax 12.24  gamma_eff 0.010000  36.7 min
+  [gate g0.01 seed0]   quick-eval E 0.742  W4 0.876  order 1.924
+  [gate g0.01 seed0] step   6500  task 0.0336  order 1.804  zmax 12.48  gamma_eff 0.010000  39.9 min
+  [gate g0.01 seed0] step   7000  task 0.0369  order 1.767  zmax 6.05  gamma_eff 0.010000  42.8 min
+  [gate g0.01 seed0] step   7500  task 0.0359  order 1.691  zmax 11.82  gamma_eff 0.010000  45.7 min
+  [gate g0.01 seed0] step   8000  task 0.0300  order 1.652  zmax 6.89  gamma_eff 0.010000  48.5 min
+  [gate g0.01 seed0]   quick-eval E 0.700  W4 0.890  order 1.684
+  [gate g0.01 seed0] step   8500  task 0.0288  order 1.629  zmax 10.96  gamma_eff 0.010000  51.6 min
+  [gate g0.01 seed0] step   9000  task 0.0283  order 1.610  zmax 7.97  gamma_eff 0.010000  54.6 min
+  [gate g0.01 seed0] step   9500  task 0.0271  order 1.591  zmax 8.25  gamma_eff 0.010000  57.8 min
+  [gate g0.01 seed0] step  10000  task 0.0272  order 1.578  zmax 10.04  gamma_eff 0.010000  60.8 min
+  [gate g0.01 seed0]   quick-eval E 0.684  W4 0.884  order 1.541
+  [gate g0.01 seed0] step  10500  task 0.0259  order 1.554  zmax 10.04  gamma_eff 0.010000  64.5 min
+  [gate g0.01 seed0] step  11000  task 0.0271  order 1.539  zmax 12.96  gamma_eff 0.010000  67.5 min
+  [gate g0.01 seed0] step  11500  task 0.0240  order 1.519  zmax 13.83  gamma_eff 0.010000  71.0 min
+  [gate g0.01 seed0] step  12000  task 0.0241  order 1.503  zmax 11.87  gamma_eff 0.010000  74.6 min
+  [gate g0.01 seed0]   quick-eval E 0.759  W4 0.896  order 1.486
+  [gate g0.01 seed0] step  12500  task 0.0261  order 1.493  zmax 10.50  gamma_eff 0.010000  78.6 min
+  [gate g0.01 seed0] step  13000  task 0.0253  order 1.472  zmax 11.56  gamma_eff 0.010000  82.2 min
+  [gate g0.01 seed0] step  13500  task 0.0222  order 1.464  zmax 16.71  gamma_eff 0.010000  85.9 min
+  [gate g0.01 seed0] step  14000  task 0.0236  order 1.448  zmax 16.14  gamma_eff 0.010000  89.0 min
+  [gate g0.01 seed0]   quick-eval E 0.752  W4 0.918  order 1.389
+  [gate g0.01 seed0] step  14500  task 0.0216  order 1.445  zmax 12.92  gamma_eff 0.010000  92.3 min
+  [gate g0.01 seed0] step  15000  task 0.0206  order 1.428  zmax 10.24  gamma_eff 0.010000  95.4 min
+  [gate g0.01 seed0] step  15500  task 0.0219  order 1.422  zmax 12.79  gamma_eff 0.010000  99.0 min
+  [gate g0.01 seed0] step  16000  task 0.0210  order 1.418  zmax 13.02  gamma_eff 0.010000  102.2 min
+  [gate g0.01 seed0]   quick-eval E 0.712  W4 0.912  order 1.371
+  [gate g0.01 seed0] step  16500  task 0.0205  order 1.393  zmax 11.65  gamma_eff 0.010000  105.8 min
+  [gate g0.01 seed0] step  17000  task 0.0214  order 1.381  zmax 10.24  gamma_eff 0.010000  108.8 min
+  [gate g0.01 seed0] step  17500  task 0.0210  order 1.379  zmax 10.37  gamma_eff 0.010000  112.1 min
+  [gate g0.01 seed0] step  18000  task 0.0194  order 1.369  zmax 10.97  gamma_eff 0.010000  115.4 min
+  [gate g0.01 seed0]   quick-eval E 0.786  W4 0.914  order 1.377
+  [gate g0.01 seed0] step  18500  task 0.0197  order 1.362  zmax 11.58  gamma_eff 0.010000  118.8 min
+  [gate g0.01 seed0] step  19000  task 0.0181  order 1.355  zmax 12.95  gamma_eff 0.010000  122.5 min
+  [gate g0.01 seed0] step  19500  task 0.0203  order 1.352  zmax 13.12  gamma_eff 0.010000  125.9 min
+  [gate g0.01 seed0] step  20000  task 0.0182  order 1.338  zmax 13.73  gamma_eff 0.010000  128.9 min
+  [gate g0.01 seed0]   quick-eval E 0.779  W4 0.918  order 1.315
+  [gate g0.01 seed0] step  20500  task 0.0194  order 1.331  zmax 12.22  gamma_eff 0.010000  132.1 min
+  [gate g0.01 seed0] step  21000  task 0.0179  order 1.329  zmax 14.00  gamma_eff 0.010000  135.1 min
+  [gate g0.01 seed0] step  21500  task 0.0177  order 1.313  zmax 11.74  gamma_eff 0.010000  138.2 min
+  [gate g0.01 seed0] step  22000  task 0.0181  order 1.307  zmax 14.17  gamma_eff 0.010000  141.4 min
+  [gate g0.01 seed0]   quick-eval E 0.813  W4 0.924  order 1.308
+  [gate g0.01 seed0] step  22500  task 0.0169  order 1.307  zmax 17.88  gamma_eff 0.010000  144.5 min
+  [gate g0.01 seed0] step  23000  task 0.0171  order 1.304  zmax 18.14  gamma_eff 0.010000  147.4 min
+  [gate g0.01 seed0] step  23500  task 0.0167  order 1.296  zmax 15.06  gamma_eff 0.010000  150.4 min
+  [gate g0.01 seed0] step  24000  task 0.0171  order 1.281  zmax 12.98  gamma_eff 0.010000  153.3 min
+  [gate g0.01 seed0]   quick-eval E 0.768  W4 0.912  order 1.284
+  [gate g0.01 seed0] step  24500  task 0.0175  order 1.278  zmax 14.94  gamma_eff 0.010000  156.4 min
+  [gate g0.01 seed0] step  25000  task 0.0166  order 1.272  zmax 12.12  gamma_eff 0.010000  159.7 min
+  [gate g0.01 seed0] step  25500  task 0.0167  order 1.266  zmax 13.58  gamma_eff 0.010000  163.0 min
+  [gate g0.01 seed0] step  26000  task 0.0157  order 1.265  zmax 12.86  gamma_eff 0.010000  166.1 min
+  [gate g0.01 seed0]   quick-eval E 0.779  W4 0.908  order 1.240
+  [gate g0.01 seed0] step  26500  task 0.0157  order 1.256  zmax 12.52  gamma_eff 0.010000  169.5 min
+  [gate g0.01 seed0] step  27000  task 0.0166  order 1.242  zmax 11.39  gamma_eff 0.010000  172.9 min
+  [gate g0.01 seed0] step  27500  task 0.0157  order 1.240  zmax 10.74  gamma_eff 0.010000  177.0 min
+  [gate g0.01 seed0] step  28000  task 0.0159  order 1.237  zmax 10.22  gamma_eff 0.010000  180.2 min
+  [gate g0.01 seed0]   quick-eval E 0.822  W4 0.924  order 1.208
+  [gate g0.01 seed0] step  28500  task 0.0152  order 1.238  zmax 10.76  gamma_eff 0.010000  183.2 min
+  [gate g0.01 seed0] step  29000  task 0.0158  order 1.236  zmax 10.99  gamma_eff 0.010000  186.5 min
+  [gate g0.01 seed0] step  29500  task 0.0152  order 1.234  zmax 10.84  gamma_eff 0.010000  190.1 min
+  [gate g0.01 seed0] step  30000  task 0.0153  order 1.233  zmax 11.21  gamma_eff 0.010000  193.1 min
+  [gate g0.01 seed0]   quick-eval E 0.815  W4 0.930  order 1.206
+  [gate g0.01 seed0] step  30500  task 0.0152  order 1.231  zmax 9.14  gamma_eff 0.010000  196.4 min
+  [gate g0.01 seed0] step  31000  task 0.0149  order 1.231  zmax 9.33  gamma_eff 0.010000  199.6 min
+  [gate g0.01 seed0] step  31500  task 0.0161  order 1.230  zmax 9.98  gamma_eff 0.010000  203.2 min
+  [gate g0.01 seed0] step  32000  task 0.0151  order 1.229  zmax 10.34  gamma_eff 0.010000  206.4 min
+  [gate g0.01 seed0]   quick-eval E 0.763  W4 0.908  order 1.206
+<<< mimic|gate|K3|g0.01|seed0  E 0.756  late E 0.795  order 1.206  layers [1.347, 1.066]  (207.4 min)
+
+>>> mimic|gate|K3|g0.001|seed1  (20:43)
+  [gate g0.001 seed1] step    250  task 3.1932  order 2.964  zmax 4.23  gamma_eff 0.000063  1.6 min
+  [gate g0.001 seed1] step    500  task 1.0470  order 2.964  zmax 4.23  gamma_eff 0.000125  3.2 min
+  [gate g0.001 seed1] step    750  task 0.4829  order 2.985  zmax 4.20  gamma_eff 0.000188  4.9 min
+  [gate g0.001 seed1] step   1000  task 0.2495  order 2.984  zmax 4.18  gamma_eff 0.000250  6.5 min
+  [gate g0.001 seed1] step   1250  task 0.1576  order 2.984  zmax 4.13  gamma_eff 0.000313  8.1 min
+  [gate g0.001 seed1] step   1500  task 0.1184  order 2.988  zmax 4.13  gamma_eff 0.000375  9.7 min
+  [gate g0.001 seed1] step   1750  task 0.0915  order 2.986  zmax 4.18  gamma_eff 0.000438  11.3 min
+  [gate g0.001 seed1] step   2000  task 0.0779  order 2.988  zmax 4.15  gamma_eff 0.000500  12.8 min
+  [gate g0.001 seed1]   quick-eval E 0.342  W4 0.652  order 2.975
+  [gate g0.001 seed1] step   2250  task 0.0663  order 2.983  zmax 4.17  gamma_eff 0.000563  14.5 min
+  [gate g0.001 seed1] step   2500  task 0.0582  order 2.982  zmax 4.41  gamma_eff 0.000625  16.2 min
+  [gate g0.001 seed1] step   2750  task 0.0516  order 2.983  zmax 4.11  gamma_eff 0.000687  17.9 min
+  [gate g0.001 seed1] step   3000  task 0.0486  order 2.985  zmax 4.09  gamma_eff 0.000750  19.6 min
+  [gate g0.001 seed1] step   3250  task 0.0431  order 2.973  zmax 4.21  gamma_eff 0.000813  21.5 min
+  [gate g0.001 seed1] step   3500  task 0.0423  order 2.973  zmax 4.02  gamma_eff 0.000875  23.0 min
+  [gate g0.001 seed1] step   3750  task 0.0385  order 2.960  zmax 4.36  gamma_eff 0.000937  24.4 min
+  [gate g0.001 seed1] step   4000  task 0.0360  order 2.953  zmax 4.17  gamma_eff 0.001000  25.8 min
+  [gate g0.001 seed1]   quick-eval E 0.555  W4 0.848  order 2.937
+  [gate g0.001 seed1] step   4500  task 0.0378  order 2.941  zmax 4.93  gamma_eff 0.001000  29.3 min
+  [gate g0.001 seed1] step   5000  task 0.0328  order 2.925  zmax 5.75  gamma_eff 0.001000  32.3 min
+  [gate g0.001 seed1] step   5500  task 0.0302  order 2.907  zmax 6.03  gamma_eff 0.001000  35.6 min
+  [gate g0.001 seed1] step   6000  task 0.0294  order 2.889  zmax 5.23  gamma_eff 0.001000  38.8 min
+  [gate g0.001 seed1]   quick-eval E 0.575  W4 0.862  order 2.893
+  [gate g0.001 seed1] step   6500  task 0.0280  order 2.869  zmax 6.51  gamma_eff 0.001000  42.1 min
+  [gate g0.001 seed1] step   7000  task 0.0248  order 2.844  zmax 5.96  gamma_eff 0.001000  45.3 min
+  [gate g0.001 seed1] step   7500  task 0.0248  order 2.827  zmax 6.97  gamma_eff 0.001000  48.6 min
+  [gate g0.001 seed1] step   8000  task 0.0243  order 2.816  zmax 6.46  gamma_eff 0.001000  52.0 min
+  [gate g0.001 seed1]   quick-eval E 0.740  W4 0.880  order 2.786
+  [gate g0.001 seed1] step   8500  task 0.0225  order 2.822  zmax 9.86  gamma_eff 0.001000  55.4 min
+  [gate g0.001 seed1] step   9000  task 0.0219  order 2.774  zmax 7.52  gamma_eff 0.001000  58.8 min
+  [gate g0.001 seed1] step   9500  task 0.0210  order 2.753  zmax 8.16  gamma_eff 0.001000  62.0 min
+  [gate g0.001 seed1] step  10000  task 0.0204  order 2.767  zmax 6.65  gamma_eff 0.001000  65.0 min
+  [gate g0.001 seed1]   quick-eval E 0.792  W4 0.896  order 2.533
+  [gate g0.001 seed1] step  10500  task 0.0196  order 2.754  zmax 7.61  gamma_eff 0.001000  68.3 min
+  [gate g0.001 seed1] step  11000  task 0.0190  order 2.687  zmax 7.25  gamma_eff 0.001000  71.3 min
+  [gate g0.001 seed1] step  11500  task 0.0192  order 2.679  zmax 7.46  gamma_eff 0.001000  74.5 min
+  [gate g0.001 seed1] step  12000  task 0.0181  order 2.662  zmax 7.77  gamma_eff 0.001000  77.7 min
+  [gate g0.001 seed1]   quick-eval E 0.780  W4 0.892  order 2.535
+  [gate g0.001 seed1] step  12500  task 0.0183  order 2.645  zmax 7.66  gamma_eff 0.001000  80.8 min
+  [gate g0.001 seed1] step  13000  task 0.0185  order 2.663  zmax 9.02  gamma_eff 0.001000  84.2 min
+  [gate g0.001 seed1] step  13500  task 0.0173  order 2.603  zmax 10.86  gamma_eff 0.001000  87.4 min
+  [gate g0.001 seed1] step  14000  task 0.0167  order 2.612  zmax 7.81  gamma_eff 0.001000  90.5 min
+  [gate g0.001 seed1]   quick-eval E 0.774  W4 0.898  order 2.396
+  [gate g0.001 seed1] step  14500  task 0.0170  order 2.561  zmax 7.83  gamma_eff 0.001000  93.9 min
+  [gate g0.001 seed1] step  15000  task 0.0170  order 2.591  zmax 9.74  gamma_eff 0.001000  96.9 min
+  [gate g0.001 seed1] step  15500  task 0.0163  order 2.552  zmax 7.51  gamma_eff 0.001000  100.3 min
+  [gate g0.001 seed1] step  16000  task 0.0155  order 2.536  zmax 8.30  gamma_eff 0.001000  103.6 min
+  [gate g0.001 seed1]   quick-eval E 0.805  W4 0.908  order 2.590
+  [gate g0.001 seed1] step  16500  task 0.0164  order 2.541  zmax 8.88  gamma_eff 0.001000  106.9 min
+  [gate g0.001 seed1] step  17000  task 0.0158  order 2.508  zmax 10.54  gamma_eff 0.001000  110.0 min
+  [gate g0.001 seed1] step  17500  task 0.0156  order 2.521  zmax 8.02  gamma_eff 0.001000  113.0 min
+  [gate g0.001 seed1] step  18000  task 0.0154  order 2.481  zmax 11.36  gamma_eff 0.001000  116.5 min
+  [gate g0.001 seed1]   quick-eval E 0.858  W4 0.918  order 2.457
+  [gate g0.001 seed1] step  18500  task 0.0150  order 2.470  zmax 10.92  gamma_eff 0.001000  119.7 min
+  [gate g0.001 seed1] step  19000  task 0.0149  order 2.458  zmax 10.66  gamma_eff 0.001000  122.7 min
+  [gate g0.001 seed1] step  19500  task 0.0145  order 2.448  zmax 8.99  gamma_eff 0.001000  126.1 min
+  [gate g0.001 seed1] step  20000  task 0.0148  order 2.431  zmax 7.82  gamma_eff 0.001000  129.4 min
+  [gate g0.001 seed1]   quick-eval E 0.837  W4 0.916  order 2.351
+  [gate g0.001 seed1] step  20500  task 0.0146  order 2.430  zmax 8.92  gamma_eff 0.001000  133.2 min
+  [gate g0.001 seed1] step  21000  task 0.0154  order 2.421  zmax 9.24  gamma_eff 0.001000  136.4 min
+  [gate g0.001 seed1] step  21500  task 0.0150  order 2.434  zmax 9.01  gamma_eff 0.001000  139.8 min
+  [gate g0.001 seed1] step  22000  task 0.0145  order 2.446  zmax 8.55  gamma_eff 0.001000  143.1 min
+  [gate g0.001 seed1]   quick-eval E 0.771  W4 0.920  order 2.325
+  [gate g0.001 seed1] step  22500  task 0.0145  order 2.408  zmax 8.56  gamma_eff 0.001000  146.5 min
+  [gate g0.001 seed1] step  23000  task 0.0148  order 2.423  zmax 8.47  gamma_eff 0.001000  149.7 min
+  [gate g0.001 seed1] step  23500  task 0.0147  order 2.387  zmax 8.71  gamma_eff 0.001000  153.1 min
+  [gate g0.001 seed1] step  24000  task 0.0142  order 2.402  zmax 9.47  gamma_eff 0.001000  156.2 min
+  [gate g0.001 seed1]   quick-eval E 0.875  W4 0.924  order 2.360
+  [gate g0.001 seed1] step  24500  task 0.0150  order 2.358  zmax 9.32  gamma_eff 0.001000  159.7 min
+  [gate g0.001 seed1] step  25000  task 0.0139  order 2.356  zmax 9.52  gamma_eff 0.001000  163.3 min
+  [gate g0.001 seed1] step  25500  task 0.0135  order 2.375  zmax 9.66  gamma_eff 0.001000  166.3 min
+  [gate g0.001 seed1] step  26000  task 0.0145  order 2.363  zmax 9.51  gamma_eff 0.001000  169.3 min
+  [gate g0.001 seed1]   quick-eval E 0.881  W4 0.930  order 2.306
+  [gate g0.001 seed1] step  26500  task 0.0141  order 2.361  zmax 10.04  gamma_eff 0.001000  172.5 min
+  [gate g0.001 seed1] step  27000  task 0.0136  order 2.341  zmax 10.91  gamma_eff 0.001000  175.6 min
+  [gate g0.001 seed1] step  27500  task 0.0137  order 2.312  zmax 10.41  gamma_eff 0.001000  178.7 min
+  [gate g0.001 seed1] step  28000  task 0.0136  order 2.316  zmax 12.66  gamma_eff 0.001000  182.4 min
+  [gate g0.001 seed1]   quick-eval E 0.846  W4 0.926  order 2.325
+  [gate g0.001 seed1] step  28500  task 0.0139  order 2.311  zmax 10.29  gamma_eff 0.001000  185.8 min
+  [gate g0.001 seed1] step  29000  task 0.0137  order 2.334  zmax 10.30  gamma_eff 0.001000  189.0 min
+  [gate g0.001 seed1] step  29500  task 0.0141  order 2.309  zmax 10.75  gamma_eff 0.001000  192.2 min
+  [gate g0.001 seed1] step  30000  task 0.0147  order 2.295  zmax 10.29  gamma_eff 0.001000  195.3 min
+  [gate g0.001 seed1]   quick-eval E 0.874  W4 0.930  order 2.303
+  [gate g0.001 seed1] step  30500  task 0.0138  order 2.324  zmax 11.03  gamma_eff 0.001000  198.7 min
+  [gate g0.001 seed1] step  31000  task 0.0137  order 2.318  zmax 10.86  gamma_eff 0.001000  202.0 min
+  [gate g0.001 seed1] step  31500  task 0.0135  order 2.322  zmax 11.11  gamma_eff 0.001000  205.1 min
+  [gate g0.001 seed1] step  32000  task 0.0134  order 2.287  zmax 10.10  gamma_eff 0.001000  208.7 min
+  [gate g0.001 seed1]   quick-eval E 0.892  W4 0.940  order 2.259
+<<< mimic|gate|K3|g0.001|seed1  E 0.877  late E 0.873  order 2.260  layers [2.725, 1.795]  (209.7 min)
+
+>>> mimic|gate|K3|g0.003|seed1  (00:12)
+  [gate g0.003 seed1] step    250  task 3.1931  order 2.964  zmax 4.24  gamma_eff 0.000188  1.5 min
+  [gate g0.003 seed1] step    500  task 1.0470  order 2.961  zmax 4.23  gamma_eff 0.000375  3.5 min
+  [gate g0.003 seed1] step    750  task 0.4839  order 2.976  zmax 4.11  gamma_eff 0.000563  5.2 min
+  [gate g0.003 seed1] step   1000  task 0.2496  order 2.970  zmax 4.08  gamma_eff 0.000750  6.7 min
+  [gate g0.003 seed1] step   1250  task 0.1591  order 2.971  zmax 4.27  gamma_eff 0.000937  8.2 min
+  [gate g0.003 seed1] step   1500  task 0.1169  order 2.962  zmax 4.20  gamma_eff 0.001125  9.8 min
+  [gate g0.003 seed1] step   1750  task 0.0905  order 2.955  zmax 4.22  gamma_eff 0.001313  11.4 min
+  [gate g0.003 seed1] step   2000  task 0.0770  order 2.948  zmax 4.12  gamma_eff 0.001500  13.0 min
+  [gate g0.003 seed1]   quick-eval E 0.291  W4 0.654  order 2.954
+  [gate g0.003 seed1] step   2250  task 0.0683  order 2.910  zmax 4.12  gamma_eff 0.001687  14.7 min
+  [gate g0.003 seed1] step   2500  task 0.0613  order 2.904  zmax 4.23  gamma_eff 0.001875  16.2 min
+  [gate g0.003 seed1] step   2750  task 0.0532  order 2.886  zmax 4.24  gamma_eff 0.002063  17.8 min
+  [gate g0.003 seed1] step   3000  task 0.0507  order 2.864  zmax 4.20  gamma_eff 0.002250  19.3 min
+  [gate g0.003 seed1] step   3250  task 0.0484  order 2.839  zmax 4.50  gamma_eff 0.002437  20.9 min
+  [gate g0.003 seed1] step   3500  task 0.0438  order 2.843  zmax 4.33  gamma_eff 0.002625  22.4 min
+  [gate g0.003 seed1] step   3750  task 0.0412  order 2.800  zmax 4.90  gamma_eff 0.002812  24.1 min
+  [gate g0.003 seed1] step   4000  task 0.0395  order 2.772  zmax 4.85  gamma_eff 0.003000  25.7 min
+  [gate g0.003 seed1]   quick-eval E 0.567  W4 0.818  order 2.678
+  [gate g0.003 seed1] step   4500  task 0.0362  order 2.681  zmax 5.19  gamma_eff 0.003000  28.8 min
+  [gate g0.003 seed1] step   5000  task 0.0332  order 2.643  zmax 5.84  gamma_eff 0.003000  32.1 min
+  [gate g0.003 seed1] step   5500  task 0.0310  order 2.579  zmax 6.60  gamma_eff 0.003000  35.1 min
+  [gate g0.003 seed1] step   6000  task 0.0287  order 2.559  zmax 5.96  gamma_eff 0.003000  38.4 min
+  [gate g0.003 seed1]   quick-eval E 0.586  W4 0.816  order 2.432
+  [gate g0.003 seed1] step   6500  task 0.0270  order 2.510  zmax 7.32  gamma_eff 0.003000  41.8 min
+  [gate g0.003 seed1] step   7000  task 0.0257  order 2.455  zmax 8.57  gamma_eff 0.003000  44.7 min
+  [gate g0.003 seed1] step   7500  task 0.0245  order 2.420  zmax 7.51  gamma_eff 0.003000  47.7 min
+  [gate g0.003 seed1] step   8000  task 0.0241  order 2.393  zmax 6.77  gamma_eff 0.003000  50.9 min
+  [gate g0.003 seed1]   quick-eval E 0.774  W4 0.870  order 2.236
+  [gate g0.003 seed1] step   8500  task 0.0223  order 2.353  zmax 9.86  gamma_eff 0.003000  54.2 min
+  [gate g0.003 seed1] step   9000  task 0.0217  order 2.319  zmax 7.50  gamma_eff 0.003000  57.3 min
+  [gate g0.003 seed1] step   9500  task 0.0205  order 2.313  zmax 8.43  gamma_eff 0.003000  60.8 min
+  [gate g0.003 seed1] step  10000  task 0.0207  order 2.297  zmax 7.72  gamma_eff 0.003000  64.1 min
+  [gate g0.003 seed1]   quick-eval E 0.732  W4 0.904  order 2.271
+  [gate g0.003 seed1] step  10500  task 0.0192  order 2.268  zmax 8.37  gamma_eff 0.003000  67.3 min
+  [gate g0.003 seed1] step  11000  task 0.0193  order 2.256  zmax 6.48  gamma_eff 0.003000  70.1 min
+  [gate g0.003 seed1] step  11500  task 0.0191  order 2.249  zmax 7.20  gamma_eff 0.003000  73.0 min
+  [gate g0.003 seed1] step  12000  task 0.0187  order 2.241  zmax 6.68  gamma_eff 0.003000  76.2 min
+  [gate g0.003 seed1]   quick-eval E 0.805  W4 0.902  order 2.226
+  [gate g0.003 seed1] step  12500  task 0.0183  order 2.193  zmax 7.46  gamma_eff 0.003000  79.8 min
+  [gate g0.003 seed1] step  13000  task 0.0189  order 2.193  zmax 8.79  gamma_eff 0.003000  83.1 min
+  [gate g0.003 seed1] step  13500  task 0.0178  order 2.174  zmax 11.44  gamma_eff 0.003000  86.3 min
+  [gate g0.003 seed1] step  14000  task 0.0177  order 2.148  zmax 9.11  gamma_eff 0.003000  89.4 min
+  [gate g0.003 seed1]   quick-eval E 0.667  W4 0.864  order 1.887
+  [gate g0.003 seed1] step  14500  task 0.0174  order 2.129  zmax 7.79  gamma_eff 0.003000  92.8 min
+  [gate g0.003 seed1] step  15000  task 0.0178  order 2.121  zmax 6.08  gamma_eff 0.003000  96.1 min
+  [gate g0.003 seed1] step  15500  task 0.0170  order 2.102  zmax 6.29  gamma_eff 0.003000  99.4 min
+  [gate g0.003 seed1] step  16000  task 0.0158  order 2.088  zmax 6.02  gamma_eff 0.003000  102.4 min
+  [gate g0.003 seed1]   quick-eval E 0.786  W4 0.888  order 1.888
+  [gate g0.003 seed1] step  16500  task 0.0171  order 2.071  zmax 9.56  gamma_eff 0.003000  105.8 min
+  [gate g0.003 seed1] step  17000  task 0.0163  order 2.050  zmax 7.05  gamma_eff 0.003000  108.7 min
+  [gate g0.003 seed1] step  17500  task 0.0161  order 2.035  zmax 5.95  gamma_eff 0.003000  111.7 min
+  [gate g0.003 seed1] step  18000  task 0.0160  order 2.030  zmax 8.80  gamma_eff 0.003000  114.7 min
+  [gate g0.003 seed1]   quick-eval E 0.835  W4 0.926  order 2.008
+  [gate g0.003 seed1] step  18500  task 0.0154  order 2.017  zmax 7.89  gamma_eff 0.003000  117.8 min
+  [gate g0.003 seed1] step  19000  task 0.0155  order 1.990  zmax 8.82  gamma_eff 0.003000  120.9 min
+  [gate g0.003 seed1] step  19500  task 0.0151  order 1.962  zmax 6.61  gamma_eff 0.003000  124.3 min
+  [gate g0.003 seed1] step  20000  task 0.0156  order 1.960  zmax 8.78  gamma_eff 0.003000  127.4 min
+  [gate g0.003 seed1]   quick-eval E 0.784  W4 0.884  order 1.998
+  [gate g0.003 seed1] step  20500  task 0.0152  order 1.958  zmax 7.57  gamma_eff 0.003000  130.7 min
+  [gate g0.003 seed1] step  21000  task 0.0157  order 1.943  zmax 7.11  gamma_eff 0.003000  133.8 min
+  [gate g0.003 seed1] step  21500  task 0.0154  order 1.914  zmax 6.61  gamma_eff 0.003000  136.7 min
+  [gate g0.003 seed1] step  22000  task 0.0150  order 1.885  zmax 9.68  gamma_eff 0.003000  139.7 min
+  [gate g0.003 seed1]   quick-eval E 0.799  W4 0.920  order 1.702
+  [gate g0.003 seed1] step  22500  task 0.0147  order 1.860  zmax 6.27  gamma_eff 0.003000  143.2 min
+  [gate g0.003 seed1] step  23000  task 0.0156  order 1.835  zmax 6.17  gamma_eff 0.003000  146.4 min
+  [gate g0.003 seed1] step  23500  task 0.0154  order 1.793  zmax 6.47  gamma_eff 0.003000  149.4 min
+  [gate g0.003 seed1] step  24000  task 0.0150  order 1.763  zmax 7.91  gamma_eff 0.003000  152.6 min
+  [gate g0.003 seed1]   quick-eval E 0.883  W4 0.930  order 1.883
+  [gate g0.003 seed1] step  24500  task 0.0159  order 1.758  zmax 10.83  gamma_eff 0.003000  155.8 min
+  [gate g0.003 seed1] step  25000  task 0.0142  order 1.747  zmax 6.17  gamma_eff 0.003000  159.2 min
+  [gate g0.003 seed1] step  25500  task 0.0145  order 1.734  zmax 6.19  gamma_eff 0.003000  162.3 min
+  [gate g0.003 seed1] step  26000  task 0.0152  order 1.725  zmax 6.90  gamma_eff 0.003000  165.2 min
+  [gate g0.003 seed1]   quick-eval E 0.861  W4 0.914  order 1.653
+  [gate g0.003 seed1] step  26500  task 0.0145  order 1.728  zmax 6.21  gamma_eff 0.003000  168.3 min
+  [gate g0.003 seed1] step  27000  task 0.0140  order 1.699  zmax 7.02  gamma_eff 0.003000  171.2 min
+  [gate g0.003 seed1] step  27500  task 0.0145  order 1.697  zmax 7.06  gamma_eff 0.003000  174.5 min
+  [gate g0.003 seed1] step  28000  task 0.0143  order 1.663  zmax 6.35  gamma_eff 0.003000  177.6 min
+  [gate g0.003 seed1]   quick-eval E 0.845  W4 0.930  order 1.679
+  [gate g0.003 seed1] step  28500  task 0.0147  order 1.710  zmax 6.16  gamma_eff 0.003000  180.9 min
+  [gate g0.003 seed1] step  29000  task 0.0141  order 1.678  zmax 6.22  gamma_eff 0.003000  184.3 min
+  [gate g0.003 seed1] step  29500  task 0.0144  order 1.659  zmax 7.06  gamma_eff 0.003000  187.7 min
+  [gate g0.003 seed1] step  30000  task 0.0150  order 1.657  zmax 7.45  gamma_eff 0.003000  191.2 min
+  [gate g0.003 seed1]   quick-eval E 0.824  W4 0.930  order 1.590
+  [gate g0.003 seed1] step  30500  task 0.0144  order 1.621  zmax 7.74  gamma_eff 0.003000  194.7 min
+  [gate g0.003 seed1] step  31000  task 0.0146  order 1.623  zmax 6.75  gamma_eff 0.003000  197.9 min
+  [gate g0.003 seed1] step  31500  task 0.0139  order 1.600  zmax 6.93  gamma_eff 0.003000  200.8 min
+  [gate g0.003 seed1] step  32000  task 0.0144  order 1.628  zmax 7.33  gamma_eff 0.003000  203.8 min
+  [gate g0.003 seed1]   quick-eval E 0.851  W4 0.934  order 1.644
+<<< mimic|gate|K3|g0.003|seed1  E 0.841  late E 0.845  order 1.645  layers [2.033, 1.257]  (204.9 min)
+
+>>> mimic|gate|K3|g0.01|seed1  (03:37)
+  [gate g0.01 seed1] step    250  task 3.1937  order 2.951  zmax 4.21  gamma_eff 0.000625  1.9 min
+  [gate g0.01 seed1] step    500  task 1.0438  order 2.944  zmax 4.19  gamma_eff 0.001250  3.7 min
+  [gate g0.01 seed1] step    750  task 0.4808  order 2.959  zmax 4.14  gamma_eff 0.001875  5.3 min
+  [gate g0.01 seed1] step   1000  task 0.2482  order 2.933  zmax 4.11  gamma_eff 0.002500  6.8 min
+  [gate g0.01 seed1] step   1250  task 0.1615  order 2.909  zmax 4.15  gamma_eff 0.003125  8.3 min
+  [gate g0.01 seed1] step   1500  task 0.1206  order 2.858  zmax 4.15  gamma_eff 0.003750  9.8 min
+  [gate g0.01 seed1] step   1750  task 0.0972  order 2.788  zmax 4.51  gamma_eff 0.004375  11.2 min
+  [gate g0.01 seed1] step   2000  task 0.0848  order 2.737  zmax 4.22  gamma_eff 0.005000  12.7 min
+  [gate g0.01 seed1]   quick-eval E 0.388  W4 0.720  order 2.792
+  [gate g0.01 seed1] step   2250  task 0.0724  order 2.684  zmax 4.50  gamma_eff 0.005625  14.4 min
+  [gate g0.01 seed1] step   2500  task 0.0647  order 2.626  zmax 4.85  gamma_eff 0.006250  15.8 min
+  [gate g0.01 seed1] step   2750  task 0.0584  order 2.531  zmax 5.04  gamma_eff 0.006875  17.3 min
+  [gate g0.01 seed1] step   3000  task 0.0549  order 2.477  zmax 5.47  gamma_eff 0.007500  18.8 min
+  [gate g0.01 seed1] step   3250  task 0.0492  order 2.397  zmax 5.99  gamma_eff 0.008125  20.2 min
+  [gate g0.01 seed1] step   3500  task 0.0474  order 2.368  zmax 6.19  gamma_eff 0.008750  21.7 min
+  [gate g0.01 seed1] step   3750  task 0.0442  order 2.306  zmax 6.99  gamma_eff 0.009375  23.3 min
+  [gate g0.01 seed1] step   4000  task 0.0420  order 2.263  zmax 7.35  gamma_eff 0.010000  24.9 min
+  [gate g0.01 seed1]   quick-eval E 0.550  W4 0.798  order 2.277
+  [gate g0.01 seed1] step   4500  task 0.0394  order 2.216  zmax 7.96  gamma_eff 0.010000  27.9 min
+  [gate g0.01 seed1] step   5000  task 0.0350  order 2.157  zmax 9.25  gamma_eff 0.010000  31.0 min
+  [gate g0.01 seed1] step   5500  task 0.0339  order 2.110  zmax 9.67  gamma_eff 0.010000  34.7 min
+  [gate g0.01 seed1] step   6000  task 0.0309  order 2.056  zmax 9.82  gamma_eff 0.010000  37.9 min
+  [gate g0.01 seed1]   quick-eval E 0.685  W4 0.866  order 2.032
+  [gate g0.01 seed1] step   6500  task 0.0298  order 1.999  zmax 8.87  gamma_eff 0.010000  41.3 min
+  [gate g0.01 seed1] step   7000  task 0.0283  order 1.941  zmax 9.05  gamma_eff 0.010000  44.2 min
+  [gate g0.01 seed1] step   7500  task 0.0263  order 1.841  zmax 7.80  gamma_eff 0.010000  47.3 min
+  [gate g0.01 seed1] step   8000  task 0.0264  order 1.745  zmax 7.78  gamma_eff 0.010000  50.5 min
+  [gate g0.01 seed1]   quick-eval E 0.729  W4 0.866  order 1.584
+  [gate g0.01 seed1] step   8500  task 0.0244  order 1.626  zmax 9.43  gamma_eff 0.010000  53.8 min
+  [gate g0.01 seed1] step   9000  task 0.0244  order 1.574  zmax 7.90  gamma_eff 0.010000  56.9 min
+  [gate g0.01 seed1] step   9500  task 0.0228  order 1.535  zmax 8.33  gamma_eff 0.010000  59.9 min
+  [gate g0.01 seed1] step  10000  task 0.0224  order 1.521  zmax 8.32  gamma_eff 0.010000  63.8 min
+  [gate g0.01 seed1]   quick-eval E 0.737  W4 0.878  order 1.511
+  [gate g0.01 seed1] step  10500  task 0.0213  order 1.504  zmax 8.87  gamma_eff 0.010000  67.2 min
+  [gate g0.01 seed1] step  11000  task 0.0204  order 1.486  zmax 9.25  gamma_eff 0.010000  70.3 min
+  [gate g0.01 seed1] step  11500  task 0.0208  order 1.448  zmax 9.30  gamma_eff 0.010000  73.7 min
+  [gate g0.01 seed1] step  12000  task 0.0199  order 1.438  zmax 9.78  gamma_eff 0.010000  76.8 min
+  [gate g0.01 seed1]   quick-eval E 0.771  W4 0.896  order 1.481
+  [gate g0.01 seed1] step  12500  task 0.0196  order 1.420  zmax 9.69  gamma_eff 0.010000  80.2 min
+  [gate g0.01 seed1] step  13000  task 0.0205  order 1.418  zmax 10.90  gamma_eff 0.010000  83.3 min
+  [gate g0.01 seed1] step  13500  task 0.0192  order 1.390  zmax 12.60  gamma_eff 0.010000  86.3 min
+  [gate g0.01 seed1] step  14000  task 0.0185  order 1.361  zmax 10.18  gamma_eff 0.010000  89.5 min
+  [gate g0.01 seed1]   quick-eval E 0.801  W4 0.890  order 1.284
+  [gate g0.01 seed1] step  14500  task 0.0184  order 1.346  zmax 10.36  gamma_eff 0.010000  93.0 min
+  [gate g0.01 seed1] step  15000  task 0.0189  order 1.343  zmax 10.49  gamma_eff 0.010000  96.1 min
+  [gate g0.01 seed1] step  15500  task 0.0181  order 1.323  zmax 11.36  gamma_eff 0.010000  99.0 min
+  [gate g0.01 seed1] step  16000  task 0.0167  order 1.308  zmax 10.94  gamma_eff 0.010000  102.1 min
+  [gate g0.01 seed1]   quick-eval E 0.837  W4 0.916  order 1.261
+  [gate g0.01 seed1] step  16500  task 0.0181  order 1.303  zmax 10.44  gamma_eff 0.010000  105.3 min
+  [gate g0.01 seed1] step  17000  task 0.0171  order 1.291  zmax 9.79  gamma_eff 0.010000  108.2 min
+  [gate g0.01 seed1] step  17500  task 0.0169  order 1.283  zmax 8.88  gamma_eff 0.010000  111.6 min
+  [gate g0.01 seed1] step  18000  task 0.0168  order 1.267  zmax 10.04  gamma_eff 0.010000  115.1 min
+  [gate g0.01 seed1]   quick-eval E 0.814  W4 0.906  order 1.284
+  [gate g0.01 seed1] step  18500  task 0.0163  order 1.266  zmax 10.04  gamma_eff 0.010000  118.4 min
+  [gate g0.01 seed1] step  19000  task 0.0163  order 1.262  zmax 9.76  gamma_eff 0.010000  121.4 min
+  [gate g0.01 seed1] step  19500  task 0.0157  order 1.246  zmax 9.45  gamma_eff 0.010000  124.6 min
+  [gate g0.01 seed1] step  20000  task 0.0160  order 1.250  zmax 8.65  gamma_eff 0.010000  127.8 min
+  [gate g0.01 seed1]   quick-eval E 0.853  W4 0.904  order 1.221
+  [gate g0.01 seed1] step  20500  task 0.0156  order 1.243  zmax 8.84  gamma_eff 0.010000  131.2 min
+  [gate g0.01 seed1] step  21000  task 0.0163  order 1.235  zmax 7.92  gamma_eff 0.010000  134.2 min
+  [gate g0.01 seed1] step  21500  task 0.0160  order 1.231  zmax 7.43  gamma_eff 0.010000  137.3 min
+  [gate g0.01 seed1] step  22000  task 0.0156  order 1.223  zmax 7.11  gamma_eff 0.010000  140.4 min
+  [gate g0.01 seed1]   quick-eval E 0.831  W4 0.914  order 1.197
+  [gate g0.01 seed1] step  22500  task 0.0151  order 1.217  zmax 7.42  gamma_eff 0.010000  143.7 min
+  [gate g0.01 seed1] step  23000  task 0.0160  order 1.215  zmax 6.61  gamma_eff 0.010000  146.9 min
+  [gate g0.01 seed1] step  23500  task 0.0155  order 1.210  zmax 6.81  gamma_eff 0.010000  149.9 min
+  [gate g0.01 seed1] step  24000  task 0.0151  order 1.209  zmax 10.54  gamma_eff 0.010000  153.1 min
+  [gate g0.01 seed1]   quick-eval E 0.873  W4 0.914  order 1.204
+  [gate g0.01 seed1] step  24500  task 0.0160  order 1.204  zmax 8.22  gamma_eff 0.010000  156.7 min
+  [gate g0.01 seed1] step  25000  task 0.0146  order 1.200  zmax 4.61  gamma_eff 0.010000  159.8 min
+  [gate g0.01 seed1] step  25500  task 0.0145  order 1.191  zmax 6.27  gamma_eff 0.010000  162.9 min
+  [gate g0.01 seed1] step  26000  task 0.0151  order 1.185  zmax 5.18  gamma_eff 0.010000  166.2 min
+  [gate g0.01 seed1]   quick-eval E 0.843  W4 0.922  order 1.168
+  [gate g0.01 seed1] step  26500  task 0.0151  order 1.181  zmax 5.42  gamma_eff 0.010000  169.6 min
+  [gate g0.01 seed1] step  27000  task 0.0143  order 1.180  zmax 7.29  gamma_eff 0.010000  172.8 min
+  [gate g0.01 seed1] step  27500  task 0.0147  order 1.181  zmax 6.92  gamma_eff 0.010000  176.0 min
+  [gate g0.01 seed1] step  28000  task 0.0147  order 1.179  zmax 6.48  gamma_eff 0.010000  179.5 min
+  [gate g0.01 seed1]   quick-eval E 0.856  W4 0.906  order 1.149
+  [gate g0.01 seed1] step  28500  task 0.0147  order 1.177  zmax 3.01  gamma_eff 0.010000  183.2 min
+  [gate g0.01 seed1] step  29000  task 0.0143  order 1.175  zmax 3.56  gamma_eff 0.010000  186.6 min
+  [gate g0.01 seed1] step  29500  task 0.0148  order 1.176  zmax 7.63  gamma_eff 0.010000  189.6 min
+  [gate g0.01 seed1] step  30000  task 0.0153  order 1.176  zmax 5.90  gamma_eff 0.010000  192.8 min
+  [gate g0.01 seed1]   quick-eval E 0.826  W4 0.932  order 1.149
+  [gate g0.01 seed1] step  30500  task 0.0146  order 1.175  zmax 4.75  gamma_eff 0.010000  196.1 min
+  [gate g0.01 seed1] step  31000  task 0.0145  order 1.172  zmax 7.69  gamma_eff 0.010000  199.6 min
+  [gate g0.01 seed1] step  31500  task 0.0143  order 1.168  zmax 4.12  gamma_eff 0.010000  203.0 min
+  [gate g0.01 seed1] step  32000  task 0.0144  order 1.168  zmax 4.28  gamma_eff 0.010000  206.4 min
+  [gate g0.01 seed1]   quick-eval E 0.819  W4 0.916  order 1.160
+<<< mimic|gate|K3|g0.01|seed1  E 0.809  late E 0.836  order 1.160  layers [1.283, 1.037]  (207.4 min)
+==============================================================================
+THE GATE ON THE MIMIC-IV MEDICATION TASK  (K = 3; pre-registered 7 November)
+==============================================================================
+  fixed n_h = 1 late E: [0.372, 0.801, 0.827, 0.84, 0.856]  median 0.827
+  fixed n_h = 2 late E: [0.823, 0.846, 0.854, 0.873, 0.895]  median 0.854
+  fixed n_h = 3 late E: [0.812, 0.866, 0.869, 0.879, 0.892]  median 0.869
+  accuracy bar (fixed-3 median - 0.03): 0.839;  UNINFORMATIVE below 0.10728269793400474
+
+  stage 1 (probe), seeds 0, 1
+    gamma 0.001  seed 0: late E 0.842  order 2.094 (layers [2.74, 1.45]; late 2.066)  213 min
+    gamma 0.001  seed 1: late E 0.873  order 2.260 (layers [2.73, 1.79]; late 2.298)  210 min
+    gamma 0.003  seed 0: late E 0.843  order 1.707 (layers [2.2, 1.21]; late 1.729)  209 min
+    gamma 0.003  seed 1: late E 0.845  order 1.645 (layers [2.03, 1.26]; late 1.641)  205 min
+    gamma 0.01   seed 0: late E 0.795  order 1.206 (layers [1.35, 1.07]; late 1.215)  207 min
+    gamma 0.01   seed 1: late E 0.836  order 1.160 (layers [1.28, 1.04]; late 1.156)  207 min
+    gamma 0.001  mean late E 0.858  qualifies
+    gamma 0.003  mean late E 0.844  qualifies
+    gamma 0.01   mean late E 0.815  -
+  CHOSEN GAMMA: 0.003
+
+  stage 2: 0 of 3 runs: no decision yet
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 56
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  ok   choose: the largest gamma with mean late E >= bar (bar 0.839 -> 0.003); none above 0.9 -> None
+  ok   decide: E kept, order 1.5 -> WITH SAVING; 2.0 exactly -> WITH SAVING; 2.5 -> SMALL; 2.9 -> NO SAVING
+  ok   decide: median 0.835 (above fixed 1's bar, below fixed 3's 0.84) -> LOSES; all runs below fixed 3 but above the bar (p = 1/252) -> LOSES; best run 0.10 -> UNINFORMATIVE
+  ok   gamma is chosen only when all 6 probe runs are finished
+  ok   evaluation: accuracies and orders identical to exp_boxes_gate.evaluate
+  ok   order: pooled over W4, W8, W12 tokens only, per layer, matches a one-example-at-a-time recount (1.4495; gates mixed: True)
+  ok   run: 4 quick evaluations -> late E and late order; early order at 250-step marks absent in 8 steps; the checkpoint loads in the per-medicine scorer
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 56
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  caught  choose_smallest      (1 fail: choose: the largest gamma with mean late E >= bar (bar 0.839 -> 0.003))
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 56
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  caught  ref_fixed1           (1 fail: decide: median 0.835 (above fixed 1's bar, below fixed 3's 0.84) -> LO)
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 56
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  caught  ignore_mw            (1 fail: decide: median 0.835 (above fixed 1's bar, below fixed 3's 0.84) -> LO)
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 56
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  caught  saves_strict         (1 fail: decide: E kept, order 1.5 -> WITH SAVING; 2.0 exactly -> WITH SAVING; )
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 56
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  caught  probe_incomplete_ok  (1 fail: gamma is chosen only when all 6 probe runs are finished)
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 56
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  caught  order_all_groups     (1 fail: order: pooled over W4, W8, W12 tokens only, per layer, matches a one-e)
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 56
+  caught  save_without_vocab   (1 fail: run: 4 quick evaluations -> late E and late order; early order at 250-)
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  ok   groups: W4 1, W8 2, W12 1; changes c0-2 1, c3-4 1, c5-9 2; lengths by the final list (L0-9 4)
+  ok   evaluation batches hold at most 32 examples
+  ok   E = mean of W8 and W12 only
+  ok   every training row is used (no change filter)
+  ok   with a saved vocabulary: no training rows read, same vocabulary, same encoded evaluation
+  ok   shortcut floor over W8 and W12: copy-start solves the W8 renewal example only -> (1/2 + 0/1) / 2
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  caught  len_from_start (1 fail)
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  caught  E_includes_W4 (1 fail)
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 2, UNK tokens in eval: 102
+mimic: vocab 27, train 0, UNK tokens in eval: 102
+  caught  eval_bs_boxes (1 fail)
+
+mimic_lib self-test: ALL PASS (6 checks, 3/3 broken versions caught)
+
+exp_mimic_gate self-test: ALL PASS (7 checks, 7/7 broken versions caught; mimic_lib included)
+    probe: gamma 0.001 mean late E 0.858; gamma 0.003 mean late E 0.844; gamma 0.01 mean late E 0.815; bar 0.839 -> chosen 0.003
+mimic: vocab 5043, train 627423, UNK tokens in eval: 331
+    train on all 627423 four-update windows, eval on dev: W4 2000, W8 2000, W12 2000, c0-2 2000, c3-4 2000, c5-9 2000, c10-19 2000, c20+ 2000, L0-9 2000, L10-19 2000, L20-29 2000, L30+ 2000
+    K 3, d_ff 288, params 1,728,646 (target 1,728,640); UNINFORMATIVE below 0.107
+
+>>> mimic|gate|K3|g0.003|seed2  (07:13)
+  [gate g0.003 seed2] step    250  task 3.2060  order 2.988  zmax 4.16  gamma_eff 0.000188  1.7 min
+  [gate g0.003 seed2] step    500  task 1.0505  order 2.975  zmax 4.12  gamma_eff 0.000375  3.4 min
+  [gate g0.003 seed2] step    750  task 0.4899  order 2.960  zmax 4.43  gamma_eff 0.000563  5.0 min
+  [gate g0.003 seed2] step   1000  task 0.2539  order 2.960  zmax 4.67  gamma_eff 0.000750  6.5 min
+  [gate g0.003 seed2] step   1250  task 0.1581  order 2.946  zmax 5.70  gamma_eff 0.000937  8.1 min
+  [gate g0.003 seed2] step   1500  task 0.1119  order 2.939  zmax 6.94  gamma_eff 0.001125  9.6 min
+  [gate g0.003 seed2] step   1750  task 0.0908  order 2.919  zmax 8.57  gamma_eff 0.001313  11.2 min
+  [gate g0.003 seed2] step   2000  task 0.0751  order 2.903  zmax 9.67  gamma_eff 0.001500  12.6 min
+  [gate g0.003 seed2]   quick-eval E 0.431  W4 0.684  order 2.874
+  [gate g0.003 seed2] step   2250  task 0.0665  order 2.887  zmax 10.38  gamma_eff 0.001687  14.4 min
+  [gate g0.003 seed2] step   2500  task 0.0566  order 2.849  zmax 12.32  gamma_eff 0.001875  15.9 min
+  [gate g0.003 seed2] step   2750  task 0.0498  order 2.802  zmax 12.77  gamma_eff 0.002063  17.4 min
+  [gate g0.003 seed2] step   3000  task 0.0480  order 2.803  zmax 12.73  gamma_eff 0.002250  19.0 min
+  [gate g0.003 seed2] step   3250  task 0.0408  order 2.761  zmax 11.43  gamma_eff 0.002437  20.6 min
+  [gate g0.003 seed2] step   3500  task 0.0401  order 2.685  zmax 11.86  gamma_eff 0.002625  22.1 min
+  [gate g0.003 seed2] step   3750  task 0.0396  order 2.643  zmax 10.44  gamma_eff 0.002812  23.7 min
+  [gate g0.003 seed2] step   4000  task 0.0342  order 2.598  zmax 11.13  gamma_eff 0.003000  25.2 min
+  [gate g0.003 seed2]   quick-eval E 0.702  W4 0.846  order 2.547
+  [gate g0.003 seed2] step   4500  task 0.0328  order 2.541  zmax 10.58  gamma_eff 0.003000  28.8 min
+  [gate g0.003 seed2] step   5000  task 0.0308  order 2.477  zmax 9.92  gamma_eff 0.003000  31.9 min
+  [gate g0.003 seed2] step   5500  task 0.0282  order 2.389  zmax 11.24  gamma_eff 0.003000  35.1 min
+  [gate g0.003 seed2] step   6000  task 0.0266  order 2.357  zmax 12.65  gamma_eff 0.003000  38.2 min
+  [gate g0.003 seed2]   quick-eval E 0.718  W4 0.868  order 2.380
+  [gate g0.003 seed2] step   6500  task 0.0253  order 2.306  zmax 13.73  gamma_eff 0.003000  41.6 min
+  [gate g0.003 seed2] step   7000  task 0.0243  order 2.263  zmax 13.59  gamma_eff 0.003000  44.7 min
+  [gate g0.003 seed2] step   7500  task 0.0236  order 2.216  zmax 13.67  gamma_eff 0.003000  47.8 min
+  [gate g0.003 seed2] step   8000  task 0.0227  order 2.185  zmax 10.16  gamma_eff 0.003000  51.1 min
+  [gate g0.003 seed2]   quick-eval E 0.780  W4 0.872  order 1.982
+  [gate g0.003 seed2] step   8500  task 0.0221  order 2.142  zmax 10.71  gamma_eff 0.003000  54.6 min
+  [gate g0.003 seed2] step   9000  task 0.0202  order 2.110  zmax 13.08  gamma_eff 0.003000  58.0 min
+  [gate g0.003 seed2] step   9500  task 0.0207  order 2.078  zmax 12.77  gamma_eff 0.003000  61.2 min
+  [gate g0.003 seed2] step  10000  task 0.0198  order 2.053  zmax 14.13  gamma_eff 0.003000  64.9 min
+  [gate g0.003 seed2]   quick-eval E 0.810  W4 0.904  order 2.073
+  [gate g0.003 seed2] step  10500  task 0.0199  order 2.049  zmax 11.42  gamma_eff 0.003000  68.4 min
+  [gate g0.003 seed2] step  11000  task 0.0186  order 2.013  zmax 12.72  gamma_eff 0.003000  71.7 min
+  [gate g0.003 seed2] step  11500  task 0.0177  order 2.004  zmax 11.34  gamma_eff 0.003000  74.7 min
+  [gate g0.003 seed2] step  12000  task 0.0179  order 1.999  zmax 11.07  gamma_eff 0.003000  78.4 min
+  [gate g0.003 seed2]   quick-eval E 0.791  W4 0.906  order 1.720
+  [gate g0.003 seed2] step  12500  task 0.0175  order 1.997  zmax 14.68  gamma_eff 0.003000  81.7 min
+  [gate g0.003 seed2] step  13000  task 0.0178  order 1.978  zmax 12.46  gamma_eff 0.003000  84.9 min
+  [gate g0.003 seed2] step  13500  task 0.0173  order 1.950  zmax 12.82  gamma_eff 0.003000  88.1 min
+  [gate g0.003 seed2] step  14000  task 0.0175  order 1.951  zmax 13.60  gamma_eff 0.003000  90.9 min
+  [gate g0.003 seed2]   quick-eval E 0.821  W4 0.908  order 1.853
+  [gate g0.003 seed2] step  14500  task 0.0168  order 1.951  zmax 12.97  gamma_eff 0.003000  94.2 min
+  [gate g0.003 seed2] step  15000  task 0.0178  order 1.921  zmax 13.50  gamma_eff 0.003000  97.1 min
+  [gate g0.003 seed2] step  15500  task 0.0157  order 1.919  zmax 13.86  gamma_eff 0.003000  100.1 min
+  [gate g0.003 seed2] step  16000  task 0.0167  order 1.918  zmax 14.37  gamma_eff 0.003000  103.6 min
+  [gate g0.003 seed2]   quick-eval E 0.875  W4 0.932  order 1.891
+  [gate g0.003 seed2] step  16500  task 0.0160  order 1.886  zmax 14.48  gamma_eff 0.003000  107.3 min
+  [gate g0.003 seed2] step  17000  task 0.0161  order 1.881  zmax 14.25  gamma_eff 0.003000  110.6 min
+  [gate g0.003 seed2] step  17500  task 0.0160  order 1.879  zmax 13.71  gamma_eff 0.003000  113.8 min
+  [gate g0.003 seed2] step  18000  task 0.0155  order 1.851  zmax 13.99  gamma_eff 0.003000  116.6 min
+  [gate g0.003 seed2]   quick-eval E 0.844  W4 0.918  order 1.750
+  [gate g0.003 seed2] step  18500  task 0.0160  order 1.843  zmax 13.67  gamma_eff 0.003000  120.2 min
+  [gate g0.003 seed2] step  19000  task 0.0157  order 1.830  zmax 14.03  gamma_eff 0.003000  123.4 min
+  [gate g0.003 seed2] step  19500  task 0.0154  order 1.817  zmax 13.84  gamma_eff 0.003000  126.5 min
+  [gate g0.003 seed2] step  20000  task 0.0160  order 1.810  zmax 13.51  gamma_eff 0.003000  129.8 min
+  [gate g0.003 seed2]   quick-eval E 0.847  W4 0.918  order 1.728
+  [gate g0.003 seed2] step  20500  task 0.0153  order 1.805  zmax 15.24  gamma_eff 0.003000  133.0 min
+  [gate g0.003 seed2] step  21000  task 0.0154  order 1.805  zmax 12.84  gamma_eff 0.003000  136.1 min
+  [gate g0.003 seed2] step  21500  task 0.0155  order 1.781  zmax 12.82  gamma_eff 0.003000  139.3 min
+  [gate g0.003 seed2] step  22000  task 0.0148  order 1.762  zmax 13.19  gamma_eff 0.003000  142.5 min
+  [gate g0.003 seed2]   quick-eval E 0.780  W4 0.910  order 1.648
+  [gate g0.003 seed2] step  22500  task 0.0151  order 1.765  zmax 11.71  gamma_eff 0.003000  145.8 min
+  [gate g0.003 seed2] step  23000  task 0.0143  order 1.749  zmax 12.02  gamma_eff 0.003000  148.9 min
+  [gate g0.003 seed2] step  23500  task 0.0145  order 1.738  zmax 12.00  gamma_eff 0.003000  151.9 min
+  [gate g0.003 seed2] step  24000  task 0.0154  order 1.731  zmax 12.01  gamma_eff 0.003000  155.2 min
+  [gate g0.003 seed2]   quick-eval E 0.865  W4 0.912  order 1.601
+  [gate g0.003 seed2] step  24500  task 0.0144  order 1.714  zmax 11.42  gamma_eff 0.003000  158.5 min
+  [gate g0.003 seed2] step  25000  task 0.0154  order 1.731  zmax 10.84  gamma_eff 0.003000  161.6 min
+  [gate g0.003 seed2] step  25500  task 0.0148  order 1.704  zmax 13.04  gamma_eff 0.003000  165.0 min
+  [gate g0.003 seed2] step  26000  task 0.0149  order 1.711  zmax 11.06  gamma_eff 0.003000  168.1 min
+  [gate g0.003 seed2]   quick-eval E 0.885  W4 0.938  order 1.687
+  [gate g0.003 seed2] step  26500  task 0.0145  order 1.700  zmax 10.50  gamma_eff 0.003000  171.4 min
+  [gate g0.003 seed2] step  27000  task 0.0148  order 1.697  zmax 10.56  gamma_eff 0.003000  174.6 min
+  [gate g0.003 seed2] step  27500  task 0.0148  order 1.693  zmax 11.37  gamma_eff 0.003000  177.9 min
+  [gate g0.003 seed2] step  28000  task 0.0153  order 1.677  zmax 10.97  gamma_eff 0.003000  181.4 min
+  [gate g0.003 seed2]   quick-eval E 0.858  W4 0.914  order 1.473
+  [gate g0.003 seed2] step  28500  task 0.0142  order 1.688  zmax 11.48  gamma_eff 0.003000  184.9 min
+  [gate g0.003 seed2] step  29000  task 0.0150  order 1.666  zmax 10.23  gamma_eff 0.003000  187.9 min
+  [gate g0.003 seed2] step  29500  task 0.0147  order 1.645  zmax 9.83  gamma_eff 0.003000  190.8 min
+  [gate g0.003 seed2] step  30000  task 0.0151  order 1.650  zmax 10.47  gamma_eff 0.003000  194.1 min
+  [gate g0.003 seed2]   quick-eval E 0.883  W4 0.934  order 1.663
+  [gate g0.003 seed2] step  30500  task 0.0143  order 1.653  zmax 9.56  gamma_eff 0.003000  197.4 min
+  [gate g0.003 seed2] step  31000  task 0.0146  order 1.621  zmax 13.79  gamma_eff 0.003000  200.6 min
+  [gate g0.003 seed2] step  31500  task 0.0146  order 1.616  zmax 9.84  gamma_eff 0.003000  203.6 min
+  [gate g0.003 seed2] step  32000  task 0.0145  order 1.616  zmax 10.96  gamma_eff 0.003000  206.9 min
+  [gate g0.003 seed2]   quick-eval E 0.880  W4 0.938  order 1.614
+<<< mimic|gate|K3|g0.003|seed2  E 0.872  late E 0.877  order 1.614  layers [2.038, 1.191]  (208.0 min)
+
+>>> mimic|gate|K3|g0.003|seed3  (10:40)
+  [gate g0.003 seed3] step    250  task 3.1567  order 2.986  zmax 4.17  gamma_eff 0.000188  1.5 min
+  [gate g0.003 seed3] step    500  task 1.0642  order 2.981  zmax 4.31  gamma_eff 0.000375  3.0 min
+  [gate g0.003 seed3] step    750  task 0.4980  order 2.981  zmax 4.45  gamma_eff 0.000563  4.6 min
+  [gate g0.003 seed3] step   1000  task 0.2574  order 2.973  zmax 4.61  gamma_eff 0.000750  6.1 min
+  [gate g0.003 seed3] step   1250  task 0.1647  order 2.958  zmax 4.66  gamma_eff 0.000937  7.7 min
+  [gate g0.003 seed3] step   1500  task 0.1228  order 2.931  zmax 4.92  gamma_eff 0.001125  9.2 min
+  [gate g0.003 seed3] step   1750  task 0.0975  order 2.912  zmax 5.17  gamma_eff 0.001313  10.8 min
+  [gate g0.003 seed3] step   2000  task 0.0774  order 2.894  zmax 5.27  gamma_eff 0.001500  12.5 min
+  [gate g0.003 seed3]   quick-eval E 0.365  W4 0.676  order 2.806
+  [gate g0.003 seed3] step   2250  task 0.0676  order 2.885  zmax 5.60  gamma_eff 0.001687  14.2 min
+  [gate g0.003 seed3] step   2500  task 0.0617  order 2.826  zmax 5.81  gamma_eff 0.001875  15.8 min
+  [gate g0.003 seed3] step   2750  task 0.0545  order 2.786  zmax 6.55  gamma_eff 0.002063  17.5 min
+  [gate g0.003 seed3] step   3000  task 0.0496  order 2.756  zmax 7.65  gamma_eff 0.002250  18.9 min
+  [gate g0.003 seed3] step   3250  task 0.0479  order 2.732  zmax 7.28  gamma_eff 0.002437  20.6 min
+  [gate g0.003 seed3] step   3500  task 0.0456  order 2.653  zmax 7.42  gamma_eff 0.002625  22.0 min
+  [gate g0.003 seed3] step   3750  task 0.0423  order 2.602  zmax 7.07  gamma_eff 0.002812  23.6 min
+  [gate g0.003 seed3] step   4000  task 0.0387  order 2.580  zmax 8.23  gamma_eff 0.003000  25.1 min
+  [gate g0.003 seed3]   quick-eval E 0.610  W4 0.798  order 2.394
+  [gate g0.003 seed3] step   4500  task 0.0365  order 2.543  zmax 8.71  gamma_eff 0.003000  28.5 min
+  [gate g0.003 seed3] step   5000  task 0.0352  order 2.493  zmax 7.43  gamma_eff 0.003000  31.7 min
+  [gate g0.003 seed3] step   5500  task 0.0327  order 2.464  zmax 7.79  gamma_eff 0.003000  34.6 min
+  [gate g0.003 seed3] step   6000  task 0.0299  order 2.416  zmax 9.41  gamma_eff 0.003000  37.8 min
+  [gate g0.003 seed3]   quick-eval E 0.630  W4 0.848  order 2.348
+  [gate g0.003 seed3] step   6500  task 0.0271  order 2.372  zmax 8.79  gamma_eff 0.003000  41.5 min
+  [gate g0.003 seed3] step   7000  task 0.0318  order 2.344  zmax 8.67  gamma_eff 0.003000  44.7 min
+  [gate g0.003 seed3] step   7500  task 0.0257  order 2.335  zmax 8.01  gamma_eff 0.003000  48.1 min
+  [gate g0.003 seed3] step   8000  task 0.0267  order 2.305  zmax 10.35  gamma_eff 0.003000  51.3 min
+  [gate g0.003 seed3]   quick-eval E 0.772  W4 0.898  order 2.276
+  [gate g0.003 seed3] step   8500  task 0.0263  order 2.285  zmax 11.58  gamma_eff 0.003000  55.0 min
+  [gate g0.003 seed3] step   9000  task 0.0251  order 2.272  zmax 10.04  gamma_eff 0.003000  58.2 min
+  [gate g0.003 seed3] step   9500  task 0.0212  order 2.268  zmax 11.71  gamma_eff 0.003000  61.2 min
+  [gate g0.003 seed3] step  10000  task 0.0240  order 2.255  zmax 9.84  gamma_eff 0.003000  64.6 min
+  [gate g0.003 seed3]   quick-eval E 0.803  W4 0.902  order 2.238
+  [gate g0.003 seed3] step  10500  task 0.0237  order 2.232  zmax 11.29  gamma_eff 0.003000  67.8 min
+  [gate g0.003 seed3] step  11000  task 0.0202  order 2.222  zmax 12.11  gamma_eff 0.003000  71.3 min
+  [gate g0.003 seed3] step  11500  task 0.0228  order 2.217  zmax 15.20  gamma_eff 0.003000  74.7 min
+  [gate g0.003 seed3] step  12000  task 0.0217  order 2.177  zmax 9.19  gamma_eff 0.003000  77.7 min
+  [gate g0.003 seed3]   quick-eval E 0.834  W4 0.898  order 2.099
+  [gate g0.003 seed3] step  12500  task 0.0192  order 2.166  zmax 8.76  gamma_eff 0.003000  81.0 min
+  [gate g0.003 seed3] step  13000  task 0.0215  order 2.147  zmax 9.53  gamma_eff 0.003000  84.2 min
+  [gate g0.003 seed3] step  13500  task 0.0205  order 2.122  zmax 10.78  gamma_eff 0.003000  87.5 min
+  [gate g0.003 seed3] step  14000  task 0.0175  order 2.110  zmax 10.69  gamma_eff 0.003000  90.5 min
+  [gate g0.003 seed3]   quick-eval E 0.805  W4 0.918  order 2.116
+  [gate g0.003 seed3] step  14500  task 0.0192  order 2.114  zmax 9.97  gamma_eff 0.003000  93.7 min
+  [gate g0.003 seed3] step  15000  task 0.0184  order 2.073  zmax 9.81  gamma_eff 0.003000  97.2 min
+  [gate g0.003 seed3] step  15500  task 0.0176  order 2.079  zmax 10.60  gamma_eff 0.003000  100.4 min
+  [gate g0.003 seed3] step  16000  task 0.0195  order 2.054  zmax 10.39  gamma_eff 0.003000  103.6 min
+  [gate g0.003 seed3]   quick-eval E 0.811  W4 0.900  order 1.925
+  [gate g0.003 seed3] step  16500  task 0.0171  order 2.032  zmax 11.53  gamma_eff 0.003000  107.0 min
+  [gate g0.003 seed3] step  17000  task 0.0165  order 2.009  zmax 10.30  gamma_eff 0.003000  110.1 min
+  [gate g0.003 seed3] step  17500  task 0.0165  order 1.986  zmax 10.93  gamma_eff 0.003000  113.3 min
+  [gate g0.003 seed3] step  18000  task 0.0184  order 1.969  zmax 11.45  gamma_eff 0.003000  116.9 min
+  [gate g0.003 seed3]   quick-eval E 0.799  W4 0.916  order 1.912
+  [gate g0.003 seed3] step  18500  task 0.0164  order 1.974  zmax 11.90  gamma_eff 0.003000  120.2 min
+  [gate g0.003 seed3] step  19000  task 0.0176  order 1.950  zmax 9.45  gamma_eff 0.003000  123.2 min
+  [gate g0.003 seed3] step  19500  task 0.0183  order 1.945  zmax 14.02  gamma_eff 0.003000  126.4 min
+  [gate g0.003 seed3] step  20000  task 0.0164  order 1.943  zmax 9.52  gamma_eff 0.003000  129.6 min
+  [gate g0.003 seed3]   quick-eval E 0.839  W4 0.918  order 1.877
+  [gate g0.003 seed3] step  20500  task 0.0174  order 1.931  zmax 9.88  gamma_eff 0.003000  133.0 min
+  [gate g0.003 seed3] step  21000  task 0.0172  order 1.911  zmax 9.10  gamma_eff 0.003000  136.3 min
+  [gate g0.003 seed3] step  21500  task 0.0161  order 1.894  zmax 14.52  gamma_eff 0.003000  139.5 min
+  [gate g0.003 seed3] step  22000  task 0.0176  order 1.889  zmax 9.46  gamma_eff 0.003000  142.6 min
+  [gate g0.003 seed3]   quick-eval E 0.850  W4 0.914  order 1.821
+  [gate g0.003 seed3] step  22500  task 0.0169  order 1.880  zmax 8.86  gamma_eff 0.003000  145.8 min
+  [gate g0.003 seed3] step  23000  task 0.0164  order 1.875  zmax 11.76  gamma_eff 0.003000  149.1 min
+  [gate g0.003 seed3] step  23500  task 0.0171  order 1.852  zmax 11.35  gamma_eff 0.003000  152.0 min
+  [gate g0.003 seed3] step  24000  task 0.0165  order 1.868  zmax 11.20  gamma_eff 0.003000  154.8 min
+  [gate g0.003 seed3]   quick-eval E 0.882  W4 0.926  order 1.849
+  [gate g0.003 seed3] step  24500  task 0.0159  order 1.841  zmax 7.94  gamma_eff 0.003000  157.9 min
+  [gate g0.003 seed3] step  25000  task 0.0156  order 1.828  zmax 9.91  gamma_eff 0.003000  161.2 min
+  [gate g0.003 seed3] step  25500  task 0.0158  order 1.798  zmax 8.38  gamma_eff 0.003000  164.2 min
+  [gate g0.003 seed3] step  26000  task 0.0165  order 1.787  zmax 8.77  gamma_eff 0.003000  167.5 min
+  [gate g0.003 seed3]   quick-eval E 0.799  W4 0.892  order 1.681
+  [gate g0.003 seed3] step  26500  task 0.0159  order 1.815  zmax 9.31  gamma_eff 0.003000  171.1 min
+  [gate g0.003 seed3] step  27000  task 0.0157  order 1.782  zmax 8.37  gamma_eff 0.003000  174.6 min
+  [gate g0.003 seed3] step  27500  task 0.0162  order 1.789  zmax 11.50  gamma_eff 0.003000  177.8 min
+  [gate g0.003 seed3] step  28000  task 0.0154  order 1.771  zmax 11.28  gamma_eff 0.003000  181.2 min
+  [gate g0.003 seed3]   quick-eval E 0.836  W4 0.898  order 1.564
+  [gate g0.003 seed3] step  28500  task 0.0160  order 1.781  zmax 11.29  gamma_eff 0.003000  184.6 min
+  [gate g0.003 seed3] step  29000  task 0.0159  order 1.736  zmax 9.01  gamma_eff 0.003000  187.6 min
+  [gate g0.003 seed3] step  29500  task 0.0157  order 1.747  zmax 9.66  gamma_eff 0.003000  190.5 min
+  [gate g0.003 seed3] step  30000  task 0.0152  order 1.720  zmax 9.83  gamma_eff 0.003000  193.7 min
+  [gate g0.003 seed3]   quick-eval E 0.866  W4 0.936  order 1.715
+  [gate g0.003 seed3] step  30500  task 0.0157  order 1.713  zmax 12.79  gamma_eff 0.003000  197.2 min
+  [gate g0.003 seed3] step  31000  task 0.0153  order 1.702  zmax 11.05  gamma_eff 0.003000  200.4 min
+  [gate g0.003 seed3] step  31500  task 0.0157  order 1.687  zmax 11.60  gamma_eff 0.003000  203.2 min
+  [gate g0.003 seed3] step  32000  task 0.0152  order 1.687  zmax 10.43  gamma_eff 0.003000  206.4 min
+  [gate g0.003 seed3]   quick-eval E 0.861  W4 0.918  order 1.654
+<<< mimic|gate|K3|g0.003|seed3  E 0.863  late E 0.840  order 1.654  layers [2.011, 1.297]  (207.8 min)
+
+>>> mimic|gate|K3|g0.003|seed4  (14:08)
+  [gate g0.003 seed4] step    250  task 3.2006  order 2.960  zmax 4.25  gamma_eff 0.000188  1.8 min
+  [gate g0.003 seed4] step    500  task 1.1126  order 2.921  zmax 4.15  gamma_eff 0.000375  3.6 min
+  [gate g0.003 seed4] step    750  task 0.5614  order 2.955  zmax 4.10  gamma_eff 0.000563  5.3 min
+  [gate g0.003 seed4] step   1000  task 0.2936  order 2.942  zmax 3.96  gamma_eff 0.000750  7.1 min
+  [gate g0.003 seed4] step   1250  task 0.1826  order 2.922  zmax 4.02  gamma_eff 0.000937  8.8 min
+  [gate g0.003 seed4] step   1500  task 0.1326  order 2.910  zmax 4.09  gamma_eff 0.001125  10.5 min
+  [gate g0.003 seed4] step   1750  task 0.1046  order 2.894  zmax 4.09  gamma_eff 0.001313  12.2 min
+  [gate g0.003 seed4] step   2000  task 0.0861  order 2.851  zmax 4.16  gamma_eff 0.001500  14.0 min
+  [gate g0.003 seed4]   quick-eval E 0.278  W4 0.670  order 2.662
+  [gate g0.003 seed4] step   2250  task 0.0723  order 2.837  zmax 4.27  gamma_eff 0.001687  16.0 min
+  [gate g0.003 seed4] step   2500  task 0.0634  order 2.762  zmax 4.39  gamma_eff 0.001875  17.7 min
+  [gate g0.003 seed4] step   2750  task 0.0572  order 2.723  zmax 4.52  gamma_eff 0.002063  19.4 min
+  [gate g0.003 seed4] step   3000  task 0.0515  order 2.656  zmax 4.64  gamma_eff 0.002250  20.9 min
+  [gate g0.003 seed4] step   3250  task 0.0485  order 2.628  zmax 4.80  gamma_eff 0.002437  22.4 min
+  [gate g0.003 seed4] step   3500  task 0.0443  order 2.576  zmax 4.89  gamma_eff 0.002625  23.9 min
+  [gate g0.003 seed4] step   3750  task 0.0418  order 2.516  zmax 4.84  gamma_eff 0.002812  25.4 min
+  [gate g0.003 seed4] step   4000  task 0.0447  order 2.487  zmax 4.98  gamma_eff 0.003000  27.0 min
+  [gate g0.003 seed4]   quick-eval E 0.482  W4 0.770  order 2.458
+  [gate g0.003 seed4] step   4500  task 0.0402  order 2.441  zmax 5.44  gamma_eff 0.003000  30.3 min
+  [gate g0.003 seed4] step   5000  task 0.0353  order 2.396  zmax 6.61  gamma_eff 0.003000  33.5 min
+  [gate g0.003 seed4] step   5500  task 0.0323  order 2.364  zmax 6.69  gamma_eff 0.003000  36.8 min
+  [gate g0.003 seed4] step   6000  task 0.0317  order 2.342  zmax 6.51  gamma_eff 0.003000  40.2 min
+  [gate g0.003 seed4]   quick-eval E 0.678  W4 0.854  order 2.279
+  [gate g0.003 seed4] step   6500  task 0.0279  order 2.316  zmax 6.82  gamma_eff 0.003000  44.3 min
+  [gate g0.003 seed4] step   7000  task 0.0281  order 2.298  zmax 6.81  gamma_eff 0.003000  47.8 min
+  [gate g0.003 seed4] step   7500  task 0.0263  order 2.278  zmax 6.86  gamma_eff 0.003000  51.3 min
+  [gate g0.003 seed4] step   8000  task 0.0242  order 2.270  zmax 7.57  gamma_eff 0.003000  54.8 min
+  [gate g0.003 seed4]   quick-eval E 0.703  W4 0.892  order 2.246
+  [gate g0.003 seed4] step   8500  task 0.0224  order 2.262  zmax 6.77  gamma_eff 0.003000  58.5 min
+  [gate g0.003 seed4] step   9000  task 0.0221  order 2.239  zmax 7.69  gamma_eff 0.003000  62.5 min
+  [gate g0.003 seed4] step   9500  task 0.0230  order 2.239  zmax 7.33  gamma_eff 0.003000  66.6 min
+  [gate g0.003 seed4] step  10000  task 0.0213  order 2.215  zmax 8.02  gamma_eff 0.003000  70.5 min
+  [gate g0.003 seed4]   quick-eval E 0.772  W4 0.912  order 2.186
+  [gate g0.003 seed4] step  10500  task 0.0208  order 2.189  zmax 7.53  gamma_eff 0.003000  74.3 min
+  [gate g0.003 seed4] step  11000  task 0.0200  order 2.187  zmax 7.73  gamma_eff 0.003000  77.9 min
+  [gate g0.003 seed4] step  11500  task 0.0185  order 2.159  zmax 8.01  gamma_eff 0.003000  81.1 min
+  [gate g0.003 seed4] step  12000  task 0.0204  order 2.167  zmax 7.30  gamma_eff 0.003000  84.3 min
+  [gate g0.003 seed4]   quick-eval E 0.779  W4 0.908  order 2.237
+  [gate g0.003 seed4] step  12500  task 0.0190  order 2.131  zmax 7.63  gamma_eff 0.003000  87.8 min
+  [gate g0.003 seed4] step  13000  task 0.0188  order 2.110  zmax 7.46  gamma_eff 0.003000  91.0 min
+  [gate g0.003 seed4] step  13500  task 0.0188  order 2.112  zmax 7.74  gamma_eff 0.003000  94.4 min
+  [gate g0.003 seed4] step  14000  task 0.0182  order 2.103  zmax 10.58  gamma_eff 0.003000  97.9 min
+  [gate g0.003 seed4]   quick-eval E 0.681  W4 0.920  order 2.087
+  [gate g0.003 seed4] step  14500  task 0.0180  order 2.081  zmax 7.03  gamma_eff 0.003000  101.6 min
+  [gate g0.003 seed4] step  15000  task 0.0178  order 2.077  zmax 7.65  gamma_eff 0.003000  105.0 min
+  [gate g0.003 seed4] step  15500  task 0.0174  order 2.052  zmax 9.20  gamma_eff 0.003000  108.3 min
+  [gate g0.003 seed4] step  16000  task 0.0181  order 2.030  zmax 6.96  gamma_eff 0.003000  111.7 min
+  [gate g0.003 seed4]   quick-eval E 0.831  W4 0.896  order 1.901
+  [gate g0.003 seed4] step  16500  task 0.0172  order 2.023  zmax 7.92  gamma_eff 0.003000  115.2 min
+  [gate g0.003 seed4] step  17000  task 0.0165  order 2.022  zmax 7.41  gamma_eff 0.003000  118.2 min
+  [gate g0.003 seed4] step  17500  task 0.0166  order 2.002  zmax 7.74  gamma_eff 0.003000  121.2 min
+  [gate g0.003 seed4] step  18000  task 0.0170  order 1.983  zmax 10.19  gamma_eff 0.003000  124.2 min
+  [gate g0.003 seed4]   quick-eval E 0.801  W4 0.918  order 1.920
+  [gate g0.003 seed4] step  18500  task 0.0168  order 1.977  zmax 8.02  gamma_eff 0.003000  127.4 min
+  [gate g0.003 seed4] step  19000  task 0.0164  order 1.978  zmax 8.15  gamma_eff 0.003000  130.5 min
+  [gate g0.003 seed4] step  19500  task 0.0167  order 1.959  zmax 7.98  gamma_eff 0.003000  133.9 min
+  [gate g0.003 seed4] step  20000  task 0.0157  order 1.953  zmax 8.56  gamma_eff 0.003000  137.2 min
+  [gate g0.003 seed4]   quick-eval E 0.781  W4 0.916  order 1.865
+  [gate g0.003 seed4] step  20500  task 0.0163  order 1.956  zmax 8.46  gamma_eff 0.003000  140.6 min
+  [gate g0.003 seed4] step  21000  task 0.0162  order 1.928  zmax 9.08  gamma_eff 0.003000  143.7 min
+  [gate g0.003 seed4] step  21500  task 0.0167  order 1.927  zmax 8.53  gamma_eff 0.003000  147.1 min
+  [gate g0.003 seed4] step  22000  task 0.0160  order 1.910  zmax 9.03  gamma_eff 0.003000  150.5 min
+  [gate g0.003 seed4]   quick-eval E 0.772  W4 0.918  order 1.792
+  [gate g0.003 seed4] step  22500  task 0.0156  order 1.898  zmax 9.31  gamma_eff 0.003000  154.8 min
+  [gate g0.003 seed4] step  23000  task 0.0161  order 1.881  zmax 9.44  gamma_eff 0.003000  158.3 min
+  [gate g0.003 seed4] step  23500  task 0.0156  order 1.874  zmax 10.32  gamma_eff 0.003000  161.7 min
+  [gate g0.003 seed4] step  24000  task 0.0156  order 1.868  zmax 10.12  gamma_eff 0.003000  165.2 min
+  [gate g0.003 seed4]   quick-eval E 0.788  W4 0.920  order 1.874
+  [gate g0.003 seed4] step  24500  task 0.0155  order 1.867  zmax 9.72  gamma_eff 0.003000  168.8 min
+  [gate g0.003 seed4] step  25000  task 0.0145  order 1.847  zmax 9.79  gamma_eff 0.003000  172.4 min
+  [gate g0.003 seed4] step  25500  task 0.0154  order 1.851  zmax 10.02  gamma_eff 0.003000  175.7 min
+  [gate g0.003 seed4] step  26000  task 0.0149  order 1.845  zmax 9.97  gamma_eff 0.003000  179.0 min
+  [gate g0.003 seed4]   quick-eval E 0.654  W4 0.936  order 1.735
+  [gate g0.003 seed4] step  26500  task 0.0149  order 1.829  zmax 9.18  gamma_eff 0.003000  182.6 min
+  [gate g0.003 seed4] step  27000  task 0.0152  order 1.836  zmax 9.07  gamma_eff 0.003000  186.0 min
+  [gate g0.003 seed4] step  27500  task 0.0151  order 1.821  zmax 9.73  gamma_eff 0.003000  189.4 min
+  [gate g0.003 seed4] step  28000  task 0.0147  order 1.814  zmax 9.57  gamma_eff 0.003000  193.5 min
+  [gate g0.003 seed4]   quick-eval E 0.810  W4 0.934  order 1.740
+  [gate g0.003 seed4] step  28500  task 0.0149  order 1.797  zmax 9.94  gamma_eff 0.003000  197.6 min
+  [gate g0.003 seed4] step  29000  task 0.0148  order 1.792  zmax 13.58  gamma_eff 0.003000  201.0 min
+  [gate g0.003 seed4] step  29500  task 0.0152  order 1.802  zmax 9.58  gamma_eff 0.003000  204.4 min
+  [gate g0.003 seed4] step  30000  task 0.0140  order 1.790  zmax 9.35  gamma_eff 0.003000  207.8 min
+  [gate g0.003 seed4]   quick-eval E 0.821  W4 0.930  order 1.778
+  [gate g0.003 seed4] step  30500  task 0.0152  order 1.784  zmax 9.36  gamma_eff 0.003000  211.3 min
+  [gate g0.003 seed4] step  31000  task 0.0150  order 1.779  zmax 9.13  gamma_eff 0.003000  214.6 min
+  [gate g0.003 seed4] step  31500  task 0.0143  order 1.780  zmax 8.43  gamma_eff 0.003000  218.2 min
+  [gate g0.003 seed4] step  32000  task 0.0149  order 1.768  zmax 8.35  gamma_eff 0.003000  221.7 min
+  [gate g0.003 seed4]   quick-eval E 0.797  W4 0.930  order 1.730
+<<< mimic|gate|K3|g0.003|seed4  E 0.788  late E 0.770  order 1.730  layers [2.144, 1.316]  (223.0 min)
+==============================================================================
+THE GATE ON THE MIMIC-IV MEDICATION TASK  (K = 3; pre-registered 7 November)
+==============================================================================
+  fixed n_h = 1 late E: [0.372, 0.801, 0.827, 0.84, 0.856]  median 0.827
+  fixed n_h = 2 late E: [0.823, 0.846, 0.854, 0.873, 0.895]  median 0.854
+  fixed n_h = 3 late E: [0.812, 0.866, 0.869, 0.879, 0.892]  median 0.869
+  accuracy bar (fixed-3 median - 0.03): 0.839;  UNINFORMATIVE below 0.10728269793400474
+
+  stage 1 (probe), seeds 0, 1
+    gamma 0.001  seed 0: late E 0.842  order 2.094 (layers [2.74, 1.45]; late 2.066)  213 min
+    gamma 0.001  seed 1: late E 0.873  order 2.260 (layers [2.73, 1.79]; late 2.298)  210 min
+    gamma 0.003  seed 0: late E 0.843  order 1.707 (layers [2.2, 1.21]; late 1.729)  209 min
+    gamma 0.003  seed 1: late E 0.845  order 1.645 (layers [2.03, 1.26]; late 1.641)  205 min
+    gamma 0.01   seed 0: late E 0.795  order 1.206 (layers [1.35, 1.07]; late 1.215)  207 min
+    gamma 0.01   seed 1: late E 0.836  order 1.160 (layers [1.28, 1.04]; late 1.156)  207 min
+    gamma 0.001  mean late E 0.858  qualifies
+    gamma 0.003  mean late E 0.844  qualifies
+    gamma 0.01   mean late E 0.815  -
+  CHOSEN GAMMA: 0.003
+
+  stage 2 at gamma 0.003, seeds 0-4:
+    seed 0: late E 0.843  order 1.707  layers [2.199, 1.214]  by kind {'description': 1.86, 'visits': 1.6, 'query': 1.38, 'answer': 1.89}
+    seed 1: late E 0.845  order 1.645  layers [2.033, 1.257]  by kind {'description': 1.82, 'visits': 1.56, 'query': 1.94, 'answer': 1.74}
+    seed 2: late E 0.877  order 1.614  layers [2.038, 1.191]  by kind {'description': 1.8, 'visits': 1.49, 'query': 1.56, 'answer': 1.84}
+    seed 3: late E 0.840  order 1.654  layers [2.011, 1.297]  by kind {'description': 1.87, 'visits': 1.57, 'query': 1.98, 'answer': 1.73}
+    seed 4: late E 0.770  order 1.730  layers [2.144, 1.316]  by kind {'description': 1.92, 'visits': 1.55, 'query': 1.62, 'answer': 2.08}
+  late E [0.77, 0.84, 0.843, 0.845, 0.877]  median 0.843
+  order  [1.614, 1.645, 1.654, 1.707, 1.73]  median 1.654;  runs <= 2.0: 5/5 (0.57, 1.0)
+  DECISION: ACCURACY WITH SAVING   {'median_E': 0.843, 'median_E_fixed3': 0.8685, 'bar': 0.8385, 'p_below_fixed3': 0.1111, 'median_order': 1.6541}
+  check, the 3 runs not used to choose gamma: late E [0.77, 0.84, 0.877]  median 0.840
+  reported: gate below fixed 1? one-sided exact Mann-Whitney p 0.857
+  reported: gate below fixed 2? one-sided exact Mann-Whitney p 0.155
+  reported: gate below fixed 3? one-sided exact Mann-Whitney p 0.111
+  convergence (reported, not acted on): median quick-eval E rise over the last quarter -0.014

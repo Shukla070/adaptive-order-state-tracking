@@ -1,0 +1,4 @@
+CHOMSKY parity dp1: best 0.824 (as published), median 0.775, solved 0/3, sorted [0.627, 0.775, 0.824]
+CHOMSKY parity dp2: best 0.938 (as published), median 0.919, solved 2/3, sorted [0.719, 0.919, 0.938]
+CHOMSKY parity dp3: best 0.886 (as published), median 0.841, solved 0/3, sorted [0.824, 0.841, 0.886]
+CHOMSKY parity dp4: best 0.848 (as published), median 0.799, solved 0/3, sorted [0.742, 0.799, 0.848]

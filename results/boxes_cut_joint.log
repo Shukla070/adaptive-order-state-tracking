@@ -1,0 +1,42 @@
+torch 2.6.0+cu126 | device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+mimic: vocab 37, train 12, UNK tokens in eval: 192
+  ok   boxes: factors switched off (layers 2-4 together, either factor; one layer alone) = a model built without them, weights copied; restoring gives the full model exactly
+  ok   the cut switches off the second factor in layers 2, 3 and 4 and leaves layer 1 whole ([1, 2, 3])
+  ok   cut reading: 4 of 5 below 0.03 -> KEEPS; 3 of 5 (median still below) -> LOSES; all 0.1 -> LOSES
+  ok   mimic: making the layers switchable leaves the model's output unchanged, bit for bit
+  ok   mimic: of three factors, keeping 1 and 3, only 2, or 2 and 3 = a model built with those factors' weights
+  ok   a factor that does not exist is refused
+  ok   the two halves share no example, together are the fresh sample, and each history length is halved (23 + 25)
+  ok   the kept factor is chosen on the select half and its drop read on the report half (kept [1], drop 0.30)
+  ok   ties go to the lowest factor numbers
+  ok   mimic reading: FIRST LAYER (4 of 5), SECOND LAYER, BOTH, NEITHER (layer 1 larger but under 0.03), UNCLEAR (median clear, 2 of 5)
+  ok   one model end to end (full E 0.500, drops [0.167, 0.111]): layer 2's drop = full - masked on the report half, recomputed; E on both halves = E on the whole sample; the record holds no example text
+mimic: vocab 37, train 12, UNK tokens in eval: 192
+  caught  mask_next_layer        (2 fail: boxes: factors switched off (layers 2-4 together, either factor; one l)
+mimic: vocab 37, train 12, UNK tokens in eval: 192
+  caught  mask_complement        (2 fail: boxes: factors switched off (layers 2-4 together, either factor; one l)
+mimic: vocab 37, train 12, UNK tokens in eval: 192
+  caught  joint_includes_layer1  (1 fail: the cut switches off the second factor in layers 2, 3 and 4 and leaves)
+mimic: vocab 37, train 12, UNK tokens in eval: 192
+  caught  cut_no_majority        (1 fail: cut reading: 4 of 5 below 0.03 -> KEEPS; 3 of 5 (median still below) -)
+mimic: vocab 37, train 12, UNK tokens in eval: 192
+  caught  split_overlap          (2 fail: the two halves share no example, together are the fresh sample, and ea)
+mimic: vocab 37, train 12, UNK tokens in eval: 192
+  caught  choose_on_report       (1 fail: the kept factor is chosen on the select half and its drop read on the )
+mimic: vocab 37, train 12, UNK tokens in eval: 192
+  caught  no_size_check          (1 fail: mimic reading: FIRST LAYER (4 of 5), SECOND LAYER, BOTH, NEITHER (laye)
+mimic: vocab 37, train 12, UNK tokens in eval: 192
+  caught  report_on_select       (1 fail: one model end to end (full E 0.354, drops [0.292, -0.062]): layer 2's )
+
+factor_ablation self-test: ALL PASS (11 checks, 8/8 broken versions caught)
+boxes: vocab 123, train 78402, eval [2000, 2000, 2000, 2000, 2000, 1020], UNK tokens in eval: 0
+  [2,2,2,2] seed 0: E 0.919; second factor off in layers 2-4 together 0.914 (drop +0.004; factors per layer [2.0, 1.0, 1.0, 1.0]); first factor off in layers 2-4 0.914; first factor off in layer 1..4 alone [0.011, 0.919, 0.918, 0.916]; trained [2,1,1,1] 0.897
+  [2,2,2,2] seed 1: E 0.795; second factor off in layers 2-4 together 0.766 (drop +0.029; factors per layer [2.0, 1.0, 1.0, 1.0]); first factor off in layers 2-4 0.781; first factor off in layer 1..4 alone [0.076, 0.793, 0.786, 0.794]; trained [2,1,1,1] 0.871
+  [2,2,2,2] seed 2: E 0.875; second factor off in layers 2-4 together 0.863 (drop +0.012; factors per layer [2.0, 1.0, 1.0, 1.0]); first factor off in layers 2-4 0.879; first factor off in layer 1..4 alone [0.084, 0.879, 0.88, 0.878]; trained [2,1,1,1] 0.833
+  [2,2,2,2] seed 3: E 0.926; second factor off in layers 2-4 together 0.924 (drop +0.002; factors per layer [2.0, 1.0, 1.0, 1.0]); first factor off in layers 2-4 0.926; first factor off in layer 1..4 alone [0.011, 0.923, 0.923, 0.929]; trained [2,1,1,1] 0.956
+  [2,2,2,2] seed 4: E 0.925; second factor off in layers 2-4 together 0.909 (drop +0.015; factors per layer [2.0, 1.0, 1.0, 1.0]); first factor off in layers 2-4 0.915; first factor off in layer 1..4 alone [0.01, 0.921, 0.922, 0.923]; trained [2,1,1,1] 0.820
+
+BOXES CUT: CUT KEEPS ACCURACY   (drop with the second factor off in layers 2-4 together, sorted [0.002, 0.004, 0.012, 0.015, 0.029]; median 0.012; below 0.03 in 5/5)
+          validation split: CUT KEEPS ACCURACY   (drop with the second factor off in layers 2-4 together, sorted [-0.006, 0.001, 0.008, 0.019, 0.037]; median 0.008; below 0.03 in 4/5)
+  E, sorted: full [2,2,2,2] [0.795, 0.875, 0.919, 0.925, 0.926]; cut to [2,1,1,1] [0.766, 0.863, 0.909, 0.914, 0.924]; trained [2,1,1,1] [0.82, 0.833, 0.871, 0.897, 0.956]
+  report only: FIRST factor off in layers 2-4 together, drop sorted [-0.004, 0.0, 0.005, 0.009, 0.014]; first factor off in one layer, median drop by layer [0.908, 0.002, 0.002, 0.001]

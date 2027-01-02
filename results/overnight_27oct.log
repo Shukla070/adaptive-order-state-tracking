@@ -1,0 +1,7 @@
+Tue Oct 27 20:56:10 UTC 2026 cut-and-fine-tune start
+Wed Oct 28 06:50:14 UTC 2026 cut-and-fine-tune exit 0
+Wed Oct 28 06:51:02 UTC 2026 R1: step-1 fingerprint, gamma 0.00295
+Wed Oct 28 07:02:28 UTC 2026 R1: fingerprint OK; 20 runs start
+Wed Oct 28 14:40:53 UTC 2026 R1: exit 0
+Wed Oct 28 14:41:38 UTC 2026 R1: read-out in results/s5check_R1_readout.txt
+Wed Oct 28 14:41:38 UTC 2026 all done
