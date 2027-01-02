@@ -11,7 +11,7 @@ Per parent seed, on the quick-evaluation set (500 per bucket, as every Boxes run
 and the per-layer fraction of non-padding tokens whose factor 2 is open under the
 learned gates.
 
-Run 29 Oct 2026 in Claude's workspace on CPU (PLAN.md, "Cut-and-fine-tune on Boxes --
+Run 29 Oct 2026 in a CPU workspace (PLAN.md, "Cut-and-fine-tune on Boxes --
 result"); output results/boxes_cut_diagnostic.{json,log}. To repeat from the repo root:
   python work/diagnose_boxes_cut.py . results/boxes_cut_diagnostic.json
 """

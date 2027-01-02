@@ -1,7 +1,7 @@
 """Does the CURRENT medication state help predict the next lab value? A screen on MIMIC-IV, no neural
 model. RUN LOCALLY: it reads credentialed data; only the aggregate numbers it prints may be shared.
 
-Why (claude/MEDICAL_APPLICATIONS.md, 17 November). The proposed application is predicting drug-driven
+Why (17 November). The proposed application is predicting drug-driven
 lab values (potassium, glucose, sodium, creatinine, platelets) from the hospital event stream, with
 state tracking as the step in between. Before building sequence models, two questions decide whether
 that application is worth it and whether it needs state tracking at all:

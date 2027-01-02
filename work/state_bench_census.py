@@ -2,7 +2,7 @@
 whether each of the three proposed tasks has enough of it. RUN LOCALLY: it reads credentialed data;
 only the aggregate counts it prints may be shared. No model is trained.
 
-Tasks (claude/MEDICAL_APPLICATIONS.md, section 8):
+Tasks:
   T1  "is drug X active now?"            prescriptions
   T2  "is warfarin active together with an interacting drug?"   prescriptions
   T3  "what rate is drug X running at now?" (ICU drips)          icu/inputevents

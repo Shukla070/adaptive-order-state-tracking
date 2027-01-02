@@ -1,8 +1,8 @@
 """Builder for the clinical state-tracking benchmark on MIMIC-IV. RUN LOCALLY: it reads credentialed data
 and writes the streams OUTSIDE the repository; only the aggregate counts it prints may be shared.
 
-Two kinds of stream, both built from the tables with exact labels (claude/MEDICAL_APPLICATIONS.md, section 8;
-PLAN.md, "benchmark builder"):
+Two kinds of stream, both built from the tables with exact labels (PLAN.md,
+"benchmark builder"):
 
   med  one per hospital admission (prescriptions, MAIN and ADDITIVE rows, the medication task's name rules):
        events "+ drug" (an order starts) and "- drug" (an order stops before discharge), in time order, with
