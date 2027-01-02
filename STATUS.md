@@ -421,8 +421,8 @@ MultiWOZ encoder swap in February · deferred: brackets dp4, catbAbI, SQuAD chai
 
 ## 5. Where things are
 
-**Repository.** `C:\D\B.Tech\Major Project\adaptive-order-state-tracking` (WSL
-`/mnt/c/D/B.Tech/Major Project/adaptive-order-state-tracking`), branch `ragged-inference`; activate with `mp`.
+**Repository.** github.com/Shukla070/adaptive-order-state-tracking; working branch `ragged-inference`, merged into
+`main`.
 Built on automl/DeltaProduct, with a patched copy of flash-linear-attention (`adaptive_order`, `ragged_kernel`
 default "recurrent"; patches marked `PATCH(adaptive-order)`).
 
