@@ -343,8 +343,13 @@ MultiWOZ encoder swap in February · deferred: brackets dp4, catbAbI, SQuAD chai
   procedure and code; deltanet, [2×8], [1×8], [2,1×7], 3 seeds; rules R, A, B, C in PLAN. Runs in the project's environment (`mp`) with our fla 0.2.2 (amended 28 Dec).
   Code `work/squad/` passes all self-tests on the laptop (29 Dec, after a fix for fla 0.2.2's refusal of DeltaNet without the short
   convolution); data prepared. Smoke and speed check 29 Dec: kernels slow on every new length and pretraining spilling out of 6 GB;
-  fixed by padding to multiples of 64 and micro-batch 2 (no result changes). Expected about 3 days per seed of the four models.
-  Next: a second smoke, then seed 1234 of all four.
+  fixed by padding to multiples of 64 and micro-batch 2 (no result changes). Second smoke: pretraining 13–14 h per run, 3.4–3.5 GB;
+  fine-tuning still slow (DeltaNet 13.3 s/step, 18 h), cause unknown. **30 Dec: DeltaNet seed 1234 perplexity 23.93 against the published
+  30.73: rule R's early stop, study paused for attribution.** Data identical to theirs (SHA-256); fine-tuning speed explained (one-time
+  compilation per length; about 2 h per fine-tune). Their fla-free diagonal arm: **31.997 against 40.739**, the same ~0.25-nat shift;
+  our script matches theirs line by line: NOT EXPLAINED. **Resumed 31 Dec as our reruns** (no claim against their table); authors asked.
+  Seed 1234 so far (our reruns, one seed): DeltaNet exact match 18.50 (published 19.33 ± 1.03), [1×8] 16.00, [2×8] 16.00; learning rate 1e-4.
+  Perplexity: DeltaNet 23.933, [1×8] 23.844, [2×8] 23.930 (published Gated DeltaProduct 29.876).
 - **SCONE chosen, 28 Dec** (after YAIB, before MultiWOZ): `work/exp_scone.py`. First exploratory runs (one each, Tangrams dev, five instructions): [1,1] 4.0,
   [2,2] 11.1, LSTM 19.1, against 60 to 72 published for systems that are given the current world. Not yet shown to be a usable task; pilot to be registered.
 - **YAIB step 2, 29 Dec: tuning finished (16 trials, 37.3 h).** Best validation loss: GRU 0.3718 (the paper's setting); ours [1,1] 0.3873
